@@ -1,0 +1,1 @@
+@layer faye.components{.faye-fieldset-root{border:1px solid var(--faye-color-border);padding:var(--faye-space-4);border-radius:var(--faye-radius-panel);min-inline-size:0}.faye-fieldset-legend{font-weight:var(--faye-font-weight-medium);padding-inline:var(--faye-space-2)}}

@@ -1,0 +1,138 @@
+{
+  "name": "@faye-ui/overlays",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — overlays.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./alert-dialog.css": "./dist/alert-dialog.css",
+    "./backdrop.css": "./dist/backdrop.css",
+    "./context-menu.css": "./dist/context-menu.css",
+    "./dialog.css": "./dist/dialog.css",
+    "./drawer.css": "./dist/drawer.css",
+    "./menu.css": "./dist/menu.css",
+    "./modal.css": "./dist/modal.css",
+    "./popover.css": "./dist/popover.css",
+    "./preview-card.css": "./dist/preview-card.css",
+    "./tooltip.css": "./dist/tooltip.css",
+    "./alert-dialog.descriptor": {
+      "types": "./dist/alert-dialog.descriptor.d.ts",
+      "faye-ssr": "./dist/server/alert-dialog.descriptor.js",
+      "default": "./dist/alert-dialog.descriptor.js"
+    },
+    "./alert-dialog": {
+      "types": "./dist/alert-dialog.d.ts",
+      "faye-ssr": "./dist/server/alert-dialog.js",
+      "default": "./dist/alert-dialog.js"
+    },
+    "./backdrop": {
+      "types": "./dist/backdrop.d.ts",
+      "faye-ssr": "./dist/server/backdrop.js",
+      "default": "./dist/backdrop.js"
+    },
+    "./context-menu.descriptor": {
+      "types": "./dist/context-menu.descriptor.d.ts",
+      "faye-ssr": "./dist/server/context-menu.descriptor.js",
+      "default": "./dist/context-menu.descriptor.js"
+    },
+    "./context-menu": {
+      "types": "./dist/context-menu.d.ts",
+      "faye-ssr": "./dist/server/context-menu.js",
+      "default": "./dist/context-menu.js"
+    },
+    "./dialog.descriptor": {
+      "types": "./dist/dialog.descriptor.d.ts",
+      "faye-ssr": "./dist/server/dialog.descriptor.js",
+      "default": "./dist/dialog.descriptor.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "faye-ssr": "./dist/server/dialog.js",
+      "default": "./dist/dialog.js"
+    },
+    "./drawer": {
+      "types": "./dist/drawer.d.ts",
+      "faye-ssr": "./dist/server/drawer.js",
+      "default": "./dist/drawer.js"
+    },
+    "./menu.descriptor": {
+      "types": "./dist/menu.descriptor.d.ts",
+      "faye-ssr": "./dist/server/menu.descriptor.js",
+      "default": "./dist/menu.descriptor.js"
+    },
+    "./menu": {
+      "types": "./dist/menu.d.ts",
+      "faye-ssr": "./dist/server/menu.js",
+      "default": "./dist/menu.js"
+    },
+    "./modal": {
+      "types": "./dist/modal.d.ts",
+      "faye-ssr": "./dist/server/modal.js",
+      "default": "./dist/modal.js"
+    },
+    "./popover.descriptor": {
+      "types": "./dist/popover.descriptor.d.ts",
+      "faye-ssr": "./dist/server/popover.descriptor.js",
+      "default": "./dist/popover.descriptor.js"
+    },
+    "./popover": {
+      "types": "./dist/popover.d.ts",
+      "faye-ssr": "./dist/server/popover.js",
+      "default": "./dist/popover.js"
+    },
+    "./portal": {
+      "types": "./dist/portal.d.ts",
+      "faye-ssr": "./dist/server/portal.js",
+      "default": "./dist/portal.js"
+    },
+    "./preview-card.descriptor": {
+      "types": "./dist/preview-card.descriptor.d.ts",
+      "faye-ssr": "./dist/server/preview-card.descriptor.js",
+      "default": "./dist/preview-card.descriptor.js"
+    },
+    "./preview-card": {
+      "types": "./dist/preview-card.d.ts",
+      "faye-ssr": "./dist/server/preview-card.js",
+      "default": "./dist/preview-card.js"
+    },
+    "./tooltip.descriptor": {
+      "types": "./dist/tooltip.descriptor.d.ts",
+      "faye-ssr": "./dist/server/tooltip.descriptor.js",
+      "default": "./dist/tooltip.descriptor.js"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip.d.ts",
+      "faye-ssr": "./dist/server/tooltip.js",
+      "default": "./dist/tooltip.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/tokens": "0.1.0-alpha.1",
+    "@faye-ui/core": "0.1.0-alpha.1",
+    "@faye-ui/provider": "0.1.0-alpha.1",
+    "@base-ui/react": "1.8.0",
+    "@faye-ui/contracts": "0.1.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "private": true
+}

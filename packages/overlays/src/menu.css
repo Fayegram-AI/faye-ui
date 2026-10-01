@@ -1,0 +1,12 @@
+@layer faye.components{
+ .faye-menu-positioner{z-index:calc(var(--faye-z-dropdown) + var(--faye-layer-offset,0));outline:none}.faye-menu-popup{min-inline-size:18rem;max-inline-size:min(26rem,calc(100vw - 2rem));max-block-size:var(--available-height);overflow-y:auto;padding:var(--faye-space-1);background:var(--faye-color-raised);color:var(--faye-color-text);border:1px solid var(--faye-color-border);border-radius:var(--faye-radius-panel);box-shadow:var(--faye-shadow-overlay);outline:none;transform-origin:var(--transform-origin);transition:opacity var(--faye-motion-fast),transform var(--faye-motion-fast) var(--faye-motion-ease)}
+ .faye-menu-popup:is([data-starting-style],[data-ending-style]){opacity:0;transform:scale(.98) translateY(-2px)}
+ .faye-menu-arrow{fill:var(--faye-color-raised)}.faye-menu-title{font-size:var(--faye-font-size-md);font-weight:var(--faye-font-weight-medium);margin:0}.faye-menu-description{font-size:var(--faye-font-size-sm);color:var(--faye-color-muted);margin-block:var(--faye-space-2) 0}
+ }
+
+@layer faye.components{
+ .faye-menu-item,.faye-menu-link-item,.faye-menu-checkbox-item,.faye-menu-radio-item,.faye-menu-submenu-trigger{display:flex;align-items:center;gap:var(--faye-space-2);min-block-size:var(--faye-control-sm);padding:var(--faye-space-2) var(--faye-space-3);border-radius:var(--faye-radius-sm);font-size:var(--faye-font-size-sm);color:var(--faye-color-text);text-decoration:none;user-select:none;cursor:default;outline:none}
+ .faye-menu-popup :is([role=menuitem],[role=menuitemcheckbox],[role=menuitemradio])[data-highlighted]{background:var(--faye-color-hover)}.faye-menu-popup [data-disabled]{opacity:.45;pointer-events:none}
+ .faye-menu-group-label{padding:var(--faye-space-2) var(--faye-space-3);font-size:var(--faye-font-size-xs);color:var(--faye-color-muted);font-weight:var(--faye-font-weight-medium)}
+ .faye-menu-separator{block-size:1px;background:var(--faye-color-border);margin:var(--faye-space-1)}.faye-menu-checkbox-item-indicator,.faye-menu-radio-item-indicator{margin-inline-start:auto}.faye-menu-checkbox-item-indicator:empty::after,.faye-menu-radio-item-indicator:empty::after{content:"✓"}
+}

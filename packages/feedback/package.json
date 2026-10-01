@@ -1,0 +1,99 @@
+{
+  "name": "@faye-ui/feedback",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — feedback.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./alert.css": "./dist/alert.css",
+    "./badge.css": "./dist/badge.css",
+    "./loading.css": "./dist/loading.css",
+    "./meter.css": "./dist/meter.css",
+    "./progress.css": "./dist/progress.css",
+    "./toast.css": "./dist/toast.css",
+    "./alert": {
+      "types": "./dist/alert.d.ts",
+      "faye-ssr": "./dist/server/alert.js",
+      "default": "./dist/alert.js"
+    },
+    "./badge": {
+      "types": "./dist/badge.d.ts",
+      "faye-ssr": "./dist/server/badge.js",
+      "default": "./dist/badge.js"
+    },
+    "./loading": {
+      "types": "./dist/loading.d.ts",
+      "faye-ssr": "./dist/server/loading.js",
+      "default": "./dist/loading.js"
+    },
+    "./meter.descriptor": {
+      "types": "./dist/meter.descriptor.d.ts",
+      "faye-ssr": "./dist/server/meter.descriptor.js",
+      "default": "./dist/meter.descriptor.js"
+    },
+    "./meter": {
+      "types": "./dist/meter.d.ts",
+      "faye-ssr": "./dist/server/meter.js",
+      "default": "./dist/meter.js"
+    },
+    "./progress.descriptor": {
+      "types": "./dist/progress.descriptor.d.ts",
+      "faye-ssr": "./dist/server/progress.descriptor.js",
+      "default": "./dist/progress.descriptor.js"
+    },
+    "./progress": {
+      "types": "./dist/progress.d.ts",
+      "faye-ssr": "./dist/server/progress.js",
+      "default": "./dist/progress.js"
+    },
+    "./toast.descriptor": {
+      "types": "./dist/toast.descriptor.d.ts",
+      "faye-ssr": "./dist/server/toast.descriptor.js",
+      "default": "./dist/toast.descriptor.js"
+    },
+    "./toast": {
+      "types": "./dist/toast.d.ts",
+      "faye-ssr": "./dist/server/toast.js",
+      "default": "./dist/toast.js"
+    },
+    "./alert.descriptor": {
+      "types": "./dist/alert.descriptor.d.ts",
+      "faye-ssr": "./dist/server/alert.descriptor.js",
+      "default": "./dist/alert.descriptor.js"
+    },
+    "./badge.descriptor": {
+      "types": "./dist/badge.descriptor.d.ts",
+      "faye-ssr": "./dist/server/badge.descriptor.js",
+      "default": "./dist/badge.descriptor.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/tokens": "0.1.0-alpha.1",
+    "@faye-ui/core": "0.1.0-alpha.1",
+    "@faye-ui/provider": "0.1.0-alpha.1",
+    "@base-ui/react": "1.8.0",
+    "@faye-ui/contracts": "0.1.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "private": true
+}

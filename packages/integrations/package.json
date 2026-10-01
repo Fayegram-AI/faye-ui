@@ -1,0 +1,44 @@
+{
+  "name": "@faye-ui/integrations",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — integrations.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./bootstrap": {
+      "types": "./dist/bootstrap.d.ts",
+      "faye-ssr": "./dist/server/bootstrap.js",
+      "default": "./dist/bootstrap.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "faye-ssr": "./dist/server/react.js",
+      "default": "./dist/react.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/contracts": "0.1.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "private": true
+}

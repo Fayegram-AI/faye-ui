@@ -1,0 +1,10 @@
+@layer faye.reset {
+ :where(.faye-root){font-family:var(--faye-font-body);font-size:var(--faye-font-size-md);line-height:var(--faye-line-normal);color:var(--faye-color-text);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+ :where(.faye-root,.faye-root *,.faye-root *::before,.faye-root *::after){box-sizing:border-box}
+ :where(.faye-root) :where(button,input,textarea,select){font:inherit;letter-spacing:inherit}
+ :where(.faye-root) :where(button,a,input,textarea,select,[tabindex]):focus-visible{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}
+ :where(.faye-root) :where(img,svg){vertical-align:middle}
+ :where(.faye-root) :where(button){touch-action:manipulation}
+ :where(.faye-root) [hidden]{display:none!important}
+ @media(prefers-reduced-motion:reduce){:where(.faye-root) *{scroll-behavior:auto!important}}
+}

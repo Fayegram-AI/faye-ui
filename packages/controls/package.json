@@ -1,0 +1,267 @@
+{
+  "name": "@faye-ui/controls",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — controls.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./button.css": "./dist/button.css",
+    "./checkbox-group.css": "./dist/checkbox-group.css",
+    "./checkbox.css": "./dist/checkbox.css",
+    "./combobox.css": "./dist/combobox.css",
+    "./field.css": "./dist/field.css",
+    "./fieldset.css": "./dist/fieldset.css",
+    "./form.css": "./dist/form.css",
+    "./input.css": "./dist/input.css",
+    "./link.css": "./dist/link.css",
+    "./number-field.css": "./dist/number-field.css",
+    "./radio-group.css": "./dist/radio-group.css",
+    "./radio.css": "./dist/radio.css",
+    "./select.css": "./dist/select.css",
+    "./slider.css": "./dist/slider.css",
+    "./switch.css": "./dist/switch.css",
+    "./text-field.css": "./dist/text-field.css",
+    "./toggle-group.css": "./dist/toggle-group.css",
+    "./toggle.css": "./dist/toggle.css",
+    "./button.descriptor": {
+      "types": "./dist/button.descriptor.d.ts",
+      "faye-ssr": "./dist/server/button.descriptor.js",
+      "default": "./dist/button.descriptor.js"
+    },
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "faye-ssr": "./dist/server/button.js",
+      "default": "./dist/button.js"
+    },
+    "./checkbox-group": {
+      "types": "./dist/checkbox-group.d.ts",
+      "faye-ssr": "./dist/server/checkbox-group.js",
+      "default": "./dist/checkbox-group.js"
+    },
+    "./checkbox.descriptor": {
+      "types": "./dist/checkbox.descriptor.d.ts",
+      "faye-ssr": "./dist/server/checkbox.descriptor.js",
+      "default": "./dist/checkbox.descriptor.js"
+    },
+    "./checkbox": {
+      "types": "./dist/checkbox.d.ts",
+      "faye-ssr": "./dist/server/checkbox.js",
+      "default": "./dist/checkbox.js"
+    },
+    "./combobox.descriptor": {
+      "types": "./dist/combobox.descriptor.d.ts",
+      "faye-ssr": "./dist/server/combobox.descriptor.js",
+      "default": "./dist/combobox.descriptor.js"
+    },
+    "./combobox": {
+      "types": "./dist/combobox.d.ts",
+      "faye-ssr": "./dist/server/combobox.js",
+      "default": "./dist/combobox.js"
+    },
+    "./field.descriptor": {
+      "types": "./dist/field.descriptor.d.ts",
+      "faye-ssr": "./dist/server/field.descriptor.js",
+      "default": "./dist/field.descriptor.js"
+    },
+    "./field": {
+      "types": "./dist/field.d.ts",
+      "faye-ssr": "./dist/server/field.js",
+      "default": "./dist/field.js"
+    },
+    "./fieldset.descriptor": {
+      "types": "./dist/fieldset.descriptor.d.ts",
+      "faye-ssr": "./dist/server/fieldset.descriptor.js",
+      "default": "./dist/fieldset.descriptor.js"
+    },
+    "./fieldset": {
+      "types": "./dist/fieldset.d.ts",
+      "faye-ssr": "./dist/server/fieldset.js",
+      "default": "./dist/fieldset.js"
+    },
+    "./form": {
+      "types": "./dist/form.d.ts",
+      "faye-ssr": "./dist/server/form.js",
+      "default": "./dist/form.js"
+    },
+    "./input": {
+      "types": "./dist/input.d.ts",
+      "faye-ssr": "./dist/server/input.js",
+      "default": "./dist/input.js"
+    },
+    "./link": {
+      "types": "./dist/link.d.ts",
+      "faye-ssr": "./dist/server/link.js",
+      "default": "./dist/link.js"
+    },
+    "./number-field.descriptor": {
+      "types": "./dist/number-field.descriptor.d.ts",
+      "faye-ssr": "./dist/server/number-field.descriptor.js",
+      "default": "./dist/number-field.descriptor.js"
+    },
+    "./number-field": {
+      "types": "./dist/number-field.d.ts",
+      "faye-ssr": "./dist/server/number-field.js",
+      "default": "./dist/number-field.js"
+    },
+    "./radio-group": {
+      "types": "./dist/radio-group.d.ts",
+      "faye-ssr": "./dist/server/radio-group.js",
+      "default": "./dist/radio-group.js"
+    },
+    "./radio.descriptor": {
+      "types": "./dist/radio.descriptor.d.ts",
+      "faye-ssr": "./dist/server/radio.descriptor.js",
+      "default": "./dist/radio.descriptor.js"
+    },
+    "./radio": {
+      "types": "./dist/radio.d.ts",
+      "faye-ssr": "./dist/server/radio.js",
+      "default": "./dist/radio.js"
+    },
+    "./select.descriptor": {
+      "types": "./dist/select.descriptor.d.ts",
+      "faye-ssr": "./dist/server/select.descriptor.js",
+      "default": "./dist/select.descriptor.js"
+    },
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "faye-ssr": "./dist/server/select.js",
+      "default": "./dist/select.js"
+    },
+    "./slider.descriptor": {
+      "types": "./dist/slider.descriptor.d.ts",
+      "faye-ssr": "./dist/server/slider.descriptor.js",
+      "default": "./dist/slider.descriptor.js"
+    },
+    "./slider": {
+      "types": "./dist/slider.d.ts",
+      "faye-ssr": "./dist/server/slider.js",
+      "default": "./dist/slider.js"
+    },
+    "./switch.descriptor": {
+      "types": "./dist/switch.descriptor.d.ts",
+      "faye-ssr": "./dist/server/switch.descriptor.js",
+      "default": "./dist/switch.descriptor.js"
+    },
+    "./switch": {
+      "types": "./dist/switch.d.ts",
+      "faye-ssr": "./dist/server/switch.js",
+      "default": "./dist/switch.js"
+    },
+    "./text-field": {
+      "types": "./dist/text-field.d.ts",
+      "faye-ssr": "./dist/server/text-field.js",
+      "default": "./dist/text-field.js"
+    },
+    "./toggle-group": {
+      "types": "./dist/toggle-group.d.ts",
+      "faye-ssr": "./dist/server/toggle-group.js",
+      "default": "./dist/toggle-group.js"
+    },
+    "./toggle": {
+      "types": "./dist/toggle.d.ts",
+      "faye-ssr": "./dist/server/toggle.js",
+      "default": "./dist/toggle.js"
+    },
+    "./autocomplete.css": "./dist/autocomplete.css",
+    "./chip.css": "./dist/chip.css",
+    "./native-select.css": "./dist/native-select.css",
+    "./otp-field.css": "./dist/otp-field.css",
+    "./rating.css": "./dist/rating.css",
+    "./autocomplete": {
+      "types": "./dist/autocomplete.d.ts",
+      "faye-ssr": "./dist/server/autocomplete.js",
+      "default": "./dist/autocomplete.js"
+    },
+    "./autosize-textarea": {
+      "types": "./dist/autosize-textarea.d.ts",
+      "faye-ssr": "./dist/server/autosize-textarea.js",
+      "default": "./dist/autosize-textarea.js"
+    },
+    "./chip": {
+      "types": "./dist/chip.d.ts",
+      "faye-ssr": "./dist/server/chip.js",
+      "default": "./dist/chip.js"
+    },
+    "./native-select": {
+      "types": "./dist/native-select.d.ts",
+      "faye-ssr": "./dist/server/native-select.js",
+      "default": "./dist/native-select.js"
+    },
+    "./otp-field": {
+      "types": "./dist/otp-field.d.ts",
+      "faye-ssr": "./dist/server/otp-field.js",
+      "default": "./dist/otp-field.js"
+    },
+    "./rating": {
+      "types": "./dist/rating.d.ts",
+      "faye-ssr": "./dist/server/rating.js",
+      "default": "./dist/rating.js"
+    },
+    "./autocomplete.descriptor": {
+      "types": "./dist/autocomplete.descriptor.d.ts",
+      "faye-ssr": "./dist/server/autocomplete.descriptor.js",
+      "default": "./dist/autocomplete.descriptor.js"
+    },
+    "./chip.descriptor": {
+      "types": "./dist/chip.descriptor.d.ts",
+      "faye-ssr": "./dist/server/chip.descriptor.js",
+      "default": "./dist/chip.descriptor.js"
+    },
+    "./input.descriptor": {
+      "types": "./dist/input.descriptor.d.ts",
+      "faye-ssr": "./dist/server/input.descriptor.js",
+      "default": "./dist/input.descriptor.js"
+    },
+    "./native-select.descriptor": {
+      "types": "./dist/native-select.descriptor.d.ts",
+      "faye-ssr": "./dist/server/native-select.descriptor.js",
+      "default": "./dist/native-select.descriptor.js"
+    },
+    "./otp-field.descriptor": {
+      "types": "./dist/otp-field.descriptor.d.ts",
+      "faye-ssr": "./dist/server/otp-field.descriptor.js",
+      "default": "./dist/otp-field.descriptor.js"
+    },
+    "./rating.descriptor": {
+      "types": "./dist/rating.descriptor.d.ts",
+      "faye-ssr": "./dist/server/rating.descriptor.js",
+      "default": "./dist/rating.descriptor.js"
+    },
+    "./textarea.descriptor": {
+      "types": "./dist/textarea.descriptor.d.ts",
+      "faye-ssr": "./dist/server/textarea.descriptor.js",
+      "default": "./dist/textarea.descriptor.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/contracts": "0.1.0-alpha.1",
+    "@faye-ui/tokens": "0.1.0-alpha.1",
+    "@faye-ui/core": "0.1.0-alpha.1",
+    "@faye-ui/provider": "0.1.0-alpha.1",
+    "@base-ui/react": "1.8.0",
+    "@faye-ui/hooks": "0.1.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "private": true
+}

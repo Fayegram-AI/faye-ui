@@ -1,0 +1,28 @@
+{
+  "name": "@faye-ui/contracts",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — contracts.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {},
+  "private": true
+}

@@ -1,0 +1,5 @@
+import type { HTMLAttributes } from 'react';
+import { cx } from '@faye-ui/core/utils';
+import './backdrop.css';
+/** Visual primitive only. For modal dismissal and accessibility use Dialog.Backdrop. */
+export function Backdrop({ className, ...props }: HTMLAttributes<HTMLDivElement>) { return <div {...props} aria-hidden="true" className={cx('faye-backdrop', className)}/>; }

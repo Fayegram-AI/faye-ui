@@ -1,0 +1,49 @@
+{
+  "name": "@faye-ui/tokens",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — tokens.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./document.css": "./dist/document.css",
+    "./layers.css": "./dist/layers.css",
+    "./reset.css": "./dist/reset.css",
+    "./theme.css": "./dist/theme.css",
+    "./contract": {
+      "types": "./dist/contract.d.ts",
+      "faye-ssr": "./dist/server/contract.js",
+      "default": "./dist/contract.js"
+    },
+    "./default-theme": {
+      "types": "./dist/default-theme.d.ts",
+      "faye-ssr": "./dist/server/default-theme.js",
+      "default": "./dist/default-theme.js"
+    },
+    "./scales": {
+      "types": "./dist/scales.d.ts",
+      "faye-ssr": "./dist/server/scales.js",
+      "default": "./dist/scales.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/contracts": "0.1.0-alpha.1"
+  },
+  "private": true
+}

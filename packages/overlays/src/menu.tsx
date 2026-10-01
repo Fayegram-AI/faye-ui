@@ -1,0 +1,30 @@
+'use client';
+import { Menu as Base } from '@base-ui/react/menu';
+import { styledPart } from '@faye-ui/provider/parts';
+import type { ComponentProps } from 'react';
+import { PortalTheme, useEnvironment } from '@faye-ui/provider/provider';
+import './menu.css';
+function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
+export const Menu = {
+    Root: Base.Root,
+    SubmenuRoot: Base.SubmenuRoot,
+    RadioGroup: Base.RadioGroup,
+    Trigger: styledPart(Base.Trigger, 'menu', 'trigger'),
+    Positioner: styledPart(Base.Positioner, 'menu', 'positioner', { sideOffset: 6 }),
+    Popup: styledPart(Base.Popup, 'menu', 'popup'),
+    Item: styledPart(Base.Item, 'menu', 'item'),
+    LinkItem: styledPart(Base.LinkItem, 'menu', 'item'),
+    CheckboxItemIndicator: styledPart(Base.CheckboxItemIndicator, 'menu', 'checkbox-item-indicator'),
+    RadioItemIndicator: styledPart(Base.RadioItemIndicator, 'menu', 'radio-item-indicator'),
+    Backdrop: styledPart(Base.Backdrop, 'menu', 'backdrop'),
+    Arrow: styledPart(Base.Arrow, 'menu', 'arrow'),
+    Viewport: styledPart(Base.Viewport, 'menu', 'viewport'),
+    createHandle: Base.createHandle,
+    CheckboxItem: styledPart(Base.CheckboxItem, 'menu', 'checkbox-item'),
+    RadioItem: styledPart(Base.RadioItem, 'menu', 'radio-item'),
+    Group: styledPart(Base.Group, 'menu', 'group'),
+    GroupLabel: styledPart(Base.GroupLabel, 'menu', 'group-label'),
+    Separator: styledPart(Base.Separator, 'menu', 'separator'),
+    SubmenuTrigger: styledPart(Base.SubmenuTrigger, 'menu', 'submenu-trigger'),
+    Portal,
+} as const;

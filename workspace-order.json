@@ -1,0 +1,22 @@
+[
+  "contracts",
+  "tokens",
+  "theme",
+  "styles",
+  "core",
+  "layout",
+  "hooks",
+  "provider",
+  "controls",
+  "overlays",
+  "navigation",
+  "feedback",
+  "display",
+  "motion",
+  "patterns",
+  "integrations",
+  "extensions",
+  "runtime-styles",
+  "devtools",
+  "example-extension"
+]

@@ -1,0 +1,2 @@
+import { defineExtension } from '@faye-ui/extensions';
+export const activityExtension = defineExtension({ schemaVersion: 1, name: 'example', version: '0.1.0-alpha.1', contractVersion: 1, components: [{ schemaVersion: 1, name: 'example.activity', parts: ['root', 'entry', 'time'] }], tokens: { 'example.activity.mark': { type: 'color', description: 'Activity timeline mark' } }, styles: ['@faye-ui/example-extension/activity.css'] });

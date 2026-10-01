@@ -1,0 +1,155 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      "@faye-ui/contracts": [
+        "packages/contracts/src/index.ts"
+      ],
+      "@faye-ui/tokens": [
+        "packages/tokens/src/index.ts"
+      ],
+      "@faye-ui/theme": [
+        "packages/theme/src/index.ts"
+      ],
+      "@faye-ui/styles": [
+        "packages/styles/src/index.ts"
+      ],
+      "@faye-ui/core": [
+        "packages/core/src/index.ts"
+      ],
+      "@faye-ui/layout": [
+        "packages/layout/src/index.ts"
+      ],
+      "@faye-ui/provider": [
+        "packages/provider/src/index.ts"
+      ],
+      "@faye-ui/controls": [
+        "packages/controls/src/index.ts"
+      ],
+      "@faye-ui/overlays": [
+        "packages/overlays/src/index.ts"
+      ],
+      "@faye-ui/navigation": [
+        "packages/navigation/src/index.ts"
+      ],
+      "@faye-ui/feedback": [
+        "packages/feedback/src/index.ts"
+      ],
+      "@faye-ui/display": [
+        "packages/display/src/index.ts"
+      ],
+      "@faye-ui/patterns": [
+        "packages/patterns/src/index.ts"
+      ],
+      "@faye-ui/integrations": [
+        "packages/integrations/src/index.ts"
+      ],
+      "@faye-ui/extensions": [
+        "packages/extensions/src/index.ts"
+      ],
+      "@faye-ui/runtime-styles": [
+        "packages/runtime-styles/src/index.ts"
+      ],
+      "@faye-ui/devtools": [
+        "packages/devtools/src/index.ts"
+      ],
+      "@faye-ui/example-extension": [
+        "packages/example-extension/src/index.ts"
+      ],
+      "@faye-ui/contracts/*": [
+        "packages/contracts/src/*"
+      ],
+      "@faye-ui/tokens/*": [
+        "packages/tokens/src/*"
+      ],
+      "@faye-ui/theme/*": [
+        "packages/theme/src/*"
+      ],
+      "@faye-ui/styles/*": [
+        "packages/styles/src/*"
+      ],
+      "@faye-ui/core/*": [
+        "packages/core/src/*"
+      ],
+      "@faye-ui/layout/*": [
+        "packages/layout/src/*"
+      ],
+      "@faye-ui/provider/*": [
+        "packages/provider/src/*"
+      ],
+      "@faye-ui/controls/*": [
+        "packages/controls/src/*"
+      ],
+      "@faye-ui/overlays/*": [
+        "packages/overlays/src/*"
+      ],
+      "@faye-ui/navigation/*": [
+        "packages/navigation/src/*"
+      ],
+      "@faye-ui/feedback/*": [
+        "packages/feedback/src/*"
+      ],
+      "@faye-ui/display/*": [
+        "packages/display/src/*"
+      ],
+      "@faye-ui/patterns/*": [
+        "packages/patterns/src/*"
+      ],
+      "@faye-ui/integrations/*": [
+        "packages/integrations/src/*"
+      ],
+      "@faye-ui/extensions/*": [
+        "packages/extensions/src/*"
+      ],
+      "@faye-ui/runtime-styles/*": [
+        "packages/runtime-styles/src/*"
+      ],
+      "@faye-ui/devtools/*": [
+        "packages/devtools/src/*"
+      ],
+      "@faye-ui/example-extension/*": [
+        "packages/example-extension/src/*"
+      ],
+      "@faye-ui/hooks": [
+        "packages/hooks/src/index.ts"
+      ],
+      "@faye-ui/hooks/*": [
+        "packages/hooks/src/*"
+      ],
+      "@faye-ui/motion": [
+        "packages/motion/src/index.ts"
+      ],
+      "@faye-ui/motion/*": [
+        "packages/motion/src/*"
+      ]
+    },
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/src/**/*.tsx"
+  ],
+  "exclude": [
+    "**/dist",
+    "node_modules"
+  ]
+}

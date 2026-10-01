@@ -1,0 +1,47 @@
+{
+  "name": "@faye-ui/motion",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — motion.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./presence.css": "./dist/presence.css",
+    "./presence": {
+      "types": "./dist/presence.d.ts",
+      "faye-ssr": "./dist/server/presence.js",
+      "default": "./dist/presence.js"
+    },
+    "./timing": {
+      "types": "./dist/timing.d.ts",
+      "faye-ssr": "./dist/server/timing.js",
+      "default": "./dist/timing.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/hooks": "0.1.0-alpha.1",
+    "@faye-ui/core": "0.1.0-alpha.1",
+    "@faye-ui/tokens": "0.1.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "private": true
+}

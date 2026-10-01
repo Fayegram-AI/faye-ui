@@ -1,0 +1,21 @@
+import { type ReactNode, type HTMLAttributes } from 'react';
+import { Text, Heading } from '@faye-ui/core/text';
+import { cx } from '@faye-ui/core/utils';
+import './content.css';
+export function PageHeader({ eyebrow, title, description, actions, className, ...props }: Omit<HTMLAttributes<HTMLElement>, 'title'> & {
+    eyebrow?: ReactNode;
+    title: ReactNode;
+    description?: ReactNode;
+    actions?: ReactNode;
+}) { return <header {...props} className={cx('faye-page-header', className)}><div>{eyebrow && <div className="faye-page-eyebrow">{eyebrow}</div>}<Heading level={1} size="xl">{title}</Heading>{description && <Text as="p" tone="muted" className="faye-page-description">{description}</Text>}</div>{actions && <div className="faye-page-actions">{actions}</div>}</header>; }
+export function EmptyState({ title, description, icon, action, className, ...props }: Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
+    title: ReactNode;
+    description?: ReactNode;
+    icon?: ReactNode;
+    action?: ReactNode;
+}) { return <div {...props} className={cx('faye-empty-state', className)}>{icon && <div className="faye-empty-icon" aria-hidden="true">{icon}</div>}<Heading level={3} size="sm">{title}</Heading>{description && <Text as="p" tone="muted">{description}</Text>}{action && <div>{action}</div>}</div>; }
+export function FormSection({ title, description, children, ...props }: Omit<HTMLAttributes<HTMLFieldSetElement>, 'title'> & {
+    title: ReactNode;
+    description?: ReactNode;
+}) { return <fieldset {...props} className={cx('faye-form-section', props.className)}><legend>{title}</legend>{description && <Text as="p" tone="muted" size="sm">{description}</Text>}<div className="faye-form-section-body">{children}</div></fieldset>; }
+export function FilterBar({ children, className, ...props }: HTMLAttributes<HTMLDivElement>) { return <div {...props} className={cx('faye-filter-bar', className)}>{children}</div>; }

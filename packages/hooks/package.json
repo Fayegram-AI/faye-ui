@@ -1,0 +1,44 @@
+{
+  "name": "@faye-ui/hooks",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — hooks.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./client-only": {
+      "types": "./dist/client-only.d.ts",
+      "faye-ssr": "./dist/server/client-only.js",
+      "default": "./dist/client-only.js"
+    },
+    "./outside-press": {
+      "types": "./dist/outside-press.d.ts",
+      "faye-ssr": "./dist/server/outside-press.js",
+      "default": "./dist/outside-press.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/contracts": "0.1.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "private": true
+}

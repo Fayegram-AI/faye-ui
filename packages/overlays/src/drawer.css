@@ -1,0 +1,8 @@
+@layer faye.variants {
+ .faye-drawer-popup{inset-block:0;inset-inline:auto 0;transform:none;border-radius:0;max-block-size:none;block-size:100dvh;inline-size:min(26rem,calc(100vw - 2rem));border-block:0;border-inline-end:0}
+ .faye-drawer-popup:dir(rtl){transform:none}.faye-drawer-popup[data-edge=start]{inset-inline:0 auto;border-inline:0 1px}
+ .faye-drawer-popup[data-edge=bottom]{inset-block:auto 0;inset-inline:0;inline-size:100%;block-size:auto;max-block-size:85dvh;border-radius:var(--faye-radius-overlay) var(--faye-radius-overlay) 0 0}
+ .faye-drawer-popup:is([data-starting-style],[data-ending-style]){transform:translateX(100%)}.faye-drawer-popup:dir(rtl):is([data-starting-style],[data-ending-style]){transform:translateX(-100%)}
+ .faye-drawer-popup[data-edge=start]:is([data-starting-style],[data-ending-style]){transform:translateX(-100%)}.faye-drawer-popup[data-edge=start]:dir(rtl):is([data-starting-style],[data-ending-style]){transform:translateX(100%)}
+ .faye-drawer-popup[data-edge=bottom]:is([data-starting-style],[data-ending-style]){transform:translateY(100%)}
+}

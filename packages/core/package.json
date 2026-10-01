@@ -1,0 +1,97 @@
+{
+  "name": "@faye-ui/core",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — core.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./box.css": "./dist/box.css",
+    "./code.css": "./dist/code.css",
+    "./icon.css": "./dist/icon.css",
+    "./separator.css": "./dist/separator.css",
+    "./surface.css": "./dist/surface.css",
+    "./text.css": "./dist/text.css",
+    "./visually-hidden.css": "./dist/visually-hidden.css",
+    "./box": {
+      "types": "./dist/box.d.ts",
+      "faye-ssr": "./dist/server/box.js",
+      "default": "./dist/box.js"
+    },
+    "./code": {
+      "types": "./dist/code.d.ts",
+      "faye-ssr": "./dist/server/code.js",
+      "default": "./dist/code.js"
+    },
+    "./icon": {
+      "types": "./dist/icon.d.ts",
+      "faye-ssr": "./dist/server/icon.js",
+      "default": "./dist/icon.js"
+    },
+    "./profile": {
+      "types": "./dist/profile.d.ts",
+      "faye-ssr": "./dist/server/profile.js",
+      "default": "./dist/profile.js"
+    },
+    "./separator": {
+      "types": "./dist/separator.d.ts",
+      "faye-ssr": "./dist/server/separator.js",
+      "default": "./dist/separator.js"
+    },
+    "./surface.descriptor": {
+      "types": "./dist/surface.descriptor.d.ts",
+      "faye-ssr": "./dist/server/surface.descriptor.js",
+      "default": "./dist/surface.descriptor.js"
+    },
+    "./surface": {
+      "types": "./dist/surface.d.ts",
+      "faye-ssr": "./dist/server/surface.js",
+      "default": "./dist/surface.js"
+    },
+    "./text.descriptor": {
+      "types": "./dist/text.descriptor.d.ts",
+      "faye-ssr": "./dist/server/text.descriptor.js",
+      "default": "./dist/text.descriptor.js"
+    },
+    "./text": {
+      "types": "./dist/text.d.ts",
+      "faye-ssr": "./dist/server/text.js",
+      "default": "./dist/text.js"
+    },
+    "./utils": {
+      "types": "./dist/utils.d.ts",
+      "faye-ssr": "./dist/server/utils.js",
+      "default": "./dist/utils.js"
+    },
+    "./visually-hidden": {
+      "types": "./dist/visually-hidden.d.ts",
+      "faye-ssr": "./dist/server/visually-hidden.js",
+      "default": "./dist/visually-hidden.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/tokens": "0.1.0-alpha.1",
+    "@faye-ui/contracts": "0.1.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "private": true
+}

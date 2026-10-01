@@ -1,0 +1,52 @@
+{
+  "name": "@faye-ui/devtools",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — devtools.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./editor.css": "./dist/editor.css",
+    "./inspector": {
+      "types": "./dist/inspector.d.ts",
+      "faye-ssr": "./dist/server/inspector.js",
+      "default": "./dist/inspector.js"
+    },
+    "./theme-editor": {
+      "types": "./dist/theme-editor.d.ts",
+      "faye-ssr": "./dist/server/theme-editor.js",
+      "default": "./dist/theme-editor.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/contracts": "0.1.0-alpha.1",
+    "@faye-ui/tokens": "0.1.0-alpha.1",
+    "@faye-ui/theme": "0.1.0-alpha.1",
+    "@faye-ui/styles": "0.1.0-alpha.1",
+    "@faye-ui/core": "0.1.0-alpha.1",
+    "@faye-ui/layout": "0.1.0-alpha.1",
+    "@faye-ui/controls": "0.1.0-alpha.1",
+    "@faye-ui/provider": "0.1.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "private": true
+}

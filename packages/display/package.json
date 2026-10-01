@@ -1,0 +1,78 @@
+{
+  "name": "@faye-ui/display",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — display.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./avatar.css": "./dist/avatar.css",
+    "./list.css": "./dist/list.css",
+    "./scroll-area.css": "./dist/scroll-area.css",
+    "./table.css": "./dist/table.css",
+    "./avatar.descriptor": {
+      "types": "./dist/avatar.descriptor.d.ts",
+      "faye-ssr": "./dist/server/avatar.descriptor.js",
+      "default": "./dist/avatar.descriptor.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar.d.ts",
+      "faye-ssr": "./dist/server/avatar.js",
+      "default": "./dist/avatar.js"
+    },
+    "./list": {
+      "types": "./dist/list.d.ts",
+      "faye-ssr": "./dist/server/list.js",
+      "default": "./dist/list.js"
+    },
+    "./scroll-area.descriptor": {
+      "types": "./dist/scroll-area.descriptor.d.ts",
+      "faye-ssr": "./dist/server/scroll-area.descriptor.js",
+      "default": "./dist/scroll-area.descriptor.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/scroll-area.d.ts",
+      "faye-ssr": "./dist/server/scroll-area.js",
+      "default": "./dist/scroll-area.js"
+    },
+    "./table": {
+      "types": "./dist/table.d.ts",
+      "faye-ssr": "./dist/server/table.js",
+      "default": "./dist/table.js"
+    },
+    "./image-list.css": "./dist/image-list.css",
+    "./image-list": {
+      "types": "./dist/image-list.d.ts",
+      "faye-ssr": "./dist/server/image-list.js",
+      "default": "./dist/image-list.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/tokens": "0.1.0-alpha.1",
+    "@faye-ui/core": "0.1.0-alpha.1",
+    "@faye-ui/provider": "0.1.0-alpha.1",
+    "@base-ui/react": "1.8.0",
+    "@faye-ui/contracts": "0.1.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "private": true
+}

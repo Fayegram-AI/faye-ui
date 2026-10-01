@@ -1,0 +1,47 @@
+{
+  "name": "@faye-ui/layout",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — layout.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./layout.css": "./dist/layout.css",
+    "./responsive.css": "./dist/responsive.css",
+    "./layout": {
+      "types": "./dist/layout.d.ts",
+      "faye-ssr": "./dist/server/layout.js",
+      "default": "./dist/layout.js"
+    },
+    "./responsive": {
+      "types": "./dist/responsive.d.ts",
+      "faye-ssr": "./dist/server/responsive.js",
+      "default": "./dist/responsive.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/core": "0.1.0-alpha.1",
+    "@faye-ui/tokens": "0.1.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "private": true
+}

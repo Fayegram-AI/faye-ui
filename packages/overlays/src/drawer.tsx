@@ -1,0 +1,11 @@
+'use client';
+import type { ComponentProps } from 'react';
+import { Dialog } from './dialog.js';
+import { stateClass } from '@faye-ui/core/utils';
+import './drawer.css';
+export interface DrawerPopupProps extends ComponentProps<typeof Dialog.Popup> {
+    edge?: 'start' | 'end' | 'bottom';
+}
+function Popup({ edge = 'end', className, ...props }: DrawerPopupProps) { return <Dialog.Popup {...props} className={stateClass('faye-drawer-popup', className)} data-edge={edge}/>; }
+/** A modal sheet that opens from the specified screen edge. */
+export const Drawer = { ...Dialog, Popup } as const;

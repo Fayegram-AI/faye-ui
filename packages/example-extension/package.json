@@ -1,0 +1,43 @@
+{
+  "name": "@faye-ui/example-extension",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — example-extension.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./activity.css": "./dist/activity.css",
+    "./activity.manifest": {
+      "types": "./dist/activity.manifest.d.ts",
+      "faye-ssr": "./dist/server/activity.manifest.js",
+      "default": "./dist/activity.manifest.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/extensions": "0.1.0-alpha.1",
+    "@faye-ui/core": "0.1.0-alpha.1",
+    "@faye-ui/tokens": "0.1.0-alpha.1",
+    "@faye-ui/contracts": "0.1.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "private": true
+}

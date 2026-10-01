@@ -1,0 +1,2 @@
+import type { ComponentDescriptor } from '@faye-ui/contracts';
+export const buttonDescriptor = { schemaVersion: 1, name: 'button', parts: ['root', 'label'], variants: { variant: ['solid', 'outline', 'soft', 'ghost'], size: ['xs', 'sm', 'md', 'lg'], tone: ['neutral', 'accent', 'danger'] }, states: ['hover', 'active', 'focus-visible', 'disabled'], defaults: { variant: 'outline', size: 'md', tone: 'neutral' } } as const satisfies ComponentDescriptor;

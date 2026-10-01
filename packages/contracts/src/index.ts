@@ -1,0 +1,225 @@
+/** Portable contracts. This package has no React, DOM, styling or component imports. */
+export const SCHEMA_VERSION = 1 as const;
+export type Scheme = 'light' | 'dark';
+export type ColorPreference = Scheme | 'system';
+export type Density = 'comfortable' | 'compact';
+export type Direction = 'ltr' | 'rtl';
+export type TokenType = 'color' | 'length' | 'duration' | 'number' | 'fontFamily' | 'fontWeight' | 'shadow' | 'easing' | 'string';
+export type TokenValue = string | number;
+export interface TokenReference {
+    readonly $ref: string;
+}
+export interface TokenDefinition {
+    readonly $type: TokenType;
+    readonly $value: TokenValue | TokenReference;
+    readonly description?: string;
+}
+export type TokenSet = Readonly<Record<string, TokenDefinition>>;
+export interface TokenSpec {
+    readonly type: TokenType;
+    readonly description: string;
+    readonly runtime?: boolean;
+}
+export type TokenContract = Readonly<Record<string, TokenSpec>>;
+export interface ThemeDefinition {
+    readonly schemaVersion: 1;
+    readonly id: string;
+    readonly tokens: TokenSet;
+    readonly schemes?: Readonly<Partial<Record<Scheme, TokenSet>>>;
+    readonly densities?: Readonly<Partial<Record<Density, TokenSet>>>;
+}
+export interface ResolvedTheme {
+    readonly schemaVersion: 1;
+    readonly id: string;
+    readonly scheme: Scheme;
+    readonly density: Density;
+    readonly values: Readonly<Record<string, TokenValue>>;
+    readonly types: Readonly<Record<string, TokenType>>;
+}
+export type JsonPrimitive = string | number | boolean | null;
+export type JsonValue = JsonPrimitive | readonly JsonValue[] | {
+    readonly [key: string]: JsonValue;
+};
+export type StyleValue = string | number | {
+    readonly token: string;
+};
+export type Declarations = Readonly<Record<string, StyleValue>>;
+export type PseudoState = 'hover' | 'active' | 'focus-visible' | 'disabled' | 'checked' | 'selected' | 'open' | 'invalid';
+export interface ComponentDescriptor {
+    readonly schemaVersion: 1;
+    readonly name: string;
+    readonly parts: readonly string[];
+    readonly variants?: Readonly<Record<string, readonly string[]>>;
+    readonly states?: readonly PseudoState[];
+    readonly defaults?: Readonly<Record<string, JsonPrimitive>>;
+}
+export interface StyleRule {
+    readonly id: string;
+    readonly part: string;
+    readonly when?: Readonly<Record<string, string>>;
+    readonly state?: PseudoState;
+    /** Named breakpoint. Query structure is compiled, not a runtime CSS variable. */
+    readonly breakpoint?: 'sm' | 'md' | 'lg' | 'xl';
+    readonly container?: {
+        readonly name?: string;
+        readonly minWidth?: string;
+        readonly maxWidth?: string;
+    };
+    readonly declarations: Declarations;
+}
+export interface ComponentSheet {
+    readonly schemaVersion: 1;
+    readonly id: string;
+    readonly component: string;
+    readonly defaults?: Readonly<Record<string, JsonPrimitive>>;
+    readonly rules: readonly StyleRule[];
+}
+export interface SheetPatch {
+    readonly defaults?: Readonly<Record<string, JsonPrimitive>>;
+    readonly removeDefaults?: readonly string[];
+    readonly removeRules?: readonly string[];
+    readonly rules?: readonly StyleRule[];
+}
+export interface ComponentProfile {
+    readonly schemaVersion: 1;
+    readonly id: string;
+    readonly component: string;
+    readonly classes: Readonly<Record<string, string>>;
+    readonly defaults: Readonly<Record<string, JsonPrimitive>>;
+}
+export interface CompiledSheet {
+    readonly css: string;
+    readonly profile: ComponentProfile;
+    readonly provenance: Readonly<Record<string, string>>;
+}
+export interface ExtensionDescriptor {
+    readonly schemaVersion: 1;
+    readonly name: string;
+    readonly version: string;
+    readonly contractVersion: 1;
+    readonly components: readonly ComponentDescriptor[];
+    readonly tokens?: TokenContract;
+    readonly styles: readonly string[];
+}
+export class ContractError extends Error {
+    constructor(readonly path: string, message: string) { super(`${path}: ${message}`); this.name = 'ContractError'; }
+}
+export function assertIdentifier(value: unknown, path: string): asserts value is string {
+    if (typeof value !== 'string' || !/^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/.test(value) || value.length > 100)
+        throw new ContractError(path, 'expected a lowercase, namespaced identifier of at most 100 characters');
+}
+export function isRecord(value: unknown): value is Record<string, unknown> {
+    return value !== null && typeof value === 'object' && !Array.isArray(value) && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
+}
+/** Reject executable data, cyclic objects, prototype keys and excessively large inputs. */
+export function assertPortable(value: unknown, maxBytes = 256000): asserts value is JsonValue {
+    const seen = new WeakSet<object>();
+    let nodes = 0;
+    const walk = (item: unknown, path: string, depth: number): void => {
+        if (++nodes > 20000 || depth > 32)
+            throw new ContractError(path, 'input exceeds complexity limits');
+        if (item === null || typeof item === 'boolean' || typeof item === 'string')
+            return;
+        if (typeof item === 'number' && Number.isFinite(item))
+            return;
+        if (typeof item !== 'object' || item === null)
+            throw new ContractError(path, 'expected portable JSON data');
+        if (seen.has(item))
+            throw new ContractError(path, 'cyclic object or repeated object reference');
+        seen.add(item);
+        if (Object.getOwnPropertySymbols(item).length)
+            throw new ContractError(path, 'symbol keys are not portable');
+        if (Array.isArray(item)) {
+            const descriptors = Object.getOwnPropertyDescriptors(item);
+            for (const key of Object.keys(descriptors))
+                if (key !== 'length' && !/^(0|[1-9]\d*)$/.test(key))
+                    throw new ContractError(path, 'array properties are not portable');
+            for (let i = 0; i < item.length; i++) {
+                const descriptor = descriptors[String(i)];
+                if (!descriptor || !('value' in descriptor))
+                    throw new ContractError(path, 'sparse arrays and accessors are not portable');
+                walk(descriptor.value, `${path}[${i}]`, depth + 1);
+            }
+        }
+        else {
+            if (!isRecord(item))
+                throw new ContractError(path, 'expected a plain object');
+            for (const [key, descriptor] of Object.entries(Object.getOwnPropertyDescriptors(item))) {
+                if (['__proto__', 'prototype', 'constructor'].includes(key))
+                    throw new ContractError(path, `forbidden key ${key}`);
+                if (!descriptor.enumerable)
+                    throw new ContractError(path, 'non-enumerable data is not portable');
+                if (!('value' in descriptor))
+                    throw new ContractError(path, 'accessors are not portable');
+                walk(descriptor.value, `${path}.${key}`, depth + 1);
+            }
+        }
+        seen.delete(item);
+    };
+    walk(value, '$', 0);
+    if (new TextEncoder().encode(JSON.stringify(value)).length > maxBytes)
+        throw new ContractError('$', 'input exceeds byte limit');
+}
+export function parsePortable(source: string, maxBytes = 256000): JsonValue {
+    if (new TextEncoder().encode(source).length > maxBytes)
+        throw new ContractError('$', 'input exceeds byte limit');
+    let value: unknown;
+    try {
+        value = JSON.parse(source);
+    }
+    catch {
+        throw new ContractError('$', 'invalid JSON');
+    }
+    assertPortable(value, maxBytes);
+    return value;
+}
+export function deepFreeze<T>(value: T): Readonly<T> {
+    const seen = new WeakSet<object>();
+    const freeze = (item: unknown): void => {
+        if (!item || typeof item !== 'object' || seen.has(item))
+            return;
+        seen.add(item);
+        for (const child of Object.values(item))
+            freeze(child);
+        Object.freeze(item);
+    };
+    freeze(value);
+    return value;
+}
+export function canonicalJson(value: unknown): string {
+    assertPortable(value);
+    const sort = (item: JsonValue): JsonValue => Array.isArray(item) ? item.map(sort) : isRecord(item) ? Object.fromEntries(Object.keys(item).sort().map(k => [k, sort(item[k] as JsonValue)])) : item;
+    return JSON.stringify(sort(value));
+}
+export function validateDescriptor(value: ComponentDescriptor): ComponentDescriptor {
+    assertPortable(value);
+    assertIdentifier(value.name, 'component.name');
+    if (value.schemaVersion !== 1)
+        throw new ContractError('component.schemaVersion', 'unsupported schema');
+    if (!Array.isArray(value.parts) || !value.parts.length)
+        throw new ContractError('component.parts', 'at least one part is required');
+    if (new Set(value.parts).size !== value.parts.length)
+        throw new ContractError('component.parts', 'duplicate part');
+    value.parts.forEach(p => {
+        assertIdentifier(p, 'component.parts');
+        if (p.includes('.'))
+            throw new ContractError('component.parts', 'parts are flat identifiers');
+    });
+    if (Object.keys(value).some(k => !['schemaVersion', 'name', 'parts', 'variants', 'states', 'defaults'].includes(k)))
+        throw new ContractError('component', 'unknown property');
+    for (const [key, choices] of Object.entries(value.variants ?? {})) {
+        assertIdentifier(key, 'component.variants');
+        if (key.includes('.'))
+            throw new ContractError('component.variants', 'variant keys are flat identifiers');
+        if (!Array.isArray(choices) || !choices.length || new Set(choices).size !== choices.length)
+            throw new ContractError(`component.variants.${key}`, 'expected unique choices');
+        choices.forEach(c => assertIdentifier(c, `component.variants.${key}`));
+    }
+    for (const [key, entry] of Object.entries(value.defaults ?? {}))
+        if (!value.variants?.[key]?.includes(String(entry)))
+            throw new ContractError('component.defaults', 'default must match a declared variant');
+    const states = ['hover', 'active', 'focus-visible', 'disabled', 'checked', 'selected', 'open', 'invalid'];
+    if (value.states && (!Array.isArray(value.states) || new Set(value.states).size !== value.states.length || value.states.some(state => !states.includes(state))))
+        throw new ContractError('component.states', 'invalid or duplicated state');
+    return deepFreeze(structuredClone(value));
+}

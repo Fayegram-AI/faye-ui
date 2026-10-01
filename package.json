@@ -1,0 +1,28 @@
+{
+  "name": "faye-ui-workspace",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs --declarations",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:source": "node scripts/build.mjs",
+    "tokens:build": "npm run build:source && node scripts/generate-tokens.mjs",
+    "generate": "npm run tokens:build && node scripts/generate-layout.mjs && npm run build"
+  },
+  "devDependencies": {
+    "@base-ui/react": "1.8.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.8.3",
+    "@types/node": "22.15.30"
+  }
+}

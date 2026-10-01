@@ -1,0 +1,1 @@
+@layer faye.components{.faye-toggle-group-root{display:inline-flex;align-items:center;gap:var(--faye-space-half);padding:var(--faye-space-half);background:var(--faye-color-subtle);border-radius:var(--faye-radius-control);inline-size:fit-content}}

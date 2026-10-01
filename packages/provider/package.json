@@ -1,0 +1,61 @@
+{
+  "name": "@faye-ui/provider",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye UI — provider.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./configuration": {
+      "types": "./dist/configuration.d.ts",
+      "faye-ssr": "./dist/server/configuration.js",
+      "default": "./dist/configuration.js"
+    },
+    "./parts": {
+      "types": "./dist/parts.d.ts",
+      "faye-ssr": "./dist/server/parts.js",
+      "default": "./dist/parts.js"
+    },
+    "./preferences": {
+      "types": "./dist/preferences.d.ts",
+      "faye-ssr": "./dist/server/preferences.js",
+      "default": "./dist/preferences.js"
+    },
+    "./provider": {
+      "types": "./dist/provider.d.ts",
+      "faye-ssr": "./dist/server/provider.js",
+      "default": "./dist/provider.js"
+    },
+    "./computed-tokens": {
+      "types": "./dist/computed-tokens.d.ts",
+      "faye-ssr": "./dist/server/computed-tokens.js",
+      "default": "./dist/computed-tokens.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/contracts": "0.1.0-alpha.1",
+    "@faye-ui/tokens": "0.1.0-alpha.1",
+    "@base-ui/react": "1.8.0"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "private": true
+}

@@ -1,0 +1,13 @@
+@layer faye.components {
+ .faye-text {font-family:var(--faye-font-body);font-size:var(--faye-font-size-md);line-height:var(--faye-line-normal);color:var(--faye-color-text);margin:0;}
+ .faye-text[data-size=xs]{font-size:var(--faye-font-size-xs)} .faye-text[data-size=sm]{font-size:var(--faye-font-size-sm)}
+ .faye-text[data-size=lg]{font-size:var(--faye-font-size-lg)} .faye-text[data-size=xl]{font-size:var(--faye-font-size-xl)}
+ .faye-text[data-tone=muted]{color:var(--faye-color-muted)} .faye-text[data-tone=faint]{color:var(--faye-color-faint)}
+ .faye-text[data-tone=accent]{color:var(--faye-color-accent)} .faye-text[data-tone=danger]{color:var(--faye-color-danger)} .faye-text[data-tone=success]{color:var(--faye-color-success)}
+ .faye-text[data-weight=medium]{font-weight:var(--faye-font-weight-medium)} .faye-text[data-weight=semibold]{font-weight:var(--faye-font-weight-semibold)}
+ .faye-text[data-truncate]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-inline-size:0;display:block}
+ .faye-text[data-balance]{text-wrap:balance}
+ .faye-heading{font-family:var(--faye-font-body);color:var(--faye-color-text);font-weight:var(--faye-font-weight-semibold);font-size:var(--faye-font-size-2xl);letter-spacing:-.025em;line-height:var(--faye-line-tight);margin:0;text-wrap:balance}
+ .faye-heading[data-size=sm]{font-size:var(--faye-font-size-lg);letter-spacing:-.012em}
+ .faye-heading[data-size=lg]{font-size:var(--faye-font-size-3xl)} .faye-heading[data-size=xl]{font-size:var(--faye-font-size-4xl)}
+}

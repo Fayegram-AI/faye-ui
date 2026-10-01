@@ -1,0 +1,2 @@
+import type { ComponentDescriptor } from '@faye-ui/contracts';
+export const textDescriptor = { schemaVersion: 1, name: 'text', parts: ['root'], variants: { size: ['xs', 'sm', 'md', 'lg', 'xl'], tone: ['default', 'muted', 'faint', 'accent', 'danger', 'success'], weight: ['normal', 'medium', 'semibold'] }, defaults: { size: 'md', tone: 'default', weight: 'normal' } } as const satisfies ComponentDescriptor;
