@@ -13,33 +13,52 @@
     "**/*.css"
   ],
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
-      "default": "./dist/index.js"
-    },
     "./package.json": "./package.json",
     "./alert.css": "./dist/alert.css",
-    "./badge.css": "./dist/badge.css",
-    "./loading.css": "./dist/loading.css",
-    "./meter.css": "./dist/meter.css",
-    "./progress.css": "./dist/progress.css",
-    "./toast.css": "./dist/toast.css",
+    "./alert.descriptor": {
+      "types": "./dist/alert.descriptor.d.ts",
+      "faye-ssr": "./dist/server/alert.descriptor.js",
+      "default": "./dist/alert.descriptor.js"
+    },
     "./alert": {
       "types": "./dist/alert.d.ts",
       "faye-ssr": "./dist/server/alert.js",
       "default": "./dist/alert.js"
+    },
+    "./badge-indicator.css": "./dist/badge-indicator.css",
+    "./badge-indicator.descriptor": {
+      "types": "./dist/badge-indicator.descriptor.d.ts",
+      "faye-ssr": "./dist/server/badge-indicator.descriptor.js",
+      "default": "./dist/badge-indicator.descriptor.js"
+    },
+    "./badge-indicator": {
+      "types": "./dist/badge-indicator.d.ts",
+      "faye-ssr": "./dist/server/badge-indicator.js",
+      "default": "./dist/badge-indicator.js"
+    },
+    "./badge.css": "./dist/badge.css",
+    "./badge.descriptor": {
+      "types": "./dist/badge.descriptor.d.ts",
+      "faye-ssr": "./dist/server/badge.descriptor.js",
+      "default": "./dist/badge.descriptor.js"
     },
     "./badge": {
       "types": "./dist/badge.d.ts",
       "faye-ssr": "./dist/server/badge.js",
       "default": "./dist/badge.js"
     },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./loading.css": "./dist/loading.css",
     "./loading": {
       "types": "./dist/loading.d.ts",
       "faye-ssr": "./dist/server/loading.js",
       "default": "./dist/loading.js"
     },
+    "./meter.css": "./dist/meter.css",
     "./meter.descriptor": {
       "types": "./dist/meter.descriptor.d.ts",
       "faye-ssr": "./dist/server/meter.descriptor.js",
@@ -50,6 +69,7 @@
       "faye-ssr": "./dist/server/meter.js",
       "default": "./dist/meter.js"
     },
+    "./progress.css": "./dist/progress.css",
     "./progress.descriptor": {
       "types": "./dist/progress.descriptor.d.ts",
       "faye-ssr": "./dist/server/progress.descriptor.js",
@@ -60,6 +80,7 @@
       "faye-ssr": "./dist/server/progress.js",
       "default": "./dist/progress.js"
     },
+    "./toast.css": "./dist/toast.css",
     "./toast.descriptor": {
       "types": "./dist/toast.descriptor.d.ts",
       "faye-ssr": "./dist/server/toast.descriptor.js",
@@ -69,16 +90,6 @@
       "types": "./dist/toast.d.ts",
       "faye-ssr": "./dist/server/toast.js",
       "default": "./dist/toast.js"
-    },
-    "./alert.descriptor": {
-      "types": "./dist/alert.descriptor.d.ts",
-      "faye-ssr": "./dist/server/alert.descriptor.js",
-      "default": "./dist/alert.descriptor.js"
-    },
-    "./badge.descriptor": {
-      "types": "./dist/badge.descriptor.d.ts",
-      "faye-ssr": "./dist/server/badge.descriptor.js",
-      "default": "./dist/badge.descriptor.js"
     }
   },
   "engines": {

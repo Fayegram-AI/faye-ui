@@ -1,0 +1,24 @@
+import type { VisualVariant } from '@faye-ui/contracts/visual-variants';
+import type { ComponentProfile } from '@faye-ui/contracts';
+import { profilePart } from '@faye-ui/core/profile';
+import type { ReactNode, HTMLAttributes } from 'react';
+import './badge-indicator.css';
+export interface BadgeIndicatorProps extends HTMLAttributes<HTMLSpanElement> {
+    profile?: ComponentProfile;
+    children: ReactNode;
+    count?: number;
+    maximum?: number;
+    dot?: boolean;
+    showZero?: boolean;
+    label: string;
+    position?: VisualVariant<'badge-indicator', 'position'>;
+    tone?: VisualVariant<'badge-indicator', 'tone'>;
+}
+/** Accessible text is caller supplied. The visual count is hidden from assistive technology. */
+export function BadgeIndicator({ profile, className, children, count = 0, maximum = 99, dot = false, showZero = false, label, position, tone, ...props }: BadgeIndicatorProps) {
+    if (!Number.isSafeInteger(count) || count < 0 || !Number.isSafeInteger(maximum) || maximum < 1)
+        throw new RangeError('Invalid badge count');
+    const root = profilePart(profile, 'badge-indicator', 'root', { position, tone }), indicator = profilePart(profile, 'badge-indicator', 'indicator', root.variants);
+    const visible = dot || showZero || count > 0;
+    return <span {...root.attributes} {...props} className={['faye-badge-indicator-wrap', root.className, className].filter(Boolean).join(' ')}>{children}{visible && <span {...indicator.attributes} className={['faye-badge-indicator', indicator.className].filter(Boolean).join(' ')} data-position={root.variants.position ?? 'end'} data-tone={root.variants.tone ?? 'accent'} data-dot={dot || undefined} role="status" aria-label={label}><span aria-hidden="true">{dot ? null : count > maximum ? `${maximum}+` : count}</span></span>}</span>;
+}

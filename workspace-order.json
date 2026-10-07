@@ -3,6 +3,7 @@
   "tokens",
   "theme",
   "styles",
+  "icons",
   "core",
   "layout",
   "hooks",
@@ -17,6 +18,7 @@
   "integrations",
   "extensions",
   "runtime-styles",
+  "nextjs",
   "devtools",
   "example-extension"
 ]

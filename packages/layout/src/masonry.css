@@ -1,0 +1,1 @@
+@layer faye.components{.faye-masonry{--faye-masonry-gap:var(--faye-space-4);column-gap:var(--faye-masonry-gap)}.faye-masonry>*{break-inside:avoid;margin-block-end:var(--faye-masonry-gap)}}

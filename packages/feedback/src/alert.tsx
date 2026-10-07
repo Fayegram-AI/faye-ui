@@ -1,10 +1,22 @@
+import type { VisualVariant } from '@faye-ui/contracts/visual-variants';
 import type { HTMLAttributes, ReactNode } from 'react';
+import type { ComponentProfile } from '@faye-ui/contracts';
+import { profilePart } from '@faye-ui/core/profile';
 import { cx } from '@faye-ui/core/utils';
 import './alert.css';
 export interface AlertProps extends HTMLAttributes<HTMLDivElement> {
-    tone?: 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+    profile?: ComponentProfile;
+    tone?: VisualVariant<'alert', 'tone'>;
     title?: string;
     icon?: ReactNode;
     announce?: boolean;
 }
-export function Alert({ tone = 'neutral', title, icon, announce = false, children, className, ...props }: AlertProps) { return <div {...props} role={props.role ?? (announce ? 'alert' : undefined)} className={cx('faye-alert', className)} data-tone={tone}>{icon && <span aria-hidden="true">{icon}</span>}<div>{title && <div className="faye-alert-title">{title}</div>}{children}</div></div>; }
+export function Alert({ profile, tone, title, icon, announce = false, children, className, ...props }: AlertProps) {
+    const root = profilePart(profile, 'alert', 'root', { tone });
+    const titlePart = profilePart(profile, 'alert', 'title', root.variants);
+    const description = profilePart(profile, 'alert', 'description', root.variants);
+    return <div {...root.attributes} {...props} role={props.role ?? (announce ? 'alert' : undefined)} className={cx('faye-alert', root.className, className)} data-tone={root.variants.tone ?? 'neutral'}>
+        {icon && <span aria-hidden="true">{icon}</span>}
+        <div>{title && <div {...titlePart.attributes} className={cx('faye-alert-title', titlePart.className)}>{title}</div>}<div {...description.attributes} className={description.className}>{children}</div></div>
+    </div>;
+}

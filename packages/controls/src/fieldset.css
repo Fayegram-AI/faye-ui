@@ -1,1 +1,11 @@
-@layer faye.components{.faye-fieldset-root{border:1px solid var(--faye-color-border);padding:var(--faye-space-4);border-radius:var(--faye-radius-panel);min-inline-size:0}.faye-fieldset-legend{font-weight:var(--faye-font-weight-medium);padding-inline:var(--faye-space-2)}}
+@layer faye.components{.faye-fieldset-root{border:var(--faye-border-width) solid var(--faye-color-border);padding:var(--faye-space-4);border-radius:var(--faye-radius-panel);min-inline-size:0}.faye-fieldset-legend{font-weight:var(--faye-font-weight-medium);padding-inline:var(--faye-space-2)}}
+
+/* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
+@layer faye.variants{
+.faye-fieldset-legend[data-size=sm]{font-size:var(--faye-font-size-xs)}
+.faye-fieldset-legend[data-size=md]{font-size:var(--faye-font-size-sm)}
+.faye-fieldset-legend[data-size=lg]{font-size:var(--faye-font-size-md)}
+.faye-fieldset-legend[data-tone=neutral]{color:var(--faye-color-text)}
+.faye-fieldset-legend[data-tone=accent]{color:var(--faye-color-accent-text)}
+.faye-fieldset-legend[data-tone=danger]{color:var(--faye-color-danger-text)}
+}

@@ -13,12 +13,12 @@
     "**/*.css"
   ],
   "exports": {
+    "./package.json": "./package.json",
     ".": {
       "types": "./dist/index.d.ts",
       "faye-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
-    "./package.json": "./package.json",
     "./presence.css": "./dist/presence.css",
     "./presence": {
       "types": "./dist/presence.d.ts",

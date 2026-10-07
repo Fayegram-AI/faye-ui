@@ -1,7 +1,16 @@
-import { assertIdentifier, assertPortable, ContractError, deepFreeze, validateDescriptor, type ExtensionDescriptor, type TokenContract } from '@faye-ui/contracts';
+import { assertIdentifier, assertPortable, assertRecord, validateTokenContract, ContractError, deepFreeze, validateDescriptor, type ExtensionDescriptor, type TokenContract } from '@faye-ui/contracts';
 /** Explicit registration input. Importing a module never mutates a global registry. */
 export function defineExtension(extension: ExtensionDescriptor): ExtensionDescriptor {
     assertPortable(extension);
+    assertRecord(extension, 'extension');
+    if (Object.keys(extension).some(k => !['schemaVersion', 'name', 'version', 'contractVersion', 'components', 'tokens', 'styles'].includes(k)))
+        throw new ContractError('extension', 'unknown property');
+    if (!Array.isArray(extension.components) || !Array.isArray(extension.styles))
+        throw new ContractError('extension', 'components and styles must be arrays');
+    if (new Set(extension.styles).size !== extension.styles.length)
+        throw new ContractError('extension.styles', 'duplicate asset');
+    if (extension.tokens !== undefined)
+        validateTokenContract(extension.tokens);
     assertIdentifier(extension.name, 'extension.name');
     if (extension.schemaVersion !== 1 || extension.contractVersion !== 1)
         throw new ContractError('extension', 'incompatible contract revision');
@@ -25,6 +34,7 @@ export function defineExtension(extension: ExtensionDescriptor): ExtensionDescri
     return deepFreeze(structuredClone(extension));
 }
 export function extendContract(core: TokenContract, ...extensions: ExtensionDescriptor[]): TokenContract {
+    validateTokenContract(core);
     const result = { ...core };
     const names = new Set<string>();
     for (const extension of extensions) {
@@ -38,5 +48,6 @@ export function extendContract(core: TokenContract, ...extensions: ExtensionDesc
             result[key] = value;
         }
     }
-    return deepFreeze(result);
+    validateTokenContract(result);
+    return deepFreeze(structuredClone(result));
 }

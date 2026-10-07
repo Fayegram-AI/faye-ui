@@ -1,1 +1,1 @@
-@layer faye.components {.faye-separator{flex-shrink:0;background:var(--faye-color-border);border:0}.faye-separator[data-orientation=horizontal]{block-size:1px;inline-size:100%}.faye-separator[data-orientation=vertical]{inline-size:1px;align-self:stretch;min-block-size:1em}}
+@layer faye.components {.faye-separator{flex-shrink:0;background:var(--faye-color-divider);border:0}.faye-separator[data-orientation=horizontal]{block-size:1px;inline-size:100%}.faye-separator[data-orientation=vertical]{inline-size:1px;align-self:stretch;min-block-size:1em}}

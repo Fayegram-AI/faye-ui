@@ -1,4 +1,5 @@
 /** Portable contracts. This package has no React, DOM, styling or component imports. */
+export type { IconAttribute, IconAttributes, IconNode, IconDefinition } from './icon.js';
 export const SCHEMA_VERSION = 1 as const;
 export type Scheme = 'light' | 'dark';
 export type ColorPreference = Scheme | 'system';
@@ -21,18 +22,35 @@ export interface TokenSpec {
     readonly runtime?: boolean;
 }
 export type TokenContract = Readonly<Record<string, TokenSpec>>;
+export interface ThemeAxis {
+    readonly default: string;
+    readonly values: Readonly<Record<string, TokenSet>>;
+}
+export type ThemeAxes = Readonly<Record<string, ThemeAxis>>;
+export interface ThemeCondition {
+    readonly id: string;
+    readonly when: {
+        readonly scheme?: Scheme;
+        readonly density?: Density;
+        readonly axes?: Readonly<Record<string, string>>;
+    };
+    readonly tokens: TokenSet;
+}
 export interface ThemeDefinition {
     readonly schemaVersion: 1;
     readonly id: string;
     readonly tokens: TokenSet;
     readonly schemes?: Readonly<Partial<Record<Scheme, TokenSet>>>;
     readonly densities?: Readonly<Partial<Record<Density, TokenSet>>>;
+    readonly axes?: ThemeAxes;
+    readonly conditions?: readonly ThemeCondition[];
 }
 export interface ResolvedTheme {
     readonly schemaVersion: 1;
     readonly id: string;
     readonly scheme: Scheme;
     readonly density: Density;
+    readonly axes: Readonly<Record<string, string>>;
     readonly values: Readonly<Record<string, TokenValue>>;
     readonly types: Readonly<Record<string, TokenType>>;
 }
@@ -59,7 +77,9 @@ export interface StyleRule {
     readonly when?: Readonly<Record<string, string>>;
     readonly state?: PseudoState;
     /** Named breakpoint. Query structure is compiled, not a runtime CSS variable. */
-    readonly breakpoint?: 'sm' | 'md' | 'lg' | 'xl';
+    readonly breakpoint?: string;
+    /** Select print or screen without injecting an arbitrary media query. */
+    readonly media?: 'print' | 'screen';
     readonly container?: {
         readonly name?: string;
         readonly minWidth?: string;
@@ -105,11 +125,36 @@ export class ContractError extends Error {
     constructor(readonly path: string, message: string) { super(`${path}: ${message}`); this.name = 'ContractError'; }
 }
 export function assertIdentifier(value: unknown, path: string): asserts value is string {
-    if (typeof value !== 'string' || !/^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/.test(value) || value.length > 100)
+    if (typeof value !== 'string' || !/^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/.test(value) || value.length > 100 || ['constructor', 'prototype'].includes(value))
         throw new ContractError(path, 'expected a lowercase, namespaced identifier of at most 100 characters');
 }
 export function isRecord(value: unknown): value is Record<string, unknown> {
     return value !== null && typeof value === 'object' && !Array.isArray(value) && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
+}
+/** Validate shape before accessing properties of externally supplied JSON. */
+export function assertRecord(value: unknown, path: string): asserts value is Record<string, unknown> {
+    if (!isRecord(value))
+        throw new ContractError(path, 'expected a plain object');
+}
+/** Token contracts are validated independently of theme implementations and extensions. */
+export function validateTokenContract(schema: TokenContract): TokenContract {
+    assertPortable(schema);
+    assertRecord(schema, 'contract');
+    const names = new Set<string>();
+    const types = ['color', 'length', 'duration', 'number', 'fontFamily', 'fontWeight', 'shadow', 'easing', 'string'];
+    for (const [key, spec] of Object.entries(schema)) {
+        assertIdentifier(key, 'contract.token');
+        assertRecord(spec, `contract.${key}`);
+        if (!types.includes(spec.type) || typeof spec.description !== 'string' ||
+            (spec.runtime !== undefined && typeof spec.runtime !== 'boolean') ||
+            Object.keys(spec).some(k => !['type', 'description', 'runtime'].includes(k)))
+            throw new ContractError(`contract.${key}`, 'invalid token specification');
+        const cssName = key.replaceAll('.', '-');
+        if (names.has(cssName))
+            throw new ContractError('contract', `CSS variable name collision: ${cssName}`);
+        names.add(cssName);
+    }
+    return schema;
 }
 /** Reject executable data, cyclic objects, prototype keys and excessively large inputs. */
 export function assertPortable(value: unknown, maxBytes = 256000): asserts value is JsonValue {
@@ -193,6 +238,7 @@ export function canonicalJson(value: unknown): string {
 }
 export function validateDescriptor(value: ComponentDescriptor): ComponentDescriptor {
     assertPortable(value);
+    assertRecord(value, 'component');
     assertIdentifier(value.name, 'component.name');
     if (value.schemaVersion !== 1)
         throw new ContractError('component.schemaVersion', 'unsupported schema');
@@ -207,6 +253,10 @@ export function validateDescriptor(value: ComponentDescriptor): ComponentDescrip
     });
     if (Object.keys(value).some(k => !['schemaVersion', 'name', 'parts', 'variants', 'states', 'defaults'].includes(k)))
         throw new ContractError('component', 'unknown property');
+    if (value.variants !== undefined)
+        assertRecord(value.variants, 'component.variants');
+    if (value.defaults !== undefined)
+        assertRecord(value.defaults, 'component.defaults');
     for (const [key, choices] of Object.entries(value.variants ?? {})) {
         assertIdentifier(key, 'component.variants');
         if (key.includes('.'))
@@ -216,7 +266,7 @@ export function validateDescriptor(value: ComponentDescriptor): ComponentDescrip
         choices.forEach(c => assertIdentifier(c, `component.variants.${key}`));
     }
     for (const [key, entry] of Object.entries(value.defaults ?? {}))
-        if (!value.variants?.[key]?.includes(String(entry)))
+        if (!value.variants || !Object.hasOwn(value.variants, key) || !value.variants[key]?.includes(String(entry)))
             throw new ContractError('component.defaults', 'default must match a declared variant');
     const states = ['hover', 'active', 'focus-visible', 'disabled', 'checked', 'selected', 'open', 'invalid'];
     if (value.states && (!Array.isArray(value.states) || new Set(value.states).size !== value.states.length || value.states.some(state => !states.includes(state))))

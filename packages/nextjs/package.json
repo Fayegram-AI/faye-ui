@@ -1,0 +1,35 @@
+{
+  "name": "@faye-ui/nextjs",
+  "version": "0.1.0-alpha.1",
+  "description": "Optional Next.js rendering adapter for Faye UI",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/runtime-styles": "0.1.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "next": "^16.3.8"
+  },
+  "private": true
+}

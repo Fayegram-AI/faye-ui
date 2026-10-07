@@ -32,18 +32,28 @@ export function AutosizeTextarea({ minRows = 3, maxRows = 12, ref, value, defaul
         if (!view)
             return;
         let width = el.getBoundingClientRect().width;
-        const observer = new view.ResizeObserver(() => {
+        const Observer = (view as Window & typeof globalThis).ResizeObserver;
+        const observer = Observer ? new Observer(() => {
             const next = el.getBoundingClientRect().width;
             if (next !== width) {
                 width = next;
                 resize();
             }
-        });
-        observer.observe(el);
+        }) : undefined;
+        observer?.observe(el);
+        if (!observer)
+            view.addEventListener('resize', resize);
         const form = el.form;
-        const reset = () => view.requestAnimationFrame(resize);
+        let frame = 0;
+        let active = true;
+        const reset = (event: Event) => queueMicrotask(() => {
+            if (!active || event.defaultPrevented)
+                return;
+            view.cancelAnimationFrame(frame);
+            frame = view.requestAnimationFrame(resize);
+        });
         form?.addEventListener('reset', reset);
-        return () => { observer.disconnect(); form?.removeEventListener('reset', reset); };
+        return () => { active = false; view.cancelAnimationFrame(frame); observer?.disconnect(); view.removeEventListener('resize', resize); form?.removeEventListener('reset', reset); };
     }, [minRows, maxRows]);
     return <Textarea {...props} ref={node} value={value} defaultValue={defaultValue} rows={minRows} resize="none" style={{ ...style, boxSizing: 'border-box' }} onChange={(event: ChangeEvent<HTMLTextAreaElement>) => { onChange?.(event); resize(); }}/>;
 }

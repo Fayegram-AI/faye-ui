@@ -74,6 +74,52 @@
 .fy-columns-6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .fy-columns-8{grid-template-columns:repeat(8,minmax(0,1fr))}
 .fy-columns-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.fy-span-1{grid-column-end:span 1}
+.fy-span-2{grid-column-end:span 2}
+.fy-span-3{grid-column-end:span 3}
+.fy-span-4{grid-column-end:span 4}
+.fy-span-5{grid-column-end:span 5}
+.fy-span-6{grid-column-end:span 6}
+.fy-span-7{grid-column-end:span 7}
+.fy-span-8{grid-column-end:span 8}
+.fy-span-9{grid-column-end:span 9}
+.fy-span-10{grid-column-end:span 10}
+.fy-span-11{grid-column-end:span 11}
+.fy-span-12{grid-column-end:span 12}
+.fy-span-auto{grid-column-end:auto}
+.fy-span-full{grid-column:1 / -1}
+.fy-start-1{grid-column-start:1}
+.fy-start-2{grid-column-start:2}
+.fy-start-3{grid-column-start:3}
+.fy-start-4{grid-column-start:4}
+.fy-start-5{grid-column-start:5}
+.fy-start-6{grid-column-start:6}
+.fy-start-7{grid-column-start:7}
+.fy-start-8{grid-column-start:8}
+.fy-start-9{grid-column-start:9}
+.fy-start-10{grid-column-start:10}
+.fy-start-11{grid-column-start:11}
+.fy-start-12{grid-column-start:12}
+.fy-start-auto{grid-column-start:auto}
+.fy-order-0{order:0}
+.fy-order-1{order:1}
+.fy-order-2{order:2}
+.fy-order-3{order:3}
+.fy-order-4{order:4}
+.fy-order-5{order:5}
+.fy-order-6{order:6}
+.fy-order-7{order:7}
+.fy-order-8{order:8}
+.fy-order-9{order:9}
+.fy-order-10{order:10}
+.fy-order-11{order:11}
+.fy-order-12{order:12}
+.fy-masonry-1{column-count:1}
+.fy-masonry-2{column-count:2}
+.fy-masonry-3{column-count:3}
+.fy-masonry-4{column-count:4}
+.fy-masonry-5{column-count:5}
+.fy-masonry-6{column-count:6}
 @media(min-width:40rem){
 .fy-gap-sm-0{gap:var(--faye-space-0)}
 .fy-gap-sm-1{gap:var(--faye-space-1)}
@@ -149,6 +195,52 @@
 .fy-columns-sm-6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .fy-columns-sm-8{grid-template-columns:repeat(8,minmax(0,1fr))}
 .fy-columns-sm-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.fy-span-sm-1{grid-column-end:span 1}
+.fy-span-sm-2{grid-column-end:span 2}
+.fy-span-sm-3{grid-column-end:span 3}
+.fy-span-sm-4{grid-column-end:span 4}
+.fy-span-sm-5{grid-column-end:span 5}
+.fy-span-sm-6{grid-column-end:span 6}
+.fy-span-sm-7{grid-column-end:span 7}
+.fy-span-sm-8{grid-column-end:span 8}
+.fy-span-sm-9{grid-column-end:span 9}
+.fy-span-sm-10{grid-column-end:span 10}
+.fy-span-sm-11{grid-column-end:span 11}
+.fy-span-sm-12{grid-column-end:span 12}
+.fy-span-sm-auto{grid-column-end:auto}
+.fy-span-sm-full{grid-column:1 / -1}
+.fy-start-sm-1{grid-column-start:1}
+.fy-start-sm-2{grid-column-start:2}
+.fy-start-sm-3{grid-column-start:3}
+.fy-start-sm-4{grid-column-start:4}
+.fy-start-sm-5{grid-column-start:5}
+.fy-start-sm-6{grid-column-start:6}
+.fy-start-sm-7{grid-column-start:7}
+.fy-start-sm-8{grid-column-start:8}
+.fy-start-sm-9{grid-column-start:9}
+.fy-start-sm-10{grid-column-start:10}
+.fy-start-sm-11{grid-column-start:11}
+.fy-start-sm-12{grid-column-start:12}
+.fy-start-sm-auto{grid-column-start:auto}
+.fy-order-sm-0{order:0}
+.fy-order-sm-1{order:1}
+.fy-order-sm-2{order:2}
+.fy-order-sm-3{order:3}
+.fy-order-sm-4{order:4}
+.fy-order-sm-5{order:5}
+.fy-order-sm-6{order:6}
+.fy-order-sm-7{order:7}
+.fy-order-sm-8{order:8}
+.fy-order-sm-9{order:9}
+.fy-order-sm-10{order:10}
+.fy-order-sm-11{order:11}
+.fy-order-sm-12{order:12}
+.fy-masonry-sm-1{column-count:1}
+.fy-masonry-sm-2{column-count:2}
+.fy-masonry-sm-3{column-count:3}
+.fy-masonry-sm-4{column-count:4}
+.fy-masonry-sm-5{column-count:5}
+.fy-masonry-sm-6{column-count:6}
 }
 @media(min-width:48rem){
 .fy-gap-md-0{gap:var(--faye-space-0)}
@@ -225,6 +317,52 @@
 .fy-columns-md-6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .fy-columns-md-8{grid-template-columns:repeat(8,minmax(0,1fr))}
 .fy-columns-md-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.fy-span-md-1{grid-column-end:span 1}
+.fy-span-md-2{grid-column-end:span 2}
+.fy-span-md-3{grid-column-end:span 3}
+.fy-span-md-4{grid-column-end:span 4}
+.fy-span-md-5{grid-column-end:span 5}
+.fy-span-md-6{grid-column-end:span 6}
+.fy-span-md-7{grid-column-end:span 7}
+.fy-span-md-8{grid-column-end:span 8}
+.fy-span-md-9{grid-column-end:span 9}
+.fy-span-md-10{grid-column-end:span 10}
+.fy-span-md-11{grid-column-end:span 11}
+.fy-span-md-12{grid-column-end:span 12}
+.fy-span-md-auto{grid-column-end:auto}
+.fy-span-md-full{grid-column:1 / -1}
+.fy-start-md-1{grid-column-start:1}
+.fy-start-md-2{grid-column-start:2}
+.fy-start-md-3{grid-column-start:3}
+.fy-start-md-4{grid-column-start:4}
+.fy-start-md-5{grid-column-start:5}
+.fy-start-md-6{grid-column-start:6}
+.fy-start-md-7{grid-column-start:7}
+.fy-start-md-8{grid-column-start:8}
+.fy-start-md-9{grid-column-start:9}
+.fy-start-md-10{grid-column-start:10}
+.fy-start-md-11{grid-column-start:11}
+.fy-start-md-12{grid-column-start:12}
+.fy-start-md-auto{grid-column-start:auto}
+.fy-order-md-0{order:0}
+.fy-order-md-1{order:1}
+.fy-order-md-2{order:2}
+.fy-order-md-3{order:3}
+.fy-order-md-4{order:4}
+.fy-order-md-5{order:5}
+.fy-order-md-6{order:6}
+.fy-order-md-7{order:7}
+.fy-order-md-8{order:8}
+.fy-order-md-9{order:9}
+.fy-order-md-10{order:10}
+.fy-order-md-11{order:11}
+.fy-order-md-12{order:12}
+.fy-masonry-md-1{column-count:1}
+.fy-masonry-md-2{column-count:2}
+.fy-masonry-md-3{column-count:3}
+.fy-masonry-md-4{column-count:4}
+.fy-masonry-md-5{column-count:5}
+.fy-masonry-md-6{column-count:6}
 }
 @media(min-width:64rem){
 .fy-gap-lg-0{gap:var(--faye-space-0)}
@@ -301,6 +439,52 @@
 .fy-columns-lg-6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .fy-columns-lg-8{grid-template-columns:repeat(8,minmax(0,1fr))}
 .fy-columns-lg-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.fy-span-lg-1{grid-column-end:span 1}
+.fy-span-lg-2{grid-column-end:span 2}
+.fy-span-lg-3{grid-column-end:span 3}
+.fy-span-lg-4{grid-column-end:span 4}
+.fy-span-lg-5{grid-column-end:span 5}
+.fy-span-lg-6{grid-column-end:span 6}
+.fy-span-lg-7{grid-column-end:span 7}
+.fy-span-lg-8{grid-column-end:span 8}
+.fy-span-lg-9{grid-column-end:span 9}
+.fy-span-lg-10{grid-column-end:span 10}
+.fy-span-lg-11{grid-column-end:span 11}
+.fy-span-lg-12{grid-column-end:span 12}
+.fy-span-lg-auto{grid-column-end:auto}
+.fy-span-lg-full{grid-column:1 / -1}
+.fy-start-lg-1{grid-column-start:1}
+.fy-start-lg-2{grid-column-start:2}
+.fy-start-lg-3{grid-column-start:3}
+.fy-start-lg-4{grid-column-start:4}
+.fy-start-lg-5{grid-column-start:5}
+.fy-start-lg-6{grid-column-start:6}
+.fy-start-lg-7{grid-column-start:7}
+.fy-start-lg-8{grid-column-start:8}
+.fy-start-lg-9{grid-column-start:9}
+.fy-start-lg-10{grid-column-start:10}
+.fy-start-lg-11{grid-column-start:11}
+.fy-start-lg-12{grid-column-start:12}
+.fy-start-lg-auto{grid-column-start:auto}
+.fy-order-lg-0{order:0}
+.fy-order-lg-1{order:1}
+.fy-order-lg-2{order:2}
+.fy-order-lg-3{order:3}
+.fy-order-lg-4{order:4}
+.fy-order-lg-5{order:5}
+.fy-order-lg-6{order:6}
+.fy-order-lg-7{order:7}
+.fy-order-lg-8{order:8}
+.fy-order-lg-9{order:9}
+.fy-order-lg-10{order:10}
+.fy-order-lg-11{order:11}
+.fy-order-lg-12{order:12}
+.fy-masonry-lg-1{column-count:1}
+.fy-masonry-lg-2{column-count:2}
+.fy-masonry-lg-3{column-count:3}
+.fy-masonry-lg-4{column-count:4}
+.fy-masonry-lg-5{column-count:5}
+.fy-masonry-lg-6{column-count:6}
 }
 @media(min-width:80rem){
 .fy-gap-xl-0{gap:var(--faye-space-0)}
@@ -377,5 +561,51 @@
 .fy-columns-xl-6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .fy-columns-xl-8{grid-template-columns:repeat(8,minmax(0,1fr))}
 .fy-columns-xl-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.fy-span-xl-1{grid-column-end:span 1}
+.fy-span-xl-2{grid-column-end:span 2}
+.fy-span-xl-3{grid-column-end:span 3}
+.fy-span-xl-4{grid-column-end:span 4}
+.fy-span-xl-5{grid-column-end:span 5}
+.fy-span-xl-6{grid-column-end:span 6}
+.fy-span-xl-7{grid-column-end:span 7}
+.fy-span-xl-8{grid-column-end:span 8}
+.fy-span-xl-9{grid-column-end:span 9}
+.fy-span-xl-10{grid-column-end:span 10}
+.fy-span-xl-11{grid-column-end:span 11}
+.fy-span-xl-12{grid-column-end:span 12}
+.fy-span-xl-auto{grid-column-end:auto}
+.fy-span-xl-full{grid-column:1 / -1}
+.fy-start-xl-1{grid-column-start:1}
+.fy-start-xl-2{grid-column-start:2}
+.fy-start-xl-3{grid-column-start:3}
+.fy-start-xl-4{grid-column-start:4}
+.fy-start-xl-5{grid-column-start:5}
+.fy-start-xl-6{grid-column-start:6}
+.fy-start-xl-7{grid-column-start:7}
+.fy-start-xl-8{grid-column-start:8}
+.fy-start-xl-9{grid-column-start:9}
+.fy-start-xl-10{grid-column-start:10}
+.fy-start-xl-11{grid-column-start:11}
+.fy-start-xl-12{grid-column-start:12}
+.fy-start-xl-auto{grid-column-start:auto}
+.fy-order-xl-0{order:0}
+.fy-order-xl-1{order:1}
+.fy-order-xl-2{order:2}
+.fy-order-xl-3{order:3}
+.fy-order-xl-4{order:4}
+.fy-order-xl-5{order:5}
+.fy-order-xl-6{order:6}
+.fy-order-xl-7{order:7}
+.fy-order-xl-8{order:8}
+.fy-order-xl-9{order:9}
+.fy-order-xl-10{order:10}
+.fy-order-xl-11{order:11}
+.fy-order-xl-12{order:12}
+.fy-masonry-xl-1{column-count:1}
+.fy-masonry-xl-2{column-count:2}
+.fy-masonry-xl-3{column-count:3}
+.fy-masonry-xl-4{column-count:4}
+.fy-masonry-xl-5{column-count:5}
+.fy-masonry-xl-6{column-count:6}
 }
 }

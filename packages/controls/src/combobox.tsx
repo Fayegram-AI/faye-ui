@@ -4,6 +4,7 @@ import { styledPart } from '@faye-ui/provider/parts';
 import type { ComponentProps } from 'react';
 import { PortalTheme, useEnvironment } from '@faye-ui/provider/provider';
 import './combobox.css';
+import { DropdownIndicator, ClearIndicator, CheckIndicator } from './_indicators.js';
 function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
 export const Combobox = {
     Root: Base.Root,
@@ -14,13 +15,13 @@ export const Combobox = {
     Label: styledPart(Base.Label, 'combobox', 'label'),
     Input: styledPart(Base.Input, 'combobox', 'input'),
     InputGroup: styledPart(Base.InputGroup, 'combobox', 'input-group'),
-    Trigger: styledPart(Base.Trigger, 'combobox', 'trigger'),
-    Clear: styledPart(Base.Clear, 'combobox', 'clear'),
-    Icon: styledPart(Base.Icon, 'combobox', 'icon'),
+    Trigger: styledPart(Base.Trigger, 'combobox', 'trigger', { children: <DropdownIndicator/> }),
+    Clear: styledPart(Base.Clear, 'combobox', 'clear', { children: <ClearIndicator/> }),
+    Icon: styledPart(Base.Icon, 'combobox', 'icon', { children: <DropdownIndicator/> }),
     Positioner: styledPart(Base.Positioner, 'combobox', 'positioner', { sideOffset: 6 }),
     Popup: styledPart(Base.Popup, 'combobox', 'popup'),
     Item: styledPart(Base.Item, 'combobox', 'item'),
-    ItemIndicator: styledPart(Base.ItemIndicator, 'combobox', 'item-indicator'),
+    ItemIndicator: styledPart(Base.ItemIndicator, 'combobox', 'item-indicator', { children: <CheckIndicator/> }),
     Group: styledPart(Base.Group, 'combobox', 'group'),
     GroupLabel: styledPart(Base.GroupLabel, 'combobox', 'group-label'),
     Chips: styledPart(Base.Chips, 'combobox', 'chips'),

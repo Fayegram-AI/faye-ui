@@ -1,3 +1,5 @@
+import { Check } from '@lucide/icons';
+import { Icon } from '@faye-ui/core/icon';
 import type { ReactNode } from 'react';
 import './stepper.css';
 export interface Step {
@@ -10,4 +12,4 @@ export interface Step {
 export function Stepper({ steps, label = 'Progress' }: {
     steps: readonly Step[];
     label?: string;
-}) { return <ol className="faye-stepper" aria-label={label}>{steps.map((step, index) => <li key={step.key} data-status={step.status ?? 'upcoming'} aria-current={step.status === 'current' ? 'step' : undefined}><span className="faye-step-number" aria-hidden="true">{step.status === 'complete' ? '✓' : index + 1}</span><div><span>{step.label}</span>{step.description && <p>{step.description}</p>}</div></li>)}</ol>; }
+}) { return <ol className="faye-stepper" aria-label={label}>{steps.map((step, index) => <li key={step.key} data-status={step.status ?? 'upcoming'} aria-current={step.status === 'current' ? 'step' : undefined}><span className="faye-step-number" aria-hidden="true">{step.status === 'complete' ? <Icon icon={Check} size="sm"/> : index + 1}</span><div><span>{step.label}</span>{step.description != null && typeof step.description !== 'boolean' && <p>{step.description}</p>}</div></li>)}</ol>; }

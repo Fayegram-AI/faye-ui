@@ -1,1 +1,11 @@
-@layer faye.components{.faye-meter-root{inline-size:100%}.faye-meter-track{block-size:4px;inline-size:100%;overflow:hidden;border-radius:var(--faye-radius-full);background:var(--faye-color-border)}.faye-meter-indicator{block-size:100%;background:var(--faye-color-accent);border-radius:inherit;transition:width var(--faye-motion-normal) var(--faye-motion-ease)}.faye-meter-value{font-size:var(--faye-font-size-xs);color:var(--faye-color-muted);font-variant-numeric:tabular-nums}.faye-meter-label{font-size:var(--faye-font-size-sm)}}
+@layer faye.components{.faye-meter-root{inline-size:100%}.faye-meter-track{block-size:var(--faye-size-progress);inline-size:100%;overflow:hidden;border-radius:var(--faye-radius-full);background:var(--faye-color-border)}.faye-meter-indicator{block-size:100%;background:var(--faye-color-accent-text);border-radius:inherit;transition:width var(--faye-motion-normal) var(--faye-motion-ease)}.faye-meter-value{font-size:var(--faye-font-size-xs);color:var(--faye-color-muted);font-variant-numeric:tabular-nums}.faye-meter-label{font-size:var(--faye-font-size-sm)}}
+
+/* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
+@layer faye.variants{
+.faye-meter-track[data-size=sm]{block-size:calc(var(--faye-size-progress) / 2)}
+.faye-meter-track[data-size=md]{block-size:var(--faye-size-progress)}
+.faye-meter-track[data-size=lg]{block-size:calc(var(--faye-size-progress) * 2)}
+.faye-meter-indicator[data-tone=neutral]{background:var(--faye-color-text)}
+.faye-meter-indicator[data-tone=accent]{background:var(--faye-color-accent-text)}
+.faye-meter-indicator[data-tone=danger]{background:var(--faye-color-danger-text)}
+}

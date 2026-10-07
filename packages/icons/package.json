@@ -1,0 +1,34 @@
+{
+  "name": "@faye-ui/icons",
+  "version": "0.1.0-alpha.1",
+  "description": "Faye-owned, framework-independent icon artwork.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE",
+    "PROVENANCE.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    "./package.json": "./package.json",
+    "./faye-mark": {
+      "types": "./dist/faye-mark.d.ts",
+      "faye-ssr": "./dist/server/faye-mark.js",
+      "default": "./dist/faye-mark.js"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@faye-ui/contracts": "0.1.0-alpha.1"
+  },
+  "private": true
+}

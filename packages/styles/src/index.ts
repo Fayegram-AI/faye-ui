@@ -1,69 +1,112 @@
-import { assertIdentifier, assertPortable, ContractError, deepFreeze, validateDescriptor, type ComponentDescriptor, type ComponentSheet, type SheetPatch, type StyleRule, type Declarations, type CompiledSheet, type TokenContract } from '@faye-ui/contracts';
+import { assertIdentifier, assertPortable, assertRecord, validateTokenContract, ContractError, deepFreeze, validateDescriptor, type ComponentDescriptor, type ComponentSheet, type SheetPatch, type StyleRule, type Declarations, type CompiledSheet, type TokenContract } from '@faye-ui/contracts';
 import { contract as defaultContract } from '@faye-ui/tokens/contract';
 import { breakpoints } from '@faye-ui/tokens/scales';
 export const LAYERS = '@layer faye.reset,faye.tokens,faye.base,faye.components,faye.variants,faye.brand,faye.product,faye.local;';
-const properties = new Set(`alignContent alignItems alignSelf appearance aspectRatio backdropFilter background backgroundColor blockSize border borderBlock borderBlockEnd borderBlockStart borderColor borderInline borderInlineEnd borderInlineStart borderRadius borderStyle borderWidth bottom boxShadow boxSizing color columnGap cursor display fill flex flexBasis flexDirection flexGrow flexShrink flexWrap fontFamily fontSize fontStyle fontWeight gap gridArea gridAutoColumns gridAutoFlow gridAutoRows gridColumn gridColumnEnd gridColumnStart gridRow gridRowEnd gridRowStart gridTemplateAreas gridTemplateColumns gridTemplateRows height inlineSize inset insetBlock insetBlockEnd insetBlockStart insetInline insetInlineEnd insetInlineStart isolation justifyContent justifyItems justifySelf left letterSpacing lineHeight listStyle margin marginBlock marginBlockEnd marginBlockStart marginInline marginInlineEnd marginInlineStart maxBlockSize maxHeight maxInlineSize maxWidth minBlockSize minHeight minInlineSize minWidth objectFit opacity order outline outlineColor outlineOffset outlineStyle outlineWidth overflow overflowX overflowY padding paddingBlock paddingBlockEnd paddingBlockStart paddingInline paddingInlineEnd paddingInlineStart pointerEvents position resize right rowGap stroke textAlign textDecoration textOverflow textTransform top transform transformOrigin transition transitionDelay transitionDuration transitionProperty transitionTimingFunction userSelect verticalAlign visibility whiteSpace width wordBreak zIndex`.split(' '));
-const unitless = new Set(['aspectRatio', 'flex', 'flexGrow', 'flexShrink', 'fontWeight', 'lineHeight', 'opacity', 'order', 'zIndex', 'gridColumn', 'gridRow']);
-function declarations(input: Declarations, schema: TokenContract, path: string): string {
-    if (!input || typeof input !== 'object' || Array.isArray(input))
-        throw new ContractError(path, 'expected declarations');
-    return Object.entries(input).map(([property, value]) => {
-        if (!properties.has(property) && !/^--faye-[a-z0-9-]+$/.test(property))
-            throw new ContractError(`${path}.${property}`, 'unsupported CSS property');
-        let css: string;
-        if (typeof value === 'object' && value !== null) {
-            if (Object.keys(value).length !== 1 || !('token' in value) || !schema[value.token])
-                throw new ContractError(`${path}.${property}`, 'unknown token reference');
-            css = `var(--faye-${value.token.replaceAll('.', '-')})`;
-        }
-        else if (typeof value === 'number') {
-            if (!Number.isFinite(value))
-                throw new ContractError(path, 'non-finite number');
-            css = String(value) + (value !== 0 && !unitless.has(property) && !property.startsWith('--') ? 'px' : '');
-        }
-        else if (typeof value === 'string') {
-            if (value.length > 2048 || /[;{}<>\\]|\/\*|\*\/|(?:url|image-set|image|paint|element|expression)\s*\(|(?:https?|data|javascript|file|blob):|!important|@import/i.test(value))
-                throw new ContractError(path, 'unsafe style value');
-            css = value;
-        }
-        else
-            throw new ContractError(path, 'invalid style value');
-        const key = property.startsWith('--') ? property : property.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`);
-        return `${key}:${css}`;
-    }).join(';');
-}
-const states: Record<string, string> = { hover: ':hover', active: ':active', 'focus-visible': ':focus-visible', disabled: ':is(:disabled,[data-disabled])', checked: '[data-checked]', selected: '[data-selected]', open: ':is([data-open],[data-popup-open])', invalid: ':is([data-invalid],[aria-invalid="true"])' };
-export function compileSheet(sheet: ComponentSheet, descriptor: ComponentDescriptor, schema: TokenContract = defaultContract, layer: 'brand' | 'product' | 'local' = 'product'): CompiledSheet {
-    if (!['brand', 'product', 'local'].includes(layer))
-        throw new ContractError('layer', 'unsupported customization layer');
-    assertPortable(sheet as unknown);
+import { declarations } from './_declarations.js';
+const states: Record<string, string> = { hover: ':hover', active: ':active', 'focus-visible': ':focus-visible', disabled: ':is(:disabled,[data-disabled],[aria-disabled="true"])', checked: ':is(:checked,[data-checked],[aria-checked="true"])', selected: ':is([data-selected],[aria-selected="true"])', open: ':is([data-open],[data-popup-open])', invalid: ':is([data-invalid],[aria-invalid="true"])' };
+function validateSheetShape(sheet: ComponentSheet): void {
+    assertPortable(sheet);
+    assertRecord(sheet, 'sheet');
     if (Object.keys(sheet).some(k => !['schemaVersion', 'id', 'component', 'defaults', 'rules'].includes(k)))
         throw new ContractError('sheet', 'unknown property');
-    if (!Array.isArray(sheet.rules as unknown))
+    if (sheet.schemaVersion !== 1)
+        throw new ContractError('sheet.schemaVersion', 'unsupported schema');
+    assertIdentifier(sheet.id, 'sheet.id');
+    assertIdentifier(sheet.component, 'sheet.component');
+    if (sheet.defaults !== undefined) {
+        assertRecord(sheet.defaults, 'sheet.defaults');
+        for (const [key, value] of Object.entries(sheet.defaults)) {
+            assertIdentifier(key, 'sheet.defaults');
+            if (key.includes('.') || (value !== null && !['string', 'number', 'boolean'].includes(typeof value)))
+                throw new ContractError(`sheet.defaults.${key}`, 'expected a flat visual-variant key and primitive value');
+        }
+    }
+    if (!Array.isArray(sheet.rules))
         throw new ContractError('sheet.rules', 'expected rule array');
+    const ids = new Set<string>();
+    sheet.rules.forEach((rule, index) => {
+        const path = `sheet.rules[${index}]`;
+        assertRecord(rule, path);
+        if (Object.keys(rule).some(k => !['id', 'part', 'when', 'state', 'breakpoint', 'container', 'media', 'declarations'].includes(k)))
+            throw new ContractError(path, 'unknown rule property');
+        assertIdentifier(rule.id, `${path}.id`);
+        assertIdentifier(rule.part, `${path}.part`);
+        if (rule.part.includes('.'))
+            throw new ContractError(`${path}.part`, 'expected flat part identifier');
+        if (ids.has(rule.id))
+            throw new ContractError(path, 'duplicate rule id');
+        ids.add(rule.id);
+        assertRecord(rule.declarations, `${path}.declarations`);
+        declarations(rule.declarations, undefined, `${path}.declarations`);
+        if (rule.media !== undefined && (typeof rule.media !== 'string' || !['print', 'screen'].includes(rule.media)))
+            throw new ContractError(`${path}.media`, 'expected print or screen');
+        if (rule.when !== undefined) {
+            assertRecord(rule.when, `${path}.when`);
+            for (const [key, value] of Object.entries(rule.when)) {
+                assertIdentifier(key, `${path}.when`);
+                if (key.includes('.') || typeof value !== 'string')
+                    throw new ContractError(`${path}.when.${key}`, 'expected flat variant key and string value');
+            }
+        }
+        if (rule.state !== undefined && (typeof rule.state !== 'string' || !Object.hasOwn(states, rule.state)))
+            throw new ContractError(`${path}.state`, 'unsupported state');
+        if (rule.breakpoint !== undefined) {
+            assertIdentifier(rule.breakpoint, `${path}.breakpoint`);
+            if (rule.breakpoint.includes('.'))
+                throw new ContractError(`${path}.breakpoint`, 'expected flat breakpoint name');
+        }
+        if (rule.container !== undefined) {
+            const query = rule.container;
+            assertRecord(query, `${path}.container`);
+            if (Object.keys(query).some(k => !['name', 'minWidth', 'maxWidth'].includes(k)))
+                throw new ContractError(`${path}.container`, 'unknown field');
+            if (query.name !== undefined && (typeof query.name !== 'string' || !/^[a-z][a-z0-9-]*$/.test(query.name) || ['none', 'normal'].includes(query.name)))
+                throw new ContractError(`${path}.container.name`, 'invalid container name');
+            if (query.minWidth === undefined && query.maxWidth === undefined)
+                throw new ContractError(`${path}.container`, 'query needs at least one bound');
+            for (const key of ['minWidth', 'maxWidth'] as const) {
+                const value = query[key];
+                if (value !== undefined && (typeof value !== 'string' || !/^(?:0|[0-9]+(?:\.[0-9]+)?(?:px|rem|em))$/.test(value) || !Number.isFinite(parseFloat(value))))
+                    throw new ContractError(`${path}.container.${key}`, 'expected a fixed nonnegative CSS length');
+            }
+            if (typeof query.minWidth === 'string' && typeof query.maxWidth === 'string') {
+                const unit = (value: string) => value.match(/[a-z]+$/)?.[0] ?? '';
+                if (unit(query.minWidth) === unit(query.maxWidth) && parseFloat(query.minWidth) > parseFloat(query.maxWidth))
+                    throw new ContractError(`${path}.container`, 'minimum exceeds maximum');
+            }
+        }
+    });
+}
+export function compileSheet(sheet: ComponentSheet, descriptor: ComponentDescriptor, schema: TokenContract = defaultContract, layer: 'brand' | 'product' | 'local' = 'product', options: {
+    breakpoints?: Readonly<Record<string, string>>;
+} = {}): CompiledSheet {
+    if (!['brand', 'product', 'local'].includes(layer))
+        throw new ContractError('layer', 'unsupported customization layer');
+    const thresholds: Readonly<Record<string, string>> = options.breakpoints ?? breakpoints;
+    assertRecord(thresholds, 'breakpoints');
+    for (const [name, width] of Object.entries(thresholds)) {
+        assertIdentifier(name, 'breakpoints');
+        if (name.includes('.') || typeof width !== 'string' || !/^(?:0|[0-9]+(?:\.[0-9]+)?(?:px|rem|em))$/.test(width) || !Number.isFinite(parseFloat(width)))
+            throw new ContractError('breakpoints', 'expected flat names and fixed finite lengths');
+    }
+    validateSheetShape(sheet);
+    validateTokenContract(schema);
     validateDescriptor(descriptor);
     assertIdentifier(sheet.id, 'sheet.id');
     if (sheet.schemaVersion !== 1 || sheet.component !== descriptor.name)
         throw new ContractError('sheet', 'schema or component mismatch');
     const classes = Object.fromEntries(descriptor.parts.map(part => [part, `faye-s-${sheet.id.replaceAll('.', '_')}__${descriptor.name.replaceAll('.', '_')}__${part}`]));
-    const ids = new Set<string>();
     const provenance: Record<string, string> = {};
     for (const [key, value] of Object.entries(sheet.defaults ?? {})) {
-        if (!descriptor.variants?.[key]?.includes(String(value)))
+        if (!descriptor.variants || !Object.hasOwn(descriptor.variants, key) || !descriptor.variants[key]?.includes(String(value)))
             throw new ContractError(`sheet.defaults.${key}`, 'only declared visual variant defaults are portable');
     }
     const css = sheet.rules.map((rule, index) => {
-        if (Object.keys(rule).some(k => !['id', 'part', 'when', 'state', 'breakpoint', 'container', 'declarations'].includes(k)))
-            throw new ContractError('sheet.rules', 'unknown rule property');
-        assertIdentifier(rule.id, `sheet.rules[${index}].id`);
-        if (ids.has(rule.id))
-            throw new ContractError('sheet.rules', 'duplicate rule id');
-        ids.add(rule.id);
-        if (!classes[rule.part])
+        if (!Object.hasOwn(classes, rule.part))
             throw new ContractError(`sheet.rules.${rule.id}`, 'unknown part');
         let selector = `.${classes[rule.part]}`;
         for (const [key, value] of Object.entries(rule.when ?? {})) {
-            if (!descriptor.variants?.[key]?.includes(value))
+            if (!descriptor.variants || !Object.hasOwn(descriptor.variants, key) || !descriptor.variants[key]?.includes(value))
                 throw new ContractError(`sheet.rules.${rule.id}.when`, 'undeclared variant');
             selector += `[data-${key}="${value}"]`;
         }
@@ -76,37 +119,38 @@ export function compileSheet(sheet: ComponentSheet, descriptor: ComponentDescrip
         provenance[rule.id] = `rules[${index}] → ${selector}`;
         if (rule.container) {
             const query = rule.container;
-            if (Object.keys(query).some(k => !['name', 'minWidth', 'maxWidth'].includes(k)))
-                throw new ContractError('sheet.container', 'unknown field');
-            if (query.name && (!/^[a-z][a-z0-9-]*$/.test(query.name) || ['none', 'normal'].includes(query.name)))
-                throw new ContractError('sheet.container.name', 'invalid container name');
-            const clauses: string[] = [];
-            for (const [key, cssName] of [['minWidth', 'min-width'], ['maxWidth', 'max-width']] as const) {
-                const value = query[key];
-                if (value !== undefined) {
-                    if (!/^(?:0|[0-9]+(?:\.[0-9]+)?(?:px|rem|em))$/.test(value))
-                        throw new ContractError('sheet.container', 'expected a fixed nonnegative CSS length');
-                    clauses.push(`(${cssName}:${value})`);
-                }
-            }
-            if (!clauses.length)
-                throw new ContractError('sheet.container', 'query needs at least one bound');
+            const clauses = [query.minWidth === undefined ? null : `(min-width:${query.minWidth})`, query.maxWidth === undefined ? null : `(max-width:${query.maxWidth})`].filter(Boolean);
             body = `@container${query.name ? ' ' + query.name : ''} ${clauses.join(' and ')}{${body}}`;
         }
         if (rule.breakpoint) {
-            const width = breakpoints[rule.breakpoint];
+            const width = Object.hasOwn(thresholds, rule.breakpoint) ? thresholds[rule.breakpoint] : undefined;
             if (!width)
                 throw new ContractError('sheet.breakpoint', 'unknown breakpoint');
-            return `@media(min-width:${width}){${body}}`;
+            body = `@media(min-width:${width}){${body}}`;
         }
-        return body;
+        return rule.media ? `@media ${rule.media}{${body}}` : body;
     }).join('\n');
-    return deepFreeze({ css: `${LAYERS}\n@layer faye.${layer}{\n${css}\n}`, profile: { schemaVersion: 1, id: sheet.id, component: sheet.component, classes, defaults: { ...descriptor.defaults, ...sheet.defaults } }, provenance });
+    return deepFreeze({ css: `${LAYERS}\n@layer faye.${layer}{\n${css}\n}`, profile: { schemaVersion: 1, id: sheet.id, component: sheet.component, classes, defaults: { ...sheet.defaults } }, provenance });
 }
 /** Named rules replace in place; newly named rules append. Invalid removals fail loudly. */
 export function extendSheet(base: ComponentSheet, patch: SheetPatch): ComponentSheet {
-    assertPortable(base as unknown);
-    assertPortable(patch as unknown);
+    validateSheetShape(base);
+    assertPortable(patch);
+    assertRecord(patch, 'sheet.patch');
+    if (Object.keys(patch).some(k => !['defaults', 'removeDefaults', 'removeRules', 'rules'].includes(k)))
+        throw new ContractError('sheet.patch', 'unknown property');
+    if (patch.defaults !== undefined)
+        assertRecord(patch.defaults, 'sheet.patch.defaults');
+    for (const key of ['removeDefaults', 'removeRules'] as const) {
+        const values = patch[key];
+        if (values !== undefined) {
+            if (!Array.isArray(values) || new Set(values).size !== values.length)
+                throw new ContractError(`sheet.patch.${key}`, 'expected unique identifier array');
+            values.forEach(value => assertIdentifier(value, `sheet.patch.${key}`));
+        }
+    }
+    if (patch.rules !== undefined)
+        validateSheetShape({ ...base, rules: patch.rules });
     const defaults = { ...base.defaults };
     const rules = [...base.rules];
     for (const key of patch.removeDefaults ?? []) {
@@ -131,6 +175,8 @@ export function extendSheet(base: ComponentSheet, patch: SheetPatch): ComponentS
         else
             rules[index] = rule;
     }
-    return deepFreeze({ ...base, defaults: { ...defaults, ...patch.defaults }, rules });
+    const extended = { ...base, defaults: { ...defaults, ...patch.defaults }, rules };
+    validateSheetShape(extended);
+    return deepFreeze(structuredClone(extended));
 }
-export function defineSheet<const T extends ComponentSheet>(sheet: T): T { assertPortable(sheet as unknown); return deepFreeze(structuredClone(sheet)) as T; }
+export function defineSheet<const T extends ComponentSheet>(sheet: T): T { validateSheetShape(sheet); return deepFreeze(structuredClone(sheet)) as T; }

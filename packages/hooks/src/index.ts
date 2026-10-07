@@ -46,3 +46,4 @@ export function useDebouncedValue<T>(value: T, delay = 150): T {
 export function useDisclosure(initial = false) { const [open, setOpen] = useState(initial); return { open, setOpen, show: useCallback(() => setOpen(true), []), hide: useCallback(() => setOpen(false), []), toggle: useCallback(() => setOpen(v => !v), []) }; }
 export * from './client-only.js';
 export * from './outside-press.js';
+export * from './click-away.js';

@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { useConfiguredProps, useEnvironment } from '@faye-ui/provider/provider';
 import { Dialog } from '@faye-ui/overlays/dialog';
 import { Combobox } from '@faye-ui/controls/combobox';
 import './command-palette.css';
@@ -18,12 +19,15 @@ export interface CommandPaletteProps {
     title?: string;
     placeholder?: string;
     emptyMessage?: string;
+    closeLabel?: string;
 }
 /** Search the commands supplied by your application. Use onSelect to run a command. */
-export function CommandPalette({ open, onOpenChange, commands, onSelect, title = 'Commands', placeholder = 'Search commands…', emptyMessage = 'No matching commands' }: CommandPaletteProps) {
+export function CommandPalette(input: CommandPaletteProps) {
+    const { locale, message } = useEnvironment();
+    const { open, onOpenChange, commands, onSelect, title = message('commands'), placeholder = message('searchCommands'), emptyMessage = message('noCommands'), closeLabel = message('close') } = useConfiguredProps('command-palette', 'root', input);
     const [query, setQuery] = useState('');
-    const normalized = query.trim().toLocaleLowerCase();
-    const filtered = commands.filter(c => [c.label, ...c.keywords ?? []].join(' ').toLocaleLowerCase().includes(normalized));
+    const normalized = query.trim().toLocaleLowerCase(locale);
+    const filtered = commands.filter(c => [c.label, ...c.keywords ?? []].join(' ').toLocaleLowerCase(locale).includes(normalized));
     return <Dialog.Root open={open} onOpenChange={(next) => {
             onOpenChange(next);
             if (!next)
@@ -34,5 +38,5 @@ export function CommandPalette({ open, onOpenChange, commands, onSelect, title =
                 onOpenChange(false);
                 setQuery('');
             }
-        }} itemToStringLabel={item => item.label}><Combobox.Input aria-label={title} placeholder={placeholder} className="faye-command-input"/><Combobox.List className="faye-command-list">{(command: Command) => <Combobox.Item key={command.id} value={command} disabled={command.disabled}><div>{command.label}{command.description && <small>{command.description}</small>}</div></Combobox.Item>}</Combobox.List><Combobox.Empty>{emptyMessage}</Combobox.Empty></Combobox.Root><Dialog.Close className="faye-command-close">Close</Dialog.Close></Dialog.Popup></Dialog.Portal></Dialog.Root>;
+        }} itemToStringLabel={item => item.label}><Combobox.Input aria-label={title} placeholder={placeholder} className="faye-command-input"/><Combobox.List className="faye-command-list">{(command: Command) => <Combobox.Item key={command.id} value={command} disabled={command.disabled}><div>{command.label}{command.description && <small>{command.description}</small>}</div></Combobox.Item>}</Combobox.List><Combobox.Empty>{emptyMessage}</Combobox.Empty></Combobox.Root><Dialog.Close className="faye-command-close">{closeLabel}</Dialog.Close></Dialog.Popup></Dialog.Portal></Dialog.Root>;
 }

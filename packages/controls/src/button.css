@@ -1,24 +1,39 @@
 @layer faye.components {
- .faye-button-root{--button-bg:var(--faye-color-text);--button-fg:var(--faye-color-surface);display:inline-flex;position:relative;align-items:center;justify-content:center;gap:var(--faye-space-2);min-block-size:var(--faye-control-md);padding:0 var(--faye-space-3);border:1px solid transparent;border-radius:var(--faye-radius-control);font:inherit;font-size:var(--faye-font-size-md);font-weight:var(--faye-font-weight-medium);line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer;user-select:none;transition:background-color var(--faye-motion-fast) var(--faye-motion-ease),border-color var(--faye-motion-fast) var(--faye-motion-ease),color var(--faye-motion-fast) var(--faye-motion-ease);background:transparent;color:var(--faye-color-text)}
- .faye-button-label{display:inline-flex;align-items:center;gap:var(--faye-space-2);min-inline-size:0}
- .faye-button-root[data-tone=accent]{--button-bg:var(--faye-color-accent);--button-fg:var(--faye-color-on-accent)}
- .faye-button-root[data-tone=danger]{--button-bg:var(--faye-color-danger);--button-fg:var(--faye-color-surface)}
+ .faye-button-root{--faye-action-gap:calc(var(--faye-space-1) + var(--faye-space-half));--button-bg:var(--faye-color-neutral);--button-fg:var(--faye-color-on-neutral);--button-hover:var(--faye-color-neutral-hover);--button-active:var(--faye-color-neutral-active);--button-soft:var(--faye-color-subtle);--button-soft-hover:var(--faye-color-hover);--button-soft-active:var(--faye-color-pressed);--button-text:var(--faye-color-text);display:inline-flex;position:relative;align-items:center;justify-content:center;gap:var(--faye-action-gap);min-block-size:var(--faye-control-md);padding:0 var(--faye-space-2);border:var(--faye-border-width) solid transparent;border-radius:var(--faye-radius-control);font:inherit;font-size:var(--faye-font-size-md);font-weight:var(--faye-font-weight-medium);line-height:var(--faye-line-tight);white-space:nowrap;text-decoration:none;cursor:pointer;user-select:none;transition:background-color var(--faye-motion-fast) var(--faye-motion-ease),border-color var(--faye-motion-fast) var(--faye-motion-ease),color var(--faye-motion-fast) var(--faye-motion-ease);background:transparent;color:var(--button-text)}
+ .faye-button-label{display:inline-flex;align-items:center;gap:var(--faye-action-gap);min-inline-size:0}
+ .faye-button-label>svg,.faye-button-label>img{display:block;flex-shrink:0}
  .faye-button-root[data-variant=solid]{background:var(--button-bg);color:var(--button-fg)}
  .faye-button-root[data-variant=outline]{border-color:var(--faye-color-border);background:var(--faye-color-surface)}
- .faye-button-root[data-variant=soft]{background:var(--faye-color-subtle)}
- .faye-button-root[data-variant=soft][data-tone=accent]{background:var(--faye-color-accent-soft);color:var(--faye-color-accent)}
- .faye-button-root[data-variant=soft][data-tone=danger]{background:var(--faye-color-danger-soft);color:var(--faye-color-danger)}
- .faye-button-root:is([data-disabled],:disabled){opacity:.48;cursor:not-allowed}
+ .faye-button-root[data-variant=soft]{background:var(--button-soft)}
+ .faye-button-root:is([data-disabled],:disabled,[aria-disabled=true]){opacity:var(--faye-opacity-disabled);cursor:not-allowed}
  .faye-button-root:focus-visible{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}
- .faye-button-root[data-size=xs]{min-block-size:var(--faye-control-xs);font-size:var(--faye-font-size-xs);padding-inline:var(--faye-space-2)}
- .faye-button-root[data-size=sm]{min-block-size:var(--faye-control-sm);font-size:var(--faye-font-size-sm);padding-inline:var(--faye-space-3)}
- .faye-button-root[data-size=lg]{min-block-size:var(--faye-control-lg);padding-inline:var(--faye-space-4)}
+ .faye-button-root[data-size=xs]{min-block-size:var(--faye-control-xs);font-size:var(--faye-font-size-xs);padding-inline:var(--faye-space-1);--faye-action-gap:var(--faye-space-1)}
+ .faye-button-root[data-size=sm]{min-block-size:var(--faye-control-sm);font-size:var(--faye-font-size-sm);padding-inline:var(--faye-space-2);--faye-action-gap:var(--faye-space-1)}
+ .faye-button-root[data-size=lg]{min-block-size:var(--faye-control-lg);padding-inline:var(--faye-space-3);--faye-action-gap:var(--faye-space-2)}
  .faye-button-root[data-full-width]{inline-size:100%}.faye-icon-button{padding-inline:0;inline-size:var(--faye-control-md);flex-shrink:0}
- .faye-icon-button[data-size=xs]{inline-size:var(--faye-control-xs)}.faye-icon-button[data-size=sm]{inline-size:var(--faye-control-sm)}.faye-icon-button[data-size=lg]{inline-size:var(--faye-control-lg)}
- .faye-button-group{display:inline-flex;align-items:stretch}.faye-button-group>.faye-button-root:not(:first-child){margin-inline-start:-1px;border-start-start-radius:0;border-end-start-radius:0}.faye-button-group>.faye-button-root:not(:last-child){border-start-end-radius:0;border-end-end-radius:0}.faye-button-group>.faye-button-root:focus-visible{z-index:1}
- .faye-button-spinner{inline-size:var(--faye-control-icon);block-size:var(--faye-control-icon);border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:faye-button-spin .65s linear infinite}
+ .faye-icon-button[data-size]{padding-inline:0}.faye-icon-button[data-size=xs]{inline-size:var(--faye-control-xs)}.faye-icon-button[data-size=sm]{inline-size:var(--faye-control-sm)}.faye-icon-button[data-size=lg]{inline-size:var(--faye-control-lg)}
+ .faye-button-group{display:inline-flex;align-items:stretch}.faye-button-group>.faye-button-root:not(:first-child){margin-inline-start:calc(-1 * var(--faye-border-width));border-start-start-radius:0;border-end-start-radius:0}.faye-button-group>.faye-button-root:not(:last-child){border-start-end-radius:0;border-end-end-radius:0}.faye-button-group>.faye-button-root:focus-visible{z-index:var(--faye-z-raised)}
+ .faye-button-spinner{inline-size:var(--faye-control-icon);block-size:var(--faye-control-icon);border:var(--faye-border-width-strong) solid currentColor;border-inline-end-color:transparent;border-radius:var(--faye-radius-full);animation:faye-button-spin var(--faye-motion-spin) linear var(--faye-motion-loop-count)}
  @keyframes faye-button-spin{to{transform:rotate(360deg)}}
- @media(hover:hover){.faye-button-root:not(:disabled):not([data-disabled]):is([data-variant=outline],[data-variant=ghost],[data-variant=soft]):hover{background:var(--faye-color-hover)}.faye-button-root[data-variant=solid][data-tone=accent]:not(:disabled):hover{background:var(--faye-color-accent-hover)}.faye-button-root[data-variant=solid][data-tone=neutral]:not(:disabled):hover{opacity:.9}}
+ @media(hover:hover){
+  .faye-button-root:not(:disabled):not([data-disabled]):not([aria-disabled=true]):hover{background:var(--button-soft-hover)}
+  .faye-button-root[data-variant=solid]:not(:disabled):not([data-disabled]):not([aria-disabled=true]):hover{background:var(--button-hover)}
+ }
+ .faye-button-root:not(:disabled):not([data-disabled]):not([aria-disabled=true]):active{background:var(--button-soft-active)}
+ .faye-button-root[data-variant=solid]:not(:disabled):not([data-disabled]):not([aria-disabled=true]):active{background:var(--button-active)}
  @media(prefers-reduced-motion:reduce){.faye-button-spinner{animation:none;border-style:dotted}}
  @media(forced-colors:active){.faye-button-root{border-color:ButtonText}.faye-button-root[data-variant=solid]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 }
+
+@layer faye.components {
+ .faye-button-root[data-tone=accent]{--button-bg:var(--faye-color-accent);--button-fg:var(--faye-color-on-accent);--button-hover:var(--faye-color-accent-hover);--button-active:var(--faye-color-accent-active);--button-soft:var(--faye-color-accent-soft);--button-soft-hover:var(--faye-color-accent-soft-hover);--button-soft-active:var(--faye-color-accent-soft-active);--button-text:var(--faye-color-accent-text)}
+ .faye-button-root[data-tone=secondary]{--button-bg:var(--faye-color-secondary);--button-fg:var(--faye-color-on-secondary);--button-hover:var(--faye-color-secondary-hover);--button-active:var(--faye-color-secondary-active);--button-soft:var(--faye-color-secondary-soft);--button-soft-hover:var(--faye-color-secondary-soft-hover);--button-soft-active:var(--faye-color-secondary-soft-active);--button-text:var(--faye-color-secondary-text)}
+ .faye-button-root[data-tone=danger]{--button-bg:var(--faye-color-danger);--button-fg:var(--faye-color-on-danger);--button-hover:var(--faye-color-danger-hover);--button-active:var(--faye-color-danger-active);--button-soft:var(--faye-color-danger-soft);--button-soft-hover:var(--faye-color-danger-soft-hover);--button-soft-active:var(--faye-color-danger-soft-active);--button-text:var(--faye-color-danger-text)}
+ .faye-button-root[data-tone=success]{--button-bg:var(--faye-color-success);--button-fg:var(--faye-color-on-success);--button-hover:var(--faye-color-success-hover);--button-active:var(--faye-color-success-active);--button-soft:var(--faye-color-success-soft);--button-soft-hover:var(--faye-color-success-soft-hover);--button-soft-active:var(--faye-color-success-soft-active);--button-text:var(--faye-color-success-text)}
+ .faye-button-root[data-tone=warning]{--button-bg:var(--faye-color-warning);--button-fg:var(--faye-color-on-warning);--button-hover:var(--faye-color-warning-hover);--button-active:var(--faye-color-warning-active);--button-soft:var(--faye-color-warning-soft);--button-soft-hover:var(--faye-color-warning-soft-hover);--button-soft-active:var(--faye-color-warning-soft-active);--button-text:var(--faye-color-warning-text)}
+ .faye-button-root[data-tone=info]{--button-bg:var(--faye-color-info);--button-fg:var(--faye-color-on-info);--button-hover:var(--faye-color-info-hover);--button-active:var(--faye-color-info-active);--button-soft:var(--faye-color-info-soft);--button-soft-hover:var(--faye-color-info-soft-hover);--button-soft-active:var(--faye-color-info-soft-active);--button-text:var(--faye-color-info-text)}
+}
+
+@layer faye.components{.faye-button-root[aria-busy=true] .faye-button-spinner{position:absolute}.faye-button-root[aria-busy=true] .faye-button-label{opacity:0}}
+
+@layer faye.variants{@media(pointer:coarse){.faye-button-root{min-block-size:44px;min-inline-size:44px}}}

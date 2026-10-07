@@ -13,16 +13,21 @@
     "**/*.css"
   ],
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
-      "default": "./dist/index.js"
-    },
     "./package.json": "./package.json",
+    "./click-away": {
+      "types": "./dist/click-away.d.ts",
+      "faye-ssr": "./dist/server/click-away.js",
+      "default": "./dist/click-away.js"
+    },
     "./client-only": {
       "types": "./dist/client-only.d.ts",
       "faye-ssr": "./dist/server/client-only.js",
       "default": "./dist/client-only.js"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
     },
     "./outside-press": {
       "types": "./dist/outside-press.d.ts",

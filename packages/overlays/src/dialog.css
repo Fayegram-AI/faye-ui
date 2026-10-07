@@ -1,13 +1,20 @@
 @layer faye.components{
  .faye-dialog-backdrop{position:fixed;inset:0;background:var(--faye-color-backdrop);z-index:calc(var(--faye-z-modal) + var(--faye-layer-offset,0));transition:opacity var(--faye-motion-normal) var(--faye-motion-ease)}
  .faye-dialog-backdrop:is([data-starting-style],[data-ending-style]){opacity:0}
- .faye-dialog-popup{position:fixed;inset-block-start:50%;inset-inline-start:50%;transform:translate(-50%,-50%);box-sizing:border-box;inline-size:min(32rem,calc(100vw - 2rem));max-block-size:calc(100dvh - 3rem);overflow:auto;overscroll-behavior:contain;padding:var(--faye-space-6);border:1px solid var(--faye-color-border);border-radius:var(--faye-radius-overlay);background:var(--faye-color-raised);color:var(--faye-color-text);box-shadow:var(--faye-shadow-overlay);z-index:calc(var(--faye-z-modal) + var(--faye-layer-offset,0));outline:none;transition:opacity var(--faye-motion-normal),transform var(--faye-motion-normal) var(--faye-motion-ease)}
- .faye-dialog-popup:dir(rtl){transform:translate(50%,-50%)}
+ .faye-dialog-popup{position:fixed;inset-block-start:50%;left:50%;transform:translate(-50%,-50%);box-sizing:border-box;inline-size:min(var(--faye-overlay-width-md),calc(100vw - 2 * var(--faye-overlay-gutter)));max-block-size:calc(100dvh - 2 * var(--faye-overlay-gutter));overflow:auto;overscroll-behavior:contain;padding:var(--faye-space-6);border:var(--faye-border-width) solid var(--faye-color-border);border-radius:var(--faye-radius-overlay);background:var(--faye-color-raised);color:var(--faye-color-text);box-shadow:var(--faye-shadow-overlay);z-index:calc(var(--faye-z-modal) + var(--faye-layer-offset,0));outline:none;transition:opacity var(--faye-motion-normal),transform var(--faye-motion-normal) var(--faye-motion-ease)}
  .faye-dialog-popup:is([data-starting-style],[data-ending-style]){opacity:0;transform:translate(-50%,-48%) scale(.985)}
- .faye-dialog-popup:dir(rtl):is([data-starting-style],[data-ending-style]){transform:translate(50%,-48%) scale(.985)}
- .faye-dialog-popup[data-size=sm]{inline-size:min(24rem,calc(100vw - 2rem))}.faye-dialog-popup[data-size=lg]{inline-size:min(46rem,calc(100vw - 2rem))}
- .faye-dialog-title{font-size:var(--faye-font-size-lg);font-weight:var(--faye-font-weight-semibold);letter-spacing:-.015em;line-height:var(--faye-line-tight);margin:0}
+ .faye-dialog-popup[data-size=sm]{inline-size:min(var(--faye-overlay-width-sm),calc(100vw - 2 * var(--faye-overlay-gutter)))}.faye-dialog-popup[data-size=lg]{inline-size:min(var(--faye-overlay-width-lg),calc(100vw - 2 * var(--faye-overlay-gutter)))}
+ .faye-dialog-title{font-size:var(--faye-font-size-lg);font-weight:var(--faye-font-weight-semibold);letter-spacing:var(--faye-font-tracking-compact);line-height:var(--faye-line-tight);margin:0}
  .faye-dialog-description{font-size:var(--faye-font-size-sm);line-height:var(--faye-line-normal);color:var(--faye-color-muted);margin-block:var(--faye-space-2) var(--faye-space-5)}
- .faye-dialog-viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:calc(var(--faye-z-modal) + var(--faye-layer-offset,0));overflow:auto;padding:var(--faye-space-4)}
- .faye-dialog-viewport>.faye-dialog-popup{position:relative;inset:auto;transform:none;max-block-size:none}.faye-dialog-viewport>.faye-dialog-popup:is([data-starting-style],[data-ending-style]){transform:translateY(.25rem) scale(.985)}
+ .faye-dialog-viewport{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;z-index:calc(var(--faye-z-modal) + var(--faye-layer-offset,0));overflow:auto;padding:var(--faye-space-4)}
+ .faye-dialog-viewport>.faye-dialog-popup{position:relative;inset:auto;transform:none;max-block-size:none;flex:none;margin:auto}.faye-dialog-viewport>.faye-dialog-popup:is([data-starting-style],[data-ending-style]){transform:translateY(.25rem) scale(.985)}
  }
+
+@layer faye.components{.faye-dialog-popup{transition-duration:var(--faye-motion-enter);transition-timing-function:var(--faye-motion-ease-enter)}.faye-dialog-popup[data-ending-style]{transition-duration:var(--faye-motion-exit);transition-timing-function:var(--faye-motion-ease-exit)}}
+
+/* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
+@layer faye.variants{
+.faye-dialog-title[data-tone=neutral]{color:var(--faye-color-text)}
+.faye-dialog-title[data-tone=accent]{color:var(--faye-color-accent-text)}
+.faye-dialog-title[data-tone=danger]{color:var(--faye-color-danger-text)}
+}

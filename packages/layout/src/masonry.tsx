@@ -1,0 +1,13 @@
+import type { ComponentProfile } from '@faye-ui/contracts';
+import { profilePart } from '@faye-ui/core/profile';
+import type { HTMLAttributes, CSSProperties } from 'react';
+import type { Space } from '@faye-ui/tokens';
+import { responsiveClasses, type Responsive } from './responsive.js';
+import './masonry.css';
+import './responsive.css';
+/** Visual reading and keyboard navigation proceed down each column before moving to the next. */
+export function Masonry({ profile, columns = 3, gap = '4', className, style, ...props }: HTMLAttributes<HTMLDivElement> & {
+    profile?: ComponentProfile;
+    columns?: Responsive<1 | 2 | 3 | 4 | 5 | 6>;
+    gap?: Space;
+}) { const styled = profilePart(profile, 'masonry', 'root'); return <div {...styled.attributes} {...props} className={['faye-masonry', styled.className, responsiveClasses('masonry', columns), className].filter(Boolean).join(' ')} style={{ '--faye-masonry-gap': `var(--faye-space-${gap})`, ...style } as CSSProperties}/>; }

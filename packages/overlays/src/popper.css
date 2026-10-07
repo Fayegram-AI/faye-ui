@@ -1,0 +1,1 @@
+@layer faye.components{.faye-popper{z-index:calc(var(--faye-z-dropdown) + var(--faye-layer-offset,0));max-inline-size:calc(100vw - 1rem)}}

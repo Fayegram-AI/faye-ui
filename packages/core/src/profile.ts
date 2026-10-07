@@ -5,8 +5,7 @@ export function profilePart(profile: ComponentProfile | undefined, component: st
         throw new Error(`Profile ${profile.id} is for ${profile.component}, not ${component}`);
     const variants: Record<string, string> = {};
     for (const [key, value] of Object.entries(profile?.defaults ?? {}))
-        if (typeof value === 'string')
-            variants[key] = value;
+        variants[key] = String(value);
     for (const [key, value] of Object.entries(instance))
         if (value !== undefined)
             variants[key] = value;

@@ -13,22 +13,42 @@
     "**/*.css"
   ],
   "exports": {
+    "./package.json": "./package.json",
+    "./design-exchange": {
+      "types": "./dist/design-exchange.d.ts",
+      "faye-ssr": "./dist/server/design-exchange.js",
+      "default": "./dist/design-exchange.js"
+    },
+    "./editor.css": "./dist/editor.css",
+    "./figma": {
+      "types": "./dist/figma.d.ts",
+      "faye-ssr": "./dist/server/figma.js",
+      "default": "./dist/figma.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "faye-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
-    "./package.json": "./package.json",
-    "./editor.css": "./dist/editor.css",
     "./inspector": {
       "types": "./dist/inspector.d.ts",
       "faye-ssr": "./dist/server/inspector.js",
       "default": "./dist/inspector.js"
     },
+    "./sheet-editor": {
+      "types": "./dist/sheet-editor.d.ts",
+      "faye-ssr": "./dist/server/sheet-editor.js",
+      "default": "./dist/sheet-editor.js"
+    },
     "./theme-editor": {
       "types": "./dist/theme-editor.d.ts",
       "faye-ssr": "./dist/server/theme-editor.js",
       "default": "./dist/theme-editor.js"
+    },
+    "./theme-model": {
+      "types": "./dist/theme-model.d.ts",
+      "faye-ssr": "./dist/server/theme-model.js",
+      "default": "./dist/theme-model.js"
     }
   },
   "engines": {

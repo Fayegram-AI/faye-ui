@@ -13,30 +13,42 @@
     "**/*.css"
   ],
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
-      "default": "./dist/index.js"
-    },
     "./package.json": "./package.json",
+    "./application-navigation.css": "./dist/application-navigation.css",
+    "./application-navigation": {
+      "types": "./dist/application-navigation.d.ts",
+      "faye-ssr": "./dist/server/application-navigation.js",
+      "default": "./dist/application-navigation.js"
+    },
     "./command-palette.css": "./dist/command-palette.css",
-    "./content.css": "./dist/content.css",
-    "./shell.css": "./dist/shell.css",
     "./command-palette": {
       "types": "./dist/command-palette.d.ts",
       "faye-ssr": "./dist/server/command-palette.js",
       "default": "./dist/command-palette.js"
     },
+    "./content.css": "./dist/content.css",
     "./content": {
       "types": "./dist/content.d.ts",
       "faye-ssr": "./dist/server/content.js",
       "default": "./dist/content.js"
+    },
+    "./floating-actions.css": "./dist/floating-actions.css",
+    "./floating-actions": {
+      "types": "./dist/floating-actions.d.ts",
+      "faye-ssr": "./dist/server/floating-actions.js",
+      "default": "./dist/floating-actions.js"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
     },
     "./search-field": {
       "types": "./dist/search-field.d.ts",
       "faye-ssr": "./dist/server/search-field.js",
       "default": "./dist/search-field.js"
     },
+    "./shell.css": "./dist/shell.css",
     "./shell": {
       "types": "./dist/shell.d.ts",
       "faye-ssr": "./dist/server/shell.js",
@@ -47,19 +59,7 @@
       "faye-ssr": "./dist/server/toaster.js",
       "default": "./dist/toaster.js"
     },
-    "./application-navigation.css": "./dist/application-navigation.css",
-    "./floating-actions.css": "./dist/floating-actions.css",
     "./transfer-list.css": "./dist/transfer-list.css",
-    "./application-navigation": {
-      "types": "./dist/application-navigation.d.ts",
-      "faye-ssr": "./dist/server/application-navigation.js",
-      "default": "./dist/application-navigation.js"
-    },
-    "./floating-actions": {
-      "types": "./dist/floating-actions.d.ts",
-      "faye-ssr": "./dist/server/floating-actions.js",
-      "default": "./dist/floating-actions.js"
-    },
     "./transfer-list": {
       "types": "./dist/transfer-list.d.ts",
       "faye-ssr": "./dist/server/transfer-list.js",
@@ -75,7 +75,9 @@
     "@faye-ui/controls": "0.1.0-alpha.1",
     "@faye-ui/overlays": "0.1.0-alpha.1",
     "@faye-ui/feedback": "0.1.0-alpha.1",
-    "@faye-ui/navigation": "0.1.0-alpha.1"
+    "@faye-ui/navigation": "0.1.0-alpha.1",
+    "@faye-ui/provider": "0.1.0-alpha.1",
+    "@lucide/icons": "1.52.0"
   },
   "peerDependencies": {
     "react": "^19.3.0",

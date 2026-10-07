@@ -22,3 +22,4 @@ export * from './rating.js';
 export * from './autosize-textarea.js';
 export * from './autocomplete.js';
 export * from './otp-field.js';
+export * from './input-group.js';

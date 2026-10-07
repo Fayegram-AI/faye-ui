@@ -1,4 +1,6 @@
-import { assertIdentifier, assertPortable, ContractError, deepFreeze, isRecord, type ThemeDefinition, type TokenContract, type TokenDefinition, type TokenSet, type TokenType, type TokenValue, type ResolvedTheme, type Scheme, type Density } from '@faye-ui/contracts';
+import { validateAxes, contextSelections, contextualTokens, selectContext, type ThemeContextOptions } from './contexts.js';
+import { assertIdentifier, assertPortable, assertRecord, validateTokenContract, ContractError, deepFreeze, isRecord, type ThemeDefinition, type TokenContract, type TokenDefinition, type TokenSet, type TokenType, type TokenValue, type ResolvedTheme, type Scheme, type Density } from '@faye-ui/contracts';
+import { isCSSLength, isCSSEasing, isCSSColor, isCSSShadow } from './css-values.js';
 import { contract as defaultContract } from '@faye-ui/tokens/contract';
 const tokenTypes = new Set<TokenType>(['color', 'length', 'duration', 'number', 'fontFamily', 'fontWeight', 'shadow', 'easing', 'string']);
 const unsafe = /[;{}<>\\]|\/\*|\*\/|url\s*\(|expression\s*\(|@import|!important/i;
@@ -9,14 +11,14 @@ export function validateTokenValue(type: TokenType, value: TokenValue, path: str
     const n = typeof value === 'number';
     const s = String(value);
     const valid: Record<TokenType, boolean> = {
-        color: !n && (/^#[0-9a-f]{3,8}$/i.test(s) && [4, 5, 7, 9].includes(s.length) || /^(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\([\d\s.,%/a-z+-]+\)$/i.test(s) || /^(transparent|currentColor|Canvas|CanvasText|Highlight|HighlightText|ButtonText|ButtonFace)$/.test(s)),
-        length: !n && /^-?(?:\d*\.)?\d+(?:px|rem|em|%|vh|vw|dvh|dvw|ch)$/.test(s),
-        duration: !n && /^(?:\d*\.)?\d+(?:ms|s)$/.test(s),
+        color: !n && isCSSColor(s),
+        length: !n && isCSSLength(s),
+        duration: !n && /^(?:\d*\.)?\d+(?:ms|s)$/.test(s) && Number.isFinite(Number.parseFloat(s)),
         number: n && Number.isFinite(value),
         fontWeight: (n && value >= 1 && value <= 1000) || /^(normal|bold)$/.test(s),
         fontFamily: !n && /^[\w\s,'".-]+$/.test(s),
-        shadow: !n && (s === 'none' || /^[\d\s.,%()/a-z#-]+$/i.test(s)),
-        easing: !n && (/^(linear|ease|ease-in|ease-out|ease-in-out|step-start|step-end)$/.test(s) || /^(cubic-bezier|steps)\([\d\s.,a-z-]+\)$/.test(s)),
+        shadow: !n && isCSSShadow(s),
+        easing: !n && isCSSEasing(s),
         string: !n && !unsafe.test(s),
     };
     if (!valid[type])
@@ -27,7 +29,7 @@ function validateSet(set: TokenSet, schema: TokenContract, path: string): void {
         throw new ContractError(path, 'expected token map');
     for (const [key, definition] of Object.entries(set)) {
         assertIdentifier(key, `${path}.${key}`);
-        const spec = schema[key];
+        const spec = Object.hasOwn(schema, key) ? schema[key] : undefined;
         if (!spec)
             throw new ContractError(`${path}.${key}`, 'unknown token');
         if (!isRecord(definition) || !tokenTypes.has(definition.$type))
@@ -36,6 +38,8 @@ function validateSet(set: TokenSet, schema: TokenContract, path: string): void {
             throw new ContractError(`${path}.${key}`, 'unknown definition property');
         if (definition.$type !== spec.type)
             throw new ContractError(`${path}.${key}`, 'token type disagrees with contract');
+        if (definition.description !== undefined && typeof definition.description !== 'string')
+            throw new ContractError(`${path}.${key}.description`, 'expected string');
         const value = definition.$value;
         if (isRecord(value)) {
             if (Object.keys(value).length !== 1 || typeof value.$ref !== 'string')
@@ -50,23 +54,21 @@ function validateSet(set: TokenSet, schema: TokenContract, path: string): void {
 }
 export function defineTheme(definition: ThemeDefinition, schema: TokenContract = defaultContract): ThemeDefinition {
     assertPortable(definition);
+    assertRecord(definition, 'theme');
     assertIdentifier(definition.id, 'theme.id');
-    const cssNames = new Set<string>();
-    for (const key of Object.keys(schema)) {
-        assertIdentifier(key, 'contract');
-        const name = key.replaceAll('.', '-');
-        if (cssNames.has(name))
-            throw new ContractError('contract', 'CSS variable name collision');
-        cssNames.add(name);
-    }
+    validateTokenContract(schema);
     if (definition.schemaVersion !== 1)
         throw new ContractError('theme.schemaVersion', 'unsupported schema');
-    if (Object.keys(definition).some(k => !['schemaVersion', 'id', 'tokens', 'schemes', 'densities'].includes(k)))
+    if (Object.keys(definition).some(k => !['schemaVersion', 'id', 'tokens', 'schemes', 'densities', 'axes', 'conditions'].includes(k)))
         throw new ContractError('theme', 'unknown property');
     validateSet(definition.tokens, schema, 'theme.tokens');
     for (const key of Object.keys(schema))
-        if (!definition.tokens[key])
+        if (!Object.hasOwn(definition.tokens, key))
             throw new ContractError(`theme.tokens.${key}`, 'missing required token');
+    if (definition.schemes !== undefined)
+        assertRecord(definition.schemes, 'theme.schemes');
+    if (definition.densities !== undefined)
+        assertRecord(definition.densities, 'theme.densities');
     for (const [key, set] of Object.entries(definition.schemes ?? {})) {
         if (!['light', 'dark'].includes(key))
             throw new ContractError('theme.schemes', 'unsupported scheme');
@@ -77,10 +79,10 @@ export function defineTheme(definition: ThemeDefinition, schema: TokenContract =
             throw new ContractError('theme.densities', 'unsupported density');
         validateSet(set, schema, `theme.densities.${key}`);
     }
-    // Validate every supplied axis combination now, not on the first user interaction.
-    for (const scheme of ['light', 'dark'] as const)
-        for (const density of ['comfortable', 'compact'] as const)
-            resolveSet({ ...definition.tokens, ...definition.schemes?.[scheme], ...definition.densities?.[density] });
+    validateAxes(definition, (set, path) => validateSet(set, schema, path));
+    // Fail references in every reachable context before emitting assets.
+    for (const context of contextSelections(definition))
+        resolveSet(contextualTokens(definition, context));
     return deepFreeze(structuredClone(definition));
 }
 function resolveSet(set: TokenSet): {
@@ -94,7 +96,7 @@ function resolveSet(set: TokenSet): {
     const visit = (key: string): TokenValue => {
         if (Object.hasOwn(values, key))
             return values[key]!;
-        const def = set[key];
+        const def = Object.hasOwn(set, key) ? set[key] : undefined;
         if (!def)
             throw new ContractError(stack.at(-1) ?? key, `unresolved reference ${key}`);
         if (visiting.has(key))
@@ -103,7 +105,7 @@ function resolveSet(set: TokenSet): {
         stack.push(key);
         let value: TokenValue;
         if (typeof def.$value === 'object') {
-            const target = set[def.$value.$ref];
+            const target = Object.hasOwn(set, def.$value.$ref) ? set[def.$value.$ref] : undefined;
             if (target && target.$type !== def.$type)
                 throw new ContractError(key, 'reference type mismatch');
             value = visit(def.$value.$ref);
@@ -120,29 +122,39 @@ function resolveSet(set: TokenSet): {
     Object.keys(set).sort().forEach(visit);
     return { values, types };
 }
-export function resolveTheme(definition: ThemeDefinition, options: {
-    scheme?: Scheme;
-    density?: Density;
-} = {}, schema: TokenContract = defaultContract): ResolvedTheme {
+export function resolveTheme(definition: ThemeDefinition, options: ThemeContextOptions = {}, schema: TokenContract = defaultContract): ResolvedTheme {
     const checked = defineTheme(definition, schema);
-    const scheme = options.scheme ?? 'light';
-    const density = options.density ?? 'comfortable';
-    if (!['light', 'dark'].includes(scheme) || !['comfortable', 'compact'].includes(density))
-        throw new ContractError('theme.options', 'unsupported axis value');
-    return deepFreeze({ schemaVersion: 1, id: checked.id, scheme, density, ...resolveSet({ ...checked.tokens, ...checked.schemes?.[scheme], ...checked.densities?.[density] }) });
+    const context = selectContext(checked, options);
+    return deepFreeze({ schemaVersion: 1, id: checked.id, ...context, ...resolveSet(contextualTokens(checked, context)) });
+}
+export function themeContexts(definition: ThemeDefinition, schema: TokenContract = defaultContract) {
+    return deepFreeze(contextSelections(defineTheme(definition, schema)));
 }
 export interface ThemePatch {
     readonly id?: string;
     readonly tokens?: TokenSet;
     readonly schemes?: ThemeDefinition['schemes'];
     readonly densities?: ThemeDefinition['densities'];
+    readonly axes?: ThemeDefinition['axes'];
+    readonly conditions?: ThemeDefinition['conditions'];
 }
 export function extendTheme(base: ThemeDefinition, patch: ThemePatch, schema: TokenContract = defaultContract): ThemeDefinition {
     assertPortable(patch);
-    if (Object.keys(patch).some(key => !['id', 'tokens', 'schemes', 'densities'].includes(key)))
+    assertRecord(patch, 'theme.patch');
+    defineTheme(base, schema);
+    for (const key of ['tokens', 'schemes', 'densities'] as const)
+        if (patch[key] !== undefined)
+            assertRecord(patch[key], `theme.patch.${key}`);
+    for (const key of ['schemes', 'densities'] as const)
+        for (const [axis, values] of Object.entries(patch[key] ?? {}))
+            assertRecord(values, `theme.patch.${key}.${axis}`);
+    if (Object.keys(patch).some(key => !['id', 'tokens', 'schemes', 'densities', 'axes', 'conditions'].includes(key)))
         throw new ContractError('theme.patch', 'unknown patch property');
     const axis = <T extends Record<string, TokenSet>>(a: T | undefined, b: T | undefined): T => Object.fromEntries([...new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])].map(k => [k, { ...a?.[k], ...b?.[k] }])) as T;
-    return defineTheme({ schemaVersion: 1, id: patch.id ?? base.id, tokens: { ...base.tokens, ...patch.tokens }, schemes: axis(base.schemes, patch.schemes), densities: axis(base.densities, patch.densities) }, schema);
+    if (patch.axes !== undefined)
+        assertRecord(patch.axes, 'theme.patch.axes');
+    // Axis definitions replace by name; conditions replace as an ordered collection.
+    return defineTheme({ schemaVersion: 1, id: patch.id ?? base.id, tokens: { ...base.tokens, ...patch.tokens }, schemes: axis(base.schemes, patch.schemes), densities: axis(base.densities, patch.densities), ...((base.axes || patch.axes) ? { axes: { ...base.axes, ...patch.axes } } : {}), ...((base.conditions || patch.conditions) ? { conditions: patch.conditions ?? base.conditions } : {}) }, schema);
 }
 export function themeVariables(theme: ResolvedTheme): Readonly<Record<`--faye-${string}`, string>> {
     return Object.freeze(Object.fromEntries(Object.entries(theme.values).map(([key, value]) => [`--faye-${key.replaceAll('.', '-')}`, String(value)])));
@@ -164,15 +176,33 @@ export function contrastRatio(a: string, b: string): number {
     const x = luminance(a), y = luminance(b);
     return (Math.max(x, y) + .05) / (Math.min(x, y) + .05);
 }
+/** Complete bindings re-declare every alias at its own scope. Overrides on that same scope
+ * recompute dependencies; changing a variable on a descendant without a theme boundary cannot. */
+function scopedBindings(definition: ThemeDefinition, context: ReturnType<typeof selectContext>): Readonly<Record<`--faye-${string}`, string>> {
+    return Object.freeze(Object.fromEntries(Object.entries(contextualTokens(definition, context)).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([name, definition]) => [`--faye-${name.replaceAll('.', '-')}`, typeof definition.$value === 'object' ? `var(--faye-${definition.$value.$ref.replaceAll('.', '-')})` : String(definition.$value)])));
+}
+/** Live CSS bindings for a whole scope. Use themeVariables(resolveTheme(...)) for resolved non-CSS snapshots. */
+export function themeBindings(definition: ThemeDefinition, options: ThemeContextOptions = {}, schema: TokenContract = defaultContract) {
+    const checked = defineTheme(definition, schema);
+    return scopedBindings(checked, selectContext(checked, options));
+}
 /** Compile complete scheme/density scopes. Load the emitted CSS before selecting themeId. */
 export function compileThemeCSS(definition: ThemeDefinition, schema: TokenContract = defaultContract): string {
     const checked = defineTheme(definition, schema);
-    const rules: string[] = [];
-    for (const scheme of ['light', 'dark'] as const)
-        for (const density of ['comfortable', 'compact'] as const) {
-            const resolved = resolveTheme(checked, { scheme, density }, schema);
-            const declarations = Object.entries(themeVariables(resolved)).map(([k, v]) => `${k}:${v}`).join(';');
-            rules.push(`[data-faye-theme="${checked.id}"][data-faye-scheme="${scheme}"][data-faye-density="${density}"]{color-scheme:${scheme};${declarations}}`);
+    const rules = contextSelections(checked).map(context => {
+        let selector = `[data-faye-theme="${checked.id}"][data-faye-scheme="${context.scheme}"][data-faye-density="${context.density}"]`;
+        for (const [name, value] of Object.entries(context.axes)) {
+            const attribute = `data-faye-axis-${name}`;
+            selector += value === checked.axes![name]!.default ? `:is(:not([${attribute}]),[${attribute}="${value}"])` : `[${attribute}="${value}"]`;
         }
+        const declarations = Object.entries(scopedBindings(checked, context)).map(([k, v]) => `${k}:${v}`).join(';');
+        return `${selector}{color-scheme:${context.scheme};${declarations}}`;
+    });
     return '@layer faye.tokens{\n' + rules.join('\n') + '\n}';
+}
+/** Explicit migration path for older full-token files; unspecified values use the supplied current base. */
+export function completeTheme(partial: ThemePatch & {
+    id: string;
+}, base: ThemeDefinition, schema: TokenContract = defaultContract): ThemeDefinition {
+    return extendTheme(base, partial, schema);
 }

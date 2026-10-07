@@ -1,24 +1,35 @@
 'use client';
-import { useId, useRef, useEffect } from 'react';
+import { Star, X } from '@lucide/icons';
+import { Icon } from '@faye-ui/core/icon';
+import { useId, useRef, useEffect, type CSSProperties } from 'react';
+import { useComponentStyle, useConfiguredProps, useEnvironment } from '@faye-ui/provider/provider';
 import { useControllableState } from '@faye-ui/hooks';
+import { ratingValues, validRating } from './rating-model.js';
 import './rating.css';
 export interface RatingProps {
     label: string;
     name?: string;
+    form?: string;
     value?: number;
     defaultValue?: number;
     onValueChange?: (value: number) => void;
     max?: number;
+    precision?: number;
+    clearable?: boolean;
+    clearLabel?: string;
     disabled?: boolean;
     readOnly?: boolean;
     getValueLabel?: (value: number, max: number) => string;
 }
-export function Rating({ label, name, value, defaultValue = 0, onValueChange, max = 5, disabled, readOnly, getValueLabel = (value, max) => `${value} of ${max}` }: RatingProps) {
-    const id = useId();
+export function Rating(input: RatingProps) {
+    const { message } = useEnvironment();
+    const { label, name, form: formId, value, defaultValue = 0, onValueChange, max = 5, precision = 1, clearable = true, clearLabel = message('clearRating'), disabled, readOnly, getValueLabel = (value: number, max: number) => message('ratingValue', { value, max }) } = useConfiguredProps('rating', 'root', input);
+    const root = useComponentStyle('rating', 'root'), item = useComponentStyle('rating', 'item');
+    const readOnlyInput = useRef<HTMLInputElement>(null), field = useRef<HTMLFieldSetElement>(null), id = useId();
     const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
-    const field = useRef<HTMLFieldSetElement>(null);
+    const values = ratingValues(max, precision);
     useEffect(() => {
-        const form = field.current?.form;
+        const form = field.current?.form ?? readOnlyInput.current?.form;
         if (!form || value !== undefined)
             return;
         const reset = (event: Event) => queueMicrotask(() => {
@@ -27,10 +38,11 @@ export function Rating({ label, name, value, defaultValue = 0, onValueChange, ma
         });
         form.addEventListener('reset', reset);
         return () => form.removeEventListener('reset', reset);
-    }, [value, defaultValue, setCurrent]);
-    if (!Number.isInteger(max) || max < 1 || max > 20 || !Number.isInteger(current) || current < 0 || current > max)
-        throw new RangeError('Rating requires integral values between 0 and max (1–20)');
+    }, [value, defaultValue, setCurrent, readOnly, formId]);
+    if (!validRating(current, max, values))
+        throw new RangeError('Rating value must be zero or an available precision step');
+    const visual = <span className="faye-rating-stars" aria-hidden="true">{Array.from({ length: max }, (_, i) => <span key={i} className="faye-rating-star"><Icon icon={Star} size="lg" fill="currentColor" stroke="none"/><span className="faye-rating-fill" style={{ inlineSize: `calc(var(--faye-size-icon-lg) * ${Math.min(1, Math.max(0, current - i))})` }}><Icon icon={Star} size="lg" fill="currentColor" stroke="none"/></span></span>)}</span>;
     if (readOnly)
-        return <span role="img" aria-label={`${label}: ${getValueLabel(current, max)}`} className="faye-rating">{Array.from({ length: max }, (_, i) => <span key={i} aria-hidden="true" data-filled={i < current || undefined}>★</span>)}</span>;
-    return <fieldset ref={field} className="faye-rating" disabled={disabled}><legend>{label}</legend><div>{Array.from({ length: max }, (_, i) => <label key={i} data-filled={i < current || undefined}><input type="radio" name={name ?? id} value={i + 1} checked={current === i + 1} onChange={() => setCurrent(i + 1)}/><span aria-hidden="true">★</span><span className="faye-rating-label">{getValueLabel(i + 1, max)}</span></label>)}</div></fieldset>;
+        return <><input ref={readOnlyInput} form={formId} type="hidden" name={name} value={current} disabled={disabled}/><span {...root.attributes} role="img" aria-label={`${label}: ${getValueLabel(current, max)}`} className={['faye-rating', root.className].filter(Boolean).join(' ')}>{visual}</span></>;
+    return <fieldset {...root.attributes} ref={field} form={formId} className={['faye-rating', root.className].filter(Boolean).join(' ')} disabled={disabled}><legend>{label}</legend><div className="faye-rating-row"><div className="faye-rating-options">{visual}{values.map((step, i) => { const previous = values[i - 1] ?? 0; return <label {...item.attributes} className={['faye-rating-option', item.className].filter(Boolean).join(' ')} key={step} data-selected={Math.abs(current - step) < 1e-9 || undefined} style={{ insetInlineStart: `${previous / max * 100}%`, inlineSize: `${(step - previous) / max * 100}%` } as CSSProperties}><input type="radio" name={name ?? id} form={formId} value={step} checked={Math.abs(current - step) < 1e-9} aria-label={getValueLabel(step, max)} onChange={() => setCurrent(step)}/></label>; })}</div>{clearable && <button type="button" className="faye-rating-clear" aria-label={clearLabel} disabled={disabled || current === 0} onClick={() => setCurrent(0)}><Icon icon={X} size="sm"/></button>}</div></fieldset>;
 }

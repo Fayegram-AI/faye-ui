@@ -1,1 +1,12 @@
-@layer faye.components{.faye-collapsible-panel{height:var(--collapsible-panel-height);overflow:hidden;transition:height var(--faye-motion-normal) var(--faye-motion-ease),opacity var(--faye-motion-normal)}.faye-collapsible-panel:is([data-starting-style],[data-ending-style]){height:0;opacity:0}.faye-collapsible-trigger{font:inherit;border:0;background:transparent;color:var(--faye-color-text);cursor:pointer;min-block-size:var(--faye-control-sm)}}
+@layer faye.components{.faye-collapsible-panel{height:var(--collapsible-panel-height);overflow:hidden;transition:height var(--faye-motion-normal) var(--faye-motion-ease),opacity var(--faye-motion-normal)}.faye-collapsible-panel:is([data-starting-style],[data-ending-style]){height:0;opacity:0}.faye-collapsible-trigger{display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--faye-space-1) + var(--faye-space-half));padding:0 var(--faye-space-2);font:inherit;font-size:var(--faye-font-size-md);line-height:var(--faye-line-tight);border:0;background:transparent;color:var(--faye-color-text);cursor:pointer;min-block-size:var(--faye-control-md)}}
+
+/* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
+@layer faye.variants{
+.faye-collapsible-trigger[data-size=sm]{min-block-size:var(--faye-control-sm);font-size:var(--faye-font-size-sm);padding-inline:var(--faye-space-2);gap:var(--faye-space-1)}
+.faye-collapsible-trigger[data-size=md]{min-block-size:var(--faye-control-md);font-size:var(--faye-font-size-md);padding-inline:var(--faye-space-2);gap:calc(var(--faye-space-1) + var(--faye-space-half))}
+.faye-collapsible-trigger[data-size=lg]{min-block-size:var(--faye-control-lg);font-size:var(--faye-font-size-md);padding-inline:var(--faye-space-3);gap:var(--faye-space-2)}
+.faye-collapsible-trigger[data-tone=neutral]{color:var(--faye-color-text)}
+.faye-collapsible-trigger[data-tone=accent]{color:var(--faye-color-accent-text)}
+.faye-collapsible-trigger[data-tone=danger]{color:var(--faye-color-danger-text)}
+@media(pointer:coarse){.faye-collapsible-trigger[data-size],.faye-collapsible-trigger{min-block-size:44px;min-inline-size:44px}}
+}

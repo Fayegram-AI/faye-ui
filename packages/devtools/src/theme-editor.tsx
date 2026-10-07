@@ -1,41 +1,65 @@
 'use client';
 import { useMemo, useState, useId } from 'react';
-import type { ThemeDefinition, Scheme, Density } from '@faye-ui/contracts';
+import type { ThemeDefinition, Scheme, Density, TokenContract, TokenSet } from '@faye-ui/contracts';
 import { parsePortable } from '@faye-ui/contracts';
-import { defineTheme, extendTheme, resolveTheme, themeVariables, contrastRatio, compileThemeCSS } from '@faye-ui/theme';
-import { defaultTheme } from '@faye-ui/tokens';
+import { defineTheme, resolveTheme, themeBindings, compileThemeCSS } from '@faye-ui/theme';
+import { auditThemeContrast } from '@faye-ui/theme/audit';
+import { semanticColorRoles, type SemanticColorRole } from '@faye-ui/theme/brand';
+import { createPalette } from '@faye-ui/theme/color';
+import { contract as defaultContract } from '@faye-ui/tokens/contract';
 import { ThemeScope } from '@faye-ui/provider/provider';
 import { Button } from '@faye-ui/controls/button';
+import { Input } from '@faye-ui/controls/input';
+import { NativeSelect } from '@faye-ui/controls/native-select';
 import { TextField } from '@faye-ui/controls/text-field';
 import { Surface } from '@faye-ui/core/surface';
 import { Text, Heading } from '@faye-ui/core/text';
 import { Stack, Inline, Grid } from '@faye-ui/layout/layout';
+import { editThemeContext, resetContextToken, tokenDraft } from './theme-model.js';
 import './editor.css';
 export interface ThemeEditorProps {
     theme: ThemeDefinition;
     onChange: (theme: ThemeDefinition) => void;
+    /** Supply the extended contract when editing extension-owned tokens. */
+    schema?: TokenContract;
 }
-const colors = ['color.canvas', 'color.surface', 'color.text', 'color.muted', 'color.accent', 'color.on-accent', 'color.border-strong'] as const;
-export function ThemeEditor({ theme, onChange }: ThemeEditorProps) {
+export function ThemeEditor({ theme, onChange, schema = defaultContract }: ThemeEditorProps) {
     const id = useId();
     const [scheme, setScheme] = useState<Scheme>('light');
     const [density, setDensity] = useState<Density>('comfortable');
+    const [selectedAxes, setSelectedAxes] = useState<Record<string, string>>({});
+    const [query, setQuery] = useState('');
+    const [drafts, setDrafts] = useState<Record<string, string>>({});
+    const [role, setRole] = useState<SemanticColorRole>('accent');
     const [source, setSource] = useState('');
     const [error, setError] = useState<string>();
     const [copied, setCopied] = useState(false);
-    const resolved = useMemo(() => resolveTheme(theme, { scheme, density }), [theme, scheme, density]);
-    const variables = useMemo(() => themeVariables(resolved), [resolved]);
-    const patch = (name: string, type: 'color' | 'length', value: string) => {
+    const axes = useMemo(() => Object.fromEntries(Object.entries(theme.axes ?? {}).map(([name, axis]) => [name, selectedAxes[name] && Object.hasOwn(axis.values, selectedAxes[name]) ? selectedAxes[name]! : axis.default])), [theme.axes, selectedAxes]);
+    const context = useMemo(() => ({ scheme, density, axes }), [scheme, density, axes]);
+    const resolved = useMemo(() => resolveTheme(theme, context, schema), [theme, context, schema]);
+    const variables = useMemo(() => themeBindings(theme, context, schema), [theme, context, schema]);
+    const audit = useMemo(() => auditThemeContrast(theme, { schema }), [theme, schema]);
+    const entries = Object.entries(schema).filter(([name, spec]) => `${name} ${spec.type} ${spec.description}`.toLowerCase().includes(query.toLowerCase().trim()));
+    const attempt = (operation: () => ThemeDefinition) => {
         try {
-            const token = { [name]: { $type: type, $value: value } };
-            const next = scheme === 'dark' ? extendTheme(theme, { schemes: { dark: token } }) : extendTheme(theme, { tokens: token });
-            onChange(next);
+            onChange(operation());
             setError(undefined);
         }
-        catch (e) {
-            setError(e instanceof Error ? e.message : String(e));
+        catch (caught) {
+            setError(caught instanceof Error ? caught.message : String(caught));
         }
     };
+    const clearDrafts = () => setDrafts({});
+    const rebuildPalette = () => attempt(() => {
+        const values = resolved.values;
+        const palette = createPalette(String(values[`color.${role}`]), String(values['color.surface']), 4.5, { textSurfaces: ['canvas', 'raised', 'subtle', 'hover', 'pressed'].map(name => String(values[`color.${name}`])) });
+        const updates: Record<string, TokenSet[string]> = {};
+        for (const [name, value] of Object.entries({ [role]: palette.main, [`${role}-hover`]: palette.hover, [`${role}-active`]: palette.active, [`${role}-soft`]: palette.soft, [`${role}-soft-hover`]: palette.softHover, [`${role}-soft-active`]: palette.softActive, [`${role}-text`]: palette.softText, [`on-${role}`]: palette.onMain }))
+            updates[`color.${name}`] = { $type: 'color', $value: value };
+        if (role === 'accent')
+            updates['color.focus'] = { $type: 'color', $value: palette.softText };
+        return editThemeContext(theme, updates, context, schema);
+    });
     const exportTheme = async () => {
         const json = JSON.stringify(theme, null, 2);
         setSource(json);
@@ -47,24 +71,18 @@ export function ThemeEditor({ theme, onChange }: ThemeEditorProps) {
             setCopied(false);
         }
     };
-    const applySource = () => {
-        try {
-            const parsed = parsePortable(source);
-            const next = defineTheme(parsed as unknown as ThemeDefinition);
-            onChange(next);
-            setError(undefined);
-        }
-        catch (e) {
-            setError(e instanceof Error ? e.message : String(e));
-        }
-    };
-    const pairRatio = (a: string, b: string) => {
-        try {
-            return contrastRatio(String(resolved.values[a]), String(resolved.values[b])).toFixed(2) + ':1';
-        }
-        catch {
-            return 'Not measured: non-hex color';
-        }
-    };
-    return <div className="faye-theme-editor"><header><Heading level={2}>Theme studio</Heading><Text as="p" tone="muted">Edit the source contract. Preview the production tokens.</Text></header><Grid columns={{ base: 1, lg: 2 }} gap="6"><Stack gap="5"><Inline wrap><label htmlFor={`${id}-scheme`}>Preview scheme</label><select id={`${id}-scheme`} value={scheme} onChange={e => setScheme(e.target.value as Scheme)}><option value="light">Light</option><option value="dark">Dark</option></select><label htmlFor={`${id}-density`}>Density</label><select id={`${id}-density`} value={density} onChange={e => setDensity(e.target.value as Density)}><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></Inline><div className="faye-token-list">{colors.map(name => <label key={name}><span>{name}</span><input aria-label={name} type="color" value={String(resolved.values[name])} onChange={e => patch(name, 'color', e.target.value)}/><code>{String(resolved.values[name])}</code></label>)}</div><label className="faye-radius-control">Control radius<input type="range" min="0" max="16" step="1" value={String(resolved.values['radius.control']).endsWith('rem') ? parseFloat(String(resolved.values['radius.control'])) * 16 : parseFloat(String(resolved.values['radius.control']))} onChange={e => patch('radius.control', 'length', `${Number(e.target.value) / 16}rem`)}/></label><Text size="sm" tone="muted">Text / surface: {pairRatio('color.text', 'color.surface')} · Accent / label: {pairRatio('color.accent', 'color.on-accent')}</Text><Inline wrap><Button onClick={exportTheme}>{copied ? 'Copied source' : 'Export JSON'}</Button><Button variant="ghost" onClick={() => onChange(defaultTheme)}>Reset theme</Button><Button variant="ghost" onClick={() => setSource(compileThemeCSS(theme))}>View compiled CSS</Button></Inline></Stack><ThemeScope mode="isolate" scheme={scheme} density={density} variables={variables}><Surface padding="lg"><Stack gap="5"><div><Text size="xs" tone="muted">LIVE COMPONENT PREVIEW</Text><Heading level={3}>A quieter workspace</Heading></div><Text tone="muted">Color, spacing, sizing and motion share one vocabulary.</Text><TextField label="Workspace name" defaultValue="Northstar" description="Visible to everyone in your workspace."/><Inline wrap><Button variant="solid" tone="accent">Save changes</Button><Button>Cancel</Button><Button variant="ghost">Learn more</Button></Inline></Stack></Surface></ThemeScope></Grid><details className="faye-theme-source"><summary>Source and import</summary><label htmlFor={`${id}-source`}>Portable theme JSON or compiled CSS output</label><textarea id={`${id}-source`} value={source} onChange={e => setSource(e.target.value)} rows={12} spellCheck={false}/><Button onClick={applySource}>Validate and import JSON</Button></details>{error && <p role="alert" className="faye-editor-error">{error}</p>}</div>;
+    return <div className="faye-theme-editor"><header><Heading level={2}>Theme studio</Heading><Text as="p" tone="muted">Every contract token is searchable. Apply writes a final condition for exactly this scheme, density, and axis selection. Changes to a seed do not automatically regenerate paired colors.</Text></header>
+        <Grid columns={{ base: 1, lg: 2 }} gap="6"><Stack gap="5"><Inline wrap>
+            <label className="faye-editor-field">Scheme<NativeSelect aria-label="Preview scheme" value={scheme} onChange={event => { setScheme(event.target.value as Scheme); clearDrafts(); }}><option value="light">Light</option><option value="dark">Dark</option></NativeSelect></label>
+            <label className="faye-editor-field">Density<NativeSelect aria-label="Preview density" value={density} onChange={event => { setDensity(event.target.value as Density); clearDrafts(); }}><option value="comfortable">Comfortable</option><option value="compact">Compact</option></NativeSelect></label>
+            {Object.entries(theme.axes ?? {}).map(([name, axis]) => <label className="faye-editor-field" key={name}>{name}<NativeSelect aria-label={`Preview axis ${name}`} value={axes[name]} onChange={event => { setSelectedAxes(previous => ({ ...previous, [name]: event.target.value })); clearDrafts(); }}>{Object.keys(axis.values).map(value => <option key={value}>{value}</option>)}</NativeSelect></label>)}
+        </Inline><TextField label="Find a token" value={query} onChange={event => setQuery(event.target.value)} placeholder="color.warning, type.heading, duration…"/><Text size="sm">{entries.length} of {Object.keys(schema).length} tokens</Text>
+        <div className="faye-token-table">{entries.map(([name, spec]) => <div className="faye-token-row" key={name}><label htmlFor={`${id}-${name}`}><code>{name}</code><small>{spec.type} · {spec.description}</small></label><Input size="sm" id={`${id}-${name}`} aria-label={name} value={drafts[name] ?? String(resolved.values[name])} onChange={event => setDrafts(previous => ({ ...previous, [name]: event.target.value }))}/><Inline wrap><Button size="sm" onClick={() => attempt(() => editThemeContext(theme, tokenDraft(name, drafts[name] ?? String(resolved.values[name]), schema), context, schema))}>Apply {name}</Button><Button size="sm" variant="ghost" onClick={() => { attempt(() => resetContextToken(theme, name, context, schema)); setDrafts(previous => { const next = { ...previous }; delete next[name]; return next; }); }}>Reset {name}</Button></Inline></div>)}</div>
+        <Text size="sm" tone="muted">Use @token.name for references. Reset removes only this editor's current-context override. Source JSON exposes base tokens and all other rules.</Text>
+        <Inline wrap><label className="faye-editor-field">Palette<NativeSelect aria-label="Palette to rebuild" value={role} onChange={event => setRole(event.target.value as SemanticColorRole)}>{semanticColorRoles.map(value => <option key={value}>{value}</option>)}</NativeSelect></label><Button onClick={rebuildPalette}>Rebuild paired states</Button></Inline>
+        <Text role="status" size="sm">Declared contrast: {audit.passed} passed, {audit.failed} failed, {audit.unresolved} unresolved. This is not a WCAG certification.</Text>
+        <Inline wrap><Button onClick={exportTheme}>{copied ? 'Copied source' : 'Export JSON'}</Button><Button variant="ghost" onClick={() => setSource(compileThemeCSS(theme, schema))}>View compiled CSS</Button></Inline>
+        </Stack><ThemeScope mode="isolate" themeId={theme.id} scheme={scheme} density={density} axes={axes} variables={variables}><Surface padding="lg"><Stack gap="5"><Text variant="overline" tone="muted">Live component preview</Text><Heading level={3} variant="heading-3">A quieter workspace</Heading><Text tone="muted">Color, spacing, sizing and motion share one vocabulary.</Text><TextField label="Workspace name" defaultValue="Northstar" description="Visible to everyone in your workspace."/>{semanticColorRoles.map(tone => <Inline key={tone} wrap><Button variant="solid" tone={tone}>{tone}</Button><Button variant="soft" tone={tone}>Soft {tone}</Button></Inline>)}</Stack></Surface></ThemeScope></Grid>
+        <details className="faye-theme-source"><summary>Source and import</summary><label htmlFor={`${id}-source`}>Portable theme JSON or compiled CSS output</label><textarea id={`${id}-source`} value={source} onChange={event => setSource(event.target.value)} rows={12} spellCheck={false}/><Button onClick={() => { attempt(() => defineTheme(parsePortable(source) as unknown as ThemeDefinition, schema)); clearDrafts(); }}>Validate and import JSON</Button></details>{error && <p role="alert" className="faye-editor-error">{error}</p>}
+    </div>;
 }

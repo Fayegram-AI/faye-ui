@@ -2,12 +2,13 @@ import { type ReactNode, type HTMLAttributes } from 'react';
 import { Text, Heading } from '@faye-ui/core/text';
 import { cx } from '@faye-ui/core/utils';
 import './content.css';
-export function PageHeader({ eyebrow, title, description, actions, className, ...props }: Omit<HTMLAttributes<HTMLElement>, 'title'> & {
+export function PageHeader({ eyebrow, title, description, actions, headingLevel = 1, className, ...props }: Omit<HTMLAttributes<HTMLElement>, 'title'> & {
     eyebrow?: ReactNode;
+    headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
     title: ReactNode;
     description?: ReactNode;
     actions?: ReactNode;
-}) { return <header {...props} className={cx('faye-page-header', className)}><div>{eyebrow && <div className="faye-page-eyebrow">{eyebrow}</div>}<Heading level={1} size="xl">{title}</Heading>{description && <Text as="p" tone="muted" className="faye-page-description">{description}</Text>}</div>{actions && <div className="faye-page-actions">{actions}</div>}</header>; }
+}) { return <header {...props} className={cx('faye-page-header', className)}><div>{eyebrow && <div className="faye-page-eyebrow">{eyebrow}</div>}<Heading level={headingLevel} size="xl">{title}</Heading>{description && <Text as="p" tone="muted" className="faye-page-description">{description}</Text>}</div>{actions && <div className="faye-page-actions">{actions}</div>}</header>; }
 export function EmptyState({ title, description, icon, action, className, ...props }: Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
     title: ReactNode;
     description?: ReactNode;

@@ -1,0 +1,6 @@
+@layer faye.components{
+.faye-avatar-group{display:flex;align-items:center;isolation:isolate}
+.faye-avatar-group>*+*{margin-inline-start:calc(-1 * var(--faye-space-2))}
+.faye-avatar-group>*{outline:2px solid var(--faye-color-surface)}
+.faye-avatar-remainder{display:inline-flex;align-items:center;justify-content:center;inline-size:2rem;block-size:2rem;background:var(--faye-color-subtle);color:var(--faye-color-muted);border:var(--faye-border-width) solid var(--faye-color-border);border-radius:var(--faye-radius-control);font-size:var(--faye-font-size-xs)}
+}

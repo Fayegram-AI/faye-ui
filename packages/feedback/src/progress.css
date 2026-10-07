@@ -1,3 +1,13 @@
-@layer faye.components{.faye-progress-root{inline-size:100%}.faye-progress-track{block-size:4px;inline-size:100%;overflow:hidden;border-radius:var(--faye-radius-full);background:var(--faye-color-border)}.faye-progress-indicator{block-size:100%;background:var(--faye-color-accent);border-radius:inherit;transition:width var(--faye-motion-normal) var(--faye-motion-ease)}.faye-progress-value{font-size:var(--faye-font-size-xs);color:var(--faye-color-muted);font-variant-numeric:tabular-nums}.faye-progress-label{font-size:var(--faye-font-size-sm)}}
+@layer faye.components{.faye-progress-root{inline-size:100%}.faye-progress-track{block-size:var(--faye-size-progress);inline-size:100%;overflow:hidden;border-radius:var(--faye-radius-full);background:var(--faye-color-border)}.faye-progress-indicator{block-size:100%;background:var(--faye-color-accent-text);border-radius:inherit;transition:width var(--faye-motion-normal) var(--faye-motion-ease)}.faye-progress-value{font-size:var(--faye-font-size-xs);color:var(--faye-color-muted);font-variant-numeric:tabular-nums}.faye-progress-label{font-size:var(--faye-font-size-sm)}}
 
-@layer faye.components{.faye-progress-indicator[data-indeterminate]{inline-size:35%;animation:faye-progress-slide 1.2s ease-in-out infinite}@keyframes faye-progress-slide{from{transform:translateX(-100%)}to{transform:translateX(350%)}}@media(prefers-reduced-motion:reduce){.faye-progress-indicator[data-indeterminate]{animation:none;inline-size:100%;opacity:.5}}}
+@layer faye.components{.faye-progress-indicator[data-indeterminate]{inline-size:35%;animation:faye-progress-slide var(--faye-motion-progress) var(--faye-motion-ease-in-out) var(--faye-motion-loop-count)}@keyframes faye-progress-slide{from{transform:translateX(-100%)}to{transform:translateX(350%)}}@media(prefers-reduced-motion:reduce){.faye-progress-indicator[data-indeterminate]{animation:none;inline-size:100%;opacity:var(--faye-opacity-muted)}}}
+
+/* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
+@layer faye.variants{
+.faye-progress-track[data-size=sm]{block-size:calc(var(--faye-size-progress) / 2)}
+.faye-progress-track[data-size=md]{block-size:var(--faye-size-progress)}
+.faye-progress-track[data-size=lg]{block-size:calc(var(--faye-size-progress) * 2)}
+.faye-progress-indicator[data-tone=neutral]{background:var(--faye-color-text)}
+.faye-progress-indicator[data-tone=accent]{background:var(--faye-color-accent-text)}
+.faye-progress-indicator[data-tone=danger]{background:var(--faye-color-danger-text)}
+}

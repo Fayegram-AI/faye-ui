@@ -1,10 +1,24 @@
+import type { VisualVariant } from '@faye-ui/contracts/visual-variants';
 import type { SelectHTMLAttributes, Ref } from 'react';
+import type { ComponentProfile } from '@faye-ui/contracts';
+import { profilePart } from '@faye-ui/core/profile';
 import { cx } from '@faye-ui/core/utils';
+import { DropdownIndicator } from './_indicators.js';
 import './native-select.css';
 export interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
-    size?: 'sm' | 'md' | 'lg';
+    profile?: ComponentProfile;
+    size?: VisualVariant<'native-select', 'size'>;
     htmlSize?: number;
     invalid?: boolean;
     ref?: Ref<HTMLSelectElement>;
 }
-export function NativeSelect({ size = 'md', htmlSize, invalid, className, ...props }: NativeSelectProps) { return <select {...props} size={htmlSize} className={cx('faye-native-select', className)} data-size={size} aria-invalid={invalid || props['aria-invalid']}/>; }
+/** Explicit profiles keep this primitive usable from Server Components. */
+export function NativeSelect({ profile, size, htmlSize, invalid, className, ...props }: NativeSelectProps) {
+    const styled = profilePart(profile, 'native-select', 'root', { size });
+    const dropdown = !props.multiple && !(htmlSize && htmlSize > 1);
+    const select = <select {...styled.attributes} {...props} size={htmlSize} className={cx('faye-native-select', styled.className, className)} data-size={styled.variants.size ?? 'md'} data-indicator={dropdown ? '' : undefined} aria-invalid={invalid || props['aria-invalid']}/>;
+    if (!dropdown) return select;
+    return <span className="faye-native-select-container" hidden={props.hidden}>{select}
+        <DropdownIndicator className="faye-native-select-indicator"/>
+    </span>;
+}

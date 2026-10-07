@@ -1,0 +1,5 @@
+@layer faye.components{
+.faye-input-group{display:flex;align-items:center;gap:var(--faye-space-2);min-inline-size:0}
+.faye-input-group>.faye-input-root{min-inline-size:0;flex:1 1 auto}
+.faye-input-adornment{display:inline-flex;align-items:center;flex:none;color:var(--faye-color-muted);font-size:var(--faye-font-size-sm)}
+}

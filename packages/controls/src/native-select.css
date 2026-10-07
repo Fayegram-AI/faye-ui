@@ -1,1 +1,14 @@
-@layer faye.components{.faye-native-select{font:inherit;min-inline-size:0;min-block-size:var(--faye-control-md);padding:.4rem .6rem;border:1px solid var(--faye-color-border-strong);border-radius:var(--faye-radius-control);background:var(--faye-color-surface);color:var(--faye-color-text)}.faye-native-select[data-size=sm]{min-block-size:var(--faye-control-sm)}.faye-native-select[data-size=lg]{min-block-size:var(--faye-control-lg)}.faye-native-select[aria-invalid=true]{border-color:var(--faye-color-danger)}.faye-native-select:disabled{opacity:.5;cursor:not-allowed}}
+@layer faye.components{.faye-native-select{font:inherit;min-inline-size:0;min-block-size:var(--faye-control-md);padding:0 var(--faye-space-3);font-size:var(--faye-font-size-md);line-height:var(--faye-line-tight);border:var(--faye-border-width) solid var(--faye-color-border-strong);border-radius:var(--faye-radius-control);background:var(--faye-color-surface);color:var(--faye-color-text)}.faye-native-select[data-size=sm]{min-block-size:var(--faye-control-sm)}.faye-native-select[data-size=lg]{min-block-size:var(--faye-control-lg)}.faye-native-select[aria-invalid=true]{border-color:var(--faye-color-danger-text)}.faye-native-select:disabled{opacity:var(--faye-opacity-disabled);cursor:not-allowed}}
+
+@layer faye.components{.faye-native-select:focus-visible{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}}
+
+@layer faye.components{
+ .faye-native-select-container{display:inline-grid;position:relative;vertical-align:middle;min-inline-size:0;max-inline-size:100%}
+ .faye-native-select-container[hidden]{display:none}
+ .faye-native-select[data-indicator]{appearance:none;inline-size:100%;padding-inline-end:calc(var(--faye-size-icon-sm) + var(--faye-space-3) + var(--faye-space-2))}
+ .faye-native-select-indicator{position:absolute;inset-inline-end:calc(var(--faye-space-3) + var(--faye-border-width));inset-block-start:50%;transform:translateY(-50%);inline-size:var(--faye-size-icon-sm);block-size:var(--faye-size-icon-sm);color:var(--faye-color-muted);pointer-events:none}
+ .faye-native-select:disabled + .faye-native-select-indicator{opacity:var(--faye-opacity-disabled)}
+ @media(forced-colors:active){.faye-native-select[data-indicator]{appearance:auto;padding-inline-end:var(--faye-space-3)}.faye-native-select-indicator{display:none}}
+}
+
+@layer faye.variants{@media(pointer:coarse){.faye-native-select{min-block-size:44px}.faye-native-select{font-size:var(--faye-font-size-touch)}}}

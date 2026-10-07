@@ -1,10 +1,13 @@
 'use client';
+import { Check, ChevronRight } from '@lucide/icons';
+import { Icon } from '@faye-ui/core/icon';
 import { Menu as Base } from '@base-ui/react/menu';
 import { styledPart } from '@faye-ui/provider/parts';
 import type { ComponentProps } from 'react';
 import { PortalTheme, useEnvironment } from '@faye-ui/provider/provider';
 import './menu.css';
 function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
+function SubmenuTrigger({ children, ...props }: ComponentProps<typeof Base.SubmenuTrigger>) { return <Base.SubmenuTrigger {...props}>{children}<Icon icon={ChevronRight} size="sm" mirrorInRtl className="faye-menu-submenu-chevron"/></Base.SubmenuTrigger>; }
 export const Menu = {
     Root: Base.Root,
     SubmenuRoot: Base.SubmenuRoot,
@@ -14,8 +17,8 @@ export const Menu = {
     Popup: styledPart(Base.Popup, 'menu', 'popup'),
     Item: styledPart(Base.Item, 'menu', 'item'),
     LinkItem: styledPart(Base.LinkItem, 'menu', 'item'),
-    CheckboxItemIndicator: styledPart(Base.CheckboxItemIndicator, 'menu', 'checkbox-item-indicator'),
-    RadioItemIndicator: styledPart(Base.RadioItemIndicator, 'menu', 'radio-item-indicator'),
+    CheckboxItemIndicator: styledPart(Base.CheckboxItemIndicator, 'menu', 'checkbox-item-indicator', { children: <Icon icon={Check} size="sm"/> }),
+    RadioItemIndicator: styledPart(Base.RadioItemIndicator, 'menu', 'radio-item-indicator', { children: <Icon icon={Check} size="sm"/> }),
     Backdrop: styledPart(Base.Backdrop, 'menu', 'backdrop'),
     Arrow: styledPart(Base.Arrow, 'menu', 'arrow'),
     Viewport: styledPart(Base.Viewport, 'menu', 'viewport'),
@@ -25,6 +28,6 @@ export const Menu = {
     Group: styledPart(Base.Group, 'menu', 'group'),
     GroupLabel: styledPart(Base.GroupLabel, 'menu', 'group-label'),
     Separator: styledPart(Base.Separator, 'menu', 'separator'),
-    SubmenuTrigger: styledPart(Base.SubmenuTrigger, 'menu', 'submenu-trigger'),
+    SubmenuTrigger: styledPart(SubmenuTrigger, 'menu', 'submenu-trigger'),
     Portal,
 } as const;

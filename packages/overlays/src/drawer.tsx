@@ -8,4 +8,4 @@ export interface DrawerPopupProps extends ComponentProps<typeof Dialog.Popup> {
 }
 function Popup({ edge = 'end', className, ...props }: DrawerPopupProps) { return <Dialog.Popup {...props} className={stateClass('faye-drawer-popup', className)} data-edge={edge}/>; }
 /** A modal sheet that opens from the specified screen edge. */
-export const Drawer = { ...Dialog, Popup } as const;
+export const Drawer: Omit<typeof Dialog, 'Popup'> & { readonly Popup: typeof Popup } = { ...Dialog, Popup };

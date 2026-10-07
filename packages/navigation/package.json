@@ -13,20 +13,8 @@
     "**/*.css"
   ],
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
-      "default": "./dist/index.js"
-    },
     "./package.json": "./package.json",
     "./accordion.css": "./dist/accordion.css",
-    "./breadcrumbs.css": "./dist/breadcrumbs.css",
-    "./collapsible.css": "./dist/collapsible.css",
-    "./navigation-menu.css": "./dist/navigation-menu.css",
-    "./pagination.css": "./dist/pagination.css",
-    "./stepper.css": "./dist/stepper.css",
-    "./tabs.css": "./dist/tabs.css",
-    "./toolbar.css": "./dist/toolbar.css",
     "./accordion.descriptor": {
       "types": "./dist/accordion.descriptor.d.ts",
       "faye-ssr": "./dist/server/accordion.descriptor.js",
@@ -37,11 +25,18 @@
       "faye-ssr": "./dist/server/accordion.js",
       "default": "./dist/accordion.js"
     },
+    "./breadcrumbs.css": "./dist/breadcrumbs.css",
+    "./breadcrumbs.descriptor": {
+      "types": "./dist/breadcrumbs.descriptor.d.ts",
+      "faye-ssr": "./dist/server/breadcrumbs.descriptor.js",
+      "default": "./dist/breadcrumbs.descriptor.js"
+    },
     "./breadcrumbs": {
       "types": "./dist/breadcrumbs.d.ts",
       "faye-ssr": "./dist/server/breadcrumbs.js",
       "default": "./dist/breadcrumbs.js"
     },
+    "./collapsible.css": "./dist/collapsible.css",
     "./collapsible.descriptor": {
       "types": "./dist/collapsible.descriptor.d.ts",
       "faye-ssr": "./dist/server/collapsible.descriptor.js",
@@ -52,6 +47,23 @@
       "faye-ssr": "./dist/server/collapsible.js",
       "default": "./dist/collapsible.js"
     },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./menubar.css": "./dist/menubar.css",
+    "./menubar.descriptor": {
+      "types": "./dist/menubar.descriptor.d.ts",
+      "faye-ssr": "./dist/server/menubar.descriptor.js",
+      "default": "./dist/menubar.descriptor.js"
+    },
+    "./menubar": {
+      "types": "./dist/menubar.d.ts",
+      "faye-ssr": "./dist/server/menubar.js",
+      "default": "./dist/menubar.js"
+    },
+    "./navigation-menu.css": "./dist/navigation-menu.css",
     "./navigation-menu.descriptor": {
       "types": "./dist/navigation-menu.descriptor.d.ts",
       "faye-ssr": "./dist/server/navigation-menu.descriptor.js",
@@ -67,16 +79,24 @@
       "faye-ssr": "./dist/server/pagination-model.js",
       "default": "./dist/pagination-model.js"
     },
+    "./pagination.css": "./dist/pagination.css",
+    "./pagination.descriptor": {
+      "types": "./dist/pagination.descriptor.d.ts",
+      "faye-ssr": "./dist/server/pagination.descriptor.js",
+      "default": "./dist/pagination.descriptor.js"
+    },
     "./pagination": {
       "types": "./dist/pagination.d.ts",
       "faye-ssr": "./dist/server/pagination.js",
       "default": "./dist/pagination.js"
     },
+    "./stepper.css": "./dist/stepper.css",
     "./stepper": {
       "types": "./dist/stepper.d.ts",
       "faye-ssr": "./dist/server/stepper.js",
       "default": "./dist/stepper.js"
     },
+    "./tabs.css": "./dist/tabs.css",
     "./tabs.descriptor": {
       "types": "./dist/tabs.descriptor.d.ts",
       "faye-ssr": "./dist/server/tabs.descriptor.js",
@@ -87,6 +107,7 @@
       "faye-ssr": "./dist/server/tabs.js",
       "default": "./dist/tabs.js"
     },
+    "./toolbar.css": "./dist/toolbar.css",
     "./toolbar.descriptor": {
       "types": "./dist/toolbar.descriptor.d.ts",
       "faye-ssr": "./dist/server/toolbar.descriptor.js",
@@ -96,27 +117,6 @@
       "types": "./dist/toolbar.d.ts",
       "faye-ssr": "./dist/server/toolbar.js",
       "default": "./dist/toolbar.js"
-    },
-    "./menubar.css": "./dist/menubar.css",
-    "./menubar": {
-      "types": "./dist/menubar.d.ts",
-      "faye-ssr": "./dist/server/menubar.js",
-      "default": "./dist/menubar.js"
-    },
-    "./breadcrumbs.descriptor": {
-      "types": "./dist/breadcrumbs.descriptor.d.ts",
-      "faye-ssr": "./dist/server/breadcrumbs.descriptor.js",
-      "default": "./dist/breadcrumbs.descriptor.js"
-    },
-    "./menubar.descriptor": {
-      "types": "./dist/menubar.descriptor.d.ts",
-      "faye-ssr": "./dist/server/menubar.descriptor.js",
-      "default": "./dist/menubar.descriptor.js"
-    },
-    "./pagination.descriptor": {
-      "types": "./dist/pagination.descriptor.d.ts",
-      "faye-ssr": "./dist/server/pagination.descriptor.js",
-      "default": "./dist/pagination.descriptor.js"
     }
   },
   "engines": {
@@ -127,7 +127,8 @@
     "@faye-ui/core": "0.1.0-alpha.1",
     "@faye-ui/provider": "0.1.0-alpha.1",
     "@base-ui/react": "1.8.0",
-    "@faye-ui/contracts": "0.1.0-alpha.1"
+    "@faye-ui/contracts": "0.1.0-alpha.1",
+    "@lucide/icons": "1.52.0"
   },
   "peerDependencies": {
     "react": "^19.3.0",

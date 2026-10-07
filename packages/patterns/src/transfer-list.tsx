@@ -1,5 +1,8 @@
 "use client";
+import { Check } from '@lucide/icons';
+import { Icon } from '@faye-ui/core/icon';
 import { useId, useRef, useState } from 'react';
+import { useConfiguredProps, useEnvironment } from '@faye-ui/provider/provider';
 import { Checkbox } from '@faye-ui/controls/checkbox';
 import { Button } from '@faye-ui/controls/button';
 import './transfer-list.css';
@@ -15,9 +18,16 @@ export interface TransferListProps {
     availableLabel?: string;
     chosenLabel?: string;
     disabled?: boolean;
+    emptyMessage?: string;
+    addLabel?: string;
+    removeLabel?: string;
+    getMoveLabel?: (destination: string) => string;
+    formatAnnouncement?: (count: number, destination: string) => string;
 }
 /** Move items between two groups. Pass items in display order and update value to accept a move. */
-export function TransferList({ items, value, onValueChange, availableLabel = 'Available', chosenLabel = 'Chosen', disabled = false }: TransferListProps) {
+export function TransferList(input: TransferListProps) {
+    const { message } = useEnvironment();
+    const { items, value, onValueChange, availableLabel = message('available'), chosenLabel = message('chosen'), disabled = false, emptyMessage = message('noItems'), addLabel = message('add'), removeLabel = message('remove'), getMoveLabel = (destination: string) => message('moveSelected', { destination }), formatAnnouncement = (count: number, destination: string) => message('moved', { count, destination }) } = useConfiguredProps('transfer-list', 'root', input);
     const id = useId();
     const [checked, setChecked] = useState<ReadonlySet<string>>(new Set());
     const [announcement, setAnnouncement] = useState('');
@@ -39,9 +49,9 @@ export function TransferList({ items, value, onValueChange, availableLabel = 'Av
             toChosen ? next.add(item.id) : next.delete(item.id);
         onValueChange(items.filter(item => next.has(item.id)).map(item => item.id));
         setChecked(new Set());
-        setAnnouncement(`${moving.length} moved to ${toChosen ? chosenLabel : availableLabel}`);
+        setAnnouncement(formatAnnouncement(moving.length, toChosen ? chosenLabel : availableLabel));
         (toChosen ? rightRef : leftRef).current?.focus();
     };
-    const list = (entries: readonly TransferItem[], label: string, side: string) => <fieldset disabled={disabled}><legend>{label} <span>({entries.length})</span></legend><div className="faye-transfer-items">{entries.length ? entries.map(item => <label key={item.id}><Checkbox.Root checked={checked.has(item.id)} disabled={item.disabled} onCheckedChange={active => setChecked(previous => { const next = new Set(previous); active ? next.add(item.id) : next.delete(item.id); return next; })}><Checkbox.Indicator>✓</Checkbox.Indicator></Checkbox.Root><span>{item.label}</span></label>) : <p className="faye-transfer-empty">No items</p>}</div></fieldset>;
-    return <div className="faye-transfer-list"><div ref={leftRef} tabIndex={-1} aria-label={availableLabel}>{list(available, availableLabel, 'available')}</div><div className="faye-transfer-actions"><Button disabled={disabled || !movable(available).length} onClick={() => move(true)} aria-label={`Move selected to ${chosenLabel}`}>Add →</Button><Button disabled={disabled || !movable(chosen).length} onClick={() => move(false)} aria-label={`Move selected to ${availableLabel}`}>← Remove</Button></div><div ref={rightRef} tabIndex={-1} aria-label={chosenLabel}>{list(chosen, chosenLabel, 'chosen')}</div><span className="faye-transfer-announcement" id={`${id}-status`} role="status">{announcement}</span></div>;
+    const list = (entries: readonly TransferItem[], label: string, side: string) => <fieldset disabled={disabled}><legend>{label} <span>({entries.length})</span></legend><div className="faye-transfer-items">{entries.length ? entries.map(item => <label key={item.id}><Checkbox.Root checked={checked.has(item.id)} disabled={item.disabled} onCheckedChange={active => setChecked(previous => { const next = new Set(previous); active ? next.add(item.id) : next.delete(item.id); return next; })}><Checkbox.Indicator><Icon icon={Check} size="xs"/></Checkbox.Indicator></Checkbox.Root><span>{item.label}</span></label>) : <p className="faye-transfer-empty">{emptyMessage}</p>}</div></fieldset>;
+    return <div className="faye-transfer-list"><div ref={leftRef} role="group" tabIndex={-1} aria-label={availableLabel}>{list(available, availableLabel, 'available')}</div><div className="faye-transfer-actions"><Button disabled={disabled || !movable(available).length} onClick={() => move(true)} aria-label={getMoveLabel(chosenLabel)}>{addLabel}</Button><Button disabled={disabled || !movable(chosen).length} onClick={() => move(false)} aria-label={getMoveLabel(availableLabel)}>{removeLabel}</Button></div><div ref={rightRef} role="group" tabIndex={-1} aria-label={chosenLabel}>{list(chosen, chosenLabel, 'chosen')}</div><span className="faye-transfer-announcement" id={`${id}-status`} role="status">{announcement}</span></div>;
 }

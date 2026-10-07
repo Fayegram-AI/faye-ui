@@ -1,16 +1,23 @@
 'use client';
-import { createContext, useContext, useMemo, useState, useEffect, useSyncExternalStore, type ReactNode, type CSSProperties, type HTMLAttributes } from 'react';
+import { createContext, useContext, useMemo, useState, useEffect, useRef, useSyncExternalStore, type ReactNode, type CSSProperties, type HTMLAttributes } from 'react';
+import { createMessageFormatter, type MessageCatalog, type MessageFormatter } from './messages.js';
 import { CSPProvider } from '@base-ui/react/csp-provider';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
+import type { VisualVariants } from '@faye-ui/contracts/visual-variants';
+import { axisAttributes, type AxisSelection } from '@faye-ui/contracts/scope';
 import type { ColorPreference, Scheme, Density, Direction, ComponentProfile } from '@faye-ui/contracts';
 import { mergeConfiguredProps, mergeComponentSettings, type ComponentSettings } from './configuration.js';
+import { mergeComponentProfiles, mergeVariantValues } from './profiles.js';
 import { createPreferenceStore, type PreferenceStore } from './preferences.js';
+import { createDocumentTheme, type DocumentThemeLease } from './document-theme.js';
 export type TokenVariables = Readonly<Record<`--faye-${string}`, string>>;
 export interface VisualScope {
     scheme: Scheme;
     density: Density;
     direction: Direction;
     themeId: string;
+    axes: AxisSelection;
+    motion: 'system' | 'reduced';
     variables: TokenVariables;
     isolate: boolean;
 }
@@ -19,25 +26,24 @@ export interface Environment {
     portalContainer?: HTMLElement | ShadowRoot;
     nonce?: string;
     locale: string;
+    message?: MessageFormatter;
 }
 export interface ComponentConfiguration {
     profiles: Readonly<Record<string, ComponentProfile>>;
 }
+const emptyCatalogs: readonly MessageCatalog[] = Object.freeze([]);
+const emptyAxes: AxisSelection = Object.freeze({});
 const emptySettings: readonly ComponentSettings[] = Object.freeze([]);
 const SettingsContext = createContext<Readonly<Record<string, ComponentSettings>>>({});
 const emptyProfiles: readonly ComponentProfile[] = Object.freeze([]);
 const OverlayDepthContext = createContext(0);
 const emptyVariables: TokenVariables = Object.freeze({});
-const defaultScope: VisualScope = { scheme: 'light', density: 'comfortable', direction: 'ltr', themeId: 'faye', variables: emptyVariables, isolate: false };
+const defaultScope: VisualScope = { scheme: 'light', density: 'comfortable', direction: 'ltr', themeId: 'faye', axes: emptyAxes, motion: 'system', variables: emptyVariables, isolate: false };
 const VisualContext = createContext<VisualScope>(defaultScope);
-const EnvironmentContext = createContext<Environment>({ locale: 'en' });
+const EnvironmentContext = /* @__PURE__ */ createContext<Environment & { message: MessageFormatter }>({ locale: 'en', message: /* @__PURE__ */ createMessageFormatter() });
 const ConfigurationContext = createContext<ComponentConfiguration>({ profiles: {} });
 const PreferenceContext = createContext<PreferenceStore | null>(null);
 const localVariantsContext = createContext<Readonly<Record<string, Readonly<Record<string, string>>>>>({});
-const owners = new WeakMap<Element, {
-    store: PreferenceStore;
-    count: number;
-}>();
 export interface FayeProviderProps {
     children: ReactNode;
     initialPreference?: ColorPreference;
@@ -47,7 +53,10 @@ export interface FayeProviderProps {
     density?: Density;
     direction?: Direction;
     locale?: string;
+    catalogs?: readonly MessageCatalog[];
     themeId?: string;
+    axes?: AxisSelection;
+    motion?: 'system' | 'reduced';
     variables?: TokenVariables;
     profiles?: readonly ComponentProfile[];
     settings?: readonly ComponentSettings[];
@@ -57,48 +66,40 @@ export interface FayeProviderProps {
     /** Set false when another root already owns the document theme. */
     applyToDocument?: boolean;
 }
-export function FayeProvider({ children, initialPreference = 'system', serverScheme = 'light', storageKey, store: externalStore, density = 'comfortable', direction = 'ltr', locale = 'en', themeId = 'faye', variables = emptyVariables, profiles = emptyProfiles, settings = emptySettings, ownerDocument, portalContainer, nonce, applyToDocument = true }: FayeProviderProps) {
+export function FayeProvider({ children, initialPreference = 'system', serverScheme = 'light', storageKey, store: externalStore, density = 'comfortable', direction = 'ltr', locale = 'en', catalogs = emptyCatalogs, themeId = 'faye', axes = emptyAxes, motion = 'system', variables = emptyVariables, profiles = emptyProfiles, settings = emptySettings, ownerDocument, portalContainer, nonce, applyToDocument = true }: FayeProviderProps) {
+    if (ownerDocument && portalContainer && portalContainer.ownerDocument !== ownerDocument)
+        throw new Error('FayeProvider: portalContainer belongs to a different owner document');
+    ownerDocument = ownerDocument ?? portalContainer?.ownerDocument;
+    axisAttributes(axes);
     const [ownedStore] = useState(() => createPreferenceStore(initialPreference, serverScheme, storageKey));
     const store = externalStore ?? ownedStore;
     const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
-    useEffect(() => store.connect(ownerDocument?.defaultView ?? window), [store, ownerDocument]);
+    useEffect(() => {
+        const view = ownerDocument ? ownerDocument.defaultView : window;
+        if (!view)
+            throw new Error('FayeProvider requires a live owner document');
+        return store.connect(view);
+    }, [store, ownerDocument]);
+    const documentTheme = useRef<DocumentThemeLease | null>(null);
     useEffect(() => {
         if (!applyToDocument)
             return;
-        const target = (ownerDocument ?? document).documentElement;
-        const previous = owners.get(target);
-        if (previous)
-            throw new Error('FayeProvider: only one provider may own a document theme. Share the store and set applyToDocument=false on other roots.');
-        owners.set(target, { store, count: 1 });
+        const lease = createDocumentTheme((ownerDocument ?? document).documentElement);
+        documentTheme.current = lease;
         return () => {
-            const owner = owners.get(target);
-            if (owner && --owner.count === 0)
-                owners.delete(target);
+            documentTheme.current = null;
+            lease.dispose();
         };
     }, [applyToDocument, ownerDocument, store]);
     useEffect(() => {
-        if (!applyToDocument)
-            return;
-        const target = (ownerDocument ?? document).documentElement;
-        const oldAttributes = ['data-faye-theme', 'data-faye-scheme', 'data-faye-density', 'dir'].map(name => [name, target.getAttribute(name)] as const);
-        target.dataset.fayeTheme = themeId;
-        target.dataset.fayeScheme = snapshot.scheme;
-        target.dataset.fayeDensity = density;
-        target.dir = direction;
-        const old = new Map(Object.keys(variables).map(key => [key, target.style.getPropertyValue(key)]));
-        for (const [key, value] of Object.entries(variables))
-            target.style.setProperty(key, value);
-        return () => {
-            for (const [name, value] of oldAttributes)
-                value === null ? target.removeAttribute(name) : target.setAttribute(name, value);
-            for (const [key, value] of old)
-                value ? target.style.setProperty(key, value) : target.style.removeProperty(key);
-        };
-    }, [applyToDocument, ownerDocument, snapshot.scheme, density, direction, themeId, variables]);
-    const visual = useMemo(() => ({ scheme: snapshot.scheme, density, direction, themeId, variables, isolate: false }), [snapshot.scheme, density, direction, themeId, variables]);
-    const environment = useMemo(() => ({ ownerDocument, portalContainer, nonce, locale }), [ownerDocument, portalContainer, nonce, locale]);
+        // connect() may have resolved browser preference since the hydration snapshot.
+        documentTheme.current?.update({ themeId, scheme: store.getSnapshot().scheme,
+            density, direction, axes, motion, variables });
+    }, [applyToDocument, ownerDocument, store, snapshot.scheme, density, direction, themeId, variables, axes, motion]);
+    const visual = useMemo(() => ({ scheme: snapshot.scheme, density, direction, themeId, axes, motion, variables, isolate: false }), [snapshot.scheme, density, direction, themeId, axes, motion, variables]);
+    const environment = useMemo(() => ({ ownerDocument, portalContainer, nonce, locale, message: createMessageFormatter(locale, catalogs) }), [ownerDocument, portalContainer, nonce, locale, catalogs]);
     const settingsValue = useMemo(() => mergeComponentSettings({}, settings), [settings]);
-    const configuration = useMemo(() => ({ profiles: Object.fromEntries(profiles.map(profile => [profile.component, profile])) }), [profiles]);
+    const configuration = useMemo(() => ({ profiles: mergeComponentProfiles({}, profiles) }), [profiles]);
     return <SettingsContext.Provider value={settingsValue}><PreferenceContext.Provider value={store}><EnvironmentContext.Provider value={environment}><ConfigurationContext.Provider value={configuration}><VisualContext.Provider value={visual}><CSPProvider nonce={nonce}><DirectionProvider direction={direction}>{children}</DirectionProvider></CSPProvider></VisualContext.Provider></ConfigurationContext.Provider></EnvironmentContext.Provider></PreferenceContext.Provider></SettingsContext.Provider>;
 }
 export function useColorScheme() {
@@ -115,19 +116,21 @@ export interface ThemeScopeProps extends HTMLAttributes<HTMLDivElement> {
     density?: Density;
     direction?: Direction;
     themeId?: string;
+    axes?: AxisSelection;
+    motion?: 'system' | 'reduced';
     variables?: TokenVariables;
     mode?: 'extend' | 'isolate';
     profiles?: readonly ComponentProfile[];
     settings?: readonly ComponentSettings[];
 }
-export function ThemeScope({ scheme, density, direction, themeId, variables, mode = 'extend', profiles, settings, children, style, className, ...props }: ThemeScopeProps) {
+export function ThemeScope({ scheme, density, direction, themeId, axes, motion, variables, mode = 'extend', profiles, settings, children, style, className, ...props }: ThemeScopeProps) {
     const parent = useVisualScope();
     const parentConfiguration = useContext(ConfigurationContext);
     const parentSettings = useContext(SettingsContext);
-    const visual = useMemo<VisualScope>(() => ({ scheme: scheme ?? parent.scheme, density: density ?? parent.density, direction: direction ?? parent.direction, themeId: themeId ?? parent.themeId, variables: mode === 'isolate' ? (variables ?? emptyVariables) : { ...parent.variables, ...variables }, isolate: mode === 'isolate' }), [scheme, density, direction, themeId, variables, mode, parent]);
-    const configuration = useMemo(() => profiles ? { profiles: { ...(mode === 'isolate' ? {} : parentConfiguration.profiles), ...Object.fromEntries(profiles.map(p => [p.component, p])) } } : mode === 'isolate' ? { profiles: {} } : parentConfiguration, [profiles, parentConfiguration, mode]);
+    const visual = useMemo<VisualScope>(() => ({ scheme: scheme ?? parent.scheme, density: density ?? parent.density, direction: direction ?? parent.direction, themeId: themeId ?? parent.themeId, axes: mode === 'isolate' ? (axes ?? emptyAxes) : { ...parent.axes, ...axes }, motion: motion ?? parent.motion, variables: mode === 'isolate' ? (variables ?? emptyVariables) : { ...parent.variables, ...variables }, isolate: mode === 'isolate' }), [scheme, density, direction, themeId, axes, motion, variables, mode, parent]);
+    const configuration = useMemo(() => ({ profiles: mergeComponentProfiles(mode === 'isolate' ? {} : parentConfiguration.profiles, profiles ?? emptyProfiles) }), [profiles, parentConfiguration, mode]);
     const localSettings = useMemo(() => mergeComponentSettings(mode === 'isolate' ? {} : parentSettings, settings ?? emptySettings), [mode, parentSettings, settings]);
-    return <SettingsContext.Provider value={localSettings}><ConfigurationContext.Provider value={configuration}><VisualContext.Provider value={visual}><DirectionProvider direction={visual.direction}><div {...props} className={['faye-root', className].filter(Boolean).join(' ')} data-faye-theme={visual.themeId} data-faye-scheme={visual.scheme} data-faye-density={visual.density} data-faye-isolate={visual.isolate || undefined} dir={visual.direction} style={{ ...visual.variables, ...style } as CSSProperties}>{children}</div></DirectionProvider></VisualContext.Provider></ConfigurationContext.Provider></SettingsContext.Provider>;
+    return <SettingsContext.Provider value={localSettings}><ConfigurationContext.Provider value={configuration}><VisualContext.Provider value={visual}><DirectionProvider direction={visual.direction}><div {...props} {...axisAttributes(visual.axes)} data-faye-motion={visual.motion === 'reduced' ? 'reduced' : undefined} className={['faye-root', className].filter(Boolean).join(' ')} data-faye-theme={visual.themeId} data-faye-scheme={visual.scheme} data-faye-density={visual.density} data-faye-isolate={visual.isolate || undefined} dir={visual.direction} style={{ ...visual.variables, ...style } as CSSProperties}>{children}</div></DirectionProvider></VisualContext.Provider></ConfigurationContext.Provider></SettingsContext.Provider>;
 }
 /** Preserve the active theme in a portal. */
 export function PortalTheme({ children }: {
@@ -135,24 +138,21 @@ export function PortalTheme({ children }: {
 }) {
     const scope = useVisualScope();
     const depth = useContext(OverlayDepthContext) + 1;
-    return <OverlayDepthContext.Provider value={depth}><div className="faye-root faye-portal-theme" data-faye-theme={scope.themeId} data-faye-scheme={scope.scheme} data-faye-density={scope.density} data-faye-isolate="true" dir={scope.direction} style={{ display: 'contents', ...scope.variables, '--faye-layer-offset': depth * 100 } as CSSProperties}>{children}</div></OverlayDepthContext.Provider>;
+    return <OverlayDepthContext.Provider value={depth}><div {...axisAttributes(scope.axes)} data-faye-motion={scope.motion === 'reduced' ? 'reduced' : undefined} className="faye-root faye-portal-theme" data-faye-theme={scope.themeId} data-faye-scheme={scope.scheme} data-faye-density={scope.density} data-faye-isolate="true" dir={scope.direction} style={{ display: 'contents', ...scope.variables, '--faye-layer-offset': `calc(${depth} * var(--faye-z-layer-step))` } as CSSProperties}>{children}</div></OverlayDepthContext.Provider>;
 }
-export function ComponentStyleScope({ name, variants, children }: {
-    name: string;
-    variants: Readonly<Record<string, string>>;
+export function ComponentStyleScope<N extends string>({ name, variants, children }: {
+    name: N;
+    variants: VisualVariants<N>;
     children: ReactNode;
-}) { const parent = useContext(localVariantsContext); const value = useMemo(() => ({ ...parent, [name]: { ...parent[name], ...variants } }), [parent, name, variants]); return <localVariantsContext.Provider value={value}>{children}</localVariantsContext.Provider>; }
+}) { const parent = useContext(localVariantsContext); const value = useMemo(() => ({ ...parent, [name]: mergeVariantValues(parent[name], variants as Readonly<Record<string, string | undefined>>) }), [parent, name, variants]); return <localVariantsContext.Provider value={value}>{children}</localVariantsContext.Provider>; }
 export function useComponentStyle(name: string, part = 'root', instance: Readonly<Record<string, string | undefined>> = {}) {
     const profile = useContext(ConfigurationContext).profiles[name];
     const locals = useContext(localVariantsContext)[name];
-    const variants: Record<string, string> = {};
-    for (const [k, v] of Object.entries(profile?.defaults ?? {}))
-        if (typeof v === 'string')
-            variants[k] = v;
-    Object.assign(variants, locals);
-    for (const [k, v] of Object.entries(instance))
-        if (v !== undefined)
-            variants[k] = v;
+    const defaults = Object.fromEntries(Object.entries(profile?.defaults ?? {}).map(([key, value]) => [key, String(value)]));
+    const variants = mergeVariantValues(defaults, locals, instance);
     return { className: profile?.classes[part], variants, attributes: Object.fromEntries(Object.entries(variants).map(([key, value]) => [`data-${key}`, value])) };
 }
-export function useConfiguredProps<T extends object>(name: string, part: string, props: T): T { const settings = useContext(SettingsContext)[name]?.parts[part]; return mergeConfiguredProps(settings, props); }
+export function useConfiguredProps<T extends object>(name: string, part: string, props: T, libraryDefaults?: Partial<T>): T {
+    const settings = useContext(SettingsContext)[name]?.parts[part];
+    return mergeConfiguredProps(mergeConfiguredProps(libraryDefaults as Readonly<Record<string, unknown>> | undefined, settings ?? {}), props);
+}

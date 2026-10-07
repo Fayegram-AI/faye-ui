@@ -13,22 +13,8 @@
     "**/*.css"
   ],
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
-      "default": "./dist/index.js"
-    },
     "./package.json": "./package.json",
     "./alert-dialog.css": "./dist/alert-dialog.css",
-    "./backdrop.css": "./dist/backdrop.css",
-    "./context-menu.css": "./dist/context-menu.css",
-    "./dialog.css": "./dist/dialog.css",
-    "./drawer.css": "./dist/drawer.css",
-    "./menu.css": "./dist/menu.css",
-    "./modal.css": "./dist/modal.css",
-    "./popover.css": "./dist/popover.css",
-    "./preview-card.css": "./dist/preview-card.css",
-    "./tooltip.css": "./dist/tooltip.css",
     "./alert-dialog.descriptor": {
       "types": "./dist/alert-dialog.descriptor.d.ts",
       "faye-ssr": "./dist/server/alert-dialog.descriptor.js",
@@ -39,11 +25,13 @@
       "faye-ssr": "./dist/server/alert-dialog.js",
       "default": "./dist/alert-dialog.js"
     },
+    "./backdrop.css": "./dist/backdrop.css",
     "./backdrop": {
       "types": "./dist/backdrop.d.ts",
       "faye-ssr": "./dist/server/backdrop.js",
       "default": "./dist/backdrop.js"
     },
+    "./context-menu.css": "./dist/context-menu.css",
     "./context-menu.descriptor": {
       "types": "./dist/context-menu.descriptor.d.ts",
       "faye-ssr": "./dist/server/context-menu.descriptor.js",
@@ -54,6 +42,7 @@
       "faye-ssr": "./dist/server/context-menu.js",
       "default": "./dist/context-menu.js"
     },
+    "./dialog.css": "./dist/dialog.css",
     "./dialog.descriptor": {
       "types": "./dist/dialog.descriptor.d.ts",
       "faye-ssr": "./dist/server/dialog.descriptor.js",
@@ -64,11 +53,18 @@
       "faye-ssr": "./dist/server/dialog.js",
       "default": "./dist/dialog.js"
     },
+    "./drawer.css": "./dist/drawer.css",
     "./drawer": {
       "types": "./dist/drawer.d.ts",
       "faye-ssr": "./dist/server/drawer.js",
       "default": "./dist/drawer.js"
     },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "faye-ssr": "./dist/server/index.js",
+      "default": "./dist/index.js"
+    },
+    "./menu.css": "./dist/menu.css",
     "./menu.descriptor": {
       "types": "./dist/menu.descriptor.d.ts",
       "faye-ssr": "./dist/server/menu.descriptor.js",
@@ -79,11 +75,13 @@
       "faye-ssr": "./dist/server/menu.js",
       "default": "./dist/menu.js"
     },
+    "./modal.css": "./dist/modal.css",
     "./modal": {
       "types": "./dist/modal.d.ts",
       "faye-ssr": "./dist/server/modal.js",
       "default": "./dist/modal.js"
     },
+    "./popover.css": "./dist/popover.css",
     "./popover.descriptor": {
       "types": "./dist/popover.descriptor.d.ts",
       "faye-ssr": "./dist/server/popover.descriptor.js",
@@ -94,11 +92,23 @@
       "faye-ssr": "./dist/server/popover.js",
       "default": "./dist/popover.js"
     },
+    "./popper.css": "./dist/popper.css",
+    "./popper.descriptor": {
+      "types": "./dist/popper.descriptor.d.ts",
+      "faye-ssr": "./dist/server/popper.descriptor.js",
+      "default": "./dist/popper.descriptor.js"
+    },
+    "./popper": {
+      "types": "./dist/popper.d.ts",
+      "faye-ssr": "./dist/server/popper.js",
+      "default": "./dist/popper.js"
+    },
     "./portal": {
       "types": "./dist/portal.d.ts",
       "faye-ssr": "./dist/server/portal.js",
       "default": "./dist/portal.js"
     },
+    "./preview-card.css": "./dist/preview-card.css",
     "./preview-card.descriptor": {
       "types": "./dist/preview-card.descriptor.d.ts",
       "faye-ssr": "./dist/server/preview-card.descriptor.js",
@@ -109,6 +119,18 @@
       "faye-ssr": "./dist/server/preview-card.js",
       "default": "./dist/preview-card.js"
     },
+    "./swipe-drawer.css": "./dist/swipe-drawer.css",
+    "./swipe-drawer.descriptor": {
+      "types": "./dist/swipe-drawer.descriptor.d.ts",
+      "faye-ssr": "./dist/server/swipe-drawer.descriptor.js",
+      "default": "./dist/swipe-drawer.descriptor.js"
+    },
+    "./swipe-drawer": {
+      "types": "./dist/swipe-drawer.d.ts",
+      "faye-ssr": "./dist/server/swipe-drawer.js",
+      "default": "./dist/swipe-drawer.js"
+    },
+    "./tooltip.css": "./dist/tooltip.css",
     "./tooltip.descriptor": {
       "types": "./dist/tooltip.descriptor.d.ts",
       "faye-ssr": "./dist/server/tooltip.descriptor.js",
@@ -128,7 +150,9 @@
     "@faye-ui/core": "0.1.0-alpha.1",
     "@faye-ui/provider": "0.1.0-alpha.1",
     "@base-ui/react": "1.8.0",
-    "@faye-ui/contracts": "0.1.0-alpha.1"
+    "@faye-ui/contracts": "0.1.0-alpha.1",
+    "@floating-ui/dom": "1.8.0",
+    "@lucide/icons": "1.52.0"
   },
   "peerDependencies": {
     "react": "^19.3.0",

@@ -1,0 +1,5 @@
+@layer faye.components{
+.faye-badge-indicator-wrap{position:relative;display:inline-flex;vertical-align:middle}
+.faye-badge-indicator{position:absolute;inset-block-start:-.35rem;inset-inline-end:-.5rem;display:inline-flex;align-items:center;justify-content:center;min-inline-size:1.1rem;block-size:1.1rem;padding-inline:.2rem;border-radius:var(--faye-radius-control);font-size:.625rem;line-height:var(--faye-line-single);background:var(--faye-color-accent);color:var(--faye-color-on-accent);outline:2px solid var(--faye-color-surface)}
+.faye-badge-indicator[data-position=start]{inset-inline-end:auto;inset-inline-start:-.5rem}.faye-badge-indicator[data-tone=danger]{background:var(--faye-color-danger);color:var(--faye-color-on-danger)}.faye-badge-indicator[data-dot]{min-inline-size:.45rem;block-size:.45rem;padding:0;border-radius:var(--faye-radius-full)}
+}

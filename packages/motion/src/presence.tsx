@@ -15,15 +15,12 @@ export function Presence({ present, keepMounted = false, appear = false, effect 
     const [rendered, setRendered] = useState(present);
     const [phase, setPhase] = useState<'entering' | 'entered' | 'exiting' | 'exited'>(present ? (appear ? 'entering' : 'entered') : 'exited');
     const node = useRef<HTMLDivElement>(null);
-    const first = useRef(true);
     const callback = useRef(onExitComplete);
     useEffect(() => { callback.current = onExitComplete; }, [onExitComplete]);
     useEffect(() => {
-        if (first.current) {
-            first.current = false;
-            if (present && !appear)
-                return;
-        }
+        // StrictMode replays effects; already-entered content must not replay an enter.
+        if (present && rendered && phase === 'entered')
+            return;
         const view = node.current?.ownerDocument.defaultView ?? window;
         let firstFrame = 0, secondFrame = 0, timer = 0;
         if (present) {
@@ -33,7 +30,7 @@ export function Presence({ present, keepMounted = false, appear = false, effect 
         }
         else if (rendered) {
             setPhase('exiting');
-            firstFrame = view.requestAnimationFrame(() => { const style = node.current ? view.getComputedStyle(node.current) : null; const time = style ? maxTransitionTime(style.transitionDuration, style.transitionDelay) : 0; timer = view.setTimeout(() => { setRendered(false); setPhase('exited'); callback.current?.(); }, time + 16); });
+            firstFrame = view.requestAnimationFrame(() => { const style = node.current ? view.getComputedStyle(node.current) : null; const time = style ? maxTransitionTime(style.transitionDuration, style.transitionDelay, style.transitionProperty) : 0; timer = view.setTimeout(() => { setRendered(false); setPhase('exited'); callback.current?.(); }, time + 16); });
         }
         return () => { view.cancelAnimationFrame(firstFrame); view.cancelAnimationFrame(secondFrame); view.clearTimeout(timer); };
     }, [present, appear]);

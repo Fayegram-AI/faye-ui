@@ -7,3 +7,4 @@ export * from './separator.js';
 export * from './code.js';
 export * from './profile.js';
 export * from './icon.js';
+export * from './scoped-baseline.js';

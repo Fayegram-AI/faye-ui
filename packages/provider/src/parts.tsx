@@ -1,16 +1,21 @@
 'use client';
 import { createElement, type ElementType, type ComponentPropsWithRef, type ReactElement } from 'react';
-import { useComponentStyle, useConfiguredProps } from './provider.js';
+import type { VisualVariants } from '@faye-ui/contracts/visual-variants';
+import { useComponentStyle, useConfiguredProps, ComponentStyleScope } from './provider.js';
 /** Style a component part with its configured defaults and variants. Refs pass through to the wrapped component. */
-export function styledPart<C extends ElementType>(Component: C, name: string, part: string, defaults?: Partial<ComponentPropsWithRef<C>>) {
-    type Props = ComponentPropsWithRef<C>;
+export function styledPart<C extends ElementType, N extends string>(Component: C, name: N, part: string, defaults?: Partial<ComponentPropsWithRef<C>>) {
+    type Props = ComponentPropsWithRef<C> & {
+        variants?: VisualVariants<N>;
+    };
     function Part(input: Props): ReactElement {
-        const props = useConfiguredProps(name, part, input);
-        const style = useComponentStyle(name, part);
+        const configured = useConfiguredProps(name, part, input, defaults);
+        const { variants, ...props } = configured as Props;
+        const style = useComponentStyle(name, part, variants as Readonly<Record<string, string | undefined>> | undefined);
         const incoming = (props as Record<string, unknown>).className;
         const base = [`faye-${name}-${part}`, style.className].filter(Boolean).join(' ');
         const className = typeof incoming === 'function' ? (state: unknown) => [base, (incoming as (state: unknown) => string | undefined)(state)].filter(Boolean).join(' ') : [base, typeof incoming === 'string' ? incoming : undefined].filter(Boolean).join(' ');
-        return createElement(Component, { ...defaults, ...style.attributes, ...props, 'data-faye-component': name, 'data-faye-part': part, className });
+        const element = createElement(Component, { ...style.attributes, ...props, 'data-faye-component': name, 'data-faye-part': part, className });
+        return variants ? <ComponentStyleScope name={name} variants={variants}>{element}</ComponentStyleScope> : element;
     }
     Part.displayName = `Faye.${name}.${part}`;
     return Part;

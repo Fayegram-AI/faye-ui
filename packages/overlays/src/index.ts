@@ -9,3 +9,5 @@ export * from './popover.js';
 export * from './portal.js';
 export * from './preview-card.js';
 export * from './tooltip.js';
+export * from './popper.js';
+export * from './swipe-drawer.js';

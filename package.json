@@ -13,16 +13,21 @@
     "build": "node scripts/build.mjs --declarations",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build:source": "node scripts/build.mjs",
-    "tokens:build": "npm run build:source && node scripts/generate-tokens.mjs",
-    "generate": "npm run tokens:build && node scripts/generate-layout.mjs && npm run build"
+    "tokens:build": "node scripts/generate-token-source.mjs && npm run build:source && node scripts/generate-tokens.mjs",
+    "generate": "npm run tokens:build && node scripts/generate-layout.mjs && node scripts/generate-component-variants.mjs && node scripts/generate-variant-types.mjs && npm run build",
+    "check:generated": "node scripts/generate-token-source.mjs --check && node scripts/generate-tokens.mjs --check && node scripts/generate-layout.mjs --check && node scripts/generate-component-variants.mjs --check && node scripts/generate-variant-types.mjs --check"
   },
   "devDependencies": {
     "@base-ui/react": "1.8.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "@figma/plugin-typings": "1.140.0",
+    "@types/node": "22.20.5",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "@typescript/lib-dom": "npm:@types/web@0.0.357",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
     "typescript": "5.8.3",
-    "@types/node": "22.15.30"
+    "@lucide/icons": "1.52.0",
+    "next": "16.4.2"
   }
 }

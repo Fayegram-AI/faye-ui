@@ -1,0 +1,64 @@
+// Generated from component descriptors; type-only, with no runtime imports.
+/** Augment keys such as 'button.tone' with a union of additional string values. */
+export interface ComponentVariantOverrides {}
+export interface BuiltinVisualVariants {
+  'accordion': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'alert': {'tone':"neutral"|"info"|"success"|"warning"|"danger"};
+  'alert-dialog': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'autocomplete': {};
+  'avatar': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'avatar-group': {};
+  'badge': {'tone':"neutral"|"accent"|"success"|"warning"|"danger"};
+  'badge-indicator': {'tone':"accent"|"danger";'position':"start"|"end"};
+  'breadcrumbs': {};
+  'button': {'variant':"solid"|"outline"|"soft"|"ghost";'size':"xs"|"sm"|"md"|"lg";'tone':"neutral"|"accent"|"secondary"|"danger"|"success"|"warning"|"info"};
+  'checkbox': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'chip': {'tone':"neutral"|"accent"|"danger"};
+  'collapsible': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'combobox': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'context-menu': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'dialog': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'field': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'fieldset': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'grid-item': {};
+  'heading': {'size':"sm"|"md"|"lg"|"xl";'variant':"display"|"heading-1"|"heading-2"|"heading-3"|"heading-4"|"heading-5"|"heading-6"|"body"|"body-large"|"caption"|"label"|"overline"|"code"};
+  'input': {'size':"sm"|"md"|"lg"};
+  'input-group': {};
+  'masonry': {};
+  'menu': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'menubar': {};
+  'meter': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'native-select': {'size':"sm"|"md"|"lg"};
+  'navigation-menu': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'number-field': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'otp-field': {};
+  'pagination': {};
+  'popover': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'popper': {};
+  'preview-card': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'progress': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'radio': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'rating': {};
+  'scoped-baseline': {};
+  'scroll-area': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'select': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'slider': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'surface': {'variant':"plain"|"subtle"|"outlined"|"raised"|"inset"|"inverse";'padding':"none"|"sm"|"md"|"lg"};
+  'swipe-drawer': {};
+  'switch': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'table-pagination': {};
+  'table-sort-label': {};
+  'tabs': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'text': {'variant':"display"|"heading-1"|"heading-2"|"heading-3"|"heading-4"|"heading-5"|"heading-6"|"body"|"body-large"|"caption"|"label"|"overline"|"code";'size':"xs"|"sm"|"md"|"lg"|"xl"|"2xl"|"3xl"|"4xl";'tone':"default"|"muted"|"faint"|"accent"|"secondary"|"danger"|"success"|"warning"|"info";'weight':"light"|"normal"|"medium"|"semibold"|"bold"};
+  'textarea': {};
+  'timeline': {};
+  'timeline-item': {'tone':"neutral"|"accent"|"success"|"danger"};
+  'toast': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'toolbar': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'tooltip': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+}
+type BuiltinValue<C extends string,A extends string>=C extends keyof BuiltinVisualVariants?A extends keyof BuiltinVisualVariants[C]?BuiltinVisualVariants[C][A]:never:never;
+type AddedValue<C extends string,A extends string>=`${C}.${A}` extends keyof ComponentVariantOverrides?ComponentVariantOverrides[`${C}.${A}`]:never;
+export type VisualVariant<C extends string,A extends string>=Extract<BuiltinValue<C,A>|AddedValue<C,A>,string>;
+type AddedAxis<C extends string,K=keyof ComponentVariantOverrides>=K extends `${C}.${infer A}`?A:never;
+export type VisualVariants<C extends string>=C extends keyof BuiltinVisualVariants?{readonly [A in Extract<keyof BuiltinVisualVariants[C]|AddedAxis<C>,string>]?:VisualVariant<C,A>}:Readonly<Record<string,string>>;
