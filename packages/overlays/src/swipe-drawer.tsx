@@ -1,8 +1,8 @@
 'use client';
 import { Drawer as Base } from '@base-ui/react/drawer';
 import type { ComponentProps } from 'react';
-import { styledPart } from '@faye-ui/provider/parts';
-import { PortalTheme, useEnvironment } from '@faye-ui/provider/provider';
+import { styledPart } from '@fayegram-ai/provider/parts';
+import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
 import './swipe-drawer.css';
 function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
 /** A drawer with swipe dismissal and snap points. Its position follows the swipe direction. */

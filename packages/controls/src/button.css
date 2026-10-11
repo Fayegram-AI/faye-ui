@@ -1,39 +1,40 @@
+/* Button colors use bg/fg for the background and foreground, h/a for hover and active, s/sh/sa for soft states, and t for text. */
 @layer faye.components {
- .faye-button-root{--faye-action-gap:calc(var(--faye-space-1) + var(--faye-space-half));--button-bg:var(--faye-color-neutral);--button-fg:var(--faye-color-on-neutral);--button-hover:var(--faye-color-neutral-hover);--button-active:var(--faye-color-neutral-active);--button-soft:var(--faye-color-subtle);--button-soft-hover:var(--faye-color-hover);--button-soft-active:var(--faye-color-pressed);--button-text:var(--faye-color-text);display:inline-flex;position:relative;align-items:center;justify-content:center;gap:var(--faye-action-gap);min-block-size:var(--faye-control-md);padding:0 var(--faye-space-2);border:var(--faye-border-width) solid transparent;border-radius:var(--faye-radius-control);font:inherit;font-size:var(--faye-font-size-md);font-weight:var(--faye-font-weight-medium);line-height:var(--faye-line-tight);white-space:nowrap;text-decoration:none;cursor:pointer;user-select:none;transition:background-color var(--faye-motion-fast) var(--faye-motion-ease),border-color var(--faye-motion-fast) var(--faye-motion-ease),color var(--faye-motion-fast) var(--faye-motion-ease);background:transparent;color:var(--button-text)}
+ .faye-button-root{--_frame:var(--faye-control-md);--faye-action-gap:calc(var(--faye-space-1) + var(--faye-space-half));--_bg:var(--faye-color-neutral);--_fg:var(--faye-color-on-neutral);--_h:var(--faye-color-neutral-hover);--_a:var(--faye-color-neutral-active);--_s:var(--faye-color-subtle);--_sh:var(--faye-color-hover);--_sa:var(--faye-color-pressed);--_t:var(--faye-color-text);display:inline-flex;box-sizing:border-box;vertical-align:middle;position:relative;align-items:center;justify-content:center;gap:var(--faye-action-gap);min-block-size:var(--_frame);padding:0 var(--faye-space-2);border:var(--faye-border-width) solid transparent;border-radius:var(--faye-radius-control);font:var(--faye-font-weight-medium) var(--faye-font-size-md)/round(up,calc(1em * var(--faye-line-normal)),1px) var(--faye-font-body);white-space:nowrap;text-decoration:none;cursor:pointer;user-select:none;transition:background-color var(--faye-motion-fast) var(--faye-motion-ease),border-color var(--faye-motion-fast) var(--faye-motion-ease),color var(--faye-motion-fast) var(--faye-motion-ease);background:transparent;color:var(--_t)}
  .faye-button-label{display:inline-flex;align-items:center;gap:var(--faye-action-gap);min-inline-size:0}
- .faye-button-label>svg,.faye-button-label>img{display:block;flex-shrink:0}
- .faye-button-root[data-variant=solid]{background:var(--button-bg);color:var(--button-fg)}
+ .faye-button-label>svg,.faye-button-label>img{flex-shrink:0}
+ .faye-button-root[data-variant=solid]{background:var(--_bg);color:var(--_fg)}
  .faye-button-root[data-variant=outline]{border-color:var(--faye-color-border);background:var(--faye-color-surface)}
- .faye-button-root[data-variant=soft]{background:var(--button-soft)}
+ .faye-button-root[data-variant=soft]{background:var(--_s)}
  .faye-button-root:is([data-disabled],:disabled,[aria-disabled=true]){opacity:var(--faye-opacity-disabled);cursor:not-allowed}
  .faye-button-root:focus-visible{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}
- .faye-button-root[data-size=xs]{min-block-size:var(--faye-control-xs);font-size:var(--faye-font-size-xs);padding-inline:var(--faye-space-1);--faye-action-gap:var(--faye-space-1)}
- .faye-button-root[data-size=sm]{min-block-size:var(--faye-control-sm);font-size:var(--faye-font-size-sm);padding-inline:var(--faye-space-2);--faye-action-gap:var(--faye-space-1)}
- .faye-button-root[data-size=lg]{min-block-size:var(--faye-control-lg);padding-inline:var(--faye-space-3);--faye-action-gap:var(--faye-space-2)}
- .faye-button-root[data-full-width]{inline-size:100%}.faye-icon-button{padding-inline:0;inline-size:var(--faye-control-md);flex-shrink:0}
- .faye-icon-button[data-size]{padding-inline:0}.faye-icon-button[data-size=xs]{inline-size:var(--faye-control-xs)}.faye-icon-button[data-size=sm]{inline-size:var(--faye-control-sm)}.faye-icon-button[data-size=lg]{inline-size:var(--faye-control-lg)}
+ .faye-button-root[data-size=xs]{--_frame:var(--faye-control-xs);font-size:var(--faye-font-size-xs);padding-inline:var(--faye-space-1);--faye-action-gap:var(--faye-space-1)}
+ .faye-button-root[data-size=sm]{--_frame:var(--faye-control-sm);font-size:var(--faye-font-size-sm);--faye-action-gap:var(--faye-space-1)}
+ .faye-button-root[data-size=lg]{--_inline:28px;--_frame:var(--faye-control-lg);padding-inline:var(--faye-space-3);--faye-action-gap:var(--faye-space-2)}
+ .faye-icon-button{padding-inline:0;inline-size:var(--_frame);flex-shrink:0}
+ .faye-icon-button[data-size]{padding-inline:0}
  .faye-button-group{display:inline-flex;align-items:stretch}.faye-button-group>.faye-button-root:not(:first-child){margin-inline-start:calc(-1 * var(--faye-border-width));border-start-start-radius:0;border-end-start-radius:0}.faye-button-group>.faye-button-root:not(:last-child){border-start-end-radius:0;border-end-end-radius:0}.faye-button-group>.faye-button-root:focus-visible{z-index:var(--faye-z-raised)}
- .faye-button-spinner{inline-size:var(--faye-control-icon);block-size:var(--faye-control-icon);border:var(--faye-border-width-strong) solid currentColor;border-inline-end-color:transparent;border-radius:var(--faye-radius-full);animation:faye-button-spin var(--faye-motion-spin) linear var(--faye-motion-loop-count)}
+ .faye-button-spinner{position:absolute;box-sizing:border-box;inline-size:var(--faye-control-icon);block-size:var(--faye-control-icon);border:var(--faye-border-width-strong) solid currentColor;border-inline-end-color:transparent;border-radius:var(--faye-radius-full);animation:faye-button-spin var(--faye-motion-spin) linear var(--faye-motion-loop-count)}
  @keyframes faye-button-spin{to{transform:rotate(360deg)}}
  @media(hover:hover){
-  .faye-button-root:not(:disabled):not([data-disabled]):not([aria-disabled=true]):hover{background:var(--button-soft-hover)}
-  .faye-button-root[data-variant=solid]:not(:disabled):not([data-disabled]):not([aria-disabled=true]):hover{background:var(--button-hover)}
+  .faye-button-root:not(:disabled,[data-disabled],[aria-disabled=true]):hover{background:var(--_sh)}
+  .faye-button-root[data-variant=solid]:not(:disabled,[data-disabled],[aria-disabled=true]):hover{background:var(--_h)}
  }
- .faye-button-root:not(:disabled):not([data-disabled]):not([aria-disabled=true]):active{background:var(--button-soft-active)}
- .faye-button-root[data-variant=solid]:not(:disabled):not([data-disabled]):not([aria-disabled=true]):active{background:var(--button-active)}
+ .faye-button-root:not(:disabled,[data-disabled],[aria-disabled=true]):active{background:var(--_sa)}
+ .faye-button-root[data-variant=solid]:not(:disabled,[data-disabled],[aria-disabled=true]):active{background:var(--_a)}
  @media(prefers-reduced-motion:reduce){.faye-button-spinner{animation:none;border-style:dotted}}
  @media(forced-colors:active){.faye-button-root{border-color:ButtonText}.faye-button-root[data-variant=solid]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+
+ .faye-button-root[data-tone=accent]{--_bg:var(--faye-color-accent);--_fg:var(--faye-color-on-accent);--_h:var(--faye-color-accent-hover);--_a:var(--faye-color-accent-active);--_s:var(--faye-color-accent-soft);--_sh:var(--faye-color-accent-soft-hover);--_sa:var(--faye-color-accent-soft-active);--_t:var(--faye-color-accent-text)}
+ .faye-button-root[data-tone=danger]{--_bg:var(--faye-color-danger);--_fg:var(--faye-color-on-danger);--_h:var(--faye-color-danger-hover);--_a:var(--faye-color-danger-active);--_s:var(--faye-color-danger-soft);--_sh:var(--faye-color-danger-soft-hover);--_sa:var(--faye-color-danger-soft-active);--_t:var(--faye-color-danger-text)}
+ .faye-button-root[data-tone=info]{--_bg:var(--faye-color-info);--_fg:var(--faye-color-on-info);--_h:var(--faye-color-info-hover);--_a:var(--faye-color-info-active);--_s:var(--faye-color-info-soft);--_sh:var(--faye-color-info-soft-hover);--_sa:var(--faye-color-info-soft-active);--_t:var(--faye-color-info-text)}
+ .faye-button-root[data-tone=secondary]{--_bg:var(--faye-color-secondary);--_fg:var(--faye-color-on-secondary);--_h:var(--faye-color-secondary-hover);--_a:var(--faye-color-secondary-active);--_s:var(--faye-color-secondary-soft);--_sh:var(--faye-color-secondary-soft-hover);--_sa:var(--faye-color-secondary-soft-active);--_t:var(--faye-color-secondary-text)}
+ .faye-button-root[data-tone=success]{--_bg:var(--faye-color-success);--_fg:var(--faye-color-on-success);--_h:var(--faye-color-success-hover);--_a:var(--faye-color-success-active);--_s:var(--faye-color-success-soft);--_sh:var(--faye-color-success-soft-hover);--_sa:var(--faye-color-success-soft-active);--_t:var(--faye-color-success-text)}
+ .faye-button-root[data-tone=warning]{--_bg:var(--faye-color-warning);--_fg:var(--faye-color-on-warning);--_h:var(--faye-color-warning-hover);--_a:var(--faye-color-warning-active);--_s:var(--faye-color-warning-soft);--_sh:var(--faye-color-warning-soft-hover);--_sa:var(--faye-color-warning-soft-active);--_t:var(--faye-color-warning-text)}
+.faye-button-root[aria-busy=true] .faye-button-label{opacity:0}
+
+ .faye-button-root.faye-inline-control{min-block-size:var(--_inline,24px);min-inline-size:var(--_inline,24px);max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+ .faye-icon-button.faye-inline-control{inline-size:max-content}
+ .faye-button-root[data-full-width]{inline-size:100%}
 }
-
-@layer faye.components {
- .faye-button-root[data-tone=accent]{--button-bg:var(--faye-color-accent);--button-fg:var(--faye-color-on-accent);--button-hover:var(--faye-color-accent-hover);--button-active:var(--faye-color-accent-active);--button-soft:var(--faye-color-accent-soft);--button-soft-hover:var(--faye-color-accent-soft-hover);--button-soft-active:var(--faye-color-accent-soft-active);--button-text:var(--faye-color-accent-text)}
- .faye-button-root[data-tone=secondary]{--button-bg:var(--faye-color-secondary);--button-fg:var(--faye-color-on-secondary);--button-hover:var(--faye-color-secondary-hover);--button-active:var(--faye-color-secondary-active);--button-soft:var(--faye-color-secondary-soft);--button-soft-hover:var(--faye-color-secondary-soft-hover);--button-soft-active:var(--faye-color-secondary-soft-active);--button-text:var(--faye-color-secondary-text)}
- .faye-button-root[data-tone=danger]{--button-bg:var(--faye-color-danger);--button-fg:var(--faye-color-on-danger);--button-hover:var(--faye-color-danger-hover);--button-active:var(--faye-color-danger-active);--button-soft:var(--faye-color-danger-soft);--button-soft-hover:var(--faye-color-danger-soft-hover);--button-soft-active:var(--faye-color-danger-soft-active);--button-text:var(--faye-color-danger-text)}
- .faye-button-root[data-tone=success]{--button-bg:var(--faye-color-success);--button-fg:var(--faye-color-on-success);--button-hover:var(--faye-color-success-hover);--button-active:var(--faye-color-success-active);--button-soft:var(--faye-color-success-soft);--button-soft-hover:var(--faye-color-success-soft-hover);--button-soft-active:var(--faye-color-success-soft-active);--button-text:var(--faye-color-success-text)}
- .faye-button-root[data-tone=warning]{--button-bg:var(--faye-color-warning);--button-fg:var(--faye-color-on-warning);--button-hover:var(--faye-color-warning-hover);--button-active:var(--faye-color-warning-active);--button-soft:var(--faye-color-warning-soft);--button-soft-hover:var(--faye-color-warning-soft-hover);--button-soft-active:var(--faye-color-warning-soft-active);--button-text:var(--faye-color-warning-text)}
- .faye-button-root[data-tone=info]{--button-bg:var(--faye-color-info);--button-fg:var(--faye-color-on-info);--button-hover:var(--faye-color-info-hover);--button-active:var(--faye-color-info-active);--button-soft:var(--faye-color-info-soft);--button-soft-hover:var(--faye-color-info-soft-hover);--button-soft-active:var(--faye-color-info-soft-active);--button-text:var(--faye-color-info-text)}
-}
-
-@layer faye.components{.faye-button-root[aria-busy=true] .faye-button-spinner{position:absolute}.faye-button-root[aria-busy=true] .faye-button-label{opacity:0}}
-
 @layer faye.variants{@media(pointer:coarse){.faye-button-root{min-block-size:44px;min-inline-size:44px}}}

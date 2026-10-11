@@ -1,7 +1,7 @@
 import { validateAxes, contextSelections, contextualTokens, selectContext, type ThemeContextOptions } from './contexts.js';
-import { assertIdentifier, assertPortable, assertRecord, validateTokenContract, ContractError, deepFreeze, isRecord, type ThemeDefinition, type TokenContract, type TokenDefinition, type TokenSet, type TokenType, type TokenValue, type ResolvedTheme, type Scheme, type Density } from '@faye-ui/contracts';
+import { assertIdentifier, assertPortable, assertRecord, validateTokenContract, ContractError, deepFreeze, isRecord, type ThemeDefinition, type TokenContract, type TokenDefinition, type TokenSet, type TokenType, type TokenValue, type ResolvedTheme, type Scheme, type Density } from '@fayegram-ai/contracts';
 import { isCSSLength, isCSSEasing, isCSSColor, isCSSShadow } from './css-values.js';
-import { contract as defaultContract } from '@faye-ui/tokens/contract';
+import { contract as defaultContract } from '@fayegram-ai/tokens/contract';
 const tokenTypes = new Set<TokenType>(['color', 'length', 'duration', 'number', 'fontFamily', 'fontWeight', 'shadow', 'easing', 'string']);
 const unsafe = /[;{}<>\\]|\/\*|\*\/|url\s*\(|expression\s*\(|@import|!important/i;
 /** Value validation is deliberately conservative for portable theme data. Arbitrary CSS belongs in trusted stylesheets. */

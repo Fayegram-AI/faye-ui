@@ -1,5 +1,5 @@
 {
-  "name": "@faye-ui/motion",
+  "name": "@fayegram-ai/motion",
   "version": "0.1.0-alpha.1",
   "description": "Faye UI — motion.",
   "license": "MIT",
@@ -35,9 +35,9 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@faye-ui/hooks": "0.1.0-alpha.1",
-    "@faye-ui/core": "0.1.0-alpha.1",
-    "@faye-ui/tokens": "0.1.0-alpha.1"
+    "@fayegram-ai/hooks": "0.1.0-alpha.1",
+    "@fayegram-ai/core": "0.1.0-alpha.1",
+    "@fayegram-ai/tokens": "0.1.0-alpha.1"
   },
   "peerDependencies": {
     "react": "^19.3.0",

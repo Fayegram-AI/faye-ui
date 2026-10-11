@@ -1,6 +1,6 @@
 import { createElement, type HTMLAttributes, type Ref } from 'react';
-import type { ComponentProfile } from '@faye-ui/contracts';
-import type { VisualVariant } from '@faye-ui/contracts/visual-variants';
+import type { ComponentProfile } from '@fayegram-ai/contracts';
+import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import { profilePart } from './profile.js';
 import { cx } from './utils.js';
 export interface TextVariantOverrides {

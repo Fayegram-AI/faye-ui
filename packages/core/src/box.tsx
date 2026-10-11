@@ -1,6 +1,6 @@
 import { createElement, type ElementType, type ComponentPropsWithRef, type CSSProperties } from 'react';
 import { cx } from './utils.js';
-import type { Space } from '@faye-ui/tokens';
+import type { Space } from '@fayegram-ai/tokens';
 import './box.css';
 export interface BoxOwnProps {
     p?: Space;

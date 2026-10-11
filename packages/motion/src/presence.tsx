@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, type HTMLAttributes } from 'react';
-import { cx } from '@faye-ui/core/utils';
+import { cx } from '@fayegram-ai/core/utils';
 import { maxTransitionTime } from './timing.js';
 import './presence.css';
 export interface PresenceProps extends HTMLAttributes<HTMLDivElement> {

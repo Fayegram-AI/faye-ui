@@ -1,4 +1,4 @@
-import type { ComponentProfile } from '@faye-ui/contracts';
+import type { ComponentProfile } from '@fayegram-ai/contracts';
 import { profilePart } from './profile.js';
 import type { HTMLAttributes } from 'react';
 import './scoped-baseline.css';

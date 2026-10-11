@@ -1,7 +1,7 @@
 'use client';
 import { useId } from 'react';
-import { Input, type InputProps } from '@faye-ui/controls/input';
-import { VisuallyHidden } from '@faye-ui/core/visually-hidden';
+import { Input, type InputProps } from '@fayegram-ai/controls/input';
+import { VisuallyHidden } from '@fayegram-ai/core/visually-hidden';
 export interface SearchFieldProps extends InputProps {
     label: string;
 }

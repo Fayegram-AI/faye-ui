@@ -1,10 +1,10 @@
 "use client";
 import { Check } from '@lucide/icons';
-import { Icon } from '@faye-ui/core/icon';
+import { Icon } from '@fayegram-ai/core/icon';
 import { useId, useRef, useState } from 'react';
-import { useConfiguredProps, useEnvironment } from '@faye-ui/provider/provider';
-import { Checkbox } from '@faye-ui/controls/checkbox';
-import { Button } from '@faye-ui/controls/button';
+import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { Checkbox } from '@fayegram-ai/controls/checkbox';
+import { Button } from '@fayegram-ai/controls/button';
 import './transfer-list.css';
 export interface TransferItem {
     id: string;

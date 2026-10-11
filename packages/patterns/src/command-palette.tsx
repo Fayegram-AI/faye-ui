@@ -1,8 +1,8 @@
 'use client';
 import { useState } from 'react';
-import { useConfiguredProps, useEnvironment } from '@faye-ui/provider/provider';
-import { Dialog } from '@faye-ui/overlays/dialog';
-import { Combobox } from '@faye-ui/controls/combobox';
+import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { Dialog } from '@fayegram-ai/overlays/dialog';
+import { Combobox } from '@fayegram-ai/controls/combobox';
 import './command-palette.css';
 export interface Command {
     readonly id: string;

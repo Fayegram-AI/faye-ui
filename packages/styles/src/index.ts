@@ -1,6 +1,6 @@
-import { assertIdentifier, assertPortable, assertRecord, validateTokenContract, ContractError, deepFreeze, validateDescriptor, type ComponentDescriptor, type ComponentSheet, type SheetPatch, type StyleRule, type Declarations, type CompiledSheet, type TokenContract } from '@faye-ui/contracts';
-import { contract as defaultContract } from '@faye-ui/tokens/contract';
-import { breakpoints } from '@faye-ui/tokens/scales';
+import { assertIdentifier, assertPortable, assertRecord, validateTokenContract, ContractError, deepFreeze, validateDescriptor, type ComponentDescriptor, type ComponentSheet, type SheetPatch, type StyleRule, type Declarations, type CompiledSheet, type TokenContract } from '@fayegram-ai/contracts';
+import { contract as defaultContract } from '@fayegram-ai/tokens/contract';
+import { breakpoints } from '@fayegram-ai/tokens/scales';
 export const LAYERS = '@layer faye.reset,faye.tokens,faye.base,faye.components,faye.variants,faye.brand,faye.product,faye.local;';
 import { declarations } from './_declarations.js';
 const states: Record<string, string> = { hover: ':hover', active: ':active', 'focus-visible': ':focus-visible', disabled: ':is(:disabled,[data-disabled],[aria-disabled="true"])', checked: ':is(:checked,[data-checked],[aria-checked="true"])', selected: ':is([data-selected],[aria-selected="true"])', open: ':is([data-open],[data-popup-open])', invalid: ':is([data-invalid],[aria-invalid="true"])' };

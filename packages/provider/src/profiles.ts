@@ -1,4 +1,4 @@
-import { assertIdentifier, assertPortable, assertRecord, ContractError, deepFreeze, type ComponentProfile } from '@faye-ui/contracts';
+import { assertIdentifier, assertPortable, assertRecord, ContractError, deepFreeze, type ComponentProfile } from '@fayegram-ai/contracts';
 /** Combine profiles by component. Later profiles supply the ID and override matching defaults.
  * Classes from every profile are kept. Pass an empty base map to start a separate scope.
  */

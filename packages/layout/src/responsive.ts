@@ -1,4 +1,4 @@
-import type { Breakpoint } from '@faye-ui/tokens';
+import type { Breakpoint } from '@fayegram-ai/tokens';
 export type Responsive<T> = T | Partial<Record<'base' | Breakpoint, T>>;
 export function responsiveClasses<T extends string | number>(prefix: string, value: Responsive<T> | undefined): string {
     if (value === undefined)

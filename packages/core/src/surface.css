@@ -1,10 +1,13 @@
 @layer faye.components {
- .faye-surface{box-shadow:var(--faye-shadow-none);min-inline-size:0;background:var(--faye-color-surface);color:var(--faye-color-text);border-radius:var(--faye-radius-panel);border:var(--faye-border-width) solid transparent}
+ .faye-surface{box-sizing:border-box;box-shadow:var(--faye-shadow-none);min-inline-size:0;font-family:var(--faye-font-body);font-size:var(--faye-font-size-md);line-height:var(--faye-line-normal);background:var(--faye-color-surface);color:var(--faye-color-text);border-radius:var(--faye-radius-panel);border:var(--faye-border-width) solid transparent}
  .faye-surface[data-variant=outlined]{border-color:var(--faye-color-border)} .faye-surface[data-variant=subtle]{background:var(--faye-color-subtle)}
  .faye-surface[data-variant=raised]{background:var(--faye-color-raised);box-shadow:var(--faye-shadow-raised);border-color:var(--faye-color-border)}
  .faye-surface[data-padding=sm]{padding:var(--faye-space-3)} .faye-surface[data-padding=md]{padding:var(--faye-space-5)} .faye-surface[data-padding=lg]{padding:var(--faye-space-8)}
- .faye-card-header{display:flex;gap:var(--faye-space-3);align-items:flex-start;justify-content:space-between;margin-block-end:var(--faye-space-4)}
- .faye-card-body{min-inline-size:0}.faye-card-footer{display:flex;align-items:center;gap:var(--faye-space-2);margin-block-start:var(--faye-space-5)}
+ /* Default typography follows the nearest surface color; explicit tones/styles stay authoritative. */
+ .faye-surface :is(.faye-text[data-tone=default],.faye-heading){color:inherit}
+ .faye-card-header{display:flex;gap:var(--faye-space-3);align-items:center;justify-content:space-between;min-inline-size:0;overflow-wrap:anywhere;margin-block-end:var(--faye-space-4)}
+ .faye-card-header>*{min-inline-size:0}.faye-card-header>.faye-button-root{flex-shrink:0}
+ .faye-card-body{min-inline-size:0;overflow-wrap:anywhere}.faye-card-footer{display:flex;flex-wrap:wrap;align-items:center;gap:var(--faye-space-2);margin-block-start:var(--faye-space-5)}
 }
 
 @layer faye.components{

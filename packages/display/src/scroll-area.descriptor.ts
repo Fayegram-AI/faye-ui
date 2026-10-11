@@ -1,4 +1,4 @@
-import type { ComponentDescriptor } from '@faye-ui/contracts';
+import type { ComponentDescriptor } from '@fayegram-ai/contracts';
 export const scrollAreaDescriptor = {
     "schemaVersion": 1,
     "name": "scroll-area",

@@ -1,4 +1,4 @@
-import { assertIdentifier, assertPortable, assertRecord, validateTokenContract, ContractError, deepFreeze, validateDescriptor, type ExtensionDescriptor, type TokenContract } from '@faye-ui/contracts';
+import { assertIdentifier, assertPortable, assertRecord, validateTokenContract, ContractError, deepFreeze, validateDescriptor, type ExtensionDescriptor, type TokenContract } from '@fayegram-ai/contracts';
 /** Explicit registration input. Importing a module never mutates a global registry. */
 export function defineExtension(extension: ExtensionDescriptor): ExtensionDescriptor {
     assertPortable(extension);

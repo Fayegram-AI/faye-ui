@@ -1,6 +1,6 @@
 'use client';
 import { Progress as Base } from '@base-ui/react/progress';
-import { styledPart } from '@faye-ui/provider/parts';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import './progress.css';
 export const Progress = {
     Root: styledPart(Base.Root, 'progress', 'root'),

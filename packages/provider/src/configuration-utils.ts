@@ -1,4 +1,4 @@
-import { assertIdentifier } from '@faye-ui/contracts';
+import { assertIdentifier } from '@fayegram-ai/contracts';
 export interface ComponentSettings {
     readonly component: string;
     readonly parts: Readonly<Record<string, Readonly<Record<string, unknown>>>>;

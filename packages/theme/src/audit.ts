@@ -1,5 +1,5 @@
-import type { ThemeDefinition, TokenContract } from '@faye-ui/contracts';
-import { contract } from '@faye-ui/tokens/contract';
+import type { ThemeDefinition, TokenContract } from '@fayegram-ai/contracts';
+import { contract } from '@fayegram-ai/tokens/contract';
 import { resolveTheme, themeContexts } from './index.js';
 import { colorContrast } from './color.js';
 export interface ContrastRequirement {

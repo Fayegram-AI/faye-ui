@@ -1,6 +1,6 @@
 'use client';
 import { createElement, type ElementType, type ComponentPropsWithRef } from 'react';
-import type { CompiledSheet } from '@faye-ui/contracts';
+import type { CompiledSheet } from '@fayegram-ai/contracts';
 import { RuntimeSheet } from './react.js';
 import { styleEntryForSheet } from './registry.js';
 export interface StyledOptions {

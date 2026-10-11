@@ -1,7 +1,7 @@
-import { canonicalJson, ContractError, assertIdentifier, type ThemeDefinition, type TokenContract, type TokenSet } from '@faye-ui/contracts';
-import { contract } from '@faye-ui/tokens/contract';
-import { defineTheme, extendTheme, resolveTheme, validateTokenValue } from '@faye-ui/theme';
-import type { ThemeContextOptions } from '@faye-ui/theme/contexts';
+import { canonicalJson, ContractError, assertIdentifier, type ThemeDefinition, type TokenContract, type TokenSet } from '@fayegram-ai/contracts';
+import { contract } from '@fayegram-ai/tokens/contract';
+import { defineTheme, extendTheme, resolveTheme, validateTokenValue } from '@fayegram-ai/theme';
+import type { ThemeContextOptions } from '@fayegram-ai/theme/contexts';
 const prefix = 'studio-context.';
 /** Text draft conversion, shared with the editor. @name is an explicit token reference. */
 export function tokenDraft(name: string, text: string, schema: TokenContract = contract): TokenSet {

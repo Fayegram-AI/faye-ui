@@ -1,7 +1,7 @@
 import type { HTMLAttributes, CSSProperties, Ref } from 'react';
-import { cx } from '@faye-ui/core/utils';
+import { cx } from '@fayegram-ai/core/utils';
 import { responsiveClasses as rc, type Responsive } from './responsive.js';
-import type { Space } from '@faye-ui/tokens';
+import type { Space } from '@fayegram-ai/tokens';
 import './layout.css';
 import './responsive.css';
 export interface LayoutProps extends HTMLAttributes<HTMLDivElement> {

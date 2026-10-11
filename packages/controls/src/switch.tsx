@@ -1,6 +1,6 @@
 'use client';
 import { Switch as Base } from '@base-ui/react/switch';
-import { styledPart } from '@faye-ui/provider/parts';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import './switch.css';
 export const Switch = {
     Root: styledPart(Base.Root, 'switch', 'root'),

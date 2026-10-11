@@ -1,6 +1,6 @@
 'use client';
 import { Tabs as Base } from '@base-ui/react/tabs';
-import { styledPart } from '@faye-ui/provider/parts';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import './tabs.css';
 export const Tabs = {
     Root: styledPart(Base.Root, 'tabs', 'root'),

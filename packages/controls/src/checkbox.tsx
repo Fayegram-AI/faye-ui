@@ -1,8 +1,8 @@
 'use client';
 import { Check, Minus } from '@lucide/icons';
-import { Icon } from '@faye-ui/core/icon';
+import { Icon } from '@fayegram-ai/core/icon';
 import { Checkbox as Base } from '@base-ui/react/checkbox';
-import { styledPart } from '@faye-ui/provider/parts';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import './checkbox.css';
 export const Checkbox = {
     Root: styledPart(Base.Root, 'checkbox', 'root'),

@@ -1,6 +1,6 @@
 'use client';
 import { Avatar as Base } from '@base-ui/react/avatar';
-import { styledPart } from '@faye-ui/provider/parts';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import './avatar.css';
 export const Avatar = {
     Root: styledPart(Base.Root, 'avatar', 'root'),

@@ -1,6 +1,6 @@
 'use client';
 import { Field as Base } from '@base-ui/react/field';
-import { styledPart } from '@faye-ui/provider/parts';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import './field.css';
 export const Field = {
     Control: Base.Control,

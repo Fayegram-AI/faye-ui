@@ -1,4 +1,4 @@
-import type { ComponentDescriptor } from '@faye-ui/contracts';
+import type { ComponentDescriptor } from '@fayegram-ai/contracts';
 export const contextMenuDescriptor = {
     "schemaVersion": 1,
     "name": "context-menu",

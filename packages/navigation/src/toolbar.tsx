@@ -1,6 +1,6 @@
 'use client';
 import { Toolbar as Base } from '@base-ui/react/toolbar';
-import { styledPart } from '@faye-ui/provider/parts';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import './toolbar.css';
 export const Toolbar = {
     Root: styledPart(Base.Root, 'toolbar', 'root'),

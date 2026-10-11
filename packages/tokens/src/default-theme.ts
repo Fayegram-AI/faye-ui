@@ -1,5 +1,5 @@
 // Generated from tokens.json; run tokens:build.
-import type {ThemeDefinition} from '@faye-ui/contracts';
+import type {ThemeDefinition} from '@fayegram-ai/contracts';
 export const defaultTheme={
   "schemaVersion": 1,
   "id": "faye",
@@ -131,7 +131,7 @@ export const defaultTheme={
     },
     "font.body": {
       "$type": "fontFamily",
-      "$value": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "$value": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"PingFang TC\", \"Hiragino Sans\", \"Microsoft YaHei\", \"Microsoft JhengHei\", \"Malgun Gothic\", \"Noto Sans CJK SC\", \"Noto Sans CJK TC\", \"Noto Sans CJK JP\", \"Noto Sans CJK KR\", \"WenQuanYi Zen Hei\", sans-serif",
       "description": "font body"
     },
     "font.mono": {

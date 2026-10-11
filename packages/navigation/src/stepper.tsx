@@ -1,5 +1,5 @@
 import { Check } from '@lucide/icons';
-import { Icon } from '@faye-ui/core/icon';
+import { Icon } from '@fayegram-ai/core/icon';
 import type { ReactNode } from 'react';
 import './stepper.css';
 export interface Step {

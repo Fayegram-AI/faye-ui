@@ -1,2 +1,2 @@
-import { validateDescriptor } from '@faye-ui/contracts';
+import { validateDescriptor } from '@fayegram-ai/contracts';
 export const inputDescriptor = validateDescriptor({ "schemaVersion": 1, "name": "input", "parts": ["root"], "variants": { "size": ["sm", "md", "lg"] } });

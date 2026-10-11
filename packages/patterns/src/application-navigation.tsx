@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode, AnchorHTMLAttributes } from 'react';
-import { cx } from '@faye-ui/core/utils';
+import { cx } from '@fayegram-ai/core/utils';
 import './application-navigation.css';
 export function AppBar({ children, className, ...props }: HTMLAttributes<HTMLElement>) { return <header {...props} className={cx('faye-app-bar', className)}>{children}</header>; }
 export interface NavigationItem {

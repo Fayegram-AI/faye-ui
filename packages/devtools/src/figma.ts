@@ -1,9 +1,9 @@
 /** Optional Figma Variables adapter. Nothing contacts Figma until a host calls the write API. */
-import { assertPortable, assertRecord, canonicalJson, ContractError, deepFreeze, isRecord, parsePortable, type ThemeDefinition, type TokenContract, type TokenDefinition, type TokenValue } from '@faye-ui/contracts';
-import { contract } from '@faye-ui/tokens/contract';
-import { resolveTheme } from '@faye-ui/theme';
-import { contextualTokens, selectContext, type ThemeContext, type ThemeContextOptions } from '@faye-ui/theme/contexts';
-import { parseColor } from '@faye-ui/theme/color';
+import { assertPortable, assertRecord, canonicalJson, ContractError, deepFreeze, isRecord, parsePortable, type ThemeDefinition, type TokenContract, type TokenDefinition, type TokenValue } from '@fayegram-ai/contracts';
+import { contract } from '@fayegram-ai/tokens/contract';
+import { resolveTheme } from '@fayegram-ai/theme';
+import { contextualTokens, selectContext, type ThemeContext, type ThemeContextOptions } from '@fayegram-ai/theme/contexts';
+import { parseColor } from '@fayegram-ai/theme/color';
 import { editThemeContext } from './theme-model.js';
 import { validateDesignExchange, updateDesignExchange, type DesignExchange } from './design-exchange.js';
 export type FigmaType = 'COLOR' | 'FLOAT' | 'STRING';
@@ -162,12 +162,15 @@ export async function readFigmaVariables<C extends FigmaCollectionLike, V extend
     const metadata = parsePortable(Array.from({length:header.parts}, (_, i) => collection.getPluginData(dataKey + '-' + i)).join('')); assertRecord(metadata, 'figma.metadata');
     const variables = (await host.getLocalVariablesAsync()).filter(v => v.variableCollectionId === collectionId).map(variable => {
         const data = parsePortable(variable.getPluginData(dataKey)); assertRecord(data, 'figma.variableMetadata');
-        return { id: variable.id, token: String(data.token), stableId: String(data.stableId), type: variable.resolvedType, values: structuredClone(variable.valuesByMode) as Record<string, FigmaValue> };
+        // Native plugin-host records need normalization into this realm's portable
+        // data. Figma's main sandbox need not supply the browser structuredClone API.
+        const values = parsePortable(JSON.stringify(variable.valuesByMode)); assertRecord(values, 'figma.values');
+        return { id: variable.id, token: String(data.token), stableId: String(data.stableId), type: variable.resolvedType, values: values as Record<string, FigmaValue> };
     });
     const snapshot = { schemaVersion: 1, collectionId, plan: metadata.plan, modes: metadata.modes, variables } as unknown as FigmaSnapshot;
     assertPortable(snapshot); return deepFreeze(snapshot);
 }
-/** Exact no-change import preserves source text/aliases. Changes become explicit final-context overrides. */
+/** No-change import preserves source text/aliases, including native float32 color storage. */
 export async function importFigmaVariables(exchange: DesignExchange, snapshot: FigmaSnapshot, options: FigmaAdapterOptions): Promise<{ readonly exchange: DesignExchange; readonly changed: readonly string[] }> {
     assertPortable(snapshot);
     const expected = await createFigmaPlan(exchange, snapshot.plan.collectionName, options), schema: TokenContract = options.schema ?? contract;
@@ -184,7 +187,12 @@ export async function importFigmaVariables(exchange: DesignExchange, snapshot: F
             const actual: unknown = variable.values[modeId]!, projection = item.values[mode.key]!;
             const target = isRecord(actual) && actual.type === 'VARIABLE_ALIAS' ? byId.get(String(actual.id)) : undefined;
             if (isRecord(actual) && actual.type === 'VARIABLE_ALIAS' && (!target || target.type !== variable.type)) throw new ContractError(item.token, 'external or incompatible alias');
-            if (target && target.stableId === projection.aliasStableId || !target && !projection.aliasStableId && canonicalJson(actual) === canonicalJson(projection.value)) continue;
+            // Figma stores RGBA components as float32. Accept only the exact
+            // projected value or its deterministic native representation, so
+            // real edits are retained without introducing an epsilon tolerance.
+            const nativeColor = item.type === 'COLOR' && isRecord(projection.value)
+                ? Object.fromEntries(Object.entries(projection.value).map(([key, component]) => [key, Math.fround(component as number)])) : undefined;
+            if (target && target.stableId === projection.aliasStableId || !target && !projection.aliasStableId && (canonicalJson(actual) === canonicalJson(projection.value) || nativeColor && canonicalJson(actual) === canonicalJson(nativeColor))) continue;
             let value: TokenValue | { $ref: string };
             const type = schema[item.token]!.type;
             if (target) value = { $ref: target.token };

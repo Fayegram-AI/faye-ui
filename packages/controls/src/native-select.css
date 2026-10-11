@@ -1,6 +1,11 @@
-@layer faye.components{.faye-native-select{font:inherit;min-inline-size:0;min-block-size:var(--faye-control-md);padding:0 var(--faye-space-3);font-size:var(--faye-font-size-md);line-height:var(--faye-line-tight);border:var(--faye-border-width) solid var(--faye-color-border-strong);border-radius:var(--faye-radius-control);background:var(--faye-color-surface);color:var(--faye-color-text)}.faye-native-select[data-size=sm]{min-block-size:var(--faye-control-sm)}.faye-native-select[data-size=lg]{min-block-size:var(--faye-control-lg)}.faye-native-select[aria-invalid=true]{border-color:var(--faye-color-danger-text)}.faye-native-select:disabled{opacity:var(--faye-opacity-disabled);cursor:not-allowed}}
+@layer faye.components{.faye-native-select{font:inherit;min-inline-size:0;min-block-size:var(--faye-control-md);padding:0 var(--faye-space-3);font-size:var(--faye-font-size-md);line-height:round(up,calc(1em * var(--faye-line-normal)),1px);border:var(--faye-border-width) solid var(--faye-color-border-strong);border-radius:var(--faye-radius-control);background:var(--faye-color-surface);color:var(--faye-color-text)}.faye-native-select[data-size=sm]{min-block-size:var(--faye-control-sm)}.faye-native-select[data-size=lg]{min-block-size:var(--faye-control-lg)}.faye-native-select[aria-invalid=true]{border-color:var(--faye-color-danger-text)}.faye-native-select:disabled{opacity:var(--faye-opacity-disabled);cursor:not-allowed}}
 
 @layer faye.components{.faye-native-select:focus-visible{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}}
+@layer faye.components{
+ .faye-native-select{box-sizing:border-box;font-family:var(--faye-font-body)}
+ .faye-native-select[data-size=sm]{font-size:var(--faye-font-size-sm)}
+ .faye-native-select-container,.faye-native-select-indicator{box-sizing:border-box}
+}
 
 @layer faye.components{
  .faye-native-select-container{display:inline-grid;position:relative;vertical-align:middle;min-inline-size:0;max-inline-size:100%}
@@ -11,4 +16,9 @@
  @media(forced-colors:active){.faye-native-select[data-indicator]{appearance:auto;padding-inline-end:var(--faye-space-3)}.faye-native-select-indicator{display:none}}
 }
 
-@layer faye.variants{@media(pointer:coarse){.faye-native-select{min-block-size:44px}.faye-native-select{font-size:var(--faye-font-size-touch)}}}
+@layer faye.variants{
+ .faye-native-select-container:has(>.faye-inline-control){vertical-align:baseline}
+ .faye-native-select.faye-inline-control[data-indicator]{min-block-size:max(24px,calc(round(up,1lh,1px) + 2 * var(--faye-border-width)));font-family:inherit;font-size:inherit;line-height:var(--faye-line-normal)}
+ .faye-native-select.faye-inline-control[data-indicator][data-size=lg]{min-block-size:max(28px,calc(round(up,1lh,1px) + 2 * var(--faye-border-width)))}
+ @media(pointer:coarse){.faye-native-select,.faye-native-select.faye-inline-control[data-indicator],.faye-native-select.faye-inline-control[data-indicator][data-size]{min-block-size:44px;font-size:var(--faye-font-size-touch)}}
+}

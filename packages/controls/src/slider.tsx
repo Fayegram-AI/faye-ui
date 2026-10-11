@@ -1,6 +1,6 @@
 'use client';
 import { Slider as Base } from '@base-ui/react/slider';
-import { styledPart } from '@faye-ui/provider/parts';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import './slider.css';
 export const Slider = {
     Root: styledPart(Base.Root, 'slider', 'root'),

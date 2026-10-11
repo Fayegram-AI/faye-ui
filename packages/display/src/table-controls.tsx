@@ -1,8 +1,8 @@
 'use client';
 import { ChevronLeft, ChevronRight, ArrowUp, ArrowDown, ArrowUpDown } from '@lucide/icons';
-import { Icon } from '@faye-ui/core/icon';
+import { Icon } from '@fayegram-ai/core/icon';
 import { useId, type ButtonHTMLAttributes } from 'react';
-import { useComponentStyle, useConfiguredProps, useEnvironment } from '@faye-ui/provider/provider';
+import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
 import { tablePageRange } from './table-pagination-model.js';
 import './table-controls.css';
 export interface TablePaginationProps {

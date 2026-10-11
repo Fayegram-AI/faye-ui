@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps } from 'react';
 import { Dialog } from './dialog.js';
-import { stateClass } from '@faye-ui/core/utils';
+import { stateClass } from '@fayegram-ai/core/utils';
 import './drawer.css';
 export interface DrawerPopupProps extends ComponentProps<typeof Dialog.Popup> {
     edge?: 'start' | 'end' | 'bottom';

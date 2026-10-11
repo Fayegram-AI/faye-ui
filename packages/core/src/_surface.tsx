@@ -1,6 +1,6 @@
-import type { VisualVariant } from '@faye-ui/contracts/visual-variants';
+import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import type { HTMLAttributes, Ref } from 'react';
-import type { ComponentProfile } from '@faye-ui/contracts';
+import type { ComponentProfile } from '@fayegram-ai/contracts';
 import { profilePart } from './profile.js';
 import { cx } from './utils.js';
 export interface SurfaceProps extends HTMLAttributes<HTMLDivElement> {

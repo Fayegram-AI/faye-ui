@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import type { ComponentProfile } from '@faye-ui/contracts';
-import { profilePart } from '@faye-ui/core/profile';
-import { cx } from '@faye-ui/core/utils';
+import type { ComponentProfile } from '@fayegram-ai/contracts';
+import { profilePart } from '@fayegram-ai/core/profile';
+import { cx } from '@fayegram-ai/core/utils';
 import './breadcrumbs.css';
 export interface BreadcrumbItem {
     label: ReactNode;

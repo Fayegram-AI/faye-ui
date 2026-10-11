@@ -1,14 +1,14 @@
 'use client';
 import { useId, useMemo, useState, type ReactNode } from 'react';
-import { parsePortable, type ComponentSheet, type ComponentDescriptor, type TokenContract } from '@faye-ui/contracts';
-import { contract } from '@faye-ui/tokens/contract';
-import { compileSheet, defineSheet, extendSheet } from '@faye-ui/styles';
-import { ThemeScope, useEnvironment } from '@faye-ui/provider/provider';
-import { NativeSelect } from '@faye-ui/controls/native-select';
-import { Textarea } from '@faye-ui/controls/input';
-import { Heading, Text } from '@faye-ui/core/text';
+import { parsePortable, type ComponentSheet, type ComponentDescriptor, type TokenContract } from '@fayegram-ai/contracts';
+import { contract } from '@fayegram-ai/tokens/contract';
+import { compileSheet, defineSheet, extendSheet } from '@fayegram-ai/styles';
+import { ThemeScope, useEnvironment } from '@fayegram-ai/provider/provider';
+import { NativeSelect } from '@fayegram-ai/controls/native-select';
+import { Textarea } from '@fayegram-ai/controls/input';
+import { Heading, Text } from '@fayegram-ai/core/text';
 import './editor.css';
-import { Button } from '@faye-ui/controls/button';
+import { Button } from '@fayegram-ai/controls/button';
 import { SheetInspector } from './inspector.js';
 export interface ComponentSheetEditorProps {
     sheet: ComponentSheet;

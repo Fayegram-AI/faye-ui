@@ -19,136 +19,268 @@
     "esModuleInterop": true,
     "baseUrl": ".",
     "paths": {
-      "@faye-ui/contracts": [
+      "@fayegram-ai/contracts": [
         "packages/contracts/src/index.ts"
       ],
-      "@faye-ui/tokens": [
+      "@fayegram-ai/tokens": [
         "packages/tokens/src/index.ts"
       ],
-      "@faye-ui/theme": [
+      "@fayegram-ai/theme": [
         "packages/theme/src/index.ts"
       ],
-      "@faye-ui/styles": [
+      "@fayegram-ai/styles": [
         "packages/styles/src/index.ts"
       ],
-      "@faye-ui/core": [
+      "@fayegram-ai/core": [
         "packages/core/src/index.ts"
       ],
-      "@faye-ui/layout": [
+      "@fayegram-ai/layout": [
         "packages/layout/src/index.ts"
       ],
-      "@faye-ui/provider": [
+      "@fayegram-ai/provider": [
         "packages/provider/src/index.ts"
       ],
-      "@faye-ui/controls": [
+      "@fayegram-ai/controls": [
         "packages/controls/src/index.ts"
       ],
-      "@faye-ui/overlays": [
+      "@fayegram-ai/overlays": [
         "packages/overlays/src/index.ts"
       ],
-      "@faye-ui/navigation": [
+      "@fayegram-ai/navigation": [
         "packages/navigation/src/index.ts"
       ],
-      "@faye-ui/feedback": [
+      "@fayegram-ai/feedback": [
         "packages/feedback/src/index.ts"
       ],
-      "@faye-ui/display": [
+      "@fayegram-ai/display": [
         "packages/display/src/index.ts"
       ],
-      "@faye-ui/patterns": [
+      "@fayegram-ai/patterns": [
         "packages/patterns/src/index.ts"
       ],
-      "@faye-ui/integrations": [
+      "@fayegram-ai/integrations": [
         "packages/integrations/src/index.ts"
       ],
-      "@faye-ui/extensions": [
+      "@fayegram-ai/extensions": [
         "packages/extensions/src/index.ts"
       ],
-      "@faye-ui/runtime-styles": [
+      "@fayegram-ai/runtime-styles": [
         "packages/runtime-styles/src/index.ts"
       ],
-      "@faye-ui/devtools": [
+      "@fayegram-ai/devtools": [
         "packages/devtools/src/index.ts"
       ],
-      "@faye-ui/example-extension": [
+      "@fayegram-ai/example-extension": [
         "packages/example-extension/src/index.tsx"
       ],
-      "@faye-ui/contracts/*": [
+      "@fayegram-ai/contracts/*": [
         "packages/contracts/src/*"
       ],
-      "@faye-ui/tokens/*": [
+      "@fayegram-ai/tokens/*": [
         "packages/tokens/src/*"
       ],
-      "@faye-ui/theme/*": [
+      "@fayegram-ai/theme/*": [
         "packages/theme/src/*"
       ],
-      "@faye-ui/styles/*": [
+      "@fayegram-ai/styles/*": [
         "packages/styles/src/*"
       ],
-      "@faye-ui/core/*": [
+      "@fayegram-ai/core/*": [
         "packages/core/src/*"
       ],
-      "@faye-ui/layout/*": [
+      "@fayegram-ai/layout/*": [
         "packages/layout/src/*"
       ],
-      "@faye-ui/provider/*": [
+      "@fayegram-ai/provider/*": [
         "packages/provider/src/*"
       ],
-      "@faye-ui/controls/*": [
+      "@fayegram-ai/controls/*": [
         "packages/controls/src/*"
       ],
-      "@faye-ui/overlays/*": [
+      "@fayegram-ai/overlays/*": [
         "packages/overlays/src/*"
       ],
-      "@faye-ui/navigation/*": [
+      "@fayegram-ai/navigation/*": [
         "packages/navigation/src/*"
       ],
-      "@faye-ui/feedback/*": [
+      "@fayegram-ai/feedback/*": [
         "packages/feedback/src/*"
       ],
-      "@faye-ui/display/*": [
+      "@fayegram-ai/display/*": [
         "packages/display/src/*"
       ],
-      "@faye-ui/patterns/*": [
+      "@fayegram-ai/patterns/*": [
         "packages/patterns/src/*"
       ],
-      "@faye-ui/integrations/*": [
+      "@fayegram-ai/integrations/*": [
         "packages/integrations/src/*"
       ],
-      "@faye-ui/extensions/*": [
+      "@fayegram-ai/extensions/*": [
         "packages/extensions/src/*"
       ],
-      "@faye-ui/runtime-styles/*": [
+      "@fayegram-ai/runtime-styles/*": [
         "packages/runtime-styles/src/*"
       ],
-      "@faye-ui/devtools/*": [
+      "@fayegram-ai/devtools/*": [
         "packages/devtools/src/*"
       ],
-      "@faye-ui/example-extension/*": [
+      "@fayegram-ai/example-extension/*": [
         "packages/example-extension/src/*"
       ],
-      "@faye-ui/hooks": [
+      "@fayegram-ai/hooks": [
         "packages/hooks/src/index.ts"
       ],
-      "@faye-ui/hooks/*": [
+      "@fayegram-ai/hooks/*": [
         "packages/hooks/src/*"
       ],
-      "@faye-ui/motion": [
+      "@fayegram-ai/motion": [
         "packages/motion/src/index.ts"
       ],
-      "@faye-ui/motion/*": [
+      "@fayegram-ai/motion/*": [
         "packages/motion/src/*"
       ],
-      "@faye-ui/nextjs": [
+      "@fayegram-ai/nextjs": [
         "packages/nextjs/src/index.tsx"
       ],
-      "@faye-ui/nextjs/*": [
+      "@fayegram-ai/nextjs/*": [
         "packages/nextjs/src/*"
       ],
-      "@faye-ui/icons": [
+      "@fayegram-ai/icons": [
         "packages/icons/src/index.ts"
       ],
-      "@faye-ui/icons/*": [
+      "@fayegram-ai/icons/*": [
+        "packages/icons/src/*"
+      ],
+      "@fayegram-ai/faye-ui/contracts": [
+        "packages/contracts/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/tokens": [
+        "packages/tokens/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/theme": [
+        "packages/theme/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/styles": [
+        "packages/styles/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/core": [
+        "packages/core/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/layout": [
+        "packages/layout/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/provider": [
+        "packages/provider/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/controls": [
+        "packages/controls/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/overlays": [
+        "packages/overlays/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/navigation": [
+        "packages/navigation/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/feedback": [
+        "packages/feedback/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/display": [
+        "packages/display/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/patterns": [
+        "packages/patterns/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/integrations": [
+        "packages/integrations/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/extensions": [
+        "packages/extensions/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/runtime-styles": [
+        "packages/runtime-styles/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/devtools": [
+        "packages/devtools/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/example-extension": [
+        "packages/example-extension/src/index.tsx"
+      ],
+      "@fayegram-ai/faye-ui/contracts/*": [
+        "packages/contracts/src/*"
+      ],
+      "@fayegram-ai/faye-ui/tokens/*": [
+        "packages/tokens/src/*"
+      ],
+      "@fayegram-ai/faye-ui/theme/*": [
+        "packages/theme/src/*"
+      ],
+      "@fayegram-ai/faye-ui/styles/*": [
+        "packages/styles/src/*"
+      ],
+      "@fayegram-ai/faye-ui/core/*": [
+        "packages/core/src/*"
+      ],
+      "@fayegram-ai/faye-ui/layout/*": [
+        "packages/layout/src/*"
+      ],
+      "@fayegram-ai/faye-ui/provider/*": [
+        "packages/provider/src/*"
+      ],
+      "@fayegram-ai/faye-ui/controls/*": [
+        "packages/controls/src/*"
+      ],
+      "@fayegram-ai/faye-ui/overlays/*": [
+        "packages/overlays/src/*"
+      ],
+      "@fayegram-ai/faye-ui/navigation/*": [
+        "packages/navigation/src/*"
+      ],
+      "@fayegram-ai/faye-ui/feedback/*": [
+        "packages/feedback/src/*"
+      ],
+      "@fayegram-ai/faye-ui/display/*": [
+        "packages/display/src/*"
+      ],
+      "@fayegram-ai/faye-ui/patterns/*": [
+        "packages/patterns/src/*"
+      ],
+      "@fayegram-ai/faye-ui/integrations/*": [
+        "packages/integrations/src/*"
+      ],
+      "@fayegram-ai/faye-ui/extensions/*": [
+        "packages/extensions/src/*"
+      ],
+      "@fayegram-ai/faye-ui/runtime-styles/*": [
+        "packages/runtime-styles/src/*"
+      ],
+      "@fayegram-ai/faye-ui/devtools/*": [
+        "packages/devtools/src/*"
+      ],
+      "@fayegram-ai/faye-ui/example-extension/*": [
+        "packages/example-extension/src/*"
+      ],
+      "@fayegram-ai/faye-ui/hooks": [
+        "packages/hooks/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/hooks/*": [
+        "packages/hooks/src/*"
+      ],
+      "@fayegram-ai/faye-ui/motion": [
+        "packages/motion/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/motion/*": [
+        "packages/motion/src/*"
+      ],
+      "@fayegram-ai/faye-ui/nextjs": [
+        "packages/nextjs/src/index.tsx"
+      ],
+      "@fayegram-ai/faye-ui/nextjs/*": [
+        "packages/nextjs/src/*"
+      ],
+      "@fayegram-ai/faye-ui/icons": [
+        "packages/icons/src/index.ts"
+      ],
+      "@fayegram-ai/faye-ui/icons/*": [
         "packages/icons/src/*"
       ]
     },

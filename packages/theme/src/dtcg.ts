@@ -1,5 +1,5 @@
 /** Explicit, offline DTCG 2025.10 interchange. No runtime component imports or network reads. */
-import { assertPortable, assertRecord, canonicalJson, parsePortable, ContractError, deepFreeze, isRecord, type JsonValue } from '@faye-ui/contracts';
+import { assertPortable, assertRecord, canonicalJson, parsePortable, ContractError, deepFreeze, isRecord, type JsonValue } from '@fayegram-ai/contracts';
 export const DTCG_VERSION = '2025.10';
 export const DTCG_MAX_CONTEXTS = 256;
 export type DTCGType = 'color' | 'dimension' | 'fontFamily' | 'fontWeight' | 'duration' | 'cubicBezier' | 'number' | 'strokeStyle' | 'border' | 'transition' | 'shadow' | 'gradient' | 'typography';

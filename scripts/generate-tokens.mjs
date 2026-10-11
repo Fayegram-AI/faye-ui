@@ -18,7 +18,9 @@ css+='@media(prefers-color-scheme:dark){\n';
 for(const density of ['comfortable','compact'])css+=`:root:not([data-faye-theme]):not([data-faye-scheme])${densitySelector(density)},[data-faye-theme="faye"]:is(:not([data-faye-scheme]),[data-faye-scheme="system"])${densitySelector(density)}{color-scheme:dark;${decl(resolved('dark',density))}}\n`;
 css+='}\n}\n';
 const reduced=Object.entries(specs).filter(([,spec])=>spec.type==='duration').map(([key])=>`--faye-${key.replaceAll('.','-')}:0ms!important`).concat('--faye-motion-loop-count:0!important').join(';');
-const forced={canvas:'Canvas',surface:'Canvas',raised:'Canvas',subtle:'Canvas',hover:'Canvas',pressed:'Canvas',text:'CanvasText',muted:'CanvasText',faint:'GrayText',border:'ButtonBorder','border-strong':'ButtonBorder',divider:'ButtonBorder',focus:'Highlight',placeholder:'GrayText',disabled:'GrayText','disabled-surface':'Canvas','disabled-border':'GrayText','readonly-surface':'Canvas',link:'LinkText','link-visited':'VisitedText',selection:'Highlight','on-selection':'HighlightText',selected:'Highlight','on-selected':'HighlightText',inverse:'CanvasText','on-inverse':'Canvas',neutral:'ButtonText','on-neutral':'ButtonFace','neutral-hover':'ButtonText','neutral-active':'ButtonText'};
+// Frames sit on Canvas. ButtonBorder can equal Canvas (notably in WebKit's
+// system palette); CanvasText keeps their boundary visible in forced colors.
+const forced={canvas:'Canvas',surface:'Canvas',raised:'Canvas',subtle:'Canvas',hover:'Canvas',pressed:'Canvas',text:'CanvasText',muted:'CanvasText',faint:'GrayText',border:'CanvasText','border-strong':'CanvasText',divider:'CanvasText',focus:'Highlight',placeholder:'GrayText',disabled:'GrayText','disabled-surface':'Canvas','disabled-border':'GrayText','readonly-surface':'Canvas',link:'LinkText','link-visited':'VisitedText',selection:'Highlight','on-selection':'HighlightText',selected:'Highlight','on-selected':'HighlightText',inverse:'CanvasText','on-inverse':'Canvas',neutral:'ButtonText','on-neutral':'ButtonFace','neutral-hover':'ButtonText','neutral-active':'ButtonText'};
 for(const role of ['accent','secondary','danger','success','warning','info']){
  for(const suffix of ['', '-hover','-active'])forced[role+suffix]='Highlight';
  for(const suffix of ['-soft','-soft-hover','-soft-active'])forced[role+suffix]='Canvas';
@@ -32,7 +34,7 @@ const accessibility=`/* Generated preference policy. Import independently of any
  @media(prefers-contrast:more){:root,[data-faye-theme]{--faye-color-border:var(--faye-color-border-strong)!important}}
  @media(forced-colors:active){
   :root,[data-faye-theme]{${forcedDecl}}
-  :where(.faye-root) :where(button,input,select,textarea,[role=checkbox],[role=radio],[role=switch]){border-color:ButtonBorder}
+  :where(.faye-root) :where(button,input,select,textarea,[role=checkbox],[role=radio],[role=switch]){border-color:CanvasText}
   :where(.faye-root) :where(:disabled,[data-disabled],[aria-disabled=true]){color:GrayText!important;border-color:GrayText!important;opacity:1}
  }
 }

@@ -1,6 +1,6 @@
-import type { ComponentProfile } from '@faye-ui/contracts';
-import { profilePart } from '@faye-ui/core/profile';
-import { VisuallyHidden } from '@faye-ui/core/visually-hidden';
+import type { ComponentProfile } from '@fayegram-ai/contracts';
+import { profilePart } from '@fayegram-ai/core/profile';
+import { VisuallyHidden } from '@fayegram-ai/core/visually-hidden';
 import { Children, type HTMLAttributes, type ReactNode } from 'react';
 import './avatar-group.css';
 import { avatarGroupCounts } from './avatar-group-model.js';

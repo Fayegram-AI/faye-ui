@@ -1,5 +1,5 @@
 {
-  "name": "@faye-ui/nextjs",
+  "name": "@fayegram-ai/nextjs",
   "version": "0.1.0-alpha.1",
   "description": "Optional Next.js rendering adapter for Faye UI",
   "license": "MIT",
@@ -24,7 +24,7 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@faye-ui/runtime-styles": "0.1.0-alpha.1"
+    "@fayegram-ai/runtime-styles": "0.1.0-alpha.1"
   },
   "peerDependencies": {
     "react": "^19.3.0",

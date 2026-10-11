@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useLayoutEffect, useState, useId, type ReactNode } from 'react';
 import { useServerInsertedHTML } from 'next/navigation';
-import { createDeferredStyleRegistry, createStreamingStyleCollector } from '@faye-ui/runtime-styles/registry';
-import { createStreamingDOMRegistry } from '@faye-ui/runtime-styles/stream-dom';
-import { RuntimeStyleProvider } from '@faye-ui/runtime-styles/react';
+import { createDeferredStyleRegistry, createStreamingStyleCollector } from '@fayegram-ai/runtime-styles/registry';
+import { createStreamingDOMRegistry } from '@fayegram-ai/runtime-styles/stream-dom';
+import { RuntimeStyleProvider } from '@fayegram-ai/runtime-styles/react';
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 /** Stream runtime styles with the Next.js App Router. Wrap the subtree that renders them. */
 export function FayeStyleRegistry({ children, nonce }: {

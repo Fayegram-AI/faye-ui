@@ -3,6 +3,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import ts from 'typescript';
 import { packageExports } from './package-exports.mjs';
+import { buildDistribution, distributionDirectory } from './distribution.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const order = JSON.parse(await fs.readFile(path.join(root, 'workspace-order.json'), 'utf8'));
 const walk = async (dir) => (await Promise.all((await fs.readdir(dir, { withFileTypes: true })).map(e => e.isDirectory() ? walk(path.join(dir, e.name)) : path.join(dir, e.name)))).flat();
@@ -10,6 +11,7 @@ const diagnostics = [];
 let count = 0;
 try {
     // Invalidate the whole output set before visiting sources, including later packages.
+    await fs.rm(path.join(root, distributionDirectory, 'dist'), {recursive:true,force:true});
     for (const name of order) await fs.rm(path.join(root, 'packages', name, 'dist'), { recursive: true, force: true });
     await fs.rm(path.join(root, '.declarations'), { recursive: true, force: true });
     for (const name of order) {
@@ -82,10 +84,11 @@ try {
             }
         }
     }
+    await buildDistribution(root, order);
     console.log(`Transpiled ${count} source modules. ${process.argv.includes('--declarations') ? 'Declarations generated.' : 'Use npm run typecheck to check types.'}`);
 }
 catch (error) {
-    await Promise.allSettled([...order.map(name => fs.rm(path.join(root, 'packages', name, 'dist'), { recursive: true, force: true })), fs.rm(path.join(root, '.declarations'), { recursive: true, force: true })]);
+    await Promise.allSettled([...order.map(name => fs.rm(path.join(root, 'packages', name, 'dist'), { recursive: true, force: true })), fs.rm(path.join(root, distributionDirectory, 'dist'), {recursive:true,force:true}), fs.rm(path.join(root, '.declarations'), { recursive: true, force: true })]);
     console.error(error);
     process.exitCode = 1;
 }

@@ -1,8 +1,8 @@
 'use client';
 import { Select as Base } from '@base-ui/react/select';
-import { styledPart } from '@faye-ui/provider/parts';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import type { ComponentProps } from 'react';
-import { PortalTheme, useEnvironment } from '@faye-ui/provider/provider';
+import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
 import './select.css';
 import { DropdownIndicator, CheckIndicator } from './_indicators.js';
 function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }

@@ -1,5 +1,5 @@
-import { assertIdentifier } from '@faye-ui/contracts';
-import { axisAttributes, type AxisSelection } from '@faye-ui/contracts/scope';
+import { assertIdentifier } from '@fayegram-ai/contracts';
+import { axisAttributes, type AxisSelection } from '@fayegram-ai/contracts/scope';
 export interface BootstrapOptions {
     storageKey?: string;
     defaultPreference?: 'light' | 'dark' | 'system';

@@ -1,5 +1,5 @@
 import type { HTMLAttributes, LiHTMLAttributes, ReactNode } from 'react';
-import { cx } from '@faye-ui/core/utils';
+import { cx } from '@fayegram-ai/core/utils';
 import './list.css';
 export function List({ className, ...props }: HTMLAttributes<HTMLUListElement>) { return <ul {...props} className={cx('faye-list', className)}/>; }
 export function ListItem({ leading, trailing, className, children, ...props }: LiHTMLAttributes<HTMLLIElement> & {

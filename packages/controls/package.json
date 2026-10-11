@@ -1,5 +1,5 @@
 {
-  "name": "@faye-ui/controls",
+  "name": "@fayegram-ai/controls",
   "version": "0.1.0-alpha.1",
   "description": "Faye UI — controls.",
   "license": "MIT",
@@ -269,11 +269,11 @@
   },
   "dependencies": {
     "@base-ui/react": "1.8.0",
-    "@faye-ui/contracts": "0.1.0-alpha.1",
-    "@faye-ui/core": "0.1.0-alpha.1",
-    "@faye-ui/hooks": "0.1.0-alpha.1",
-    "@faye-ui/provider": "0.1.0-alpha.1",
-    "@faye-ui/tokens": "0.1.0-alpha.1",
+    "@fayegram-ai/contracts": "0.1.0-alpha.1",
+    "@fayegram-ai/core": "0.1.0-alpha.1",
+    "@fayegram-ai/hooks": "0.1.0-alpha.1",
+    "@fayegram-ai/provider": "0.1.0-alpha.1",
+    "@fayegram-ai/tokens": "0.1.0-alpha.1",
     "@lucide/icons": "1.52.0"
   },
   "peerDependencies": {

@@ -1,6 +1,6 @@
-import type { VisualVariant } from '@faye-ui/contracts/visual-variants';
-import type { ComponentProfile } from '@faye-ui/contracts';
-import { profilePart } from '@faye-ui/core/profile';
+import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
+import type { ComponentProfile } from '@fayegram-ai/contracts';
+import { profilePart } from '@fayegram-ai/core/profile';
 import type { ReactNode, HTMLAttributes } from 'react';
 import './badge-indicator.css';
 export interface BadgeIndicatorProps extends HTMLAttributes<HTMLSpanElement> {

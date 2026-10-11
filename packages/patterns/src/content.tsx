@@ -1,6 +1,6 @@
 import { type ReactNode, type HTMLAttributes } from 'react';
-import { Text, Heading } from '@faye-ui/core/text';
-import { cx } from '@faye-ui/core/utils';
+import { Text, Heading } from '@fayegram-ai/core/text';
+import { cx } from '@fayegram-ai/core/utils';
 import './content.css';
 export function PageHeader({ eyebrow, title, description, actions, headingLevel = 1, className, ...props }: Omit<HTMLAttributes<HTMLElement>, 'title'> & {
     eyebrow?: ReactNode;

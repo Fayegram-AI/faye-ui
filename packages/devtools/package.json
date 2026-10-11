@@ -1,5 +1,5 @@
 {
-  "name": "@faye-ui/devtools",
+  "name": "@fayegram-ai/devtools",
   "version": "0.1.0-alpha.1",
   "description": "Faye UI — devtools.",
   "license": "MIT",
@@ -55,14 +55,14 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@faye-ui/contracts": "0.1.0-alpha.1",
-    "@faye-ui/tokens": "0.1.0-alpha.1",
-    "@faye-ui/theme": "0.1.0-alpha.1",
-    "@faye-ui/styles": "0.1.0-alpha.1",
-    "@faye-ui/core": "0.1.0-alpha.1",
-    "@faye-ui/layout": "0.1.0-alpha.1",
-    "@faye-ui/controls": "0.1.0-alpha.1",
-    "@faye-ui/provider": "0.1.0-alpha.1"
+    "@fayegram-ai/contracts": "0.1.0-alpha.1",
+    "@fayegram-ai/tokens": "0.1.0-alpha.1",
+    "@fayegram-ai/theme": "0.1.0-alpha.1",
+    "@fayegram-ai/styles": "0.1.0-alpha.1",
+    "@fayegram-ai/core": "0.1.0-alpha.1",
+    "@fayegram-ai/layout": "0.1.0-alpha.1",
+    "@fayegram-ai/controls": "0.1.0-alpha.1",
+    "@fayegram-ai/provider": "0.1.0-alpha.1"
   },
   "peerDependencies": {
     "react": "^19.3.0",

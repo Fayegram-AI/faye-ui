@@ -1,9 +1,9 @@
 'use client';
 import { Star, X } from '@lucide/icons';
-import { Icon } from '@faye-ui/core/icon';
+import { Icon } from '@fayegram-ai/core/icon';
 import { useId, useRef, useEffect, type CSSProperties } from 'react';
-import { useComponentStyle, useConfiguredProps, useEnvironment } from '@faye-ui/provider/provider';
-import { useControllableState } from '@faye-ui/hooks';
+import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { useControllableState } from '@fayegram-ai/hooks';
 import { ratingValues, validRating } from './rating-model.js';
 import './rating.css';
 export interface RatingProps {

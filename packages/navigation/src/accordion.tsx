@@ -1,15 +1,18 @@
 'use client';
-import type { ComponentProps } from 'react';
+import { forwardRef, type ComponentProps } from 'react';
 import { ChevronDown } from '@lucide/icons';
-import { Icon } from '@faye-ui/core/icon';
+import { Icon } from '@fayegram-ai/core/icon';
 import { Accordion as Base } from '@base-ui/react/accordion';
-import { styledPart } from '@faye-ui/provider/parts';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import './accordion.css';
 function Trigger({ children, ...props }: ComponentProps<typeof Base.Trigger>) { return <Base.Trigger {...props}>{children}<Icon icon={ChevronDown} size="sm" className="faye-accordion-chevron"/></Base.Trigger>; }
+const Panel: typeof Base.Panel = forwardRef<HTMLDivElement, Omit<ComponentProps<typeof Base.Panel>, 'ref'>>(function Panel({ children, ...props }, ref) {
+    return <Base.Panel {...props} ref={ref}><div className="faye-accordion-content">{children}</div></Base.Panel>;
+});
 export const Accordion = {
     Root: Base.Root,
     Item: styledPart(Base.Item, 'accordion', 'item'),
     Header: styledPart(Base.Header, 'accordion', 'header'),
     Trigger: styledPart(Trigger, 'accordion', 'trigger'),
-    Panel: styledPart(Base.Panel, 'accordion', 'panel'),
+    Panel: styledPart(Panel, 'accordion', 'panel'),
 } as const;

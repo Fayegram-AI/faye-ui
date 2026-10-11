@@ -1,6 +1,6 @@
-import { assertIdentifier, assertRecord, ContractError, type ThemeDefinition, type TokenContract, type TokenSet, type Scheme } from '@faye-ui/contracts';
-import { defaultTheme } from '@faye-ui/tokens/default-theme';
-import { contract } from '@faye-ui/tokens/contract';
+import { assertIdentifier, assertRecord, ContractError, type ThemeDefinition, type TokenContract, type TokenSet, type Scheme } from '@fayegram-ai/contracts';
+import { defaultTheme } from '@fayegram-ai/tokens/default-theme';
+import { contract } from '@fayegram-ai/tokens/contract';
 import { extendTheme, resolveTheme } from './index.js';
 import { createPalette } from './color.js';
 export const semanticColorRoles = ['accent', 'secondary', 'danger', 'success', 'warning', 'info'] as const;

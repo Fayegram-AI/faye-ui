@@ -1,5 +1,5 @@
 import type { TableHTMLAttributes, HTMLAttributes, ThHTMLAttributes, TdHTMLAttributes } from 'react';
-import { cx } from '@faye-ui/core/utils';
+import { cx } from '@fayegram-ai/core/utils';
 import './table.css';
 function Root({ className, ...props }: TableHTMLAttributes<HTMLTableElement>) { return <table {...props} className={cx('faye-table', className)}/>; }
 function Container({ className, ...props }: HTMLAttributes<HTMLDivElement>) { return <div {...props} className={cx('faye-table-container', className)}/>; }

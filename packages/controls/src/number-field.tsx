@@ -1,9 +1,9 @@
 'use client';
 import { NumberField as Base } from '@base-ui/react/number-field';
-import { useConfiguredProps, useComponentStyle, useEnvironment } from '@faye-ui/provider/provider';
-import { cx, stateClass } from '@faye-ui/core/utils';
+import { useConfiguredProps, useComponentStyle, useEnvironment } from '@fayegram-ai/provider/provider';
+import { cx, stateClass } from '@fayegram-ai/core/utils';
 import type { ComponentProps } from 'react';
-import { styledPart } from '@faye-ui/provider/parts';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import './number-field.css';
 /** Explicit environment locale keeps server and browser formatting consistent. */
 function Root(input: ComponentProps<typeof Base.Root>) {

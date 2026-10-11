@@ -1,8 +1,8 @@
-import type { VisualVariant } from '@faye-ui/contracts/visual-variants';
+import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import type { SelectHTMLAttributes, Ref } from 'react';
-import type { ComponentProfile } from '@faye-ui/contracts';
-import { profilePart } from '@faye-ui/core/profile';
-import { cx } from '@faye-ui/core/utils';
+import type { ComponentProfile } from '@fayegram-ai/contracts';
+import { profilePart } from '@fayegram-ai/core/profile';
+import { cx } from '@fayegram-ai/core/utils';
 import { DropdownIndicator } from './_indicators.js';
 import './native-select.css';
 export interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {

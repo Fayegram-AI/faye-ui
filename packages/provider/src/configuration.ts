@@ -1,4 +1,4 @@
-import { assertIdentifier } from '@faye-ui/contracts';
+import { assertIdentifier } from '@fayegram-ai/contracts';
 import type { ComponentPropsWithRef, ElementType } from 'react';
 import { assertSettingsDefaults, type ComponentSettings } from './configuration-utils.js';
 export { mergeConfiguredProps, mergeComponentSettings, type ComponentSettings } from './configuration-utils.js';

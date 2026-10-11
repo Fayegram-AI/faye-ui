@@ -1,9 +1,9 @@
 'use client';
 import { ChevronLeft, ChevronRight } from '@lucide/icons';
-import { Icon } from '@faye-ui/core/icon';
+import { Icon } from '@fayegram-ai/core/icon';
 import type { ButtonHTMLAttributes } from 'react';
-import { useComponentStyle, useConfiguredProps, useEnvironment } from '@faye-ui/provider/provider';
-import { cx } from '@faye-ui/core/utils';
+import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { cx } from '@fayegram-ai/core/utils';
 import { paginationItems } from './pagination-model.js';
 import './pagination.css';
 export interface PaginationProps {

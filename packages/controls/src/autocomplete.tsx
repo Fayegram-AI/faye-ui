@@ -1,13 +1,15 @@
 'use client';
 import { Autocomplete as Base } from '@base-ui/react/autocomplete';
-import { styledPart } from '@faye-ui/provider/parts';
-import { PortalTheme, useEnvironment } from '@faye-ui/provider/provider';
+import { styledPart } from '@fayegram-ai/provider/parts';
+import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
 import type { ComponentProps } from 'react';
 import './autocomplete.css';
 import { DropdownIndicator, ClearIndicator } from './_indicators.js';
+import { useHydrationInputRef } from './_hydration-input.js';
+function Input(props: ComponentProps<typeof Base.Input>) { return <Base.Input {...props} ref={useHydrationInputRef(props.ref)}/>; }
 function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
 export const Autocomplete = { Root: Base.Root, List: Base.List, Collection: Base.Collection, Value: Base.Value, useFilter: Base.useFilter, useFilteredItems: Base.useFilteredItems, Portal,
-    Input: styledPart(Base.Input, 'autocomplete', 'input'),
+    Input: styledPart(Input, 'autocomplete', 'input'),
     InputGroup: styledPart(Base.InputGroup, 'autocomplete', 'input-group'),
     Trigger: styledPart(Base.Trigger, 'autocomplete', 'trigger', { children: <DropdownIndicator/> }),
     Icon: styledPart(Base.Icon, 'autocomplete', 'icon', { children: <DropdownIndicator/> }),

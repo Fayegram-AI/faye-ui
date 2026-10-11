@@ -1,5 +1,5 @@
-import type { ComponentProfile } from '@faye-ui/contracts';
-import { profilePart } from '@faye-ui/core/profile';
+import type { ComponentProfile } from '@fayegram-ai/contracts';
+import { profilePart } from '@fayegram-ai/core/profile';
 import type { HTMLAttributes } from 'react';
 import { responsiveClasses, type Responsive } from './responsive.js';
 import './responsive.css';

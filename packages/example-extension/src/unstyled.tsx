@@ -1,7 +1,7 @@
-import { Surface, Text } from '@faye-ui/core/unstyled';
+import { Surface, Text } from '@fayegram-ai/core/unstyled';
 import type { HTMLAttributes } from 'react';
-import type { ComponentProfile } from '@faye-ui/contracts';
-import { profilePart } from '@faye-ui/core/profile';
+import type { ComponentProfile } from '@fayegram-ai/contracts';
+import { profilePart } from '@fayegram-ai/core/profile';
 export { activityExtension } from './activity.manifest.js';
 export interface ActivityEntry {
     readonly id: string;

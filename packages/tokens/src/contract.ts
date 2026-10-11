@@ -1,5 +1,5 @@
 // Generated from token-specs.json; run tokens:build.
-import type {TokenContract} from '@faye-ui/contracts';
+import type {TokenContract} from '@fayegram-ai/contracts';
 export const contract={
   "color.canvas": {
     "type": "color",

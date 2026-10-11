@@ -1,5 +1,5 @@
-import { themeScopeAttributes, type AxisSelection } from '@faye-ui/contracts/scope';
-import { assertRecord, type Scheme, type Density, type Direction } from '@faye-ui/contracts';
+import { themeScopeAttributes, type AxisSelection } from '@fayegram-ai/contracts/scope';
+import { assertRecord, type Scheme, type Density, type Direction } from '@fayegram-ai/contracts';
 export interface DocumentThemeSnapshot {
     themeId: string;
     scheme: Scheme;

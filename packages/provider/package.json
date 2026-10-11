@@ -1,5 +1,5 @@
 {
-  "name": "@faye-ui/provider",
+  "name": "@fayegram-ai/provider",
   "version": "0.1.0-alpha.1",
   "description": "Faye UI — provider.",
   "license": "MIT",
@@ -94,8 +94,8 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@faye-ui/contracts": "0.1.0-alpha.1",
-    "@faye-ui/tokens": "0.1.0-alpha.1",
+    "@fayegram-ai/contracts": "0.1.0-alpha.1",
+    "@fayegram-ai/tokens": "0.1.0-alpha.1",
     "@base-ui/react": "1.8.0"
   },
   "peerDependencies": {

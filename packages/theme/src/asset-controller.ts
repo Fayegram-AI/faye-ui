@@ -1,4 +1,4 @@
-import { assertIdentifier, assertRecord } from '@faye-ui/contracts';
+import { assertIdentifier, assertRecord } from '@fayegram-ai/contracts';
 export interface ThemeAsset {
     readonly id: string;
     readonly href: string;

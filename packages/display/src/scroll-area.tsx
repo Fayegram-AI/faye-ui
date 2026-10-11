@@ -1,6 +1,6 @@
 'use client';
 import { ScrollArea as Base } from '@base-ui/react/scroll-area';
-import { styledPart } from '@faye-ui/provider/parts';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import './scroll-area.css';
 export const ScrollArea = {
     Root: styledPart(Base.Root, 'scroll-area', 'root'),

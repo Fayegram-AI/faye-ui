@@ -1,5 +1,5 @@
 import { namedColors } from './named-colors.js';
-import { ContractError } from '@faye-ui/contracts';
+import { ContractError } from '@fayegram-ai/contracts';
 /** Numeric color utilities intentionally accept finite sRGB colors, not unresolved CSS variables. */
 export interface RGBA {
     readonly r: number;

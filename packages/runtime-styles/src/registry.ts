@@ -1,4 +1,4 @@
-import { assertIdentifier, type CompiledSheet } from '@faye-ui/contracts';
+import { assertIdentifier, type CompiledSheet } from '@fayegram-ai/contracts';
 /** Style identities include the component as well as the independently authored sheet. */
 export function styleEntryForSheet(sheet: CompiledSheet, order = 0): StyleEntry {
     assertIdentifier(sheet.profile.id, 'sheet.profile.id');

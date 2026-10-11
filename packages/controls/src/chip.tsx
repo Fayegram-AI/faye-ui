@@ -1,10 +1,10 @@
 'use client';
 import { X } from '@lucide/icons';
-import { Icon } from '@faye-ui/core/icon';
-import type { VisualVariant } from '@faye-ui/contracts/visual-variants';
+import { Icon } from '@fayegram-ai/core/icon';
+import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import type { ReactNode, HTMLAttributes, ButtonHTMLAttributes } from 'react';
-import { cx } from '@faye-ui/core/utils';
-import { useComponentStyle, useConfiguredProps, useEnvironment } from '@faye-ui/provider/provider';
+import { cx } from '@fayegram-ai/core/utils';
+import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
 import './chip.css';
 export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
     children: ReactNode;

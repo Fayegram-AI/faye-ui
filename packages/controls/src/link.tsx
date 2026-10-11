@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, Ref } from 'react';
-import { cx } from '@faye-ui/core/utils';
+import { cx } from '@fayegram-ai/core/utils';
 import './link.css';
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
     subtle?: boolean;

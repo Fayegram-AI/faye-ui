@@ -1,4 +1,4 @@
-import { assertIdentifier, assertRecord } from '@faye-ui/contracts';
+import { assertIdentifier, assertRecord } from '@fayegram-ai/contracts';
 import { createThemeAssetController, type ThemeAssetController } from './asset-controller.js';
 export * from './asset-controller.js';
 const owners = new WeakSet<HTMLElement>();

@@ -8,4 +8,7 @@
  @media(min-width:40rem){.faye-split[data-collapse=sm][data-ratio=equal]{grid-template-columns:repeat(2,minmax(0,1fr))}.faye-split[data-collapse=sm][data-ratio=sidebar-start]{grid-template-columns:var(--faye-layout-sidebar) minmax(0,1fr)}.faye-split[data-collapse=sm][data-ratio=sidebar-end]{grid-template-columns:minmax(0,1fr) var(--faye-layout-sidebar)}}
  @media(min-width:48rem){.faye-split[data-collapse=md][data-ratio=equal]{grid-template-columns:repeat(2,minmax(0,1fr))}.faye-split[data-collapse=md][data-ratio=sidebar-start]{grid-template-columns:var(--faye-layout-sidebar) minmax(0,1fr)}.faye-split[data-collapse=md][data-ratio=sidebar-end]{grid-template-columns:minmax(0,1fr) var(--faye-layout-sidebar)}}
  @media(min-width:64rem){.faye-split[data-collapse=lg][data-ratio=equal]{grid-template-columns:repeat(2,minmax(0,1fr))}.faye-split[data-collapse=lg][data-ratio=sidebar-start]{grid-template-columns:var(--faye-layout-sidebar) minmax(0,1fr)}.faye-split[data-collapse=lg][data-ratio=sidebar-end]{grid-template-columns:minmax(0,1fr) var(--faye-layout-sidebar)}}
+ @container(width < 40rem){.faye-split[data-collapse=sm][data-ratio]{grid-template-columns:minmax(0,1fr)}}
+ @container(width < 48rem){.faye-split[data-collapse=md][data-ratio]{grid-template-columns:minmax(0,1fr)}}
+ @container(width < 64rem){.faye-split[data-collapse=lg][data-ratio]{grid-template-columns:minmax(0,1fr)}}
 }

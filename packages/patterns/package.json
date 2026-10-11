@@ -1,5 +1,5 @@
 {
-  "name": "@faye-ui/patterns",
+  "name": "@fayegram-ai/patterns",
   "version": "0.1.0-alpha.1",
   "description": "Faye UI — patterns.",
   "license": "MIT",
@@ -70,13 +70,13 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@faye-ui/core": "0.1.0-alpha.1",
-    "@faye-ui/layout": "0.1.0-alpha.1",
-    "@faye-ui/controls": "0.1.0-alpha.1",
-    "@faye-ui/overlays": "0.1.0-alpha.1",
-    "@faye-ui/feedback": "0.1.0-alpha.1",
-    "@faye-ui/navigation": "0.1.0-alpha.1",
-    "@faye-ui/provider": "0.1.0-alpha.1",
+    "@fayegram-ai/core": "0.1.0-alpha.1",
+    "@fayegram-ai/layout": "0.1.0-alpha.1",
+    "@fayegram-ai/controls": "0.1.0-alpha.1",
+    "@fayegram-ai/overlays": "0.1.0-alpha.1",
+    "@fayegram-ai/feedback": "0.1.0-alpha.1",
+    "@fayegram-ai/navigation": "0.1.0-alpha.1",
+    "@fayegram-ai/provider": "0.1.0-alpha.1",
     "@lucide/icons": "1.52.0"
   },
   "peerDependencies": {

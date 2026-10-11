@@ -1,4 +1,4 @@
-import type { ColorPreference, Scheme } from '@faye-ui/contracts';
+import type { ColorPreference, Scheme } from '@fayegram-ai/contracts';
 export interface PreferenceSnapshot {
     readonly preference: ColorPreference;
     readonly scheme: Scheme;

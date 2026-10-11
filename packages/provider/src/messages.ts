@@ -1,4 +1,4 @@
-import { assertPortable, assertRecord, ContractError, deepFreeze } from '@faye-ui/contracts';
+import { assertPortable, assertRecord, ContractError, deepFreeze } from '@fayegram-ai/contracts';
 export const MESSAGE_SCHEMA_VERSION = 1;
 export const englishMessages = /* @__PURE__ */ Object.freeze({
     close: 'Close', closeDialog: 'Close dialog', dismissNotification: 'Dismiss notification',

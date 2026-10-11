@@ -3,9 +3,9 @@ import { createContext, useContext, useMemo, useState, useEffect, useRef, useSyn
 import { createMessageFormatter, type MessageCatalog, type MessageFormatter } from './messages.js';
 import { CSPProvider } from '@base-ui/react/csp-provider';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
-import type { VisualVariants } from '@faye-ui/contracts/visual-variants';
-import { axisAttributes, type AxisSelection } from '@faye-ui/contracts/scope';
-import type { ColorPreference, Scheme, Density, Direction, ComponentProfile } from '@faye-ui/contracts';
+import type { VisualVariants } from '@fayegram-ai/contracts/visual-variants';
+import { axisAttributes, type AxisSelection } from '@fayegram-ai/contracts/scope';
+import type { ColorPreference, Scheme, Density, Direction, ComponentProfile } from '@fayegram-ai/contracts';
 import { mergeConfiguredProps, mergeComponentSettings, type ComponentSettings } from './configuration.js';
 import { mergeComponentProfiles, mergeVariantValues } from './profiles.js';
 import { createPreferenceStore, type PreferenceStore } from './preferences.js';

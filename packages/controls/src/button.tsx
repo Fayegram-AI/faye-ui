@@ -1,9 +1,9 @@
 'use client';
-import type { VisualVariant } from '@faye-ui/contracts/visual-variants';
+import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import { Button as BaseButton } from '@base-ui/react/button';
 import type { ComponentProps } from 'react';
-import { useComponentStyle, useConfiguredProps } from '@faye-ui/provider/provider';
-import { cx, stateClass } from '@faye-ui/core/utils';
+import { useComponentStyle, useConfiguredProps } from '@fayegram-ai/provider/provider';
+import { cx, stateClass } from '@fayegram-ai/core/utils';
 import './button.css';
 /** Augment this interface in your application to type custom visual variants. */
 export interface ButtonVariantOverrides {

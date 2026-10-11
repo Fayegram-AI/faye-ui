@@ -1,2 +1,2 @@
-import type { ComponentDescriptor } from '@faye-ui/contracts';
+import type { ComponentDescriptor } from '@fayegram-ai/contracts';
 export const buttonDescriptor = { schemaVersion: 1, name: 'button', parts: ['root', 'label'], variants: { variant: ['solid', 'outline', 'soft', 'ghost'], size: ['xs', 'sm', 'md', 'lg'], tone: ['neutral', 'accent', 'secondary', 'danger', 'success', 'warning', 'info'] }, states: ['hover', 'active', 'focus-visible', 'disabled'], defaults: { variant: 'outline', size: 'md', tone: 'neutral' } } as const satisfies ComponentDescriptor;

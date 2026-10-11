@@ -1,4 +1,4 @@
-import type { IconDefinition } from '@faye-ui/contracts/icon';
+import type { IconDefinition } from '@fayegram-ai/contracts/icon';
 
 /** The Faye letterform, rendered in the current text color. */
 export const FayeMark = {

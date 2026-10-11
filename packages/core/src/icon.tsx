@@ -1,5 +1,5 @@
 import { createElement, type ReactNode, type SVGProps } from 'react';
-import { iconAttributeName, validateIconDefinition, type IconDefinition, type IconNode, type IconAttributes } from '@faye-ui/contracts/icon';
+import { iconAttributeName, validateIconDefinition, type IconDefinition, type IconNode, type IconAttributes } from '@fayegram-ai/contracts/icon';
 import { cx } from './utils.js';
 import './icon.css';
 export interface IconBaseProps extends Omit<SVGProps<SVGSVGElement>, 'children'> {

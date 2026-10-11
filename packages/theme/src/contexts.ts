@@ -1,4 +1,4 @@
-import { assertIdentifier, assertRecord, ContractError, type ThemeDefinition, type TokenSet, type Scheme, type Density } from '@faye-ui/contracts';
+import { assertIdentifier, assertRecord, ContractError, type ThemeDefinition, type TokenSet, type Scheme, type Density } from '@fayegram-ai/contracts';
 export interface ThemeContext {
     readonly scheme: Scheme;
     readonly density: Density;

@@ -1,4 +1,4 @@
-import type { ComponentProfile } from '@faye-ui/contracts';
+import type { ComponentProfile } from '@fayegram-ai/contracts';
 /** Pure, server-safe profile application. Consume the returned attributes on the actual styled part. */
 export function profilePart(profile: ComponentProfile | undefined, component: string, part = 'root', instance: Readonly<Record<string, string | undefined>> = {}) {
     if (profile && profile.component !== component)

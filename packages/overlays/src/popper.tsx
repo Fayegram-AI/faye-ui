@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, type HTMLAttributes } from 'react';
 import { autoUpdate, computePosition, offset, flip, shift, type Placement, type Strategy, type ReferenceElement } from '@floating-ui/dom';
-import { useComponentStyle } from '@faye-ui/provider/provider';
+import { useComponentStyle } from '@fayegram-ai/provider/provider';
 import { Portal } from './portal.js';
 import './popper.css';
 export interface PopperProps extends HTMLAttributes<HTMLDivElement> {

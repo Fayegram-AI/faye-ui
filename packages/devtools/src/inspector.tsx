@@ -1,4 +1,4 @@
-import type { CompiledSheet } from '@faye-ui/contracts';
+import type { CompiledSheet } from '@fayegram-ai/contracts';
 /** Show which customization rules produced a component sheet's CSS. */
 export function SheetInspector({ sheet }: {
     sheet: CompiledSheet;

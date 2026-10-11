@@ -156,6 +156,16 @@ export function validateTokenContract(schema: TokenContract): TokenContract {
     }
     return schema;
 }
+// Figma's main sandbox has no TextEncoder. Count UTF-8 bytes without requiring
+// browser globals; lone surrogates use the encoder's three-byte replacement.
+function utf8ByteLength(source: string): number {
+    let bytes = 0;
+    for (const character of source) {
+        const point = character.codePointAt(0)!;
+        bytes += point <= 0x7f ? 1 : point <= 0x7ff ? 2 : point <= 0xffff ? 3 : 4;
+    }
+    return bytes;
+}
 /** Reject executable data, cyclic objects, prototype keys and excessively large inputs. */
 export function assertPortable(value: unknown, maxBytes = 256000): asserts value is JsonValue {
     const seen = new WeakSet<object>();
@@ -202,11 +212,11 @@ export function assertPortable(value: unknown, maxBytes = 256000): asserts value
         seen.delete(item);
     };
     walk(value, '$', 0);
-    if (new TextEncoder().encode(JSON.stringify(value)).length > maxBytes)
+    if (utf8ByteLength(JSON.stringify(value)) > maxBytes)
         throw new ContractError('$', 'input exceeds byte limit');
 }
 export function parsePortable(source: string, maxBytes = 256000): JsonValue {
-    if (new TextEncoder().encode(source).length > maxBytes)
+    if (utf8ByteLength(source) > maxBytes)
         throw new ContractError('$', 'input exceeds byte limit');
     let value: unknown;
     try {

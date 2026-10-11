@@ -1,6 +1,6 @@
-import { assertPortable, assertRecord, canonicalJson, ContractError, deepFreeze, type ThemeDefinition, type TokenContract } from '@faye-ui/contracts';
-import { contract } from '@faye-ui/tokens/contract';
-import { defineTheme } from '@faye-ui/theme';
+import { assertPortable, assertRecord, canonicalJson, ContractError, deepFreeze, type ThemeDefinition, type TokenContract } from '@fayegram-ai/contracts';
+import { contract } from '@fayegram-ai/tokens/contract';
+import { defineTheme } from '@fayegram-ai/theme';
 export interface DesignExchange {
     readonly schemaVersion: 1;
     readonly authority: 'repository';

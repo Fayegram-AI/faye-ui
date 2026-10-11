@@ -1,5 +1,5 @@
-import { assertIdentifier, assertPortable, assertRecord, ContractError, deepFreeze, type ThemeDefinition, type TokenContract, type TokenSet, type TokenDefinition } from '@faye-ui/contracts';
-import { contract } from '@faye-ui/tokens/contract';
+import { assertIdentifier, assertPortable, assertRecord, ContractError, deepFreeze, type ThemeDefinition, type TokenContract, type TokenSet, type TokenDefinition } from '@fayegram-ai/contracts';
+import { contract } from '@fayegram-ai/tokens/contract';
 import { defineTheme } from './index.js';
 import { auditThemeContrast } from './audit.js';
 export interface ThemeMigrationOptions {

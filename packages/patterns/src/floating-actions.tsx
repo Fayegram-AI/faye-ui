@@ -1,8 +1,8 @@
 "use client";
 import type { ReactNode } from 'react';
-import { Button, type ButtonProps } from '@faye-ui/controls/button';
-import { Menu } from '@faye-ui/overlays/menu';
-import { Portal } from '@faye-ui/overlays/portal';
+import { Button, type ButtonProps } from '@fayegram-ai/controls/button';
+import { Menu } from '@fayegram-ai/overlays/menu';
+import { Portal } from '@fayegram-ai/overlays/portal';
 import './floating-actions.css';
 export function FloatingAction({ edge = 'end', className, ...props }: ButtonProps & {
     edge?: 'start' | 'end';

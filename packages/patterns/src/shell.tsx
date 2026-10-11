@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import { cx } from '@faye-ui/core/utils';
+import { cx } from '@fayegram-ai/core/utils';
 import './shell.css';
 export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
     sidebar: ReactNode;

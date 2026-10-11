@@ -1,5 +1,5 @@
 import type { HTMLAttributes, CSSProperties } from 'react';
-import { cx } from '@faye-ui/core/utils';
+import { cx } from '@fayegram-ai/core/utils';
 import './loading.css';
 export function Spinner({ label = 'Loading', size = 'md', className, ...props }: HTMLAttributes<HTMLSpanElement> & {
     label?: string;

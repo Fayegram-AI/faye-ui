@@ -1,4 +1,4 @@
-import type { ComponentDescriptor } from '@faye-ui/contracts';
+import type { ComponentDescriptor } from '@fayegram-ai/contracts';
 export const numberFieldDescriptor = {
     "schemaVersion": 1,
     "name": "number-field",
