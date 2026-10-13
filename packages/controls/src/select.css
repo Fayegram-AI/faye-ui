@@ -19,6 +19,13 @@
  }
 @layer faye.components{.faye-select-trigger[data-disabled]{opacity:var(--faye-opacity-disabled)}.faye-select-value[data-placeholder]{color:var(--faye-color-placeholder)}.faye-select-scroll-up-arrow,.faye-select-scroll-down-arrow{display:flex;justify-content:center;padding:var(--faye-space-1);background:var(--faye-color-raised)}}
 
+
+
+@layer faye.components{
+.faye-select-trigger:where([data-variant=filled]){background:var(--faye-color-subtle);border-color:transparent;border-block-end-color:var(--faye-color-border-strong)}
+.faye-select-trigger:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-color-border-strong);border-radius:0}
+}
+
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye.variants{
 .faye-select-trigger[data-size=sm]{min-block-size:var(--faye-control-sm);font-size:var(--faye-font-size-sm)}

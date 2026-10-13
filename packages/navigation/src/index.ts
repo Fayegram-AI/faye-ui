@@ -8,3 +8,4 @@ export * from './stepper.js';
 export * from './tabs.js';
 export * from './toolbar.js';
 export * from './menubar.js';
+export * from './mobile-stepper.js';

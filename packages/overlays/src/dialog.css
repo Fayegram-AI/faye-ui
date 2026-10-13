@@ -5,12 +5,23 @@
  .faye-dialog-popup:is([data-starting-style],[data-ending-style]){opacity:0;transform:translate(-50%,-48%) scale(.985)}
  .faye-dialog-popup[data-size=sm]{inline-size:min(var(--faye-overlay-width-sm),calc(100vw - 2 * var(--faye-overlay-gutter)))}.faye-dialog-popup[data-size=lg]{inline-size:min(var(--faye-overlay-width-lg),calc(100vw - 2 * var(--faye-overlay-gutter)))}
  .faye-dialog-title{font-size:var(--faye-font-size-lg);font-weight:var(--faye-font-weight-semibold);letter-spacing:var(--faye-font-tracking-compact);line-height:var(--faye-line-tight);margin:0}
- .faye-dialog-description{font-size:var(--faye-font-size-sm);line-height:var(--faye-line-normal);color:var(--faye-color-muted);margin-block:var(--faye-space-2) var(--faye-space-5)}
+ .faye-dialog-description{font-size:var(--faye-font-size-sm);line-height:var(--faye-line-normal);color:var(--faye-color-muted);margin:0}
  .faye-dialog-viewport{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;z-index:calc(var(--faye-z-modal) + var(--faye-layer-offset,0));overflow:auto;padding:var(--faye-space-4)}
  .faye-dialog-viewport>.faye-dialog-popup{position:relative;inset:auto;transform:none;max-block-size:none;flex:none;margin:auto}.faye-dialog-viewport>.faye-dialog-popup:is([data-starting-style],[data-ending-style]){transform:translateY(.25rem) scale(.985)}
  }
 
 @layer faye.components{.faye-dialog-popup{transition-duration:var(--faye-motion-enter);transition-timing-function:var(--faye-motion-ease-enter)}.faye-dialog-popup[data-ending-style]{transition-duration:var(--faye-motion-exit);transition-timing-function:var(--faye-motion-ease-exit)}}
+
+@layer faye.components {
+ .faye-dialog-popup{display:flex;flex-direction:column;gap:var(--faye-space-5);font-family:var(--faye-font-body);font-size:var(--faye-font-size-md);line-height:var(--faye-line-normal);overflow-wrap:anywhere}
+ .faye-dialog-header{display:grid;gap:var(--faye-space-2);flex:none;min-inline-size:0}
+ .faye-dialog-body{min-inline-size:0;min-block-size:0;overflow-wrap:anywhere}
+ .faye-dialog-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--faye-space-2);flex:none;min-inline-size:0}
+ .faye-dialog-popup:has(>.faye-dialog-body){overflow:hidden}
+ .faye-dialog-popup>.faye-dialog-body{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;flex:1 1 auto;padding:var(--faye-focus-offset)}
+ .faye-dialog-viewport>.faye-dialog-popup:has(>.faye-dialog-body){max-block-size:calc(100dvh - 2 * var(--faye-overlay-gutter))}
+ @media(max-width:30rem){.faye-dialog-popup{padding:var(--faye-space-4);gap:var(--faye-space-4)}}
+}
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye.variants{

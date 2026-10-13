@@ -3,3 +3,25 @@
 .faye-input-group>.faye-input-root{min-inline-size:0;flex:1 1 auto}
 .faye-input-adornment{display:inline-flex;align-items:center;flex:none;color:var(--faye-color-muted);font-size:var(--faye-font-size-sm)}
 }
+@layer faye.components{
+.faye-input-group[data-frame]{--_group-frame:var(--faye-control-md);gap:0;border:var(--faye-border-width) solid var(--faye-color-border-strong);border-radius:var(--faye-radius-control);background:var(--faye-color-surface);color:var(--faye-color-text);transition:border-color var(--faye-motion-fast) var(--faye-motion-ease)}
+.faye-input-group[data-frame]>.faye-input-root{border:0;border-radius:inherit;background:transparent;block-size:max(calc(var(--_group-frame) - 2 * var(--faye-border-width)),round(up,1lh,1px))}
+.faye-input-group[data-frame]:has(>.faye-input-root[data-size=sm]){--_group-frame:var(--faye-control-sm)}
+.faye-input-group[data-frame]:has(>.faye-input-root[data-size=lg]){--_group-frame:var(--faye-control-lg)}
+.faye-input-group[data-frame]>.faye-input-root:focus-visible{outline:0}
+.faye-input-group[data-frame]:has(.faye-input-root:focus-visible){outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset);border-color:var(--faye-color-focus)}
+.faye-input-group[data-frame]:is([data-invalid],:has([aria-invalid=true])){border-color:var(--faye-color-danger-text)}
+.faye-input-group[data-frame]:is([data-disabled],:has(.faye-input-root:disabled)){background:var(--faye-color-disabled-surface);border-color:var(--faye-color-disabled-border);color:var(--faye-color-disabled)}
+.faye-input-group[data-frame]:not([data-disabled]):is([data-readonly],:has(.faye-input-root[readonly]:not(:disabled))){background:var(--faye-color-readonly-surface)}
+.faye-input-group[data-frame]>.faye-input-adornment{align-self:stretch;padding-inline:var(--faye-space-3);gap:var(--faye-space-1)}
+.faye-input-group[data-frame]>.faye-input-adornment:has(button){padding-inline:var(--faye-space-1)}
+.faye-input-group[data-frame]>.faye-input-adornment[data-position=start]{padding-inline-end:0}
+.faye-input-group[data-frame]>.faye-input-adornment[data-position=end]{padding-inline-start:0}
+.faye-input-group[data-frame]>.faye-input-adornment .faye-icon-button{min-block-size:calc(var(--_group-frame) - 2 * var(--faye-border-width));min-inline-size:calc(var(--_group-frame) - 2 * var(--faye-border-width))}
+@media(pointer:coarse){.faye-input-group[data-frame]>.faye-input-root{min-block-size:42px}.faye-input-group[data-frame]>.faye-input-adornment .faye-icon-button{margin-block:calc(-1 * var(--faye-border-width))}}
+}
+
+@layer faye.components{
+.faye-input-group[data-frame]:where([data-variant=filled]){background:var(--faye-color-subtle);border-color:transparent;border-block-end-color:var(--faye-color-border-strong)}
+.faye-input-group[data-frame]:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-color-border-strong);border-radius:0}
+}

@@ -149,6 +149,11 @@
       "faye-ssr": "./dist/core/server/box.js",
       "default": "./dist/core/box.js"
     },
+    "./core/card.descriptor": {
+      "types": "./dist/core/card.descriptor.d.ts",
+      "faye-ssr": "./dist/core/server/card.descriptor.js",
+      "default": "./dist/core/card.descriptor.js"
+    },
     "./core/code.css": "./dist/core/code.css",
     "./core/code": {
       "types": "./dist/core/code.d.ts",
@@ -288,6 +293,11 @@
       "types": "./dist/hooks/outside-press.d.ts",
       "faye-ssr": "./dist/hooks/server/outside-press.js",
       "default": "./dist/hooks/outside-press.js"
+    },
+    "./hooks/scroll-trigger": {
+      "types": "./dist/hooks/scroll-trigger.d.ts",
+      "faye-ssr": "./dist/hooks/server/scroll-trigger.js",
+      "default": "./dist/hooks/scroll-trigger.js"
     },
     "./provider/computed-tokens": {
       "types": "./dist/provider/computed-tokens.d.ts",
@@ -429,6 +439,11 @@
       "types": "./dist/controls/combobox.d.ts",
       "faye-ssr": "./dist/controls/server/combobox.js",
       "default": "./dist/controls/combobox.js"
+    },
+    "./controls/field-layout": {
+      "types": "./dist/controls/field-layout.d.ts",
+      "faye-ssr": "./dist/controls/server/field-layout.js",
+      "default": "./dist/controls/field-layout.js"
     },
     "./controls/field.css": "./dist/controls/field.css",
     "./controls/field.descriptor": {
@@ -595,6 +610,11 @@
       "types": "./dist/controls/text-field.d.ts",
       "faye-ssr": "./dist/controls/server/text-field.js",
       "default": "./dist/controls/text-field.js"
+    },
+    "./controls/textarea-field": {
+      "types": "./dist/controls/textarea-field.d.ts",
+      "faye-ssr": "./dist/controls/server/textarea-field.js",
+      "default": "./dist/controls/textarea-field.js"
     },
     "./controls/textarea.descriptor": {
       "types": "./dist/controls/textarea.descriptor.d.ts",
@@ -789,6 +809,17 @@
       "faye-ssr": "./dist/navigation/server/menubar.js",
       "default": "./dist/navigation/menubar.js"
     },
+    "./navigation/mobile-stepper.css": "./dist/navigation/mobile-stepper.css",
+    "./navigation/mobile-stepper.descriptor": {
+      "types": "./dist/navigation/mobile-stepper.descriptor.d.ts",
+      "faye-ssr": "./dist/navigation/server/mobile-stepper.descriptor.js",
+      "default": "./dist/navigation/mobile-stepper.descriptor.js"
+    },
+    "./navigation/mobile-stepper": {
+      "types": "./dist/navigation/mobile-stepper.d.ts",
+      "faye-ssr": "./dist/navigation/server/mobile-stepper.js",
+      "default": "./dist/navigation/mobile-stepper.js"
+    },
     "./navigation/navigation-menu.css": "./dist/navigation/navigation-menu.css",
     "./navigation/navigation-menu.descriptor": {
       "types": "./dist/navigation/navigation-menu.descriptor.d.ts",
@@ -817,6 +848,11 @@
       "default": "./dist/navigation/pagination.js"
     },
     "./navigation/stepper.css": "./dist/navigation/stepper.css",
+    "./navigation/stepper.descriptor": {
+      "types": "./dist/navigation/stepper.descriptor.d.ts",
+      "faye-ssr": "./dist/navigation/server/stepper.descriptor.js",
+      "default": "./dist/navigation/stepper.descriptor.js"
+    },
     "./navigation/stepper": {
       "types": "./dist/navigation/stepper.d.ts",
       "faye-ssr": "./dist/navigation/server/stepper.js",
@@ -877,12 +913,28 @@
       "faye-ssr": "./dist/feedback/server/badge.js",
       "default": "./dist/feedback/badge.js"
     },
+    "./feedback/circular-progress.css": "./dist/feedback/circular-progress.css",
+    "./feedback/circular-progress.descriptor": {
+      "types": "./dist/feedback/circular-progress.descriptor.d.ts",
+      "faye-ssr": "./dist/feedback/server/circular-progress.descriptor.js",
+      "default": "./dist/feedback/circular-progress.descriptor.js"
+    },
+    "./feedback/circular-progress": {
+      "types": "./dist/feedback/circular-progress.d.ts",
+      "faye-ssr": "./dist/feedback/server/circular-progress.js",
+      "default": "./dist/feedback/circular-progress.js"
+    },
     "./feedback": {
       "types": "./dist/feedback/index.d.ts",
       "faye-ssr": "./dist/feedback/server/index.js",
       "default": "./dist/feedback/index.js"
     },
     "./feedback/loading.css": "./dist/feedback/loading.css",
+    "./feedback/loading.descriptor": {
+      "types": "./dist/feedback/loading.descriptor.d.ts",
+      "faye-ssr": "./dist/feedback/server/loading.descriptor.js",
+      "default": "./dist/feedback/loading.descriptor.js"
+    },
     "./feedback/loading": {
       "types": "./dist/feedback/loading.d.ts",
       "faye-ssr": "./dist/feedback/server/loading.js",
@@ -949,6 +1001,11 @@
       "default": "./dist/display/avatar.js"
     },
     "./display/image-list.css": "./dist/display/image-list.css",
+    "./display/image-list.descriptor": {
+      "types": "./dist/display/image-list.descriptor.d.ts",
+      "faye-ssr": "./dist/display/server/image-list.descriptor.js",
+      "default": "./dist/display/image-list.descriptor.js"
+    },
     "./display/image-list": {
       "types": "./dist/display/image-list.d.ts",
       "faye-ssr": "./dist/display/server/image-list.js",
@@ -960,10 +1017,26 @@
       "default": "./dist/display/index.js"
     },
     "./display/list.css": "./dist/display/list.css",
+    "./display/list.descriptor": {
+      "types": "./dist/display/list.descriptor.d.ts",
+      "faye-ssr": "./dist/display/server/list.descriptor.js",
+      "default": "./dist/display/list.descriptor.js"
+    },
     "./display/list": {
       "types": "./dist/display/list.d.ts",
       "faye-ssr": "./dist/display/server/list.js",
       "default": "./dist/display/list.js"
+    },
+    "./display/packed-masonry.css": "./dist/display/packed-masonry.css",
+    "./display/packed-masonry.descriptor": {
+      "types": "./dist/display/packed-masonry.descriptor.d.ts",
+      "faye-ssr": "./dist/display/server/packed-masonry.descriptor.js",
+      "default": "./dist/display/packed-masonry.descriptor.js"
+    },
+    "./display/packed-masonry": {
+      "types": "./dist/display/packed-masonry.d.ts",
+      "faye-ssr": "./dist/display/server/packed-masonry.js",
+      "default": "./dist/display/packed-masonry.js"
     },
     "./display/scroll-area.css": "./dist/display/scroll-area.css",
     "./display/scroll-area.descriptor": {
@@ -1035,11 +1108,21 @@
       "faye-ssr": "./dist/motion/server/timing.js",
       "default": "./dist/motion/timing.js"
     },
+    "./motion/transition-group": {
+      "types": "./dist/motion/transition-group.d.ts",
+      "faye-ssr": "./dist/motion/server/transition-group.js",
+      "default": "./dist/motion/transition-group.js"
+    },
     "./patterns/application-navigation.css": "./dist/patterns/application-navigation.css",
     "./patterns/application-navigation": {
       "types": "./dist/patterns/application-navigation.d.ts",
       "faye-ssr": "./dist/patterns/server/application-navigation.js",
       "default": "./dist/patterns/application-navigation.js"
+    },
+    "./patterns/collapsed-breadcrumbs": {
+      "types": "./dist/patterns/collapsed-breadcrumbs.d.ts",
+      "faye-ssr": "./dist/patterns/server/collapsed-breadcrumbs.js",
+      "default": "./dist/patterns/collapsed-breadcrumbs.js"
     },
     "./patterns/command-palette.css": "./dist/patterns/command-palette.css",
     "./patterns/command-palette": {
@@ -1063,6 +1146,12 @@
       "types": "./dist/patterns/index.d.ts",
       "faye-ssr": "./dist/patterns/server/index.js",
       "default": "./dist/patterns/index.js"
+    },
+    "./patterns/navigation-drawer.css": "./dist/patterns/navigation-drawer.css",
+    "./patterns/navigation-drawer": {
+      "types": "./dist/patterns/navigation-drawer.d.ts",
+      "faye-ssr": "./dist/patterns/server/navigation-drawer.js",
+      "default": "./dist/patterns/navigation-drawer.js"
     },
     "./patterns/search-field": {
       "types": "./dist/patterns/search-field.d.ts",

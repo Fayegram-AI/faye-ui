@@ -63,6 +63,17 @@
       "faye-ssr": "./dist/server/menubar.js",
       "default": "./dist/menubar.js"
     },
+    "./mobile-stepper.css": "./dist/mobile-stepper.css",
+    "./mobile-stepper.descriptor": {
+      "types": "./dist/mobile-stepper.descriptor.d.ts",
+      "faye-ssr": "./dist/server/mobile-stepper.descriptor.js",
+      "default": "./dist/mobile-stepper.descriptor.js"
+    },
+    "./mobile-stepper": {
+      "types": "./dist/mobile-stepper.d.ts",
+      "faye-ssr": "./dist/server/mobile-stepper.js",
+      "default": "./dist/mobile-stepper.js"
+    },
     "./navigation-menu.css": "./dist/navigation-menu.css",
     "./navigation-menu.descriptor": {
       "types": "./dist/navigation-menu.descriptor.d.ts",
@@ -91,6 +102,11 @@
       "default": "./dist/pagination.js"
     },
     "./stepper.css": "./dist/stepper.css",
+    "./stepper.descriptor": {
+      "types": "./dist/stepper.descriptor.d.ts",
+      "faye-ssr": "./dist/server/stepper.descriptor.js",
+      "default": "./dist/stepper.descriptor.js"
+    },
     "./stepper": {
       "types": "./dist/stepper.d.ts",
       "faye-ssr": "./dist/server/stepper.js",

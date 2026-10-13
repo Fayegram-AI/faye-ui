@@ -6,7 +6,8 @@ export const timelineItemDescriptor = {
         "root",
         "marker",
         "timestamp",
-        "content"
+        "content",
+        "opposite"
     ],
     "variants": {
         "tone": [

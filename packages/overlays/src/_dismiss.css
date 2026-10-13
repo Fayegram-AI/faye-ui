@@ -1,0 +1,15 @@
+@layer faye.components {
+ [data-icon-dismiss]{box-sizing:border-box;display:inline-grid;place-items:center;flex:none;inline-size:var(--faye-control-sm);block-size:var(--faye-control-sm);padding:0;border:0;border-radius:var(--faye-radius-sm);background:transparent;color:var(--faye-color-muted);cursor:pointer;transition:background-color var(--faye-motion-fast) var(--faye-motion-ease),color var(--faye-motion-fast) var(--faye-motion-ease)}
+ [data-icon-dismiss]:focus-visible{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}
+ [data-icon-dismiss]:active{background:var(--faye-color-pressed)}
+ [data-icon-dismiss]:disabled{opacity:var(--faye-opacity-disabled);cursor:default}
+ @media(hover:hover){[data-icon-dismiss]:hover:not(:disabled){background:var(--faye-color-hover);color:var(--faye-color-text)}}
+ @media(pointer:coarse){[data-icon-dismiss]{inline-size:44px;block-size:44px}}
+ :is(.faye-dialog-header,.faye-alert-dialog-header,.faye-swipe-drawer-header){--_header-action-size:var(--faye-control-md);display:grid;gap:var(--faye-space-2);min-inline-size:0}
+ :is(.faye-dialog-header,.faye-alert-dialog-header,.faye-swipe-drawer-header):has(>:is(.faye-dialog-close,.faye-alert-dialog-close,.faye-swipe-drawer-close)){grid-template-columns:minmax(0,1fr) auto;column-gap:var(--faye-space-3);align-items:start}
+ :is(.faye-dialog-header,.faye-alert-dialog-header,.faye-swipe-drawer-header):has(>:is(.faye-dialog-close,.faye-alert-dialog-close,.faye-swipe-drawer-close))>:is(.faye-dialog-title,.faye-alert-dialog-title,.faye-swipe-drawer-title){grid-column:1;grid-row:1;padding-block:max(0px,calc((var(--_header-action-size) - 1lh)/2))}
+ :is(.faye-dialog-header,.faye-alert-dialog-header,.faye-swipe-drawer-header)>:is(.faye-dialog-close,.faye-alert-dialog-close,.faye-swipe-drawer-close){grid-column:2;grid-row:1}
+ :is(.faye-dialog-header,.faye-alert-dialog-header,.faye-swipe-drawer-header):has(>:is(.faye-dialog-close,.faye-alert-dialog-close,.faye-swipe-drawer-close))>:is(.faye-dialog-description,.faye-alert-dialog-description,.faye-swipe-drawer-description){grid-column:1/-1;margin:0}
+ :is(.faye-dialog-header,.faye-alert-dialog-header,.faye-swipe-drawer-header):has(>[data-icon-dismiss]){--_header-action-size:var(--faye-control-sm)}
+ @media(pointer:coarse){:is(.faye-dialog-header,.faye-alert-dialog-header,.faye-swipe-drawer-header),:is(.faye-dialog-header,.faye-alert-dialog-header,.faye-swipe-drawer-header):has(>[data-icon-dismiss]){--_header-action-size:44px}}
+}

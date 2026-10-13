@@ -1,7 +1,7 @@
 'use client';
 import { Tooltip as Base } from '@base-ui/react/tooltip';
 import { styledPart } from '@fayegram-ai/provider/parts';
-import { createContext, forwardRef, useContext, useEffect, useId, useMemo, useState, type ComponentProps } from 'react';
+import { createContext, forwardRef, useContext, useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
 import './tooltip.css';
 const DescriptionContext = createContext<{
@@ -36,3 +36,62 @@ export const Tooltip = {
     Arrow: styledPart(Base.Arrow, 'tooltip', 'arrow'),
     Portal,
 } as const;
+
+export interface TouchTooltipProps {
+    children: ReactElement;
+    content: ReactNode;
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    disabled?: boolean;
+    longPressDelay?: number;
+    touchCloseDelay?: number;
+    moveTolerance?: number;
+    triggerProps?: ComponentProps<typeof Tooltip.Trigger>;
+    positionerProps?: ComponentProps<typeof Tooltip.Positioner>;
+    popupProps?: ComponentProps<typeof Tooltip.Popup>;
+}
+/** Show a tooltip on hover, focus, or touch hold. A quick tap activates the control. */
+export function TouchTooltip({ children, content, open, defaultOpen = false, onOpenChange, disabled = false, longPressDelay = 600, touchCloseDelay = 1500, moveTolerance = 10, triggerProps, positionerProps, popupProps }: TouchTooltipProps) {
+    const controlled = useRef(open !== undefined);
+    if (controlled.current !== (open !== undefined)) throw new Error('A touch tooltip changed controlledness');
+    if (![longPressDelay,touchCloseDelay,moveTolerance].every(value => Number.isFinite(value) && value >= 0)) throw new RangeError('Invalid touch tooltip timing');
+    const inactive = disabled || Boolean(triggerProps?.disabled);
+    const id = useId(), [internal,setInternal] = useState(defaultOpen);
+    const shown = open ?? internal;
+    const timers = useRef<{ hold?: ReturnType<typeof setTimeout>; close?: ReturnType<typeof setTimeout> }>({});
+    const press = useRef<{ x:number; y:number; id:number; held:boolean } | undefined>(undefined);
+    const suppressClick = useRef(false);
+    const latest = useRef({open,onOpenChange,disabled:inactive}); latest.current = {open,onOpenChange,disabled:inactive};
+    const change = (next: boolean) => { if (latest.current.open === undefined) setInternal(next); latest.current.onOpenChange?.(next); };
+    const clear = () => { clearTimeout(timers.current.hold); clearTimeout(timers.current.close); timers.current = {}; };
+    useEffect(() => () => { clear(); press.current = undefined; }, []);
+    useEffect(() => { if (inactive) { clear(); press.current = undefined; suppressClick.current = false; setInternal(false); } }, [inactive]);
+    const finish = (cancelled: boolean) => {
+        clearTimeout(timers.current.hold);
+        const held = press.current?.held; press.current = undefined;
+        if (held) {
+            suppressClick.current = !cancelled;
+            if (cancelled) change(false);
+            else timers.current.close = setTimeout(() => change(false),touchCloseDelay);
+        }
+    };
+    return <Tooltip.Root open={shown && !inactive} disabled={inactive} triggerId={triggerProps?.id ?? id} onOpenChange={next => { clear(); if (!next && press.current) press.current.held = false; change(next); }}>
+        <Tooltip.Trigger {...triggerProps} id={triggerProps?.id ?? id} render={children} disabled={inactive} onPointerDown={event => {
+            triggerProps?.onPointerDown?.(event);
+            if (event.defaultPrevented || disabled || triggerProps?.disabled || event.pointerType !== 'touch' || !event.isPrimary) return;
+            clear(); suppressClick.current = false;
+            press.current = {x:event.clientX,y:event.clientY,id:event.pointerId,held:false};
+            timers.current.hold = setTimeout(() => { if (!press.current || latest.current.disabled) return; press.current.held = true; suppressClick.current = true; change(true); },longPressDelay);
+        }} onPointerMove={event => {
+            triggerProps?.onPointerMove?.(event);
+            if (press.current && Math.hypot(event.clientX-press.current.x,event.clientY-press.current.y) > moveTolerance) finish(true);
+        }} onPointerUp={event => { triggerProps?.onPointerUp?.(event); if (event.pointerId === press.current?.id) finish(false); }} onPointerCancel={event => { triggerProps?.onPointerCancel?.(event); finish(true); }} onPointerLeave={event => { triggerProps?.onPointerLeave?.(event); if (press.current) finish(true); }} onContextMenu={event => {
+            triggerProps?.onContextMenu?.(event); if (press.current) event.preventDefault();
+        }} onClickCapture={event => {
+            triggerProps?.onClickCapture?.(event);
+            if (suppressClick.current) { suppressClick.current = false; event.preventDefault(); event.stopPropagation(); }
+        }}/>
+        <Tooltip.Portal><Tooltip.Positioner {...positionerProps}><Tooltip.Popup {...popupProps}>{content}</Tooltip.Popup></Tooltip.Positioner></Tooltip.Portal>
+    </Tooltip.Root>;
+}

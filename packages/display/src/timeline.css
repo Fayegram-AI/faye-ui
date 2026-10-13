@@ -1,1 +1,19 @@
 @layer faye.components{.faye-timeline{list-style:none;margin:0;padding:0}.faye-timeline>li{position:relative;display:grid;grid-template-columns:1.25rem 1fr;gap:var(--faye-space-3);padding-block-end:var(--faye-space-6)}.faye-timeline>li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:.56rem;inset-block:1rem 0;border-inline-start:var(--faye-border-width) solid var(--faye-color-border)}.faye-timeline-marker{inline-size:.75rem;block-size:.75rem;margin:.25rem;border-radius:var(--faye-radius-sm);background:var(--faye-color-border-strong)}.faye-timeline [data-tone=accent]>.faye-timeline-marker{background:var(--faye-color-accent)}.faye-timeline [data-tone=success]>.faye-timeline-marker{background:var(--faye-color-success)}.faye-timeline [data-tone=danger]>.faye-timeline-marker{background:var(--faye-color-danger)}.faye-timeline time{display:block;color:var(--faye-color-muted);font-size:var(--faye-font-size-sm);margin-block-end:var(--faye-space-1)}}
+@layer faye.components {
+ .faye-timeline{container-type:inline-size}
+ .faye-timeline-entry,.faye-timeline-opposite{min-inline-size:0;overflow-wrap:anywhere}
+ .faye-timeline-opposite{color:var(--faye-color-muted);font-size:var(--faye-font-size-sm)}
+ .faye-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li{--_entry-column:3;--_opposite-column:1;--_entry-align:start;display:grid;grid-template-columns:minmax(0,1fr) 1.25rem minmax(0,1fr)}
+ .faye-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-timeline-marker{grid-column:2;grid-row:1}
+ .faye-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-timeline-entry{grid-column:var(--_entry-column);grid-row:1;text-align:var(--_entry-align)}
+ .faye-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-timeline-opposite{grid-column:var(--_opposite-column);grid-row:1}
+ .faye-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li:not(:last-child)::before{inset-inline-start:calc(50% - .0625rem)}
+ .faye-timeline[data-position=start]>li,.faye-timeline[data-position=alternate]>li:nth-child(even),.faye-timeline[data-position=alternate-reverse]>li:nth-child(odd){--_entry-column:1;--_opposite-column:3;--_entry-align:end}
+ @container(max-width:30rem){
+  .faye-timeline[data-position]>li:nth-child(n){--_entry-column:2;--_entry-align:start}
+  .faye-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li{grid-template-columns:1.25rem minmax(0,1fr);--_entry-column:2;--_entry-align:start}
+  .faye-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-timeline-marker{grid-column:1}
+  .faye-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-timeline-opposite{grid-column:2;grid-row:2}
+  .faye-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li:not(:last-child)::before{inset-inline-start:.56rem}
+ }
+}

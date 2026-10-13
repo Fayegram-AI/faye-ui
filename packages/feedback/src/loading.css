@@ -1,3 +1,13 @@
 @layer faye.components{.faye-spinner{box-sizing:border-box;vertical-align:middle;display:inline-block;inline-size:1rem;block-size:1rem;border:var(--faye-border-width-strong) solid var(--faye-color-border);border-block-start-color:var(--faye-color-accent);border-radius:var(--faye-radius-full);animation:faye-spin var(--faye-motion-spin) linear var(--faye-motion-loop-count)}.faye-spinner[data-size=sm]{inline-size:.75rem;block-size:.75rem}.faye-spinner[data-size=lg]{inline-size:1.5rem;block-size:1.5rem}.faye-skeleton{box-sizing:border-box;border-radius:var(--faye-radius-sm);background:var(--faye-color-subtle);animation:faye-pulse var(--faye-motion-pulse) var(--faye-motion-ease-in-out) var(--faye-motion-loop-count)}@keyframes faye-spin{to{transform:rotate(360deg)}}@keyframes faye-pulse{50%{opacity:var(--faye-opacity-muted)}}@media(prefers-reduced-motion:reduce){.faye-spinner,.faye-skeleton{animation:none}.faye-spinner{border-style:dotted}}}
 
 @layer faye.components{@media(forced-colors:active){.faye-spinner{forced-color-adjust:none;border-color:GrayText;border-block-start-color:Highlight}.faye-skeleton{forced-color-adjust:none;background:Canvas;border:1px solid GrayText}}}
+@layer faye.components{
+.faye-skeleton{position:relative;overflow:hidden}
+.faye-skeleton[data-shape=circle]{border-radius:var(--faye-radius-full);aspect-ratio:1}
+.faye-skeleton[data-shape=text]{border-radius:var(--faye-radius-sm);transform:scaleY(.7);transform-origin:center}
+.faye-skeleton[data-animation=none],.faye-skeleton[data-animation=wave]{animation:none}
+.faye-skeleton[data-animation=wave]::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--faye-color-border),transparent);transform:translateX(-100%);animation:faye-skeleton-wave var(--faye-motion-pulse) var(--faye-motion-ease-in-out) var(--faye-motion-loop-count)}
+@keyframes faye-skeleton-wave{to{transform:translateX(100%)}}
+[data-faye-motion=reduced] :is(.faye-spinner,.faye-skeleton),[data-faye-motion=reduced] .faye-skeleton[data-animation]::after{animation:none}
+@media(prefers-reduced-motion:reduce){.faye-skeleton[data-animation]::after{animation:none;display:none}}
+}

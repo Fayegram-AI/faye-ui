@@ -29,6 +29,11 @@
       "types": "./dist/timing.d.ts",
       "faye-ssr": "./dist/server/timing.js",
       "default": "./dist/timing.js"
+    },
+    "./transition-group": {
+      "types": "./dist/transition-group.d.ts",
+      "faye-ssr": "./dist/server/transition-group.js",
+      "default": "./dist/transition-group.js"
     }
   },
   "engines": {

@@ -1,12 +1,101 @@
 'use client';
-import { Slider as Base } from '@base-ui/react/slider';
+import { Slider as Base, type SliderRootProps as BaseSliderRootProps } from '@base-ui/react/slider';
+import { createContext, useContext, useEffect, useId, useRef, useState, type ComponentProps, type HTMLAttributes, type ReactNode, type Ref } from 'react';
+import type { VisualVariants } from '@fayegram-ai/contracts/visual-variants';
+import { cx } from '@fayegram-ai/core/utils';
 import { styledPart } from '@fayegram-ai/provider/parts';
+import { ComponentStyleScope, useComponentStyle, useConfiguredProps } from '@fayegram-ai/provider/provider';
 import './slider.css';
+export type SliderRootProps<Value extends number | readonly number[] = number | readonly number[]> = BaseSliderRootProps<Value> & {
+    variants?: VisualVariants<'slider'>;
+    ref?: Ref<HTMLDivElement>;
+    /** Transform displayed/announced values while retaining raw values for forms and positioning. */
+    scale?: (value: number) => number;
+    formatValue?: (value: number) => string;
+};
+const Model = createContext({min:0,max:100,orientation:'horizontal',scale:(value:number) => value,formatValue:undefined as ((value:number) => string) | undefined});
+const emptyVariants = Object.freeze({});
+/** Preserve scalar/range inference through the styling boundary. */
+function Root<Value extends number | readonly number[]>(input: SliderRootProps<Value>) {
+    return <StyledRoot<Value> {...useConfiguredProps('slider', 'root', input)}/>;
+}
+function StyledRoot<Value extends number | readonly number[]>({ variants, className, scale = (value:number) => value, formatValue, ...props }: SliderRootProps<Value>) {
+    const style = useComponentStyle('slider', 'root', variants);
+    const names = typeof className === 'function' ? (state: Base.Root.State) => cx('faye-slider-root', style.className, className(state)) : cx('faye-slider-root', style.className, className);
+    const element = <Base.Root<Value> {...style.attributes} {...props} data-faye-component="slider" data-faye-part="root" className={names}/>;
+    const scoped = <ComponentStyleScope name="slider" variants={variants ?? emptyVariants}>{element}</ComponentStyleScope>;
+    return <Model.Provider value={{min:props.min ?? 0,max:props.max ?? 100,orientation:props.orientation ?? 'horizontal',scale,formatValue}}>{scoped}</Model.Provider>;
+}
+function Thumb(props: ComponentProps<typeof Base.Thumb>) {
+    const model = useContext(Model);
+    return <Base.Thumb {...props} getAriaValueText={props.getAriaValueText ?? (props['aria-valuetext'] === undefined ? (formatted,value) => model.formatValue?.(model.scale(value)) ?? (model.scale(value) === value ? formatted : String(model.scale(value))) : undefined)}/>;
+}
+function Value({children,...props}: ComponentProps<typeof Base.Value>) {
+    const model = useContext(Model);
+    return <Base.Value {...props}>{children === undefined ? (formatted,values) => values.map((value,index) => model.formatValue?.(model.scale(value)) ?? (model.scale(value) === value ? formatted[index] : String(model.scale(value)))).join(' – ') : children}</Base.Value>;
+}
+export interface SliderMark { value:number; label?:ReactNode }
+function SliderMarks({marks,className,...props}: HTMLAttributes<HTMLDivElement> & {marks:readonly SliderMark[]}) {
+    const model = useContext(Model);
+    if (marks.some(mark => !Number.isFinite(mark.value) || mark.value < model.min || mark.value > model.max)) throw new RangeError('Slider marks must be inside its domain');
+    return <div {...props} className={cx('faye-slider-marks',className)} data-orientation={model.orientation} aria-hidden="true">{marks.map((mark,index) => <span key={index} className="faye-slider-mark" data-edge={mark.value === model.min ? 'start' : mark.value === model.max ? 'end' : undefined} style={{'--_mark-position':`${100*(mark.value-model.min)/(model.max-model.min)}%`} as React.CSSProperties}><span className="faye-slider-mark-dot"/>{mark.label != null && <span className="faye-slider-mark-label">{mark.label}</span>}</span>)}</div>;
+}
+export type DiscreteSliderProps<Value extends number | readonly number[]> = Omit<SliderRootProps<Value>, 'min' | 'max' | 'step' | 'thumbCollisionBehavior'> & {allowedValues:readonly number[]};
+/** Nonuniform values retain their numeric positions; keyboard advances through allowed values without getting stuck. */
+function DiscreteRoot<Value extends number | readonly number[]>(input: DiscreteSliderProps<Value>) {
+    const {allowedValues,value,defaultValue,onValueChange,onValueCommitted,minStepsBetweenValues = 0,children,...props} = useConfiguredProps('slider', 'root', input);
+    const controlled = useRef(value !== undefined);
+    if (controlled.current !== (value !== undefined)) throw new Error('A discrete slider changed controlledness');
+    if (allowedValues.length < 2 || allowedValues.some((n,index) => !Number.isFinite(n) || index > 0 && n <= allowedValues[index-1]!)) throw new RangeError('Allowed slider values must be finite and strictly increasing');
+    if (!Number.isSafeInteger(minStepsBetweenValues) || minStepsBetweenValues < 0) throw new RangeError('Invalid minimum allowed-value distance');
+    const initial = defaultValue ?? allowedValues[0] as Value;
+    const [internal,setInternal] = useState<Value>(initial), current = value ?? internal;
+    const latest = useRef({value,initial}); latest.current = {value,initial};
+    const resetAnchor = useRef<HTMLInputElement>(null), fallbackId = useId();
+    const rawCurrent: number | readonly number[] = current;
+    const values: readonly number[] = typeof rawCurrent === 'number' ? [rawCurrent] : rawCurrent;
+    if (!values.length || values.some((n,index) => !allowedValues.includes(n) || index > 0 && allowedValues.indexOf(n)-allowedValues.indexOf(values[index-1]!) < minStepsBetweenValues)) throw new RangeError('Slider value must belong to its allowed values and respect minimum distance');
+    useEffect(() => {
+        const doc = resetAnchor.current?.ownerDocument;
+        let resetTimer: ReturnType<typeof setTimeout> | undefined;
+        const reset = (event: Event) => { if (event.target === resetAnchor.current?.form) { clearTimeout(resetTimer); resetTimer = setTimeout(() => { if (!event.defaultPrevented && latest.current.value === undefined) setInternal(latest.current.initial); },0); } };
+        doc?.addEventListener('reset',reset,true); return () => { clearTimeout(resetTimer); doc?.removeEventListener('reset',reset,true); };
+    }, []);
+    const precision = Math.max(...allowedValues.map(n => { const [base,exponent] = String(n).split('e'); return Math.max(0,(base!.split('.')[1]?.length ?? 0)-Number(exponent ?? 0)); }));
+    const step = 10 ** -precision;
+    const lastChange = useRef<{next:Value} | undefined>(undefined);
+    const snap = (candidate: number | readonly number[], details: Base.Root.ChangeEventDetails): Value => {
+        const proposed = typeof candidate === 'number' ? [candidate] : [...candidate];
+        const index = Math.min(values.length-1,Math.max(0,details.activeThumbIndex)), previous = values[index]!;
+        const lowest = index ? allowedValues.indexOf(values[index-1]!)+minStepsBetweenValues : 0;
+        const highest = index < values.length-1 ? allowedValues.indexOf(values[index+1]!)-minStepsBetweenValues : allowedValues.length-1;
+        const choices = allowedValues.slice(lowest,highest+1);
+        let selected = choices.reduce((best,n) => Math.abs(n-proposed[index]!) < Math.abs(best-proposed[index]!) ? n : best,choices[0]!);
+        if (details.reason === 'keyboard' && selected === previous && proposed[index] !== previous) selected = allowedValues[Math.min(highest,Math.max(lowest,allowedValues.indexOf(previous)+(proposed[index]! > previous ? 1 : -1)))]!;
+        const next = [...values]; next[index] = selected;
+        return (typeof current === 'number' ? selected : next) as Value;
+    };
+    return <StyledRoot<Value> {...props} id={props.id ?? fallbackId} value={current} min={allowedValues[0]} max={allowedValues.at(-1)!} step={step} minStepsBetweenValues={0} thumbCollisionBehavior="none" onValueChange={(candidate,details) => {
+        if (props.disabled) { details.cancel(); return; }
+        const next = snap(candidate,details);
+        const nextValues: readonly number[] = typeof next === 'number' ? [next] : next as readonly number[];
+        if (nextValues.every((n,index) => n === values[index])) { details.cancel(); return; }
+        // Base UI supplies a cloned form event target; preserve actual restricted values there too.
+        if ('target' in details.event && details.event.target) Object.assign(details.event.target,{value:next});
+        onValueChange?.(next as Value extends number ? number : Value,details);
+        if (!details.isCanceled) { lastChange.current = {next}; if (value === undefined) setInternal(next); }
+    }} onValueCommitted={(candidate,details) => {
+        const next = lastChange.current?.next ?? current;
+        onValueCommitted?.(next as Value extends number ? number : Value,details);
+    }}>{children}<input ref={resetAnchor} type="hidden" disabled form={props.form}/></StyledRoot>;
+}
 export const Slider = {
-    Root: styledPart(Base.Root, 'slider', 'root'),
+    Root,
+    DiscreteRoot,
+    Marks: styledPart(SliderMarks, 'slider', 'marks'),
     Control: styledPart(Base.Control, 'slider', 'control'),
     Track: styledPart(Base.Track, 'slider', 'track'),
     Indicator: styledPart(Base.Indicator, 'slider', 'indicator'),
-    Thumb: styledPart(Base.Thumb, 'slider', 'thumb'),
-    Value: styledPart(Base.Value, 'slider', 'value'),
+    Thumb: styledPart(Thumb, 'slider', 'thumb'),
+    Value: styledPart(Value, 'slider', 'value'),
 } as const;

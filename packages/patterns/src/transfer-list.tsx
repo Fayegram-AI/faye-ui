@@ -18,6 +18,8 @@ export interface TransferListProps {
     availableLabel?: string;
     chosenLabel?: string;
     disabled?: boolean;
+    showSelectAll?: boolean;
+    getSelectAllLabel?: (list: string) => string;
     emptyMessage?: string;
     addLabel?: string;
     removeLabel?: string;
@@ -27,7 +29,7 @@ export interface TransferListProps {
 /** Move items between two groups. Pass items in display order and update value to accept a move. */
 export function TransferList(input: TransferListProps) {
     const { message } = useEnvironment();
-    const { items, value, onValueChange, availableLabel = message('available'), chosenLabel = message('chosen'), disabled = false, emptyMessage = message('noItems'), addLabel = message('add'), removeLabel = message('remove'), getMoveLabel = (destination: string) => message('moveSelected', { destination }), formatAnnouncement = (count: number, destination: string) => message('moved', { count, destination }) } = useConfiguredProps('transfer-list', 'root', input);
+    const { items, value, onValueChange, availableLabel = message('available'), chosenLabel = message('chosen'), disabled = false, showSelectAll = false, getSelectAllLabel = (list: string) => `${message('selectAll')}: ${list}`, emptyMessage = message('noItems'), addLabel = message('add'), removeLabel = message('remove'), getMoveLabel = (destination: string) => message('moveSelected', { destination }), formatAnnouncement = (count: number, destination: string) => message('moved', { count, destination }) } = useConfiguredProps('transfer-list', 'root', input);
     const id = useId();
     const [checked, setChecked] = useState<ReadonlySet<string>>(new Set());
     const [announcement, setAnnouncement] = useState('');
@@ -52,6 +54,15 @@ export function TransferList(input: TransferListProps) {
         setAnnouncement(formatAnnouncement(moving.length, toChosen ? chosenLabel : availableLabel));
         (toChosen ? rightRef : leftRef).current?.focus();
     };
-    const list = (entries: readonly TransferItem[], label: string, side: string) => <fieldset disabled={disabled}><legend>{label} <span>({entries.length})</span></legend><div className="faye-transfer-items">{entries.length ? entries.map(item => <label key={item.id}><Checkbox.Root checked={checked.has(item.id)} disabled={item.disabled} onCheckedChange={active => setChecked(previous => { const next = new Set(previous); active ? next.add(item.id) : next.delete(item.id); return next; })}><Checkbox.Indicator><Icon icon={Check} size="xs"/></Checkbox.Indicator></Checkbox.Root><span>{item.label}</span></label>) : <p className="faye-transfer-empty">{emptyMessage}</p>}</div></fieldset>;
+    const list = (entries: readonly TransferItem[], label: string, side: 'available' | 'chosen') => {
+        const enabled = entries.filter(item => !item.disabled), selectedCount = enabled.filter(item => checked.has(item.id)).length;
+        const labelId = `${id}-${side}-select-all`;
+        return <fieldset disabled={disabled}><legend>{label} <span>({entries.length})</span></legend>
+            {showSelectAll && <label className="faye-transfer-select-all"><Checkbox.Root aria-labelledby={labelId} disabled={disabled || !enabled.length} checked={enabled.length > 0 && selectedCount === enabled.length} indeterminate={selectedCount > 0 && selectedCount < enabled.length} onCheckedChange={active => setChecked(previous => {
+                const next = new Set(previous); for (const item of enabled) active ? next.add(item.id) : next.delete(item.id); return next;
+            })}><Checkbox.Indicator><Icon icon={Check} size="xs"/></Checkbox.Indicator></Checkbox.Root><span id={labelId}>{getSelectAllLabel(label)}</span><span aria-hidden="true">{selectedCount}/{enabled.length}</span></label>}
+            <div className="faye-transfer-items">{entries.length ? entries.map(item => <label key={item.id}><Checkbox.Root checked={checked.has(item.id)} disabled={disabled || item.disabled} onCheckedChange={active => setChecked(previous => { const next = new Set(previous); active ? next.add(item.id) : next.delete(item.id); return next; })}><Checkbox.Indicator><Icon icon={Check} size="xs"/></Checkbox.Indicator></Checkbox.Root><span>{item.label}</span></label>) : <p className="faye-transfer-empty">{emptyMessage}</p>}</div>
+        </fieldset>;
+    };
     return <div className="faye-transfer-list"><div ref={leftRef} role="group" tabIndex={-1} aria-label={availableLabel}>{list(available, availableLabel, 'available')}</div><div className="faye-transfer-actions"><Button disabled={disabled || !movable(available).length} onClick={() => move(true)} aria-label={getMoveLabel(chosenLabel)}>{addLabel}</Button><Button disabled={disabled || !movable(chosen).length} onClick={() => move(false)} aria-label={getMoveLabel(availableLabel)}>{removeLabel}</Button></div><div ref={rightRef} role="group" tabIndex={-1} aria-label={chosenLabel}>{list(chosen, chosenLabel, 'chosen')}</div><span className="faye-transfer-announcement" id={`${id}-status`} role="status">{announcement}</span></div>;
 }

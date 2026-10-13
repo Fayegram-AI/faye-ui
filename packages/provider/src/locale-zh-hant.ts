@@ -5,6 +5,9 @@ export const traditionalChineseCatalog = defineMessageCatalog({
     "locale": "zh-Hant",
     "revision": "1",
     "messages": {
+        "firstPage": "第一頁",
+        "lastPage": "最後一頁",
+        "selectAll": "全選",
         "close": "關閉",
         "closeDialog": "關閉對話框",
         "dismissNotification": "關閉通知",

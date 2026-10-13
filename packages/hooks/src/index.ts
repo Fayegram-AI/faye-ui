@@ -1,11 +1,11 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type Dispatch, type SetStateAction } from 'react';
 /** A stable server snapshot is mandatory for viewport-dependent markup. Prefer CSS for layout. */
-export function useMediaQuery(query: string, serverMatches = false) {
-    const source = useMemo(() => { let media: MediaQueryList | undefined; const get = () => media ??= typeof window === 'undefined' ? undefined : window.matchMedia(query); return { subscribe: (listener: () => void) => { const m = get(); m?.addEventListener('change', listener); return () => m?.removeEventListener('change', listener); }, snapshot: () => get()?.matches ?? serverMatches, server: () => serverMatches }; }, [query, serverMatches]);
+export function useMediaQuery(query: string, serverMatches = false, ownerWindow?: Window) {
+    const source = useMemo(() => { let media: MediaQueryList | undefined; const get = () => media ??= ownerWindow ? ownerWindow.matchMedia(query) : typeof window === 'undefined' ? undefined : window.matchMedia(query); return { subscribe: (listener: () => void) => { const m = get(); m?.addEventListener('change', listener); return () => m?.removeEventListener('change', listener); }, snapshot: () => get()?.matches ?? serverMatches, server: () => serverMatches }; }, [query, serverMatches, ownerWindow]);
     return useSyncExternalStore(source.subscribe, source.snapshot, source.server);
 }
-export function useReducedMotion() { return useMediaQuery('(prefers-reduced-motion: reduce)', false); }
+export function useReducedMotion(ownerWindow?: Window) { return useMediaQuery('(prefers-reduced-motion: reduce)', false, ownerWindow); }
 export interface ControllableOptions<T> {
     value?: T;
     defaultValue: T;
@@ -47,3 +47,4 @@ export function useDisclosure(initial = false) { const [open, setOpen] = useStat
 export * from './client-only.js';
 export * from './outside-press.js';
 export * from './click-away.js';
+export * from './scroll-trigger.js';

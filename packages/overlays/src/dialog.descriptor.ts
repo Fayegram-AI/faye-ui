@@ -9,7 +9,10 @@ export const dialogDescriptor = {
         "title",
         "description",
         "close",
-        "viewport"
+        "viewport",
+        "header",
+        "body",
+        "actions"
     ],
     "variants": {
         "size": [

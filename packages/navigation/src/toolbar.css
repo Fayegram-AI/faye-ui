@@ -14,6 +14,12 @@
  .faye-toolbar-root[data-orientation=vertical] .faye-toolbar-separator{block-size:var(--faye-border-width);inline-size:auto;margin:var(--faye-space-half) var(--faye-space-1)}
 }
 
+@layer faye.components {
+ .faye-toolbar-button,.faye-toolbar-link{transition:background-color var(--faye-motion-fast) var(--faye-motion-ease),color var(--faye-motion-fast) var(--faye-motion-ease)}
+ .faye-toolbar-button[aria-pressed=true]{background:var(--faye-color-selected);color:var(--faye-color-on-selected)}
+ .faye-toolbar-button:not([data-disabled]):active,.faye-toolbar-link:not([data-disabled]):active{background:var(--faye-color-pressed)}
+}
+
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye.variants{
 .faye-toolbar-button[data-size=sm]{min-block-size:calc(var(--faye-control-sm) - 2 * var(--faye-border-width));font-size:var(--faye-font-size-sm);padding-inline:var(--faye-space-2);gap:var(--faye-space-1)}

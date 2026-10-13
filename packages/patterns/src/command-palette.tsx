@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
 import { Dialog } from '@fayegram-ai/overlays/dialog';
 import { Combobox } from '@fayegram-ai/controls/combobox';
@@ -26,6 +26,8 @@ export function CommandPalette(input: CommandPaletteProps) {
     const { locale, message } = useEnvironment();
     const { open, onOpenChange, commands, onSelect, title = message('commands'), placeholder = message('searchCommands'), emptyMessage = message('noCommands'), closeLabel = message('close') } = useConfiguredProps('command-palette', 'root', input);
     const [query, setQuery] = useState('');
+    // Controlled parents can close the palette without invoking onOpenChange.
+    useEffect(() => { if (!open) setQuery(''); }, [open]);
     const normalized = query.trim().toLocaleLowerCase(locale);
     const filtered = commands.filter(c => [c.label, ...c.keywords ?? []].join(' ').toLocaleLowerCase(locale).includes(normalized));
     return <Dialog.Root open={open} onOpenChange={(next) => {

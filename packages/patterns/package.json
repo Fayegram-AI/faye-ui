@@ -20,6 +20,11 @@
       "faye-ssr": "./dist/server/application-navigation.js",
       "default": "./dist/application-navigation.js"
     },
+    "./collapsed-breadcrumbs": {
+      "types": "./dist/collapsed-breadcrumbs.d.ts",
+      "faye-ssr": "./dist/server/collapsed-breadcrumbs.js",
+      "default": "./dist/collapsed-breadcrumbs.js"
+    },
     "./command-palette.css": "./dist/command-palette.css",
     "./command-palette": {
       "types": "./dist/command-palette.d.ts",
@@ -42,6 +47,12 @@
       "types": "./dist/index.d.ts",
       "faye-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
+    },
+    "./navigation-drawer.css": "./dist/navigation-drawer.css",
+    "./navigation-drawer": {
+      "types": "./dist/navigation-drawer.d.ts",
+      "faye-ssr": "./dist/server/navigation-drawer.js",
+      "default": "./dist/navigation-drawer.js"
     },
     "./search-field": {
       "types": "./dist/search-field.d.ts",
@@ -77,7 +88,8 @@
     "@fayegram-ai/feedback": "0.1.0-alpha.1",
     "@fayegram-ai/navigation": "0.1.0-alpha.1",
     "@fayegram-ai/provider": "0.1.0-alpha.1",
-    "@lucide/icons": "1.52.0"
+    "@lucide/icons": "1.52.0",
+    "@fayegram-ai/hooks": "0.1.0-alpha.1"
   },
   "peerDependencies": {
     "react": "^19.3.0",

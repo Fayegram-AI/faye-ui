@@ -1,15 +1,41 @@
-import { Check } from '@lucide/icons';
+import { Check, CircleAlert } from '@lucide/icons';
 import { Icon } from '@fayegram-ai/core/icon';
-import type { ReactNode } from 'react';
+import { profilePart } from '@fayegram-ai/core/profile';
+import { cx } from '@fayegram-ai/core/utils';
+import type { ComponentProfile } from '@fayegram-ai/contracts';
+import type { ReactNode, HTMLAttributes, Ref } from 'react';
 import './stepper.css';
 export interface Step {
     key: string;
     label: ReactNode;
     description?: ReactNode;
-    status?: 'complete' | 'current' | 'upcoming';
+    status?: 'complete' | 'current' | 'upcoming' | 'error';
+    disabled?: boolean;
+    optional?: boolean;
+    errorMessage?: ReactNode;
 }
-/** Show progress through an ordered list of steps. */
-export function Stepper({ steps, label = 'Progress' }: {
+export interface StepperProps extends HTMLAttributes<HTMLOListElement> {
     steps: readonly Step[];
     label?: string;
-}) { return <ol className="faye-stepper" aria-label={label}>{steps.map((step, index) => <li key={step.key} data-status={step.status ?? 'upcoming'} aria-current={step.status === 'current' ? 'step' : undefined}><span className="faye-step-number" aria-hidden="true">{step.status === 'complete' ? <Icon icon={Check} size="sm"/> : index + 1}</span><div><span>{step.label}</span>{step.description != null && typeof step.description !== 'boolean' && <p>{step.description}</p>}</div></li>)}</ol>; }
+    activeStep?: string;
+    orientation?: 'horizontal'|'vertical';
+    nonLinear?: boolean;
+    onStepChange?: (key: string, index: number) => void;
+    optionalLabel?: ReactNode;
+    errorLabel?: string;
+    profile?: ComponentProfile;
+    ref?: Ref<HTMLOListElement>;
+}
+/** Application-owned progress/navigation. Static when onStepChange is omitted. */
+export function Stepper({ steps, label = 'Progress', activeStep, orientation, nonLinear = false, onStepChange, optionalLabel = 'Optional', errorLabel = 'Error', profile, className, ...props }: StepperProps) {
+    const current=activeStep===undefined?steps.findIndex(step=>step.status==='current'):steps.findIndex(step=>step.key===activeStep);
+    const root=profilePart(profile,'stepper','root',{orientation});
+    const part=(name:string,status?:string)=>profilePart(profile,'stepper',name,{status});
+    return <ol {...root.attributes} {...props} className={cx('faye-stepper',root.className,className)} aria-label={label} data-orientation={root.variants.orientation??'horizontal'}>{steps.map((step,index)=>{
+        const active=index===current, status=step.status??(active?'current':'upcoming');
+        const disabled=step.disabled||(!nonLinear&&index>current&&status!=='complete');
+        const number=part('indicator',status),content=part('content',status),item=part('item',status),action=part('action',status);
+        const contents=<><span {...number.attributes} className={cx('faye-step-number',number.className)} aria-hidden={status==='error'?undefined:true}>{status==='complete'?<Icon icon={Check} size="sm"/>:status==='error'?<Icon icon={CircleAlert} size="sm" label={errorLabel}/>:index+1}</span><div {...content.attributes} className={cx('faye-step-content',content.className)}><span>{step.label}</span>{step.optional&&<small>{optionalLabel}</small>}{step.description!=null&&<p>{step.description}</p>}{step.errorMessage!=null&&<p className="faye-step-error">{step.errorMessage}</p>}</div></>;
+        return <li {...item.attributes} key={step.key} className={item.className} data-status={status} data-invalid={status==='error'||undefined} data-active={active||undefined} aria-current={active&&!onStepChange?'step':undefined}>{onStepChange?<button {...action.attributes} type="button" className={cx('faye-step-action',action.className)} aria-current={active?'step':undefined} disabled={disabled} onClick={()=>onStepChange(step.key,index)}>{contents}</button>:contents}</li>;
+    })}</ol>;
+}

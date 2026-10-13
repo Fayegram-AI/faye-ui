@@ -4,6 +4,18 @@
 
 @layer faye.variants{@media(forced-colors:active){.faye-progress-track{forced-color-adjust:none;background:GrayText}.faye-progress-root .faye-progress-indicator,.faye-progress-root .faye-progress-indicator[data-tone]{forced-color-adjust:none;background:Highlight}}}
 
+
+@layer faye.components{
+.faye-progress-root{display:grid;gap:var(--faye-space-2)}
+.faye-progress-track{position:relative}.faye-progress-indicator{position:relative}
+.faye-progress-buffer{position:absolute;inset-block:0;inset-inline-start:0;background:var(--faye-color-accent-soft);transition:width var(--faye-motion-normal) var(--faye-motion-ease)}
+.faye-progress-root[data-mode=query] .faye-progress-indicator{animation-direction:reverse}
+.faye-progress-root:dir(rtl) .faye-progress-indicator[data-indeterminate]{animation-name:faye-progress-slide-rtl}
+@keyframes faye-progress-slide-rtl{from{transform:translateX(100%)}to{transform:translateX(-350%)}}
+[data-faye-motion=reduced] .faye-progress-indicator[data-indeterminate]{animation:none;inline-size:100%;opacity:var(--faye-opacity-muted)}
+@media(forced-colors:active){.faye-progress-buffer{background:Canvas;border:1px dashed Highlight}}
+}
+
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye.variants{
 .faye-progress-track[data-size=sm]{block-size:calc(var(--faye-size-progress) / 2)}

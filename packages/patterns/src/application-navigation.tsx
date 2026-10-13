@@ -2,6 +2,10 @@ import type { HTMLAttributes, ReactNode, AnchorHTMLAttributes } from 'react';
 import { cx } from '@fayegram-ai/core/utils';
 import './application-navigation.css';
 export function AppBar({ children, className, ...props }: HTMLAttributes<HTMLElement>) { return <header {...props} className={cx('faye-app-bar', className)}>{children}</header>; }
+/** Compose with useScrollTrigger; focus within keeps the navigation visible and operable. */
+export function ScrollAppBar({ hidden = false, elevated = false, className, ...props }: HTMLAttributes<HTMLElement> & { hidden?: boolean; elevated?: boolean }) {
+    return <AppBar {...props} data-scroll-hidden={hidden || undefined} data-elevated={elevated || undefined} className={cx('faye-scroll-app-bar',className)}/>;
+}
 export interface NavigationItem {
     key: string;
     label: ReactNode;

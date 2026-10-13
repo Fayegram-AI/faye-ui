@@ -22,3 +22,8 @@
  .faye-native-select.faye-inline-control[data-indicator][data-size=lg]{min-block-size:max(28px,calc(round(up,1lh,1px) + 2 * var(--faye-border-width)))}
  @media(pointer:coarse){.faye-native-select,.faye-native-select.faye-inline-control[data-indicator],.faye-native-select.faye-inline-control[data-indicator][data-size]{min-block-size:44px;font-size:var(--faye-font-size-touch)}}
 }
+
+@layer faye.components{
+.faye-native-select:where([data-variant=filled]){background:var(--faye-color-subtle);border-color:transparent;border-block-end-color:var(--faye-color-border-strong)}
+.faye-native-select:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-color-border-strong);border-radius:0}
+}

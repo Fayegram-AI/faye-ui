@@ -10,3 +10,10 @@
 }
 
 @layer faye.variants{@media(pointer:coarse){.faye-input-root{min-block-size:44px}}}
+
+@layer faye.components{.faye-textarea[data-size=sm]{font-size:var(--faye-font-size-sm);padding:var(--faye-space-1) var(--faye-space-2)}.faye-textarea[data-size=lg]{font-size:var(--faye-font-size-lg);padding:var(--faye-space-3)}}
+
+@layer faye.components{
+.faye-input-root:where([data-variant=filled]),.faye-textarea:where([data-variant=filled]){background:var(--faye-color-subtle);border-color:transparent;border-block-end-color:var(--faye-color-border-strong)}
+.faye-input-root:where([data-variant=plain]),.faye-textarea:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-color-border-strong);border-radius:0}
+}

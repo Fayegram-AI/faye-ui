@@ -23,7 +23,9 @@ export function AutosizeTextarea({ minRows = 3, maxRows = 12, ref, value, defaul
         el.style.height = `${height}px`;
         el.style.overflowY = el.scrollHeight > maxRows * line + padding ? 'auto' : 'hidden';
     };
-    useLayoutEffect(() => { resize(); }, [value, minRows, maxRows]);
+    // Typography, padding and classes can change without a value/width change.
+    // Measure after each commit; writing DOM geometry does not trigger a render.
+    useLayoutEffect(() => { resize(); });
     useLayoutEffect(() => {
         const el = node.current;
         if (!el)
@@ -31,29 +33,34 @@ export function AutosizeTextarea({ minRows = 3, maxRows = 12, ref, value, defaul
         const view = el.ownerDocument.defaultView;
         if (!view)
             return;
+        let frame = 0;
+        let active = true;
+        const scheduleResize = () => {
+            view.cancelAnimationFrame(frame);
+            frame = view.requestAnimationFrame(resize);
+        };
         let width = el.getBoundingClientRect().width;
         const Observer = (view as Window & typeof globalThis).ResizeObserver;
         const observer = Observer ? new Observer(() => {
             const next = el.getBoundingClientRect().width;
             if (next !== width) {
                 width = next;
-                resize();
+                // Height writes during observer delivery can trigger a resize loop
+                // error in WebKit. Coalesce measurements into the next frame.
+                scheduleResize();
             }
         }) : undefined;
         observer?.observe(el);
         if (!observer)
-            view.addEventListener('resize', resize);
+            view.addEventListener('resize', scheduleResize);
         const form = el.form;
-        let frame = 0;
-        let active = true;
         const reset = (event: Event) => queueMicrotask(() => {
             if (!active || event.defaultPrevented)
                 return;
-            view.cancelAnimationFrame(frame);
-            frame = view.requestAnimationFrame(resize);
+            scheduleResize();
         });
         form?.addEventListener('reset', reset);
-        return () => { active = false; view.cancelAnimationFrame(frame); observer?.disconnect(); view.removeEventListener('resize', resize); form?.removeEventListener('reset', reset); };
-    }, [minRows, maxRows]);
+        return () => { active = false; view.cancelAnimationFrame(frame); observer?.disconnect(); view.removeEventListener('resize', scheduleResize); form?.removeEventListener('reset', reset); };
+    }, [minRows, maxRows, props.form]);
     return <Textarea {...props} ref={node} value={value} defaultValue={defaultValue} rows={minRows} resize="none" style={{ ...style, boxSizing: 'border-box' }} onChange={(event: ChangeEvent<HTMLTextAreaElement>) => { onChange?.(event); resize(); }}/>;
 }

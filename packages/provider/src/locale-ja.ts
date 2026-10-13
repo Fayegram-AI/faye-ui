@@ -5,6 +5,9 @@ export const japaneseCatalog = defineMessageCatalog({
     "locale": "ja",
     "revision": "1",
     "messages": {
+        "firstPage": "最初のページ",
+        "lastPage": "最後のページ",
+        "selectAll": "すべて選択",
         "close": "閉じる",
         "closeDialog": "ダイアログを閉じる",
         "dismissNotification": "通知を閉じる",

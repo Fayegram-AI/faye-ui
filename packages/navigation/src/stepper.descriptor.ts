@@ -1,0 +1,2 @@
+import type { ComponentDescriptor } from '@fayegram-ai/contracts';
+export const stepperDescriptor={schemaVersion:1,name:'stepper',parts:['root','item','indicator','content','action'],variants:{orientation:['horizontal','vertical'],status:['complete','current','upcoming','error']},defaults:{orientation:'horizontal'},states:['active','disabled','invalid','focus-visible']} as const satisfies ComponentDescriptor;

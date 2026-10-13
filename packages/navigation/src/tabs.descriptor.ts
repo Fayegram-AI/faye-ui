@@ -7,7 +7,9 @@ export const tabsDescriptor = {
         "list",
         "tab",
         "panel",
-        "indicator"
+        "indicator",
+        "scrollable-list",
+        "scroll-button"
     ],
     "variants": {
         "size": [

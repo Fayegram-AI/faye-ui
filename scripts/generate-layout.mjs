@@ -11,7 +11,11 @@ async function emit(relative, content) {
         await fs.writeFile(target, content);
 }
 const spaces = ['0', 'half', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16', '20', '24'];
-const groups = { gap: Object.fromEntries(spaces.map(s => [s, `gap:var(--faye-space-${s})`])), p: Object.fromEntries(spaces.map(s => [s, `padding:var(--faye-space-${s})`])), px: Object.fromEntries(spaces.map(s => [s, `padding-inline:var(--faye-space-${s})`])), py: Object.fromEntries(spaces.map(s => [s, `padding-block:var(--faye-space-${s})`])), align: { start: 'align-items:flex-start', center: 'align-items:center', end: 'align-items:flex-end', stretch: 'align-items:stretch', baseline: 'align-items:baseline' }, justify: { start: 'justify-content:flex-start', center: 'justify-content:center', end: 'justify-content:flex-end', between: 'justify-content:space-between', around: 'justify-content:space-around' }, columns: Object.fromEntries([1, 2, 3, 4, 5, 6, 8, 12].map(n => [n, `grid-template-columns:repeat(${n},minmax(0,1fr))`])) };
+const groups = { gap: Object.fromEntries(spaces.map(s => [s, `gap:var(--faye-layout-row-gap,var(--faye-space-${s})) var(--faye-layout-column-gap,var(--faye-space-${s}))`])), p: Object.fromEntries(spaces.map(s => [s, `padding:var(--faye-space-${s})`])), px: Object.fromEntries(spaces.map(s => [s, `padding-inline:var(--faye-space-${s})`])), py: Object.fromEntries(spaces.map(s => [s, `padding-block:var(--faye-space-${s})`])), align: { start: 'align-items:flex-start', center: 'align-items:center', end: 'align-items:flex-end', stretch: 'align-items:stretch', baseline: 'align-items:baseline' }, justify: { start: 'justify-content:flex-start', center: 'justify-content:center', end: 'justify-content:flex-end', between: 'justify-content:space-between', around: 'justify-content:space-around' }, columns: Object.fromEntries([1, 2, 3, 4, 5, 6, 8, 12].map(n => [n, `grid-template-columns:repeat(${n},minmax(0,1fr))`])) };
+// Axis overrides remain active when a later breakpoint changes the uniform gap.
+// Layout roots reset these properties so nested layouts keep their own spacing.
+for (const axis of ['row', 'column'])
+    groups[`${axis}-gap`] = Object.fromEntries(spaces.map(s => [s, `--faye-layout-${axis}-gap:var(--faye-space-${s})`]));
 // Keep explicit starts independent of spans. A full span must release its implicit
 // start when a later breakpoint changes to a numeric span or auto placement.
 const spanRule = (start, end) => `--faye-grid-span-start:${start};grid-column:var(--faye-grid-start,var(--faye-grid-span-start)) / ${end}`;

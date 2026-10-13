@@ -28,6 +28,13 @@
 .faye-autocomplete-trigger:focus-visible,.faye-autocomplete-clear:focus-visible{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}
 }
 
+
+
+@layer faye.components{
+.faye-autocomplete-input-group:where([data-variant=filled]){background:var(--faye-color-subtle);border-color:transparent;border-block-end-color:var(--faye-color-border-strong)}
+.faye-autocomplete-input-group:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-color-border-strong);border-radius:0}
+}
+
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye.variants{
 .faye-autocomplete-input-group[data-size=sm]{min-block-size:var(--faye-control-sm);--faye-field-height:var(--faye-control-sm);font-size:var(--faye-font-size-sm)}

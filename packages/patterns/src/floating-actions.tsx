@@ -1,6 +1,8 @@
 "use client";
-import type { ReactNode } from 'react';
-import { Button, type ButtonProps } from '@fayegram-ai/controls/button';
+import type { ComponentProps, ReactNode } from 'react';
+import { Plus } from '@lucide/icons';
+import { Icon } from '@fayegram-ai/core/icon';
+import { Button, IconButton, type ButtonProps } from '@fayegram-ai/controls/button';
 import { Menu } from '@fayegram-ai/overlays/menu';
 import { Portal } from '@fayegram-ai/overlays/portal';
 import './floating-actions.css';
@@ -10,12 +12,24 @@ export function FloatingAction({ edge = 'end', className, ...props }: ButtonProp
 export interface FloatingActionItem {
     id: string;
     label: ReactNode;
+    icon?: ReactNode;
     disabled?: boolean;
     onSelect: () => void;
 }
-/** Open a menu of actions from a floating button. */
-export function FloatingActions({ label, items, edge = 'end' }: {
+export interface FloatingActionsProps extends Omit<ComponentProps<typeof Menu.Root>, 'children' | 'orientation'> {
     label: string;
     items: readonly FloatingActionItem[];
     edge?: 'start' | 'end';
-}) { return <Menu.Root><Portal><div className="faye-floating-action" data-edge={edge}><Menu.Trigger render={<Button variant="solid" tone="accent" size="lg"/>}>{label}</Menu.Trigger></div></Portal><Menu.Portal><Menu.Positioner side="top" align="end"><Menu.Popup>{items.map(item => <Menu.Item key={item.id} disabled={item.disabled} onClick={item.onSelect}>{item.label}</Menu.Item>)}</Menu.Popup></Menu.Positioner></Menu.Portal></Menu.Root>; }
+    direction?: 'up' | 'down' | 'start' | 'end';
+    openOnHover?: boolean;
+    triggerProps?: ComponentProps<typeof Menu.Trigger>;
+    positionerProps?: ComponentProps<typeof Menu.Positioner>;
+    popupProps?: ComponentProps<typeof Menu.Popup>;
+}
+/** Open a menu of actions from a floating button. Use `direction` to choose where it opens. */
+export function FloatingActions({ label, items, edge = 'end', direction = 'up', openOnHover = false, triggerProps, positionerProps, popupProps, ...rootProps }: FloatingActionsProps) {
+    const horizontal = direction === 'start' || direction === 'end';
+    const side = direction === 'up' ? 'top' : direction === 'down' ? 'bottom' : direction === 'start' ? 'inline-start' : 'inline-end';
+    const popupClassName = popupProps?.className;
+    return <Menu.Root {...rootProps} orientation={horizontal ? 'horizontal' : 'vertical'}><Portal><div className="faye-floating-action" data-edge={edge}><Menu.Trigger openOnHover={openOnHover} render={<IconButton aria-label={label} variant="solid" tone="accent" size="lg"><Icon icon={Plus}/></IconButton>} {...triggerProps}/></div></Portal><Menu.Portal><Menu.Positioner side={side} align="end" {...positionerProps}><Menu.Popup {...popupProps} className={typeof popupClassName === 'function' ? state => `faye-floating-actions-popup ${popupClassName(state)}` : ['faye-floating-actions-popup',popupClassName].filter(Boolean).join(' ')} data-direction={direction}>{items.map(item => <Menu.Item key={item.id} disabled={item.disabled} onClick={item.onSelect}>{item.icon && <span aria-hidden="true">{item.icon}</span>}<span>{item.label}</span></Menu.Item>)}</Menu.Popup></Menu.Positioner></Menu.Portal></Menu.Root>;
+}

@@ -1,18 +1,32 @@
 'use client';
-import { useCallback, useLayoutEffect, useRef, type Ref, type RefCallback } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState, type Ref, type RefCallback } from 'react';
+import { useEnvironment } from '@fayegram-ai/provider/provider';
+type EarlyEdit = { node: HTMLInputElement | HTMLTextAreaElement; value: string; start: number | null; end: number | null; direction: 'forward' | 'backward' | 'none' | null };
 
 /** Replay a real pre-hydration edit through the control's existing change handler.
  * React preserves the DOM value initially, but a composite's first store render can
  * otherwise replace it before the user's next keystroke. No selected value is inferred.
  */
-export function useHydrationInputRef<T extends HTMLElement>(forwardedRef?: Ref<T>): RefCallback<T> {
+export function useHydrationInputRef<T extends HTMLElement>(forwardedRef?: Ref<T>, textareaId?: string): RefCallback<T> {
+    const environment = useEnvironment();
+    // React initializes textarea.value before attaching its ref (unlike inputs).
+    // Read the uniquely identified server node before host reconciliation. This
+    // snapshot has no DOM side effects and is discarded for a different node.
+    const [earlyEdit] = useState<EarlyEdit | null>(() => {
+        const document = environment.ownerDocument ?? (typeof window !== 'undefined' ? window.document : undefined);
+        const node = textareaId ? document?.getElementById(textareaId) : null;
+        const view = document?.defaultView;
+        return view && node instanceof view.HTMLTextAreaElement && node.hasAttribute('data-faye-textarea') && !node.disabled && !node.readOnly && node.value !== node.defaultValue
+            ? { node, value: node.value, start: node.selectionStart, end: node.selectionEnd, direction: node.selectionDirection } : null;
+    });
     const first = useRef(true);
-    const pending = useRef<{ node: HTMLInputElement; value: string; start: number | null; end: number | null; direction: 'forward' | 'backward' | 'none' | null } | null>(null);
+    const pending = useRef<EarlyEdit | null>(earlyEdit);
     const ref = useCallback((node: T | null) => {
         if (node && first.current) {
             first.current = false;
+            if (pending.current && !pending.current.node.isSameNode(node)) pending.current = null;
             const view = node.ownerDocument.defaultView;
-            if (view && node instanceof view.HTMLInputElement && !node.disabled && !node.readOnly && node.value !== node.defaultValue) {
+            if (view && (node instanceof view.HTMLInputElement || node instanceof view.HTMLTextAreaElement) && !node.disabled && !node.readOnly && node.value !== node.defaultValue) {
                 pending.current = { node, value: node.value, start: node.selectionStart, end: node.selectionEnd, direction: node.selectionDirection };
             }
         }
@@ -25,7 +39,7 @@ export function useHydrationInputRef<T extends HTMLElement>(forwardedRef?: Ref<T
         if (!edit || !edit.node.isConnected) return;
         const { node, value, start, end, direction } = edit;
         const view = node.ownerDocument.defaultView;
-        const setter = view && Object.getOwnPropertyDescriptor(view.HTMLInputElement.prototype, 'value')?.set;
+        const setter = view && Object.getOwnPropertyDescriptor(node instanceof view.HTMLTextAreaElement ? view.HTMLTextAreaElement.prototype : view.HTMLInputElement.prototype, 'value')?.set;
         if (!view || !setter) return;
         // Use the public DOM setter to distinguish the edit from React's initial value
         // tracking. The normal bubbling event updates the root/caller, including forms.

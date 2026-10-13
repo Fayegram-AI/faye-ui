@@ -1,0 +1,9 @@
+@layer faye.components {
+ .faye-packed-masonry{--faye-packed-base:1;--faye-packed-sm:initial;--faye-packed-md:initial;--faye-packed-lg:initial;--faye-packed-xl:initial;--faye-packed-gap:var(--faye-space-4);--faye-packed-columns:var(--faye-packed-base,1);position:relative;display:grid;grid-template-columns:repeat(var(--faye-packed-columns),minmax(0,1fr));gap:var(--faye-packed-gap);min-inline-size:0;align-items:start}
+ .faye-packed-masonry-item{box-sizing:border-box;min-inline-size:0;display:flow-root;overflow-wrap:anywhere}
+ .faye-packed-masonry[data-measured]>.faye-packed-masonry-item{position:absolute}
+ @media(min-width:40rem){.faye-packed-masonry{--faye-packed-columns:var(--faye-packed-sm,var(--faye-packed-base,1))}}
+ @media(min-width:48rem){.faye-packed-masonry{--faye-packed-columns:var(--faye-packed-md,var(--faye-packed-sm,var(--faye-packed-base,1)))}}
+ @media(min-width:64rem){.faye-packed-masonry{--faye-packed-columns:var(--faye-packed-lg,var(--faye-packed-md,var(--faye-packed-sm,var(--faye-packed-base,1))))}}
+ @media(min-width:80rem){.faye-packed-masonry{--faye-packed-columns:var(--faye-packed-xl,var(--faye-packed-lg,var(--faye-packed-md,var(--faye-packed-sm,var(--faye-packed-base,1)))))}}
+}

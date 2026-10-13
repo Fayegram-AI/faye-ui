@@ -5,6 +5,9 @@ export const koreanCatalog = defineMessageCatalog({
     "locale": "ko",
     "revision": "1",
     "messages": {
+        "firstPage": "첫 페이지",
+        "lastPage": "마지막 페이지",
+        "selectAll": "모두 선택",
         "close": "닫기",
         "closeDialog": "대화 상자 닫기",
         "dismissNotification": "알림 닫기",

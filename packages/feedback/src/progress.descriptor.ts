@@ -6,7 +6,9 @@ export const progressDescriptor = {
         "root",
         "track",
         "indicator",
-        "value"
+        "value",
+        "label",
+        "buffer"
     ],
     "variants": {
         "size": [

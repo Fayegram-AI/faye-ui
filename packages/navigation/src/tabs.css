@@ -23,6 +23,15 @@
  @media(forced-colors:active){.faye-tabs-tab[data-active]::after,.faye-tabs-tab[data-orientation=vertical][data-active]::after{border-color:ButtonText}}
 }
 
+@layer faye.components {
+ .faye-tabs-scrollable-list{display:flex;align-items:center;gap:var(--faye-space-1);min-inline-size:0;max-inline-size:100%}
+ .faye-tabs-scrollable-list>.faye-tabs-list{flex:1;min-inline-size:0;scrollbar-width:none}.faye-tabs-scrollable-list>.faye-tabs-list::-webkit-scrollbar{display:none}
+ .faye-tabs-scroll-button{box-sizing:border-box;display:inline-grid;place-items:center;flex:none;inline-size:var(--faye-control-md);block-size:var(--faye-control-md);padding:0;border:0;border-radius:var(--faye-radius-control);background:transparent;color:var(--faye-color-text);cursor:pointer}
+ .faye-tabs-scroll-button[aria-disabled=true]{color:var(--faye-color-muted);opacity:var(--faye-opacity-disabled);cursor:default}.faye-tabs-scroll-button:not([aria-disabled=true]):hover{background:var(--faye-color-hover)}
+ .faye-tabs-scroll-button:focus-visible{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:calc(-1 * var(--faye-focus-width))}
+ @media(pointer:coarse){.faye-tabs-scroll-button{inline-size:max(44px,var(--faye-control-md));block-size:max(44px,var(--faye-control-md))}}
+}
+
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye.variants{
 .faye-tabs-tab[data-size=sm]{min-block-size:var(--faye-control-sm);font-size:var(--faye-font-size-sm);padding-inline:var(--faye-space-2);gap:var(--faye-space-1)}

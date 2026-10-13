@@ -47,12 +47,28 @@
       "faye-ssr": "./dist/server/badge.js",
       "default": "./dist/badge.js"
     },
+    "./circular-progress.css": "./dist/circular-progress.css",
+    "./circular-progress.descriptor": {
+      "types": "./dist/circular-progress.descriptor.d.ts",
+      "faye-ssr": "./dist/server/circular-progress.descriptor.js",
+      "default": "./dist/circular-progress.descriptor.js"
+    },
+    "./circular-progress": {
+      "types": "./dist/circular-progress.d.ts",
+      "faye-ssr": "./dist/server/circular-progress.js",
+      "default": "./dist/circular-progress.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "faye-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./loading.css": "./dist/loading.css",
+    "./loading.descriptor": {
+      "types": "./dist/loading.descriptor.d.ts",
+      "faye-ssr": "./dist/server/loading.descriptor.js",
+      "default": "./dist/loading.descriptor.js"
+    },
     "./loading": {
       "types": "./dist/loading.d.ts",
       "faye-ssr": "./dist/server/loading.js",
@@ -100,7 +116,8 @@
     "@fayegram-ai/core": "0.1.0-alpha.1",
     "@fayegram-ai/provider": "0.1.0-alpha.1",
     "@base-ui/react": "1.8.0",
-    "@fayegram-ai/contracts": "0.1.0-alpha.1"
+    "@fayegram-ai/contracts": "0.1.0-alpha.1",
+    "@lucide/icons": "1.52.0"
   },
   "peerDependencies": {
     "react": "^19.3.0",

@@ -2,7 +2,10 @@
  .faye-drawer-popup{inset-block:0;inset-inline:auto 0;transform:none;border-radius:var(--faye-radius-none);max-block-size:none;block-size:100dvh;inline-size:min(var(--faye-overlay-popover),calc(100vw - 2 * var(--faye-overlay-gutter)));border-block:0;border-inline-end:0}
  .faye-drawer-popup[data-edge=start]{inset-inline:0 auto;border-inline-start:0;border-inline-end:var(--faye-border-width) solid var(--faye-color-border)}
  .faye-drawer-popup[data-edge=bottom]{inset-block:auto 0;inset-inline:0;inline-size:100%;block-size:auto;max-block-size:85dvh;border-inline:0;border-block-start:var(--faye-border-width) solid var(--faye-color-border);border-radius:var(--faye-radius-overlay) var(--faye-radius-overlay) 0 0}
- .faye-drawer-popup:is([data-starting-style],[data-ending-style]){transform:translateX(calc(100% * var(--faye-direction-sign,1)))}
+ .faye-drawer-popup[data-edge=top]{inset-block:0 auto;inset-inline:0;inline-size:100%;block-size:auto;max-block-size:85dvh;border-inline:0;border-block-end:var(--faye-border-width) solid var(--faye-color-border);border-radius:0 0 var(--faye-radius-overlay) var(--faye-radius-overlay)}
+ /* A moving sheet stays opaque; only its backdrop fades. */
+ .faye-drawer-popup:is([data-starting-style],[data-ending-style]){opacity:1;transform:translateX(calc(100% * var(--faye-direction-sign,1)))}
  .faye-drawer-popup[data-edge=start]:is([data-starting-style],[data-ending-style]){transform:translateX(calc(-100% * var(--faye-direction-sign,1)))}
  .faye-drawer-popup[data-edge=bottom]:is([data-starting-style],[data-ending-style]){transform:translateY(100%)}
+ .faye-drawer-popup[data-edge=top]:is([data-starting-style],[data-ending-style]){transform:translateY(-100%)}
 }

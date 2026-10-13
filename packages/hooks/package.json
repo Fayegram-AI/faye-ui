@@ -33,6 +33,11 @@
       "types": "./dist/outside-press.d.ts",
       "faye-ssr": "./dist/server/outside-press.js",
       "default": "./dist/outside-press.js"
+    },
+    "./scroll-trigger": {
+      "types": "./dist/scroll-trigger.d.ts",
+      "faye-ssr": "./dist/server/scroll-trigger.js",
+      "default": "./dist/scroll-trigger.js"
     }
   },
   "engines": {

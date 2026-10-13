@@ -6,3 +6,5 @@ export * from './command-palette.js';
 export * from './transfer-list.js';
 export * from './application-navigation.js';
 export * from './floating-actions.js';
+export * from './collapsed-breadcrumbs.js';
+export * from './navigation-drawer.js';

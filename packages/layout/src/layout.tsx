@@ -6,6 +6,10 @@ import './layout.css';
 import './responsive.css';
 export interface LayoutProps extends HTMLAttributes<HTMLDivElement> {
     gap?: Responsive<Space>;
+    /** Overrides the vertical gap, including between wrapped rows. */
+    rowGap?: Responsive<Space>;
+    /** Overrides the horizontal gap independently of row spacing. */
+    columnGap?: Responsive<Space>;
     align?: Responsive<'start' | 'center' | 'end' | 'stretch' | 'baseline'>;
     justify?: Responsive<'start' | 'center' | 'end' | 'between' | 'around'>;
     p?: Responsive<Space>;
@@ -13,8 +17,8 @@ export interface LayoutProps extends HTMLAttributes<HTMLDivElement> {
     py?: Responsive<Space>;
     ref?: Ref<HTMLDivElement>;
 }
-function pick({ gap, align, justify, p, px, py, className, ...props }: LayoutProps, base: string, defaultGap: Space = '4') {
-    return { ...props, className: cx(base, rc('gap', gap ?? defaultGap), rc('align', align), rc('justify', justify), rc('p', p), rc('px', px), rc('py', py), className) };
+function pick({ gap, rowGap, columnGap, align, justify, p, px, py, className, ...props }: LayoutProps, base: string, defaultGap: Space = '4') {
+    return { ...props, className: cx(base, rc('gap', gap ?? defaultGap), rc('row-gap', rowGap), rc('column-gap', columnGap), rc('align', align), rc('justify', justify), rc('p', p), rc('px', px), rc('py', py), className) };
 }
 export function Stack(props: LayoutProps) { return <div {...pick(props, 'faye-stack')}/>; }
 export interface InlineProps extends LayoutProps {
@@ -39,12 +43,12 @@ export interface SplitProps extends LayoutProps {
     collapseAt?: 'sm' | 'md' | 'lg';
 }
 export function Split({ ratio = 'sidebar-start', collapseAt = 'md', ...props }: SplitProps) { return <div {...pick(props, 'faye-split')} data-ratio={ratio} data-collapse={collapseAt}/>; }
-export function AspectRatio({ ratio = 16 / 9, style, ...props }: HTMLAttributes<HTMLDivElement> & {
+export function AspectRatio({ ratio = 16 / 9, style, className, ...props }: HTMLAttributes<HTMLDivElement> & {
     ratio?: number;
 }) {
     if (!Number.isFinite(ratio) || ratio <= 0)
         throw new Error('AspectRatio: ratio must be positive');
-    return <div {...props} style={{ ...style, aspectRatio: String(ratio) }}/>;
+    return <div {...props} className={cx('faye-aspect-ratio', className)} style={{ ...style, aspectRatio: String(ratio) }}/>;
 }
 export function Bleed({ amount = '4', style, ...props }: HTMLAttributes<HTMLDivElement> & {
     amount?: Space;

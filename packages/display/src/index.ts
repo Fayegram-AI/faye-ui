@@ -6,3 +6,4 @@ export * from './image-list.js';
 export * from './table-controls.js';
 export * from './timeline.js';
 export * from './avatar-group.js';
+export * from './packed-masonry.js';

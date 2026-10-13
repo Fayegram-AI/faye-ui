@@ -1,5 +1,6 @@
 @layer faye.components {
- .faye-stack,.faye-inline,.faye-grid,.faye-container,.faye-center,.faye-split{box-sizing:border-box;min-inline-size:0}
+ .faye-stack,.faye-inline,.faye-grid,.faye-container,.faye-center,.faye-split{box-sizing:border-box;min-inline-size:0;--faye-layout-row-gap:initial;--faye-layout-column-gap:initial}
+ .faye-aspect-ratio{box-sizing:border-box;min-inline-size:0}
  .faye-stack{display:flex;flex-direction:column}.faye-inline{display:flex;flex-direction:row;align-items:center}.faye-inline[data-wrap]{flex-wrap:wrap}
  .faye-grid{display:grid}.faye-container{inline-size:100%;margin-inline:auto;max-inline-size:var(--faye-layout-content)}
  .faye-container[data-width=reading]{max-inline-size:var(--faye-layout-reading)}.faye-container[data-width=full]{max-inline-size:none}

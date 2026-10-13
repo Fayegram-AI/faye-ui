@@ -80,6 +80,11 @@
       "faye-ssr": "./dist/server/combobox.js",
       "default": "./dist/combobox.js"
     },
+    "./field-layout": {
+      "types": "./dist/field-layout.d.ts",
+      "faye-ssr": "./dist/server/field-layout.js",
+      "default": "./dist/field-layout.js"
+    },
     "./field.css": "./dist/field.css",
     "./field.descriptor": {
       "types": "./dist/field.descriptor.d.ts",
@@ -245,6 +250,11 @@
       "types": "./dist/text-field.d.ts",
       "faye-ssr": "./dist/server/text-field.js",
       "default": "./dist/text-field.js"
+    },
+    "./textarea-field": {
+      "types": "./dist/textarea-field.d.ts",
+      "faye-ssr": "./dist/server/textarea-field.js",
+      "default": "./dist/textarea-field.js"
     },
     "./textarea.descriptor": {
       "types": "./dist/textarea.descriptor.d.ts",

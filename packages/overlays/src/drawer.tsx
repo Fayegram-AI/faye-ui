@@ -4,7 +4,7 @@ import { Dialog } from './dialog.js';
 import { stateClass } from '@fayegram-ai/core/utils';
 import './drawer.css';
 export interface DrawerPopupProps extends ComponentProps<typeof Dialog.Popup> {
-    edge?: 'start' | 'end' | 'bottom';
+    edge?: 'start' | 'end' | 'top' | 'bottom';
 }
 function Popup({ edge = 'end', className, ...props }: DrawerPopupProps) { return <Dialog.Popup {...props} className={stateClass('faye-drawer-popup', className)} data-edge={edge}/>; }
 /** A modal sheet that opens from the specified screen edge. */

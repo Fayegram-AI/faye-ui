@@ -1,0 +1,2 @@
+import type { ComponentDescriptor } from '@fayegram-ai/contracts';
+export const cardDescriptor = { schemaVersion: 1, name: 'card', parts: ['root','header','avatar','action','title','description','media','body','actions','primary-action'], variants: { variant: ['plain','subtle','outlined','raised','inset','inverse'], padding: ['none','sm','md','lg'] }, defaults: { variant: 'outlined', padding: 'md' }, states: ['hover','focus-visible','disabled'] } as const satisfies ComponentDescriptor;

@@ -32,10 +32,16 @@ export const comboboxDescriptor = {
             "neutral",
             "accent",
             "danger"
+        ],
+        "variant": [
+            "outline",
+            "filled",
+            "plain"
         ]
     },
     "defaults": {
         "size": "md",
-        "tone": "neutral"
+        "tone": "neutral",
+        "variant": "outline"
     }
 } as const satisfies ComponentDescriptor;

@@ -7,16 +7,22 @@ export const badgeIndicatorDescriptor = {
         "indicator"
     ],
     "variants": {
+        "overlap": ["rectangular","circular"],
         "tone": [
             "accent",
             "danger"
         ],
         "position": [
             "start",
-            "end"
+            "end",
+            "top-start",
+            "top-end",
+            "bottom-start",
+            "bottom-end"
         ]
     },
     "defaults": {
+        "overlap": "rectangular",
         "tone": "accent",
         "position": "end"
     }

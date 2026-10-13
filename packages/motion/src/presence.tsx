@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState, type HTMLAttributes } from 'react';
+import { useEffect, useLayoutEffect, useImperativeHandle, useRef, useState, type HTMLAttributes, type Ref, type RefObject, type CSSProperties } from 'react';
 import { cx } from '@fayegram-ai/core/utils';
 import { maxTransitionTime } from './timing.js';
 import './presence.css';
@@ -9,12 +9,49 @@ export interface PresenceProps extends HTMLAttributes<HTMLDivElement> {
     appear?: boolean;
     effect?: 'fade' | 'slide' | 'collapse' | 'scale';
     onExitComplete?: () => void;
+    /** Slide starts at this edge; start/end follow computed text direction. */
+    direction?: 'up' | 'down' | 'left' | 'right' | 'start' | 'end';
+    /** Optional boundary to slide fully outside instead of using the small default offset. */
+    container?: HTMLElement | RefObject<HTMLElement | null> | null;
+    orientation?: 'horizontal' | 'vertical';
+    scaleOrigin?: CSSProperties['transformOrigin'];
+    enterDuration?: number;
+    exitDuration?: number;
+    ref?: Ref<HTMLDivElement>;
 }
 /** Show and hide ordinary content. Dialogs, menus and drawers include their own transitions. */
-export function Presence({ present, keepMounted = false, appear = false, effect = 'fade', onExitComplete, children, className, ...props }: PresenceProps) {
+export function Presence({ present, keepMounted = false, appear = false, effect = 'fade', onExitComplete, direction = 'down', container, orientation = 'vertical', scaleOrigin, enterDuration, exitDuration, ref, style, children, className, ...props }: PresenceProps) {
+    for (const duration of [enterDuration, exitDuration]) if (duration !== undefined && (!Number.isFinite(duration) || duration < 0)) throw new RangeError('Motion durations must be finite and nonnegative');
     const [rendered, setRendered] = useState(present);
     const [phase, setPhase] = useState<'entering' | 'entered' | 'exiting' | 'exited'>(present ? (appear ? 'entering' : 'entered') : 'exited');
     const node = useRef<HTMLDivElement>(null);
+    useImperativeHandle(ref, () => node.current!, [rendered]);
+    useLayoutEffect(() => {
+        const element = node.current, view = element?.ownerDocument.defaultView;
+        if (!element || !view) return;
+        const boundary = container && 'current' in container ? container.current : container;
+        const content = element.firstElementChild as HTMLElement | null;
+        let frame = 0;
+        const measure = () => {
+            if (effect === 'slide' && boundary) {
+                const computed = view.getComputedStyle(element), matrix = new view.DOMMatrix(computed.transform === 'none' ? undefined : computed.transform);
+                const box = element.getBoundingClientRect(), bounds = boundary.getBoundingClientRect();
+                const edge = direction === 'start' ? (computed.direction === 'rtl' ? 'right' : 'left') : direction === 'end' ? (computed.direction === 'rtl' ? 'left' : 'right') : direction;
+                element.style.setProperty('--_presence-x', `${edge === 'left' ? bounds.left - (box.right - matrix.m41) : edge === 'right' ? bounds.right - (box.left - matrix.m41) : 0}px`);
+                element.style.setProperty('--_presence-y', `${edge === 'up' ? bounds.top - (box.bottom - matrix.m42) : edge === 'down' ? bounds.bottom - (box.top - matrix.m42) : 0}px`);
+            }
+            if (effect === 'collapse' && orientation === 'horizontal' && content) element.style.setProperty('--_presence-width', `${content.scrollWidth}px`);
+        };
+        const schedule = () => { view.cancelAnimationFrame(frame); frame = view.requestAnimationFrame(measure); };
+        measure();
+        const Observer = (view as Window & typeof globalThis).ResizeObserver;
+        const observer = Observer ? new Observer(schedule) : undefined;
+        if (boundary) observer?.observe(boundary);
+        if (content) observer?.observe(content);
+        view.addEventListener('resize',schedule);
+        return () => { view.cancelAnimationFrame(frame); observer?.disconnect(); view.removeEventListener('resize',schedule); };
+    }, [rendered, effect, direction, orientation, container, children]);
+    const latestPresent = useRef(present); latestPresent.current = present;
     const callback = useRef(onExitComplete);
     useEffect(() => { callback.current = onExitComplete; }, [onExitComplete]);
     useEffect(() => {
@@ -22,7 +59,10 @@ export function Presence({ present, keepMounted = false, appear = false, effect 
         if (present && rendered && phase === 'entered')
             return;
         const view = node.current?.ownerDocument.defaultView ?? window;
-        let firstFrame = 0, secondFrame = 0, timer = 0;
+        let firstFrame = 0, secondFrame = 0, timer = 0, finished = false;
+        const element = node.current;
+        const finish = () => { if (finished || latestPresent.current || !node.current?.isConnected) return; finished = true; setRendered(false); setPhase('exited'); callback.current?.(); };
+        const canceled = (event: TransitionEvent) => { if (event.target === element && !present && element) { const style = view.getComputedStyle(element); if (maxTransitionTime(style.transitionDuration, style.transitionDelay, style.transitionProperty) === 0) { view.clearTimeout(timer); finish(); } } };
         if (present) {
             setRendered(true);
             setPhase('entering');
@@ -30,13 +70,14 @@ export function Presence({ present, keepMounted = false, appear = false, effect 
         }
         else if (rendered) {
             setPhase('exiting');
-            firstFrame = view.requestAnimationFrame(() => { const style = node.current ? view.getComputedStyle(node.current) : null; const time = style ? maxTransitionTime(style.transitionDuration, style.transitionDelay, style.transitionProperty) : 0; timer = view.setTimeout(() => { setRendered(false); setPhase('exited'); callback.current?.(); }, time + 16); });
+            firstFrame = view.requestAnimationFrame(() => { const style = node.current ? view.getComputedStyle(node.current) : null; const time = style ? maxTransitionTime(style.transitionDuration, style.transitionDelay, style.transitionProperty) : 0; timer = view.setTimeout(finish, time + 16); });
         }
-        return () => { view.cancelAnimationFrame(firstFrame); view.cancelAnimationFrame(secondFrame); view.clearTimeout(timer); };
+        element?.addEventListener('transitioncancel', canceled);
+        return () => { finished = true; element?.removeEventListener('transitioncancel', canceled); view.cancelAnimationFrame(firstFrame); view.cancelAnimationFrame(secondFrame); view.clearTimeout(timer); };
     }, [present, appear]);
     if (!rendered && !keepMounted)
         return null;
-    return <div {...props} ref={node} className={cx('faye-presence', className)} data-effect={effect} data-state={phase} aria-hidden={present ? undefined : true} inert={!present} hidden={!rendered}><div className="faye-presence-content">{children}</div></div>;
+    return <div {...props} ref={node} className={cx('faye-presence', className)} data-effect={effect} data-state={phase} data-direction={direction} data-orientation={orientation} style={{ '--_presence-enter': enterDuration === undefined ? undefined : `${enterDuration}ms`, '--_presence-exit': exitDuration === undefined ? undefined : `${exitDuration}ms`, transformOrigin: scaleOrigin, ...style } as CSSProperties} aria-hidden={present ? undefined : true} inert={!present} hidden={!rendered}><div className="faye-presence-content">{children}</div></div>;
 }
 export function Fade(props: Omit<PresenceProps, 'effect'>) { return <Presence {...props} effect="fade"/>; }
 export function Collapse(props: Omit<PresenceProps, 'effect'>) { return <Presence {...props} effect="collapse"/>; }

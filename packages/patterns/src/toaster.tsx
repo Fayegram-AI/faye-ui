@@ -1,10 +1,101 @@
 'use client';
-import { X } from '@lucide/icons';
-import { Icon } from '@fayegram-ai/core/icon';
+import { useCallback, useEffect, useId, useRef, useState, type ComponentProps } from 'react';
 import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
 import { Toast } from '@fayegram-ai/feedback/toast';
-/** Mount inside Toast.Provider. Notification policy and message content belong to the application. */
+export type ToastPlacement = 'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end';
+export type ToastTone = NonNullable<NonNullable<ComponentProps<typeof Toast.Root>['variants']>['tone']>;
+/** Mount inside Toast.Provider. Timing, limits and message content remain provider/manager options. */
 export interface ToasterProps {
     dismissLabel?: string;
+    placement?: ToastPlacement;
+    /** Default for notifications without a recognized semantic type. */
+    tone?: ToastTone;
+    /** Escape dismisses one visible notification before an underlying overlay. */
+    dismissOnEscape?: boolean;
+    /** Opt in for passive notifications; avoid this for messages with required actions. */
+    dismissOnClickAway?: boolean;
+    swipeDirection?: ComponentProps<typeof Toast.Root>['swipeDirection'];
+    viewportProps?: Omit<ComponentProps<typeof Toast.Viewport>, 'children' | 'ref'>;
 }
-export function Toaster(input: ToasterProps = {}) { const { message } = useEnvironment(); const { dismissLabel = message('dismissNotification') } = useConfiguredProps('toaster', 'root', input); const { toasts } = Toast.useToastManager(); return <Toast.Portal><Toast.Viewport>{toasts.map(toast => <Toast.Root key={toast.id} toast={toast}><Toast.Content><Toast.Title>{toast.title}</Toast.Title>{toast.description != null && typeof toast.description !== 'boolean' && <Toast.Description>{toast.description}</Toast.Description>}{toast.actionProps && <Toast.Action />}<Toast.Close aria-label={dismissLabel}><Icon icon={X} size="sm"/></Toast.Close></Toast.Content></Toast.Root>)}</Toast.Viewport></Toast.Portal>; }
+function notificationTone(type: string | undefined, fallback: ToastTone): ToastTone {
+    if (type === 'error') return 'danger';
+    return type && ['neutral', 'accent', 'secondary', 'info', 'success', 'warning', 'danger'].includes(type) ? type as ToastTone : fallback;
+}
+export function Toaster(input: ToasterProps = {}) {
+    const { message } = useEnvironment();
+    const { dismissLabel = message('dismissNotification'), placement = 'bottom-end', tone = 'neutral', dismissOnEscape = true, dismissOnClickAway = false, swipeDirection, viewportProps } = useConfiguredProps('toaster', 'root', input);
+    const { toasts, close } = Toast.useToastManager();
+    const viewport = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const document = viewport.current?.ownerDocument;
+        if (!document || !dismissOnClickAway) return;
+        const outside = (event: PointerEvent) => {
+            if (event.defaultPrevented || event.button !== 0 || event.composedPath().includes(viewport.current!)) return;
+            const toast = toasts.find(item => !item.limited && item.transitionStatus !== 'ending');
+            if (toast) close(toast.id);
+        };
+        document.addEventListener('pointerdown', outside);
+        return () => document.removeEventListener('pointerdown', outside);
+    }, [toasts, close, dismissOnClickAway]);
+    useEffect(() => {
+        const document = viewport.current?.ownerDocument;
+        if (!document || !dismissOnEscape) return;
+        const keydown = (event: KeyboardEvent) => {
+            if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.repeat) return;
+            const toast = toasts.find(item => !item.limited && item.transitionStatus !== 'ending');
+            if (!toast) return;
+            event.preventDefault();
+            event.stopPropagation();
+            close(toast.id);
+        };
+        document.addEventListener('keydown', keydown, true);
+        return () => document.removeEventListener('keydown', keydown, true);
+    }, [toasts, close, dismissOnEscape]);
+    return <Toast.Portal><Toast.Viewport {...viewportProps} ref={viewport} data-placement={placement}>
+        {toasts.map(toast => <Toast.Root key={toast.id} toast={toast} swipeDirection={swipeDirection} variants={{ tone: notificationTone(toast.type, tone) }}>
+            <Toast.Content><Toast.Title>{toast.title}</Toast.Title>
+                {toast.description != null && typeof toast.description !== 'boolean' && <Toast.Description>{toast.description}</Toast.Description>}
+                {toast.actionProps && <Toast.Action/>}
+                <Toast.Close aria-label={dismissLabel}/>
+            </Toast.Content>
+        </Toast.Root>)}
+    </Toast.Viewport></Toast.Portal>;
+}
+
+export type ToastQueueOptions = Parameters<ReturnType<typeof Toast.useToastManager>['add']>[0];
+/** FIFO admission: only one message enters the provider, and the next waits for removal after exit. */
+export function useToastQueue() {
+    const manager = Toast.useToastManager();
+    const prefix = useId(), sequence = useRef(0);
+    const pending = useRef<ToastQueueOptions[]>([]), active = useRef<string | undefined>(undefined);
+    const alive = useRef(true), [pendingCount, setPendingCount] = useState(0);
+    const latest = useRef(manager); latest.current = manager;
+    const drain = useCallback(function advance() {
+        if (!alive.current || active.current || !pending.current.length) return;
+        const options = pending.current.shift()!;
+        setPendingCount(pending.current.length);
+        const id = options.id!;
+        active.current = id;
+        latest.current.add({ ...options, onRemove: () => {
+            queueMicrotask(() => {
+                if (active.current === id) active.current = undefined;
+                try { options.onRemove?.(); } finally { advance(); }
+            });
+        } });
+    }, []);
+    useEffect(() => { alive.current = true; return () => {
+        alive.current = false; pending.current = [];
+        if (active.current) latest.current.close(active.current);
+        active.current = undefined;
+    }; }, []);
+    const enqueue = useCallback((options: ToastQueueOptions) => {
+        const id = options.id ?? `${prefix}-queued-${++sequence.current}`;
+        if (id === active.current || pending.current.some(item => item.id === id)) throw new Error('Queued notification IDs must be unique');
+        pending.current.push({ ...options, id }); setPendingCount(pending.current.length); drain(); return id;
+    }, [prefix, drain]);
+    const clear = useCallback(() => {
+        pending.current = []; setPendingCount(0);
+        if (active.current) latest.current.close(active.current);
+    }, []);
+    return { enqueue, clear, pendingCount };
+}

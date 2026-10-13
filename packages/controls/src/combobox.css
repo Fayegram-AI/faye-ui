@@ -33,6 +33,15 @@
 
 @layer faye.variants{@media(pointer:coarse){.faye-combobox-chip-remove{min-inline-size:44px;min-block-size:44px}}}
 
+@layer faye.components{.faye-combobox-chip.faye-chip{padding:0}}
+
+
+
+@layer faye.components{
+.faye-combobox-input-group:where([data-variant=filled]){background:var(--faye-color-subtle);border-color:transparent;border-block-end-color:var(--faye-color-border-strong)}
+.faye-combobox-input-group:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-color-border-strong);border-radius:0}
+}
+
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye.variants{
 .faye-combobox-input-group[data-size=sm]{min-block-size:var(--faye-control-sm);--faye-field-height:var(--faye-control-sm);font-size:var(--faye-font-size-sm)}

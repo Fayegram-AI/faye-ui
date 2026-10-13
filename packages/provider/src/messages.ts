@@ -4,10 +4,10 @@ export const englishMessages = /* @__PURE__ */ Object.freeze({
     close: 'Close', closeDialog: 'Close dialog', dismissNotification: 'Dismiss notification',
     commands: 'Commands', searchCommands: 'Search commands…', noCommands: 'No matching commands',
     available: 'Available', chosen: 'Chosen', noItems: 'No items', add: 'Add →', remove: '← Remove',
-    moveSelected: 'Move selected to {destination}', moved: '{count} moved to {destination}',
+    moveSelected: 'Move selected to {destination}', moved: '{count} moved to {destination}', selectAll: 'Select all',
     clearRating: 'Clear rating', ratingValue: '{value} of {max}', removeItem: 'Remove',
     pagination: 'Pagination', tablePagination: 'Table pagination', rowsPerPage: 'Rows per page',
-    previousPage: 'Previous page', nextPage: 'Next page', page: 'Page {page}', allRows: 'All rows',
+    previousPage: 'Previous page', nextPage: 'Next page', firstPage: 'First page', lastPage: 'Last page', page: 'Page {page}', allRows: 'All rows',
     range: '{from}–{to} of {total}', unknown: 'unknown',
 });
 export type MessageKey = keyof typeof englishMessages;

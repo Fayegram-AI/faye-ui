@@ -1,2 +1,2 @@
 import { validateDescriptor } from '@fayegram-ai/contracts';
-export const chipDescriptor = validateDescriptor({ "schemaVersion": 1, "name": "chip", "parts": ["root", "label", "remove"], "variants": { "tone": ["neutral", "accent", "danger"] } });
+export const chipDescriptor = validateDescriptor({ schemaVersion: 1, name: 'chip', parts: ['root', 'label', 'action', 'remove'], variants: { tone: ['neutral', 'accent', 'danger'], size: ['sm', 'md'], variant: ['soft', 'outline'], overflow: ['nowrap', 'wrap'] }, defaults: { tone: 'neutral', size: 'md', variant: 'soft', overflow: 'wrap' }, states: ['selected', 'disabled', 'focus-visible', 'hover', 'active'] });

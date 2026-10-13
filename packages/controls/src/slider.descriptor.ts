@@ -8,7 +8,8 @@ export const sliderDescriptor = {
         "track",
         "indicator",
         "thumb",
-        "value"
+        "value",
+        "marks"
     ],
     "variants": {
         "size": [

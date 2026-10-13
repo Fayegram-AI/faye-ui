@@ -1,26 +1,29 @@
 'use client';
-import { useId, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Input, type InputProps } from './input.js';
+import { FieldLayout } from './field-layout.js';
+import { InputGroup, InputAdornment } from './input-group.js';
 import './text-field.css';
 export interface TextFieldProps extends InputProps {
     label: ReactNode;
     description?: ReactNode;
     error?: ReactNode;
     containerClassName?: string;
+    startAdornment?: ReactNode;
+    endAdornment?: ReactNode;
 }
 /** Convenience composition with native label/description semantics; Field remains available for advanced validation. */
-export function TextField({ label, description, error, id, containerClassName, ...props }: TextFieldProps) {
-    const generated = useId();
-    const inputId = id ?? `faye-input-${generated}`;
-    const descriptionId = `${inputId}-description`;
-    const errorId = `${inputId}-error`;
-    const hasDescription = description !== undefined && description !== null && typeof description !== 'boolean';
-    const hasError = error !== undefined && error !== null && typeof error !== 'boolean';
-    const describedBy = [props['aria-describedby'], hasDescription ? descriptionId : null, hasError ? errorId : null].filter(Boolean).join(' ') || undefined;
-    return <div className={['faye-text-field', containerClassName].filter(Boolean).join(' ')}>
-        <label htmlFor={inputId} className="faye-field-label">{label}{props.required && <span aria-hidden="true"> *</span>}</label>
-        <Input {...props} id={inputId} invalid={hasError || props.invalid} aria-describedby={describedBy}/>
-        {hasDescription && <div className="faye-field-description" id={descriptionId}>{description}</div>}
-        {hasError && <div className="faye-field-error" id={errorId}>{error}</div>}
-    </div>;
+export function TextField({ label, description, error, id, containerClassName, startAdornment, endAdornment, ...props }: TextFieldProps) {
+    return <FieldLayout controlId={id} label={label} description={description} error={error}
+        required={props.required} invalid={props.invalid} describedBy={props['aria-describedby']}
+        className={['faye-text-field', containerClassName].filter(Boolean).join(' ')}>
+        {attributes => {
+            const input = <Input {...props} {...attributes} aria-invalid={attributes['aria-invalid'] || props['aria-invalid']}/>;
+            return startAdornment != null || endAdornment != null ? <InputGroup variant={props.variant} disabled={props.disabled} readOnly={props.readOnly} invalid={attributes['aria-invalid'] || props.invalid}>
+                {startAdornment != null && <InputAdornment>{startAdornment}</InputAdornment>}
+                {input}
+                {endAdornment != null && <InputAdornment position="end">{endAdornment}</InputAdornment>}
+            </InputGroup> : input;
+        }}
+    </FieldLayout>;
 }

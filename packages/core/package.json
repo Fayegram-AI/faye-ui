@@ -24,6 +24,11 @@
       "faye-ssr": "./dist/server/box.js",
       "default": "./dist/box.js"
     },
+    "./card.descriptor": {
+      "types": "./dist/card.descriptor.d.ts",
+      "faye-ssr": "./dist/server/card.descriptor.js",
+      "default": "./dist/card.descriptor.js"
+    },
     "./code.css": "./dist/code.css",
     "./code": {
       "types": "./dist/code.d.ts",

@@ -1,1 +1,1 @@
-@layer faye.components{.faye-text-field{display:flex;flex-direction:column;gap:var(--faye-space-2)}.faye-field-label{font-weight:var(--faye-font-weight-medium);font-size:var(--faye-font-size-sm)}.faye-field-description{color:var(--faye-color-muted);font-size:var(--faye-font-size-xs)}.faye-field-error{color:var(--faye-color-danger-text);font-size:var(--faye-font-size-xs)}}
+@layer faye.components{.faye-text-field{min-inline-size:0}}

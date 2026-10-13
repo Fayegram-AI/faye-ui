@@ -22,6 +22,10 @@ export const toastDescriptor = {
         "tone": [
             "neutral",
             "accent",
+            "secondary",
+            "info",
+            "success",
+            "warning",
             "danger"
         ]
     },

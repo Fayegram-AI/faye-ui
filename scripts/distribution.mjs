@@ -8,7 +8,10 @@ export const moduleEntry = (name, key = '.') => `${distributionName}/${name}${ke
 /** Rewrite workspace references into self-references of the shipped package. */
 export function distributionImports(source, modules) {
     const names = new Set(modules);
-    return source.replace(/@fayegram-ai\/([a-z][a-z0-9-]*)(?=[/'"])/g, (match, name) => names.has(name) ? `${distributionName}/${name}` : match);
+    // TypeScript can emit inferred import("workspace/subpath.js") references.
+    // Generated JS entry keys are extensionless; CSS and relative imports retain
+    // their real extensions. Normalize only known workspace references.
+    return source.replace(/@fayegram-ai\/([a-z][a-z0-9-]*)(\/[^'"\s]*)?(?=['"])/g, (match, name, subpath = '') => names.has(name) ? `${distributionName}/${name}${subpath.replace(/\.js$/, '')}` : match);
 }
 
 const walk = async directory => (await Promise.all((await fs.readdir(directory, {withFileTypes:true})).map(entry => entry.isDirectory() ? walk(path.join(directory,entry.name)) : path.join(directory,entry.name)))).flat();

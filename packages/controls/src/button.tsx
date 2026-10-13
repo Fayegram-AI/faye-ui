@@ -1,7 +1,8 @@
 'use client';
 import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import { Button as BaseButton } from '@base-ui/react/button';
-import type { ComponentProps } from 'react';
+import { createContext, useContext, type ComponentProps, type HTMLAttributes, type ReactNode, type Ref } from 'react';
+import { mergeConfiguredProps } from '@fayegram-ai/provider/configuration';
 import { useComponentStyle, useConfiguredProps } from '@fayegram-ai/provider/provider';
 import { cx, stateClass } from '@fayegram-ai/core/utils';
 import './button.css';
@@ -20,19 +21,36 @@ export interface ButtonProps extends Omit<ComponentProps<typeof BaseButton>, 'co
     size?: ButtonSize;
     tone?: ButtonTone;
     pending?: boolean;
+    /** Supplying pending (including false) reserves indicator space across state changes. */
+    pendingPosition?: 'start' | 'end' | 'center';
+    pendingIndicator?: ReactNode;
     fullWidth?: boolean;
 }
+type GroupDefaults = Pick<ButtonProps, 'variant' | 'size' | 'tone' | 'disabled'>;
+const GroupContext = createContext<GroupDefaults>({});
 export function Button(input: ButtonProps) {
-    const { variant, size, tone, pending = false, disabled, fullWidth, children, className, ...props } = useConfiguredProps('button', 'root', input);
+    const group = useContext(GroupContext);
+    const { variant, size, tone, pending, pendingPosition = 'start', pendingIndicator, disabled, fullWidth, children, className, ...props } = useConfiguredProps('button', 'root', mergeConfiguredProps(group, input));
     const config = useComponentStyle('button', 'root', { variant, size, tone });
     const label = useComponentStyle('button', 'label', { variant: config.variants.variant ?? 'outline', size: config.variants.size ?? 'md', tone: config.variants.tone ?? 'neutral' });
-    return <BaseButton {...config.attributes} {...props} disabled={disabled || pending} aria-busy={pending || undefined} data-variant={config.variants.variant ?? 'outline'} data-size={config.variants.size ?? 'md'} data-tone={config.variants.tone ?? 'neutral'} data-full-width={fullWidth || undefined} data-faye-component="button" data-faye-part="root" className={stateClass(cx('faye-button-root', config.className), className)}>
-  {pending && <span className="faye-button-spinner" aria-hidden="true"/>}<span {...label.attributes} data-faye-part="label" className={cx("faye-button-label", label.className)}>{children}</span>
+    const indicator = useComponentStyle('button', 'indicator', config.variants);
+    const labelProps = useConfiguredProps<HTMLAttributes<HTMLSpanElement>>('button', 'label', { className: cx('faye-button-label', label.className) });
+    return <BaseButton {...config.attributes} {...props} disabled={disabled || pending} aria-busy={pending || undefined} data-unavailable={disabled || undefined} data-pending-position={pendingPosition} data-variant={config.variants.variant ?? 'outline'} data-size={config.variants.size ?? 'md'} data-tone={config.variants.tone ?? 'neutral'} data-full-width={fullWidth || undefined} data-faye-component="button" data-faye-part="root" className={stateClass(cx('faye-button-root', config.className), className)}>
+  {pending !== undefined && <span {...indicator.attributes} data-faye-part="indicator" className={cx('faye-button-indicator', indicator.className)} aria-hidden="true" data-visible={pending || undefined}>{pendingIndicator ?? <span className="faye-button-spinner"/>}</span>}<span {...label.attributes} {...labelProps} data-faye-part="label">{children}</span>
  </BaseButton>;
 }
+/** Square action sized to its frame and artwork. fullWidth explicitly opts into a rectangular action. */
 export interface IconButtonProps extends Omit<ButtonProps, 'children'> {
     'aria-label': string;
     children: React.ReactNode;
 }
-export function IconButton({ className, ...props }: IconButtonProps) { return <Button {...props} className={stateClass('faye-icon-button', className)}/>; }
-export function ButtonGroup({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) { return <div {...props} role="group" className={cx('faye-button-group', className)}/>; }
+export function IconButton({ className, pendingPosition = 'center', ...props }: IconButtonProps) { return <Button {...props} pendingPosition={pendingPosition} className={stateClass('faye-icon-button', className)}/>; }
+export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement>, GroupDefaults {
+    orientation?: 'horizontal' | 'vertical';
+    ref?: Ref<HTMLDivElement>;
+}
+export function ButtonGroup(input: ButtonGroupProps) {
+    const { className, orientation, size, tone, variant, disabled, children, ...props } = useConfiguredProps('button-group', 'root', input);
+    const config = useComponentStyle('button-group', 'root', { orientation });
+    return <GroupContext.Provider value={{ size, tone, variant, disabled }}><div {...config.attributes} {...props} role="group" aria-disabled={disabled || undefined} data-orientation={config.variants.orientation ?? 'horizontal'} className={cx('faye-button-group', config.className, className)}>{children}</div></GroupContext.Provider>;
+}

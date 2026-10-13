@@ -10,18 +10,21 @@ export function validateTokenValue(type: TokenType, value: TokenValue, path: str
         throw new ContractError(path, 'unsafe CSS token value');
     const n = typeof value === 'number';
     const s = String(value);
-    const valid: Record<TokenType, boolean> = {
-        color: !n && isCSSColor(s),
-        length: !n && isCSSLength(s),
-        duration: !n && /^(?:\d*\.)?\d+(?:ms|s)$/.test(s) && Number.isFinite(Number.parseFloat(s)),
-        number: n && Number.isFinite(value),
-        fontWeight: (n && value >= 1 && value <= 1000) || /^(normal|bold)$/.test(s),
-        fontFamily: !n && /^[\w\s,'".-]+$/.test(s),
-        shadow: !n && isCSSShadow(s),
-        easing: !n && isCSSEasing(s),
-        string: !n && !unsafe.test(s),
-    };
-    if (!valid[type])
+    // Validate the declared type only. Eagerly parsing every grammar for each
+    // token adds unrelated color/shadow work to every theme context resolution.
+    let valid = false;
+    switch (type) {
+        case 'color': valid = !n && isCSSColor(s); break;
+        case 'length': valid = !n && isCSSLength(s); break;
+        case 'duration': valid = !n && /^(?:\d*\.)?\d+(?:ms|s)$/.test(s) && Number.isFinite(Number.parseFloat(s)); break;
+        case 'number': valid = n && Number.isFinite(value); break;
+        case 'fontWeight': valid = (n && value >= 1 && value <= 1000) || /^(normal|bold)$/.test(s); break;
+        case 'fontFamily': valid = !n && /^[\w\s,'".-]+$/.test(s); break;
+        case 'shadow': valid = !n && isCSSShadow(s); break;
+        case 'easing': valid = !n && isCSSEasing(s); break;
+        case 'string': valid = !n && !unsafe.test(s); break;
+    }
+    if (!valid)
         throw new ContractError(path, `value does not match token type ${type}`);
 }
 function validateSet(set: TokenSet, schema: TokenContract, path: string): void {

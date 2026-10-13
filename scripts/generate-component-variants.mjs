@@ -20,7 +20,7 @@ for(const size of ['sm','md','lg']){
  add('controls/slider',`.faye-slider-root[data-orientation=vertical] ${selector('slider','control','size',size)}`,{'block-size':'100%'});
  for(const name of ['progress','meter'])add(`feedback/${name}`,selector(name,'track','size',size),{'block-size':size==='sm'?`calc(${token('size.progress')} / 2)`:size==='lg'?`calc(${token('size.progress')} * 2)`:token('size.progress')});
  for(const [name,parts] of Object.entries({'accordion':['trigger'],'collapsible':['trigger'],'tabs':['tab'],'toolbar':['button','link','input'],'navigation-menu':['trigger','link']}))for(const part of parts)add(`navigation/${name}`,selector(name,part,'size',size),{'min-block-size':name==='toolbar'?`calc(${height} - 2 * var(--faye-border-width))`:height,'font-size':token(`font.size-${size==='sm'?'sm':'md'}`),'padding-inline':token(`space.${size==='lg'?'3':'2'}`),'gap':size==='sm'?token('space.1'):size==='lg'?token('space.2'):`calc(${token('space.1')} + ${token('space.half')})`});
- add('navigation/accordion',selector('accordion','trigger','size',size),{'padding-block':token('space.1')});
+ add('navigation/accordion',selector('accordion','trigger','size',size),{'padding-block':`max(${token('space.1')},calc((${height} - 1lh)/2))`});
  add('navigation/accordion',selector('accordion','panel','size',size)+'>.faye-accordion-content',{'padding-inline':token(`space.${size==='lg'?'3':'2'}`)});
  add('navigation/toolbar',selector('toolbar','root','size',size),{'--faye-toolbar-size':height,'min-block-size':height});
  add('feedback/toast',selector('toast','root','size',size),{padding:spacing,'font-size':font(size)});
@@ -47,7 +47,6 @@ for(const tone of ['neutral','accent','danger']){
  for(const name of ['progress','meter'])add(`feedback/${name}`,selector(name,'indicator','tone',tone),{background:text(tone)});
  add('display/avatar',selector('avatar','root','tone',tone),{background:soft(tone),color:text(tone)});
  add('display/scroll-area',selector('scroll-area','thumb','tone',tone),{background:tone==='neutral'?token('color.border-strong'):text(tone)});
- add('feedback/toast',selector('toast','root','tone',tone),{background:tone==='neutral'?token('color.raised'):soft(tone),'border-color':tone==='neutral'?token('color.border'):text(tone),color:text(tone)});
  for(const [name,parts] of Object.entries({'accordion':['trigger'],'collapsible':['trigger'],'toolbar':['button','link'],'navigation-menu':['trigger','link']}))for(const part of parts)add(`navigation/${name}`,selector(name,part,'tone',tone),{color:text(tone)});
  add('navigation/tabs',selector('tabs','tab','tone',tone)+'[data-active]',{color:text(tone),'--faye-tab-color':text(tone),'border-block-end-color':text(tone)});add('navigation/tabs',selector('tabs','indicator','tone',tone),{background:text(tone)});
  for(const name of ['dialog','alert-dialog','popover'])add(`overlays/${name}`,selector(name,'title','tone',tone),{color:text(tone)});
@@ -55,6 +54,7 @@ for(const tone of ['neutral','accent','danger']){
  for(const part of ['item','checkbox-item','radio-item','submenu-trigger'])add('overlays/menu',selector('menu',part,'tone',tone),{color:text(tone)});
  add('overlays/context-menu',selector('context-menu','trigger','tone',tone),{color:text(tone)});
 }
+for(const tone of ['neutral','accent','secondary','info','success','warning','danger'])add('feedback/toast',selector('toast','root','tone',tone),{background:tone==='neutral'?token('color.raised'):soft(tone),'border-color':tone==='neutral'?token('color.border'):text(tone),color:text(tone)});
 // Switch dimensions scale together; the thumb's travel equation consumes these variables.
 for(const [size,scale] of [['sm','.875'],['md','1'],['lg','1.25']]) {
  add('controls/switch',selector('switch','root','size',size),{'inline-size':`calc(${token('size.switch-width')} * ${scale})`,'block-size':`calc(${token('size.switch-height')} * ${scale})`,'min-block-size':`calc(${token('size.switch-thumb')} * ${scale} + 2 * (${token('space.half')} + ${token('border.width')}))`});

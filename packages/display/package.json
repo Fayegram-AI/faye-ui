@@ -42,6 +42,11 @@
       "default": "./dist/avatar.js"
     },
     "./image-list.css": "./dist/image-list.css",
+    "./image-list.descriptor": {
+      "types": "./dist/image-list.descriptor.d.ts",
+      "faye-ssr": "./dist/server/image-list.descriptor.js",
+      "default": "./dist/image-list.descriptor.js"
+    },
     "./image-list": {
       "types": "./dist/image-list.d.ts",
       "faye-ssr": "./dist/server/image-list.js",
@@ -53,10 +58,26 @@
       "default": "./dist/index.js"
     },
     "./list.css": "./dist/list.css",
+    "./list.descriptor": {
+      "types": "./dist/list.descriptor.d.ts",
+      "faye-ssr": "./dist/server/list.descriptor.js",
+      "default": "./dist/list.descriptor.js"
+    },
     "./list": {
       "types": "./dist/list.d.ts",
       "faye-ssr": "./dist/server/list.js",
       "default": "./dist/list.js"
+    },
+    "./packed-masonry.css": "./dist/packed-masonry.css",
+    "./packed-masonry.descriptor": {
+      "types": "./dist/packed-masonry.descriptor.d.ts",
+      "faye-ssr": "./dist/server/packed-masonry.descriptor.js",
+      "default": "./dist/packed-masonry.descriptor.js"
+    },
+    "./packed-masonry": {
+      "types": "./dist/packed-masonry.d.ts",
+      "faye-ssr": "./dist/server/packed-masonry.js",
+      "default": "./dist/packed-masonry.js"
     },
     "./scroll-area.css": "./dist/scroll-area.css",
     "./scroll-area.descriptor": {
@@ -122,7 +143,8 @@
     "@fayegram-ai/provider": "0.1.0-alpha.1",
     "@base-ui/react": "1.8.0",
     "@fayegram-ai/contracts": "0.1.0-alpha.1",
-    "@lucide/icons": "1.52.0"
+    "@lucide/icons": "1.52.0",
+    "@fayegram-ai/layout": "0.1.0-alpha.1"
   },
   "peerDependencies": {
     "react": "^19.3.0",
