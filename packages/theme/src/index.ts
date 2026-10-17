@@ -159,12 +159,12 @@ export function extendTheme(base: ThemeDefinition, patch: ThemePatch, schema: To
     // Axis definitions replace by name; conditions replace as an ordered collection.
     return defineTheme({ schemaVersion: 1, id: patch.id ?? base.id, tokens: { ...base.tokens, ...patch.tokens }, schemes: axis(base.schemes, patch.schemes), densities: axis(base.densities, patch.densities), ...((base.axes || patch.axes) ? { axes: { ...base.axes, ...patch.axes } } : {}), ...((base.conditions || patch.conditions) ? { conditions: patch.conditions ?? base.conditions } : {}) }, schema);
 }
-export function themeVariables(theme: ResolvedTheme): Readonly<Record<`--faye-${string}`, string>> {
-    return Object.freeze(Object.fromEntries(Object.entries(theme.values).map(([key, value]) => [`--faye-${key.replaceAll('.', '-')}`, String(value)])));
+export function themeVariables(theme: ResolvedTheme): Readonly<Record<`--faye-ui-${string}`, string>> {
+    return Object.freeze(Object.fromEntries(Object.entries(theme.values).map(([key, value]) => [`--faye-ui-${key.replaceAll('.', '-')}`, String(value)])));
 }
 /** Emit fully resolved values: aliases cannot become stale after a nested scope changes. */
 export function themeRule(theme: ResolvedTheme, selector: string): string {
-    if (!/^(?::root|\.[a-z][a-z0-9-]*|\[data-faye-theme="[a-z0-9.-]+"\])$/.test(selector))
+    if (!/^(?::root|\.[a-z][a-z0-9-]*|\[data-faye-ui-theme="[a-z0-9.-]+"\])$/.test(selector))
         throw new ContractError('selector', 'use :root, a simple class, or a theme attribute selector');
     const declarations = Object.entries(themeVariables(theme)).map(([k, v]) => `${k}:${v}`).join(';');
     return `${selector}{color-scheme:${theme.scheme};${declarations}}`;
@@ -181,8 +181,8 @@ export function contrastRatio(a: string, b: string): number {
 }
 /** Complete bindings re-declare every alias at its own scope. Overrides on that same scope
  * recompute dependencies; changing a variable on a descendant without a theme boundary cannot. */
-function scopedBindings(definition: ThemeDefinition, context: ReturnType<typeof selectContext>): Readonly<Record<`--faye-${string}`, string>> {
-    return Object.freeze(Object.fromEntries(Object.entries(contextualTokens(definition, context)).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([name, definition]) => [`--faye-${name.replaceAll('.', '-')}`, typeof definition.$value === 'object' ? `var(--faye-${definition.$value.$ref.replaceAll('.', '-')})` : String(definition.$value)])));
+function scopedBindings(definition: ThemeDefinition, context: ReturnType<typeof selectContext>): Readonly<Record<`--faye-ui-${string}`, string>> {
+    return Object.freeze(Object.fromEntries(Object.entries(contextualTokens(definition, context)).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([name, definition]) => [`--faye-ui-${name.replaceAll('.', '-')}`, typeof definition.$value === 'object' ? `var(--faye-ui-${definition.$value.$ref.replaceAll('.', '-')})` : String(definition.$value)])));
 }
 /** Live CSS bindings for a whole scope. Use themeVariables(resolveTheme(...)) for resolved non-CSS snapshots. */
 export function themeBindings(definition: ThemeDefinition, options: ThemeContextOptions = {}, schema: TokenContract = defaultContract) {
@@ -193,15 +193,15 @@ export function themeBindings(definition: ThemeDefinition, options: ThemeContext
 export function compileThemeCSS(definition: ThemeDefinition, schema: TokenContract = defaultContract): string {
     const checked = defineTheme(definition, schema);
     const rules = contextSelections(checked).map(context => {
-        let selector = `[data-faye-theme="${checked.id}"][data-faye-scheme="${context.scheme}"][data-faye-density="${context.density}"]`;
+        let selector = `[data-faye-ui-theme="${checked.id}"][data-faye-ui-scheme="${context.scheme}"][data-faye-ui-density="${context.density}"]`;
         for (const [name, value] of Object.entries(context.axes)) {
-            const attribute = `data-faye-axis-${name}`;
+            const attribute = `data-faye-ui-axis-${name}`;
             selector += value === checked.axes![name]!.default ? `:is(:not([${attribute}]),[${attribute}="${value}"])` : `[${attribute}="${value}"]`;
         }
         const declarations = Object.entries(scopedBindings(checked, context)).map(([k, v]) => `${k}:${v}`).join(';');
         return `${selector}{color-scheme:${context.scheme};${declarations}}`;
     });
-    return '@layer faye.tokens{\n' + rules.join('\n') + '\n}';
+    return '@layer faye-ui.tokens{\n' + rules.join('\n') + '\n}';
 }
 /** Explicit migration path for older full-token files; unspecified values use the supplied current base. */
 export function completeTheme(partial: ThemePatch & {

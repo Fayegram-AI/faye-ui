@@ -9,10 +9,10 @@ export function createStreamingDOMRegistry(container: HTMLElement, owner: string
     // Acquire ownership before touching any streamed node.
     const registry = createStyleRegistry(container, nonce);
     let disposed = false;
-    const entry = (node: HTMLStyleElement): StyleEntry => ({ id: node.dataset.fayeSheet ?? '', order: Number(node.dataset.fayeOrder), css: node.textContent ?? '' });
+    const entry = (node: HTMLStyleElement): StyleEntry => ({ id: node.dataset.fayeUiSheet ?? '', order: Number(node.dataset.fayeUiOrder), css: node.textContent ?? '' });
     const reconcile = () => {
-        const direct = [...container.querySelectorAll<HTMLStyleElement>(':scope > style[data-faye-sheet]')];
-        const streamed = [...document.querySelectorAll<HTMLStyleElement>('style[data-faye-registry]')].filter(node => node.dataset.fayeRegistry === owner && node.parentNode !== container);
+        const direct = [...container.querySelectorAll<HTMLStyleElement>(':scope > style[data-faye-ui-sheet]')];
+        const streamed = [...document.querySelectorAll<HTMLStyleElement>('style[data-faye-ui-registry]')].filter(node => node.dataset.fayeUiRegistry === owner && node.parentNode !== container);
         if (!streamed.length)
             return;
         const validate = createStyleCollector(), chosen = new Map<string, HTMLStyleElement>(), duplicates: HTMLStyleElement[] = [];

@@ -20,7 +20,7 @@ export function useControllableState<T>({ value, defaultValue, onChange }: Contr
     const controlled = value !== undefined;
     const initialControlled = useRef(controlled);
     if (initialControlled.current !== controlled)
-        throw new Error('A Faye control changed controlledness');
+        throw new Error('A Faye UI control changed controlledness');
     const current = controlled ? value : internal;
     const latest = useRef(current);
     useEffect(() => { latest.current = current; }, [current]);

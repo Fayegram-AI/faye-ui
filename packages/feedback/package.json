@@ -17,94 +17,94 @@
     "./alert.css": "./dist/alert.css",
     "./alert.descriptor": {
       "types": "./dist/alert.descriptor.d.ts",
-      "faye-ssr": "./dist/server/alert.descriptor.js",
+      "faye-ui-ssr": "./dist/server/alert.descriptor.js",
       "default": "./dist/alert.descriptor.js"
     },
     "./alert": {
       "types": "./dist/alert.d.ts",
-      "faye-ssr": "./dist/server/alert.js",
+      "faye-ui-ssr": "./dist/server/alert.js",
       "default": "./dist/alert.js"
     },
     "./badge-indicator.css": "./dist/badge-indicator.css",
     "./badge-indicator.descriptor": {
       "types": "./dist/badge-indicator.descriptor.d.ts",
-      "faye-ssr": "./dist/server/badge-indicator.descriptor.js",
+      "faye-ui-ssr": "./dist/server/badge-indicator.descriptor.js",
       "default": "./dist/badge-indicator.descriptor.js"
     },
     "./badge-indicator": {
       "types": "./dist/badge-indicator.d.ts",
-      "faye-ssr": "./dist/server/badge-indicator.js",
+      "faye-ui-ssr": "./dist/server/badge-indicator.js",
       "default": "./dist/badge-indicator.js"
     },
     "./badge.css": "./dist/badge.css",
     "./badge.descriptor": {
       "types": "./dist/badge.descriptor.d.ts",
-      "faye-ssr": "./dist/server/badge.descriptor.js",
+      "faye-ui-ssr": "./dist/server/badge.descriptor.js",
       "default": "./dist/badge.descriptor.js"
     },
     "./badge": {
       "types": "./dist/badge.d.ts",
-      "faye-ssr": "./dist/server/badge.js",
+      "faye-ui-ssr": "./dist/server/badge.js",
       "default": "./dist/badge.js"
     },
     "./circular-progress.css": "./dist/circular-progress.css",
     "./circular-progress.descriptor": {
       "types": "./dist/circular-progress.descriptor.d.ts",
-      "faye-ssr": "./dist/server/circular-progress.descriptor.js",
+      "faye-ui-ssr": "./dist/server/circular-progress.descriptor.js",
       "default": "./dist/circular-progress.descriptor.js"
     },
     "./circular-progress": {
       "types": "./dist/circular-progress.d.ts",
-      "faye-ssr": "./dist/server/circular-progress.js",
+      "faye-ui-ssr": "./dist/server/circular-progress.js",
       "default": "./dist/circular-progress.js"
     },
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./loading.css": "./dist/loading.css",
     "./loading.descriptor": {
       "types": "./dist/loading.descriptor.d.ts",
-      "faye-ssr": "./dist/server/loading.descriptor.js",
+      "faye-ui-ssr": "./dist/server/loading.descriptor.js",
       "default": "./dist/loading.descriptor.js"
     },
     "./loading": {
       "types": "./dist/loading.d.ts",
-      "faye-ssr": "./dist/server/loading.js",
+      "faye-ui-ssr": "./dist/server/loading.js",
       "default": "./dist/loading.js"
     },
     "./meter.css": "./dist/meter.css",
     "./meter.descriptor": {
       "types": "./dist/meter.descriptor.d.ts",
-      "faye-ssr": "./dist/server/meter.descriptor.js",
+      "faye-ui-ssr": "./dist/server/meter.descriptor.js",
       "default": "./dist/meter.descriptor.js"
     },
     "./meter": {
       "types": "./dist/meter.d.ts",
-      "faye-ssr": "./dist/server/meter.js",
+      "faye-ui-ssr": "./dist/server/meter.js",
       "default": "./dist/meter.js"
     },
     "./progress.css": "./dist/progress.css",
     "./progress.descriptor": {
       "types": "./dist/progress.descriptor.d.ts",
-      "faye-ssr": "./dist/server/progress.descriptor.js",
+      "faye-ui-ssr": "./dist/server/progress.descriptor.js",
       "default": "./dist/progress.descriptor.js"
     },
     "./progress": {
       "types": "./dist/progress.d.ts",
-      "faye-ssr": "./dist/server/progress.js",
+      "faye-ui-ssr": "./dist/server/progress.js",
       "default": "./dist/progress.js"
     },
     "./toast.css": "./dist/toast.css",
     "./toast.descriptor": {
       "types": "./dist/toast.descriptor.d.ts",
-      "faye-ssr": "./dist/server/toast.descriptor.js",
+      "faye-ui-ssr": "./dist/server/toast.descriptor.js",
       "default": "./dist/toast.descriptor.js"
     },
     "./toast": {
       "types": "./dist/toast.d.ts",
-      "faye-ssr": "./dist/server/toast.js",
+      "faye-ui-ssr": "./dist/server/toast.js",
       "default": "./dist/toast.js"
     }
   },

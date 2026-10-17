@@ -10,7 +10,7 @@ import { mergeConfiguredProps, mergeComponentSettings, type ComponentSettings } 
 import { mergeComponentProfiles, mergeVariantValues } from './profiles.js';
 import { createPreferenceStore, type PreferenceStore } from './preferences.js';
 import { createDocumentTheme, type DocumentThemeLease } from './document-theme.js';
-export type TokenVariables = Readonly<Record<`--faye-${string}`, string>>;
+export type TokenVariables = Readonly<Record<`--faye-ui-${string}`, string>>;
 export interface VisualScope {
     scheme: Scheme;
     density: Density;
@@ -38,13 +38,13 @@ const SettingsContext = createContext<Readonly<Record<string, ComponentSettings>
 const emptyProfiles: readonly ComponentProfile[] = Object.freeze([]);
 const OverlayDepthContext = createContext(0);
 const emptyVariables: TokenVariables = Object.freeze({});
-const defaultScope: VisualScope = { scheme: 'light', density: 'comfortable', direction: 'ltr', themeId: 'faye', axes: emptyAxes, motion: 'system', variables: emptyVariables, isolate: false };
+const defaultScope: VisualScope = { scheme: 'light', density: 'comfortable', direction: 'ltr', themeId: 'faye-ui', axes: emptyAxes, motion: 'system', variables: emptyVariables, isolate: false };
 const VisualContext = createContext<VisualScope>(defaultScope);
 const EnvironmentContext = /* @__PURE__ */ createContext<Environment & { message: MessageFormatter }>({ locale: 'en', message: /* @__PURE__ */ createMessageFormatter() });
 const ConfigurationContext = createContext<ComponentConfiguration>({ profiles: {} });
 const PreferenceContext = createContext<PreferenceStore | null>(null);
 const localVariantsContext = createContext<Readonly<Record<string, Readonly<Record<string, string>>>>>({});
-export interface FayeProviderProps {
+export interface FayeUIProviderProps {
     children: ReactNode;
     initialPreference?: ColorPreference;
     serverScheme?: Scheme;
@@ -66,9 +66,9 @@ export interface FayeProviderProps {
     /** Set false when another root already owns the document theme. */
     applyToDocument?: boolean;
 }
-export function FayeProvider({ children, initialPreference = 'system', serverScheme = 'light', storageKey, store: externalStore, density = 'comfortable', direction = 'ltr', locale = 'en', catalogs = emptyCatalogs, themeId = 'faye', axes = emptyAxes, motion = 'system', variables = emptyVariables, profiles = emptyProfiles, settings = emptySettings, ownerDocument, portalContainer, nonce, applyToDocument = true }: FayeProviderProps) {
+export function FayeUIProvider({ children, initialPreference = 'system', serverScheme = 'light', storageKey, store: externalStore, density = 'comfortable', direction = 'ltr', locale = 'en', catalogs = emptyCatalogs, themeId = 'faye-ui', axes = emptyAxes, motion = 'system', variables = emptyVariables, profiles = emptyProfiles, settings = emptySettings, ownerDocument, portalContainer, nonce, applyToDocument = true }: FayeUIProviderProps) {
     if (ownerDocument && portalContainer && portalContainer.ownerDocument !== ownerDocument)
-        throw new Error('FayeProvider: portalContainer belongs to a different owner document');
+        throw new Error('FayeUIProvider: portalContainer belongs to a different owner document');
     ownerDocument = ownerDocument ?? portalContainer?.ownerDocument;
     axisAttributes(axes);
     const [ownedStore] = useState(() => createPreferenceStore(initialPreference, serverScheme, storageKey));
@@ -77,7 +77,7 @@ export function FayeProvider({ children, initialPreference = 'system', serverSch
     useEffect(() => {
         const view = ownerDocument ? ownerDocument.defaultView : window;
         if (!view)
-            throw new Error('FayeProvider requires a live owner document');
+            throw new Error('FayeUIProvider requires a live owner document');
         return store.connect(view);
     }, [store, ownerDocument]);
     const documentTheme = useRef<DocumentThemeLease | null>(null);
@@ -105,7 +105,7 @@ export function FayeProvider({ children, initialPreference = 'system', serverSch
 export function useColorScheme() {
     const store = useContext(PreferenceContext);
     if (!store)
-        throw new Error('useColorScheme requires FayeProvider');
+        throw new Error('useColorScheme requires FayeUIProvider');
     const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
     return { ...snapshot, setPreference: store.setPreference };
 }
@@ -130,7 +130,7 @@ export function ThemeScope({ scheme, density, direction, themeId, axes, motion, 
     const visual = useMemo<VisualScope>(() => ({ scheme: scheme ?? parent.scheme, density: density ?? parent.density, direction: direction ?? parent.direction, themeId: themeId ?? parent.themeId, axes: mode === 'isolate' ? (axes ?? emptyAxes) : { ...parent.axes, ...axes }, motion: motion ?? parent.motion, variables: mode === 'isolate' ? (variables ?? emptyVariables) : { ...parent.variables, ...variables }, isolate: mode === 'isolate' }), [scheme, density, direction, themeId, axes, motion, variables, mode, parent]);
     const configuration = useMemo(() => ({ profiles: mergeComponentProfiles(mode === 'isolate' ? {} : parentConfiguration.profiles, profiles ?? emptyProfiles) }), [profiles, parentConfiguration, mode]);
     const localSettings = useMemo(() => mergeComponentSettings(mode === 'isolate' ? {} : parentSettings, settings ?? emptySettings), [mode, parentSettings, settings]);
-    return <SettingsContext.Provider value={localSettings}><ConfigurationContext.Provider value={configuration}><VisualContext.Provider value={visual}><DirectionProvider direction={visual.direction}><div {...props} {...axisAttributes(visual.axes)} data-faye-motion={visual.motion === 'reduced' ? 'reduced' : undefined} className={['faye-root', className].filter(Boolean).join(' ')} data-faye-theme={visual.themeId} data-faye-scheme={visual.scheme} data-faye-density={visual.density} data-faye-isolate={visual.isolate || undefined} dir={visual.direction} style={{ ...visual.variables, ...style } as CSSProperties}>{children}</div></DirectionProvider></VisualContext.Provider></ConfigurationContext.Provider></SettingsContext.Provider>;
+    return <SettingsContext.Provider value={localSettings}><ConfigurationContext.Provider value={configuration}><VisualContext.Provider value={visual}><DirectionProvider direction={visual.direction}><div {...props} {...axisAttributes(visual.axes)} data-faye-ui-motion={visual.motion === 'reduced' ? 'reduced' : undefined} className={['faye-ui-root', className].filter(Boolean).join(' ')} data-faye-ui-theme={visual.themeId} data-faye-ui-scheme={visual.scheme} data-faye-ui-density={visual.density} data-faye-ui-isolate={visual.isolate || undefined} dir={visual.direction} style={{ ...visual.variables, ...style } as CSSProperties}>{children}</div></DirectionProvider></VisualContext.Provider></ConfigurationContext.Provider></SettingsContext.Provider>;
 }
 /** Preserve the active theme in a portal. */
 export function PortalTheme({ children }: {
@@ -138,7 +138,7 @@ export function PortalTheme({ children }: {
 }) {
     const scope = useVisualScope();
     const depth = useContext(OverlayDepthContext) + 1;
-    return <OverlayDepthContext.Provider value={depth}><div {...axisAttributes(scope.axes)} data-faye-motion={scope.motion === 'reduced' ? 'reduced' : undefined} className="faye-root faye-portal-theme" data-faye-theme={scope.themeId} data-faye-scheme={scope.scheme} data-faye-density={scope.density} data-faye-isolate="true" dir={scope.direction} style={{ display: 'contents', ...scope.variables, '--faye-layer-offset': `calc(${depth} * var(--faye-z-layer-step))` } as CSSProperties}>{children}</div></OverlayDepthContext.Provider>;
+    return <OverlayDepthContext.Provider value={depth}><div {...axisAttributes(scope.axes)} data-faye-ui-motion={scope.motion === 'reduced' ? 'reduced' : undefined} className="faye-ui-root faye-ui-portal-theme" data-faye-ui-theme={scope.themeId} data-faye-ui-scheme={scope.scheme} data-faye-ui-density={scope.density} data-faye-ui-isolate="true" dir={scope.direction} style={{ display: 'contents', ...scope.variables, '--faye-ui-layer-offset': `calc(${depth} * var(--faye-ui-z-layer-step))` } as CSSProperties}>{children}</div></OverlayDepthContext.Provider>;
 }
 export function ComponentStyleScope<N extends string>({ name, variants, children }: {
     name: N;

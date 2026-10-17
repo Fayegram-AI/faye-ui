@@ -1,13 +1,13 @@
-@layer faye.components{.faye-spinner{box-sizing:border-box;vertical-align:middle;display:inline-block;inline-size:1rem;block-size:1rem;border:var(--faye-border-width-strong) solid var(--faye-color-border);border-block-start-color:var(--faye-color-accent);border-radius:var(--faye-radius-full);animation:faye-spin var(--faye-motion-spin) linear var(--faye-motion-loop-count)}.faye-spinner[data-size=sm]{inline-size:.75rem;block-size:.75rem}.faye-spinner[data-size=lg]{inline-size:1.5rem;block-size:1.5rem}.faye-skeleton{box-sizing:border-box;border-radius:var(--faye-radius-sm);background:var(--faye-color-subtle);animation:faye-pulse var(--faye-motion-pulse) var(--faye-motion-ease-in-out) var(--faye-motion-loop-count)}@keyframes faye-spin{to{transform:rotate(360deg)}}@keyframes faye-pulse{50%{opacity:var(--faye-opacity-muted)}}@media(prefers-reduced-motion:reduce){.faye-spinner,.faye-skeleton{animation:none}.faye-spinner{border-style:dotted}}}
+@layer faye-ui.components{.faye-ui-spinner{box-sizing:border-box;vertical-align:middle;display:inline-block;inline-size:1rem;block-size:1rem;border:var(--faye-ui-border-width-strong) solid var(--faye-ui-color-border);border-block-start-color:var(--faye-ui-color-accent);border-radius:var(--faye-ui-radius-full);animation:faye-ui-spin var(--faye-ui-motion-spin) linear var(--faye-ui-motion-loop-count)}.faye-ui-spinner[data-size=sm]{inline-size:.75rem;block-size:.75rem}.faye-ui-spinner[data-size=lg]{inline-size:1.5rem;block-size:1.5rem}.faye-ui-skeleton{box-sizing:border-box;border-radius:var(--faye-ui-radius-sm);background:var(--faye-ui-color-subtle);animation:faye-ui-pulse var(--faye-ui-motion-pulse) var(--faye-ui-motion-ease-in-out) var(--faye-ui-motion-loop-count)}@keyframes faye-ui-spin{to{transform:rotate(360deg)}}@keyframes faye-ui-pulse{50%{opacity:var(--faye-ui-opacity-muted)}}@media(prefers-reduced-motion:reduce){.faye-ui-spinner,.faye-ui-skeleton{animation:none}.faye-ui-spinner{border-style:dotted}}}
 
-@layer faye.components{@media(forced-colors:active){.faye-spinner{forced-color-adjust:none;border-color:GrayText;border-block-start-color:Highlight}.faye-skeleton{forced-color-adjust:none;background:Canvas;border:1px solid GrayText}}}
-@layer faye.components{
-.faye-skeleton{position:relative;overflow:hidden}
-.faye-skeleton[data-shape=circle]{border-radius:var(--faye-radius-full);aspect-ratio:1}
-.faye-skeleton[data-shape=text]{border-radius:var(--faye-radius-sm);transform:scaleY(.7);transform-origin:center}
-.faye-skeleton[data-animation=none],.faye-skeleton[data-animation=wave]{animation:none}
-.faye-skeleton[data-animation=wave]::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--faye-color-border),transparent);transform:translateX(-100%);animation:faye-skeleton-wave var(--faye-motion-pulse) var(--faye-motion-ease-in-out) var(--faye-motion-loop-count)}
-@keyframes faye-skeleton-wave{to{transform:translateX(100%)}}
-[data-faye-motion=reduced] :is(.faye-spinner,.faye-skeleton),[data-faye-motion=reduced] .faye-skeleton[data-animation]::after{animation:none}
-@media(prefers-reduced-motion:reduce){.faye-skeleton[data-animation]::after{animation:none;display:none}}
+@layer faye-ui.components{@media(forced-colors:active){.faye-ui-spinner{forced-color-adjust:none;border-color:GrayText;border-block-start-color:Highlight}.faye-ui-skeleton{forced-color-adjust:none;background:Canvas;border:1px solid GrayText}}}
+@layer faye-ui.components{
+.faye-ui-skeleton{position:relative;overflow:hidden}
+.faye-ui-skeleton[data-shape=circle]{border-radius:var(--faye-ui-radius-full);aspect-ratio:1}
+.faye-ui-skeleton[data-shape=text]{border-radius:var(--faye-ui-radius-sm);transform:scaleY(.7);transform-origin:center}
+.faye-ui-skeleton[data-animation=none],.faye-ui-skeleton[data-animation=wave]{animation:none}
+.faye-ui-skeleton[data-animation=wave]::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--faye-ui-color-border),transparent);transform:translateX(-100%);animation:faye-ui-skeleton-wave var(--faye-ui-motion-pulse) var(--faye-ui-motion-ease-in-out) var(--faye-ui-motion-loop-count)}
+@keyframes faye-ui-skeleton-wave{to{transform:translateX(100%)}}
+[data-faye-ui-motion=reduced] :is(.faye-ui-spinner,.faye-ui-skeleton),[data-faye-ui-motion=reduced] .faye-ui-skeleton[data-animation]::after{animation:none}
+@media(prefers-reduced-motion:reduce){.faye-ui-skeleton[data-animation]::after{animation:none;display:none}}
 }

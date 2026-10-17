@@ -16,27 +16,27 @@
     "./package.json": "./package.json",
     "./click-away": {
       "types": "./dist/click-away.d.ts",
-      "faye-ssr": "./dist/server/click-away.js",
+      "faye-ui-ssr": "./dist/server/click-away.js",
       "default": "./dist/click-away.js"
     },
     "./client-only": {
       "types": "./dist/client-only.d.ts",
-      "faye-ssr": "./dist/server/client-only.js",
+      "faye-ui-ssr": "./dist/server/client-only.js",
       "default": "./dist/client-only.js"
     },
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./outside-press": {
       "types": "./dist/outside-press.d.ts",
-      "faye-ssr": "./dist/server/outside-press.js",
+      "faye-ui-ssr": "./dist/server/outside-press.js",
       "default": "./dist/outside-press.js"
     },
     "./scroll-trigger": {
       "types": "./dist/scroll-trigger.d.ts",
-      "faye-ssr": "./dist/server/scroll-trigger.js",
+      "faye-ui-ssr": "./dist/server/scroll-trigger.js",
       "default": "./dist/scroll-trigger.js"
     }
   },

@@ -10,4 +10,4 @@ export interface GridItemProps extends HTMLAttributes<HTMLDivElement> {
     start?: Responsive<GridLine | 'auto'>;
     order?: Responsive<0 | GridLine>;
 }
-export function GridItem({ profile, span = 'auto', start, order, className, ...props }: GridItemProps) { const styled = profilePart(profile, 'grid-item', 'root'); return <div {...styled.attributes} {...props} className={['faye-grid-item', styled.className, responsiveClasses('span', span), responsiveClasses('start', start), responsiveClasses('order', order), className].filter(Boolean).join(' ')}/>; }
+export function GridItem({ profile, span = 'auto', start, order, className, ...props }: GridItemProps) { const styled = profilePart(profile, 'grid-item', 'root'); return <div {...styled.attributes} {...props} className={['faye-ui-grid-item', styled.className, responsiveClasses('span', span), responsiveClasses('start', start), responsiveClasses('order', order), className].filter(Boolean).join(' ')}/>; }

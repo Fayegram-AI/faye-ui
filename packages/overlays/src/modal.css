@@ -1,6 +1,6 @@
-@layer faye.components {
- .faye-modal-header{--_header-action-size:var(--faye-control-sm)}
- @media(pointer:coarse){.faye-modal-header{--_header-action-size:44px}}
- .faye-modal-body,.faye-modal-footer{margin:0}
- .faye-modal-close[data-icon-dismiss]{inline-size:var(--_header-action-size);block-size:var(--_header-action-size)}
+@layer faye-ui.components {
+ .faye-ui-modal-header{--_header-action-size:var(--faye-ui-control-sm)}
+ @media(pointer:coarse){.faye-ui-modal-header{--_header-action-size:44px}}
+ .faye-ui-modal-body,.faye-ui-modal-footer{margin:0}
+ .faye-ui-modal-close[data-icon-dismiss]{inline-size:var(--_header-action-size);block-size:var(--_header-action-size)}
 }

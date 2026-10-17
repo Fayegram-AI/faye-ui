@@ -7,7 +7,7 @@ export interface DocumentThemeSnapshot {
     direction: Direction;
     axes?: AxisSelection;
     motion?: 'system' | 'reduced';
-    variables?: Readonly<Record<`--faye-${string}`, string>>;
+    variables?: Readonly<Record<`--faye-ui-${string}`, string>>;
 }
 export interface DocumentThemeLease {
     update(snapshot: DocumentThemeSnapshot): void;
@@ -29,11 +29,11 @@ interface VariableRecord {
 }
 const equal = (a: VariableValue, b: VariableValue) => a.value === b.value && a.priority === b.priority && a.present === b.present;
 /** One document/scope owner, with diffed writes and compare-before-restore cleanup.
- * Host writes made after the last Faye update are not silently undone on disposal.
+ * Host writes made after the last Faye UI update are not silently undone on disposal.
  */
 export function createDocumentTheme(target: HTMLElement): DocumentThemeLease {
     if (owners.has(target))
-        throw new Error('A Faye document theme already owns this element');
+        throw new Error('A Faye UI document theme already owns this element');
     owners.add(target);
     const attributes = new Map<string, AttributeRecord>();
     const variables = new Map<string, VariableRecord>();
@@ -54,19 +54,19 @@ export function createDocumentTheme(target: HTMLElement): DocumentThemeLease {
             if (disposed)
                 throw new Error('Document theme lease is disposed');
             // Complete validation precedes any mutation, including removal of old axes.
-            const next: Record<string, string | null> = { ...themeScopeAttributes(snapshot), 'data-faye-motion': snapshot.motion === 'reduced' ? 'reduced' : null };
+            const next: Record<string, string | null> = { ...themeScopeAttributes(snapshot), 'data-faye-ui-motion': snapshot.motion === 'reduced' ? 'reduced' : null };
             const incoming = snapshot.variables ?? {};
             assertRecord(incoming, 'scope.variables');
             for (const [name, value] of Object.entries(incoming)) {
-                if (!/^--faye-[a-z0-9-]+$/.test(name) || typeof value !== 'string')
+                if (!/^--faye-ui-[a-z0-9-]+$/.test(name) || typeof value !== 'string')
                     throw new TypeError(`Invalid runtime theme variable: ${name}`);
             }
             // Axis omission means the theme's default, not an accidentally inherited old selection.
             for (const name of target.getAttributeNames())
-                if (name.startsWith('data-faye-axis-') && !(name in next))
+                if (name.startsWith('data-faye-ui-axis-') && !(name in next))
                     next[name] = null;
             for (const name of attributes.keys())
-                if (name.startsWith('data-faye-axis-') && !(name in next))
+                if (name.startsWith('data-faye-ui-axis-') && !(name in next))
                     next[name] = null;
             for (const [name, value] of Object.entries(next)) {
                 let record = attributes.get(name);

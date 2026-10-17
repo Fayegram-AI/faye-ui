@@ -22,7 +22,7 @@ export function createThemeAssetManager(target: HTMLElement, options: {
 } = {}): ThemeAssetController {
     if (owners.has(target))
         throw new Error('A theme asset manager already owns this scope');
-    const document = target.ownerDocument, previousId = target.getAttribute('data-faye-theme');
+    const document = target.ownerDocument, previousId = target.getAttribute('data-faye-ui-theme');
     const timeout = options.timeout ?? 15000, nonce = options.nonce, onCommit = options.onCommit;
     if (!Number.isInteger(timeout) || timeout < 1 || timeout > 2147483647)
         throw new RangeError('Theme load timeout must be a positive 32-bit millisecond integer');
@@ -54,16 +54,16 @@ export function createThemeAssetManager(target: HTMLElement, options: {
             throw new Error('Theme document must have a stylesheet head');
         return document.head;
     };
-    assertIdentifier(previousId ?? 'faye', 'theme.initialId');
+    assertIdentifier(previousId ?? 'faye-ui', 'theme.initialId');
     owners.add(target);
     let disposed = false, ownedId: string | undefined;
-    const controller = createThemeAssetController({ initialId: previousId ?? 'faye', prepare: (asset, signal) => new Promise((resolve, reject) => {
+    const controller = createThemeAssetController({ initialId: previousId ?? 'faye-ui', prepare: (asset, signal) => new Promise((resolve, reject) => {
             const container = styleContainer();
             const link = document.createElement('link');
             link.rel = 'stylesheet';
             link.href = asset.href; // Already resolved and authorized before superseding work.
             link.media = 'not all';
-            link.dataset.fayeThemeAsset = asset.id;
+            link.dataset.fayeUiThemeAsset = asset.id;
             if (nonce)
                 link.nonce = nonce;
             if (asset.integrity) {
@@ -93,16 +93,16 @@ export function createThemeAssetManager(target: HTMLElement, options: {
                     activate() {
                         if (styleContainer() !== container)
                             throw new Error('Theme scope moved to another style root while loading');
-                        const before = target.getAttribute('data-faye-theme');
+                        const before = target.getAttribute('data-faye-ui-theme');
                         try {
                             link.media = 'all';
-                            target.dataset.fayeTheme = asset.id;
+                            target.dataset.fayeUiTheme = asset.id;
                             onCommit?.(asset.id);
                             ownedId = asset.id;
                         }
                         catch (error) {
                             link.media = 'not all';
-                            before === null ? target.removeAttribute('data-faye-theme') : target.setAttribute('data-faye-theme', before);
+                            before === null ? target.removeAttribute('data-faye-ui-theme') : target.setAttribute('data-faye-ui-theme', before);
                             throw error;
                         }
                     },
@@ -138,8 +138,8 @@ export function createThemeAssetManager(target: HTMLElement, options: {
             controller.dispose();
             disposed = true;
             owners.delete(target);
-            if (ownedId && target.dataset.fayeTheme === ownedId)
-                previousId === null ? target.removeAttribute('data-faye-theme') : target.setAttribute('data-faye-theme', previousId);
+            if (ownedId && target.dataset.fayeUiTheme === ownedId)
+                previousId === null ? target.removeAttribute('data-faye-ui-theme') : target.setAttribute('data-faye-ui-theme', previousId);
         },
     };
 }

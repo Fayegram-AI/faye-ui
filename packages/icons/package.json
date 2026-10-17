@@ -15,12 +15,12 @@
     "./package.json": "./package.json",
     "./faye-mark": {
       "types": "./dist/faye-mark.d.ts",
-      "faye-ssr": "./dist/server/faye-mark.js",
+      "faye-ui-ssr": "./dist/server/faye-mark.js",
       "default": "./dist/faye-mark.js"
     },
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     }
   },

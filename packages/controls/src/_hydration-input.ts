@@ -16,7 +16,7 @@ export function useHydrationInputRef<T extends HTMLElement>(forwardedRef?: Ref<T
         const document = environment.ownerDocument ?? (typeof window !== 'undefined' ? window.document : undefined);
         const node = textareaId ? document?.getElementById(textareaId) : null;
         const view = document?.defaultView;
-        return view && node instanceof view.HTMLTextAreaElement && node.hasAttribute('data-faye-textarea') && !node.disabled && !node.readOnly && node.value !== node.defaultValue
+        return view && node instanceof view.HTMLTextAreaElement && node.hasAttribute('data-faye-ui-textarea') && !node.disabled && !node.readOnly && node.value !== node.defaultValue
             ? { node, value: node.value, start: node.selectionStart, end: node.selectionEnd, direction: node.selectionDirection } : null;
     });
     const first = useRef(true);

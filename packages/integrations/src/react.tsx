@@ -6,4 +6,4 @@ export function ThemeScript({ nonce, ...options }: BootstrapOptions & {
 export function StyleResources({ hrefs, nonce }: {
     hrefs: readonly string[];
     nonce?: string;
-}) { return <>{[...new Set(hrefs)].map(href => <link key={href} rel="stylesheet" href={href} precedence="faye" nonce={nonce}/>)}</>; }
+}) { return <>{[...new Set(hrefs)].map(href => <link key={href} rel="stylesheet" href={href} precedence="faye-ui" nonce={nonce}/>)}</>; }

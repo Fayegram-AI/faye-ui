@@ -30,7 +30,7 @@ function tokenTypes(property: string): readonly TokenType[] | undefined {
 export function declarations(input: unknown, schema: TokenContract | undefined, path: string): string {
     assertRecord(input, path);
     return Object.entries(input).map(([property, value]) => {
-        const variable = /^--faye-[a-z0-9-]+$/.test(property);
+        const variable = /^--faye-ui-[a-z0-9-]+$/.test(property);
         if (!properties.has(property) && !variable)
             throw new ContractError(`${path}.${property}`, 'unsupported CSS property');
         let css: string;
@@ -46,7 +46,7 @@ export function declarations(input: unknown, schema: TokenContract | undefined, 
                 if (types && !types.includes(schema[value.token]!.type))
                     throw new ContractError(`${path}.${property}`, `incompatible ${schema[value.token]!.type} token`);
             }
-            css = `var(--faye-${value.token.replaceAll('.', '-')})`;
+            css = `var(--faye-ui-${value.token.replaceAll('.', '-')})`;
         }
         else if (typeof value === 'number') {
             if (!Number.isFinite(value))

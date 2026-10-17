@@ -16,77 +16,77 @@
     "./package.json": "./package.json",
     "./computed-tokens": {
       "types": "./dist/computed-tokens.d.ts",
-      "faye-ssr": "./dist/server/computed-tokens.js",
+      "faye-ui-ssr": "./dist/server/computed-tokens.js",
       "default": "./dist/computed-tokens.js"
     },
     "./configuration-utils": {
       "types": "./dist/configuration-utils.d.ts",
-      "faye-ssr": "./dist/server/configuration-utils.js",
+      "faye-ui-ssr": "./dist/server/configuration-utils.js",
       "default": "./dist/configuration-utils.js"
     },
     "./configuration": {
       "types": "./dist/configuration.d.ts",
-      "faye-ssr": "./dist/server/configuration.js",
+      "faye-ui-ssr": "./dist/server/configuration.js",
       "default": "./dist/configuration.js"
     },
     "./document-theme": {
       "types": "./dist/document-theme.d.ts",
-      "faye-ssr": "./dist/server/document-theme.js",
+      "faye-ui-ssr": "./dist/server/document-theme.js",
       "default": "./dist/document-theme.js"
     },
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./locale-en": {
       "types": "./dist/locale-en.d.ts",
-      "faye-ssr": "./dist/server/locale-en.js",
+      "faye-ui-ssr": "./dist/server/locale-en.js",
       "default": "./dist/locale-en.js"
     },
     "./locale-ja": {
       "types": "./dist/locale-ja.d.ts",
-      "faye-ssr": "./dist/server/locale-ja.js",
+      "faye-ui-ssr": "./dist/server/locale-ja.js",
       "default": "./dist/locale-ja.js"
     },
     "./locale-ko": {
       "types": "./dist/locale-ko.d.ts",
-      "faye-ssr": "./dist/server/locale-ko.js",
+      "faye-ui-ssr": "./dist/server/locale-ko.js",
       "default": "./dist/locale-ko.js"
     },
     "./locale-zh-hans": {
       "types": "./dist/locale-zh-hans.d.ts",
-      "faye-ssr": "./dist/server/locale-zh-hans.js",
+      "faye-ui-ssr": "./dist/server/locale-zh-hans.js",
       "default": "./dist/locale-zh-hans.js"
     },
     "./locale-zh-hant": {
       "types": "./dist/locale-zh-hant.d.ts",
-      "faye-ssr": "./dist/server/locale-zh-hant.js",
+      "faye-ui-ssr": "./dist/server/locale-zh-hant.js",
       "default": "./dist/locale-zh-hant.js"
     },
     "./messages": {
       "types": "./dist/messages.d.ts",
-      "faye-ssr": "./dist/server/messages.js",
+      "faye-ui-ssr": "./dist/server/messages.js",
       "default": "./dist/messages.js"
     },
     "./parts": {
       "types": "./dist/parts.d.ts",
-      "faye-ssr": "./dist/server/parts.js",
+      "faye-ui-ssr": "./dist/server/parts.js",
       "default": "./dist/parts.js"
     },
     "./preferences": {
       "types": "./dist/preferences.d.ts",
-      "faye-ssr": "./dist/server/preferences.js",
+      "faye-ui-ssr": "./dist/server/preferences.js",
       "default": "./dist/preferences.js"
     },
     "./profiles": {
       "types": "./dist/profiles.d.ts",
-      "faye-ssr": "./dist/server/profiles.js",
+      "faye-ui-ssr": "./dist/server/profiles.js",
       "default": "./dist/profiles.js"
     },
     "./provider": {
       "types": "./dist/provider.d.ts",
-      "faye-ssr": "./dist/server/provider.js",
+      "faye-ui-ssr": "./dist/server/provider.js",
       "default": "./dist/provider.js"
     }
   },

@@ -1,13 +1,13 @@
-@layer faye.components{
-.faye-circular-progress{display:inline-flex;vertical-align:middle;flex:none;inline-size:var(--faye-control-md);aspect-ratio:1;color:var(--faye-color-accent-text)}
-.faye-circular-progress[data-size=sm]{inline-size:var(--faye-control-icon)}.faye-circular-progress[data-size=lg]{inline-size:var(--faye-control-lg)}
-.faye-circular-progress>svg{inline-size:100%;block-size:100%;transform:rotate(-90deg);overflow:visible}
-.faye-circular-progress circle{fill:none;stroke-width:2;stroke:currentColor}
-.faye-circular-progress-track{color:var(--faye-color-border)}
-.faye-circular-progress-indicator{stroke-linecap:round;transition:stroke-dashoffset var(--faye-motion-normal) var(--faye-motion-ease)}
-.faye-circular-progress[data-indeterminate]>svg{animation:faye-circular-spin var(--faye-motion-spin) linear var(--faye-motion-loop-count)}
-@keyframes faye-circular-spin{to{transform:rotate(270deg)}}
-@media(prefers-reduced-motion:reduce){.faye-circular-progress[data-indeterminate]>svg{animation:none}.faye-circular-progress-indicator{transition:none}}
-[data-faye-motion=reduced] .faye-circular-progress[data-indeterminate]>svg{animation:none}
-@media(forced-colors:active){.faye-circular-progress{color:Highlight}.faye-circular-progress-track{color:GrayText}}
+@layer faye-ui.components{
+.faye-ui-circular-progress{display:inline-flex;vertical-align:middle;flex:none;inline-size:var(--faye-ui-control-md);aspect-ratio:1;color:var(--faye-ui-color-accent-text)}
+.faye-ui-circular-progress[data-size=sm]{inline-size:var(--faye-ui-control-icon)}.faye-ui-circular-progress[data-size=lg]{inline-size:var(--faye-ui-control-lg)}
+.faye-ui-circular-progress>svg{inline-size:100%;block-size:100%;transform:rotate(-90deg);overflow:visible}
+.faye-ui-circular-progress circle{fill:none;stroke-width:2;stroke:currentColor}
+.faye-ui-circular-progress-track{color:var(--faye-ui-color-border)}
+.faye-ui-circular-progress-indicator{stroke-linecap:round;transition:stroke-dashoffset var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}
+.faye-ui-circular-progress[data-indeterminate]>svg{animation:faye-ui-circular-spin var(--faye-ui-motion-spin) linear var(--faye-ui-motion-loop-count)}
+@keyframes faye-ui-circular-spin{to{transform:rotate(270deg)}}
+@media(prefers-reduced-motion:reduce){.faye-ui-circular-progress[data-indeterminate]>svg{animation:none}.faye-ui-circular-progress-indicator{transition:none}}
+[data-faye-ui-motion=reduced] .faye-ui-circular-progress[data-indeterminate]>svg{animation:none}
+@media(forced-colors:active){.faye-ui-circular-progress{color:Highlight}.faye-ui-circular-progress-track{color:GrayText}}
 }

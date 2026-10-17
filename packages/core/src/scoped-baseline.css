@@ -1,6 +1,6 @@
-@layer faye.reset{
-.faye-scoped-baseline{font-family:var(--faye-font-body);font-size:var(--faye-font-size-md);line-height:var(--faye-line-normal);color:var(--faye-color-text);background:var(--faye-color-canvas);-webkit-text-size-adjust:100%}
-.faye-scoped-baseline,.faye-scoped-baseline *,.faye-scoped-baseline *::before,.faye-scoped-baseline *::after{box-sizing:border-box}
-.faye-scoped-baseline :where(button,input,select,textarea){font:inherit}.faye-scoped-baseline :where(img,svg,video){max-inline-size:100%}
-.faye-scoped-baseline :where(h1,h2,h3,h4,h5,h6,p,figure){margin:0}.faye-scoped-baseline :where(button){text-transform:none}
+@layer faye-ui.reset{
+.faye-ui-scoped-baseline{font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:var(--faye-ui-line-normal);color:var(--faye-ui-color-text);background:var(--faye-ui-color-canvas);-webkit-text-size-adjust:100%}
+.faye-ui-scoped-baseline,.faye-ui-scoped-baseline *,.faye-ui-scoped-baseline *::before,.faye-ui-scoped-baseline *::after{box-sizing:border-box}
+.faye-ui-scoped-baseline :where(button,input,select,textarea){font:inherit}.faye-ui-scoped-baseline :where(img,svg,video){max-inline-size:100%}
+.faye-ui-scoped-baseline :where(h1,h2,h3,h4,h5,h6,p,figure){margin:0}.faye-ui-scoped-baseline :where(button){text-transform:none}
 }

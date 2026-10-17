@@ -16,7 +16,7 @@
     "./package.json": "./package.json",
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     }
   },

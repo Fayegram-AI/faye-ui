@@ -57,5 +57,5 @@ export function Popper({ open, anchor, placement = 'bottom-start', strategy = 'f
     if (!open || !anchor)
         return null;
     const ready = position?.anchor === anchor && position.strategy === strategy && position.element === floating && position.requestedPlacement === placement && position.distance === distance && position.collisionPadding === collisionPadding;
-    return <Portal disabled={!portalled} container={container}><div {...root.attributes} {...props} ref={setFloating} className={['faye-popper', root.className, className].filter(Boolean).join(' ')} data-placement={position?.placement ?? placement} style={{ ...style, position: strategy, left: ready ? position.x : 0, top: ready ? position.y : 0, visibility: ready ? style?.visibility : 'hidden' }}>{children}</div></Portal>;
+    return <Portal disabled={!portalled} container={container}><div {...root.attributes} {...props} ref={setFloating} className={['faye-ui-popper', root.className, className].filter(Boolean).join(' ')} data-placement={position?.placement ?? placement} style={{ ...style, position: strategy, left: ready ? position.x : 0, top: ready ? position.y : 0, visibility: ready ? style?.visibility : 'hidden' }}>{children}</div></Portal>;
 }

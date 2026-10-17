@@ -1,48 +1,48 @@
 /* Button colors use bg/fg for the background and foreground, h/a for hover and active, s/sh/sa for soft states, and t for text. */
-@layer faye.components {
- .faye-button-root{--_frame:var(--faye-control-md);--faye-action-gap:calc(var(--faye-space-1) + var(--faye-space-half));--_bg:var(--faye-color-neutral);--_fg:var(--faye-color-on-neutral);--_h:var(--faye-color-neutral-hover);--_a:var(--faye-color-neutral-active);--_s:var(--faye-color-subtle);--_sh:var(--faye-color-hover);--_sa:var(--faye-color-pressed);--_t:var(--faye-color-text);display:inline-flex;box-sizing:border-box;vertical-align:middle;position:relative;align-items:center;justify-content:center;gap:var(--faye-action-gap);min-block-size:var(--_frame);padding:var(--faye-space-half) var(--faye-space-2);border:var(--faye-border-width) solid transparent;border-radius:var(--faye-radius-control);font:var(--faye-font-weight-medium) var(--faye-font-size-md)/round(up,calc(1em * var(--faye-line-normal)),1px) var(--faye-font-body);white-space:nowrap;text-decoration:none;cursor:pointer;user-select:none;transition:background-color var(--faye-motion-fast) var(--faye-motion-ease),border-color var(--faye-motion-fast) var(--faye-motion-ease),color var(--faye-motion-fast) var(--faye-motion-ease);background:transparent;color:var(--_t)}
- .faye-button-label{display:inline-flex;align-items:center;gap:var(--faye-action-gap);min-inline-size:0}
- .faye-button-label>svg,.faye-button-label>img{flex-shrink:0}
- .faye-button-root[data-variant=solid]{background:var(--_bg);color:var(--_fg)}
- .faye-button-root[data-variant=outline]{border-color:var(--faye-color-border);background:var(--faye-color-surface)}
- .faye-button-root[data-variant=soft]{background:var(--_s)}
- .faye-button-root:is(:disabled,[data-disabled],[aria-disabled=true]):not([aria-busy=true]),.faye-button-root[data-unavailable]{opacity:var(--faye-opacity-disabled);cursor:not-allowed}
- .faye-button-root:focus-visible{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}
- .faye-button-root[data-size=xs]{--_frame:var(--faye-control-xs);font-size:var(--faye-font-size-xs);padding-inline:var(--faye-space-1);--faye-action-gap:var(--faye-space-1)}
- .faye-button-root[data-size=sm]{--_frame:var(--faye-control-sm);font-size:var(--faye-font-size-sm);--faye-action-gap:var(--faye-space-1)}
- .faye-button-root[data-size=lg]{--_inline:28px;--_frame:var(--faye-control-lg);padding-inline:var(--faye-space-3);--faye-action-gap:var(--faye-space-2)}
+@layer faye-ui.components {
+ .faye-ui-button-root{--_frame:var(--faye-ui-control-md);--faye-ui-action-gap:calc(var(--faye-ui-space-1) + var(--faye-ui-space-half));--_bg:var(--faye-ui-color-neutral);--_fg:var(--faye-ui-color-on-neutral);--_h:var(--faye-ui-color-neutral-hover);--_a:var(--faye-ui-color-neutral-active);--_s:var(--faye-ui-color-subtle);--_sh:var(--faye-ui-color-hover);--_sa:var(--faye-ui-color-pressed);--_t:var(--faye-ui-color-text);display:inline-flex;box-sizing:border-box;vertical-align:middle;position:relative;align-items:center;justify-content:center;gap:var(--faye-ui-action-gap);min-block-size:var(--_frame);padding:var(--faye-ui-space-half) var(--faye-ui-space-2);border:var(--faye-ui-border-width) solid transparent;border-radius:var(--faye-ui-radius-control);font:var(--faye-ui-font-weight-medium) var(--faye-ui-font-size-md)/round(up,calc(1em * var(--faye-ui-line-normal)),1px) var(--faye-ui-font-body);white-space:nowrap;text-decoration:none;cursor:pointer;user-select:none;transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),border-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease);background:transparent;color:var(--_t)}
+ .faye-ui-button-label{display:inline-flex;align-items:center;gap:var(--faye-ui-action-gap);min-inline-size:0}
+ .faye-ui-button-label>svg,.faye-ui-button-label>img{flex-shrink:0}
+ .faye-ui-button-root[data-variant=solid]{background:var(--_bg);color:var(--_fg)}
+ .faye-ui-button-root[data-variant=outline]{border-color:var(--faye-ui-color-border);background:var(--faye-ui-color-surface)}
+ .faye-ui-button-root[data-variant=soft]{background:var(--_s)}
+ .faye-ui-button-root:is(:disabled,[data-disabled],[aria-disabled=true]):not([aria-busy=true]),.faye-ui-button-root[data-unavailable]{opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}
+ .faye-ui-button-root:focus-visible{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}
+ .faye-ui-button-root[data-size=xs]{--_frame:var(--faye-ui-control-xs);font-size:var(--faye-ui-font-size-xs);padding-inline:var(--faye-ui-space-1);--faye-ui-action-gap:var(--faye-ui-space-1)}
+ .faye-ui-button-root[data-size=sm]{--_frame:var(--faye-ui-control-sm);font-size:var(--faye-ui-font-size-sm);--faye-ui-action-gap:var(--faye-ui-space-1)}
+ .faye-ui-button-root[data-size=lg]{--_inline:28px;--_frame:var(--faye-ui-control-lg);padding-inline:var(--faye-ui-space-3);--faye-ui-action-gap:var(--faye-ui-space-2)}
  /* Intrinsic dimensions fit larger artwork; explicit sizes prevent flex/grid stretching. */
- .faye-button-root.faye-icon-button{padding:0;inline-size:max-content;block-size:max-content;min-inline-size:var(--_frame);aspect-ratio:1;flex-shrink:0}
- .faye-icon-button>.faye-button-label{block-size:100%}
- .faye-icon-button>.faye-button-label>:is(svg,img){max-block-size:100%;object-fit:contain}
- .faye-button-group{display:inline-flex;align-items:stretch}.faye-button-group:not([data-orientation=vertical])>.faye-button-root:not(:first-child){margin-inline-start:calc(-1 * var(--faye-border-width));border-start-start-radius:0;border-end-start-radius:0}.faye-button-group:not([data-orientation=vertical])>.faye-button-root:not(:last-child){border-start-end-radius:0;border-end-end-radius:0}.faye-button-group>.faye-button-root:focus-visible{z-index:var(--faye-z-raised)}
- .faye-button-spinner{display:block;box-sizing:border-box;inline-size:var(--faye-control-icon);block-size:var(--faye-control-icon);border:var(--faye-border-width-strong) solid currentColor;border-inline-end-color:transparent;border-radius:var(--faye-radius-full);animation:faye-button-spin var(--faye-motion-spin) linear var(--faye-motion-loop-count)}
- @keyframes faye-button-spin{to{transform:rotate(360deg)}}
+ .faye-ui-button-root.faye-ui-icon-button{padding:0;inline-size:max-content;block-size:max-content;min-inline-size:var(--_frame);aspect-ratio:1;flex-shrink:0}
+ .faye-ui-icon-button>.faye-ui-button-label{block-size:100%}
+ .faye-ui-icon-button>.faye-ui-button-label>:is(svg,img){max-block-size:100%;object-fit:contain}
+ .faye-ui-button-group{display:inline-flex;align-items:stretch}.faye-ui-button-group:not([data-orientation=vertical])>.faye-ui-button-root:not(:first-child){margin-inline-start:calc(-1 * var(--faye-ui-border-width));border-start-start-radius:0;border-end-start-radius:0}.faye-ui-button-group:not([data-orientation=vertical])>.faye-ui-button-root:not(:last-child){border-start-end-radius:0;border-end-end-radius:0}.faye-ui-button-group>.faye-ui-button-root:focus-visible{z-index:var(--faye-ui-z-raised)}
+ .faye-ui-button-spinner{display:block;box-sizing:border-box;inline-size:var(--faye-ui-control-icon);block-size:var(--faye-ui-control-icon);border:var(--faye-ui-border-width-strong) solid currentColor;border-inline-end-color:transparent;border-radius:var(--faye-ui-radius-full);animation:faye-ui-button-spin var(--faye-ui-motion-spin) linear var(--faye-ui-motion-loop-count)}
+ @keyframes faye-ui-button-spin{to{transform:rotate(360deg)}}
  @media(hover:hover){
-  .faye-button-root:not(:disabled,[data-disabled],[aria-disabled=true]):hover{background:var(--_sh)}
-  .faye-button-root[data-variant=solid]:not(:disabled,[data-disabled],[aria-disabled=true]):hover{background:var(--_h)}
+  .faye-ui-button-root:not(:disabled,[data-disabled],[aria-disabled=true]):hover{background:var(--_sh)}
+  .faye-ui-button-root[data-variant=solid]:not(:disabled,[data-disabled],[aria-disabled=true]):hover{background:var(--_h)}
  }
- .faye-button-root:not(:disabled,[data-disabled],[aria-disabled=true]):active{background:var(--_sa)}
- .faye-button-root[data-variant=solid]:not(:disabled,[data-disabled],[aria-disabled=true]):active{background:var(--_a)}
- @media(prefers-reduced-motion:reduce){.faye-button-spinner{animation:none;border-style:dotted}}
- @media(forced-colors:active){.faye-button-root{border-color:ButtonText}.faye-button-root[data-variant=solid]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+ .faye-ui-button-root:not(:disabled,[data-disabled],[aria-disabled=true]):active{background:var(--_sa)}
+ .faye-ui-button-root[data-variant=solid]:not(:disabled,[data-disabled],[aria-disabled=true]):active{background:var(--_a)}
+ @media(prefers-reduced-motion:reduce){.faye-ui-button-spinner{animation:none;border-style:dotted}}
+ @media(forced-colors:active){.faye-ui-button-root{border-color:ButtonText}.faye-ui-button-root[data-variant=solid]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 
- .faye-button-root[data-tone=accent]{--_bg:var(--faye-color-accent);--_fg:var(--faye-color-on-accent);--_h:var(--faye-color-accent-hover);--_a:var(--faye-color-accent-active);--_s:var(--faye-color-accent-soft);--_sh:var(--faye-color-accent-soft-hover);--_sa:var(--faye-color-accent-soft-active);--_t:var(--faye-color-accent-text)}
- .faye-button-root[data-tone=danger]{--_bg:var(--faye-color-danger);--_fg:var(--faye-color-on-danger);--_h:var(--faye-color-danger-hover);--_a:var(--faye-color-danger-active);--_s:var(--faye-color-danger-soft);--_sh:var(--faye-color-danger-soft-hover);--_sa:var(--faye-color-danger-soft-active);--_t:var(--faye-color-danger-text)}
- .faye-button-root[data-tone=info]{--_bg:var(--faye-color-info);--_fg:var(--faye-color-on-info);--_h:var(--faye-color-info-hover);--_a:var(--faye-color-info-active);--_s:var(--faye-color-info-soft);--_sh:var(--faye-color-info-soft-hover);--_sa:var(--faye-color-info-soft-active);--_t:var(--faye-color-info-text)}
- .faye-button-root[data-tone=secondary]{--_bg:var(--faye-color-secondary);--_fg:var(--faye-color-on-secondary);--_h:var(--faye-color-secondary-hover);--_a:var(--faye-color-secondary-active);--_s:var(--faye-color-secondary-soft);--_sh:var(--faye-color-secondary-soft-hover);--_sa:var(--faye-color-secondary-soft-active);--_t:var(--faye-color-secondary-text)}
- .faye-button-root[data-tone=success]{--_bg:var(--faye-color-success);--_fg:var(--faye-color-on-success);--_h:var(--faye-color-success-hover);--_a:var(--faye-color-success-active);--_s:var(--faye-color-success-soft);--_sh:var(--faye-color-success-soft-hover);--_sa:var(--faye-color-success-soft-active);--_t:var(--faye-color-success-text)}
- .faye-button-root[data-tone=warning]{--_bg:var(--faye-color-warning);--_fg:var(--faye-color-on-warning);--_h:var(--faye-color-warning-hover);--_a:var(--faye-color-warning-active);--_s:var(--faye-color-warning-soft);--_sh:var(--faye-color-warning-soft-hover);--_sa:var(--faye-color-warning-soft-active);--_t:var(--faye-color-warning-text)}
-.faye-button-root[aria-busy=true]{cursor:progress}
- .faye-button-indicator{flex:none;visibility:hidden;display:inline-grid;place-items:center;inline-size:var(--faye-control-icon);block-size:var(--faye-control-icon)}.faye-button-indicator[data-visible]{visibility:visible}
- .faye-button-root[data-pending-position=end]>.faye-button-indicator{order:1}
- .faye-button-root[data-pending-position=center]>.faye-button-indicator{position:absolute}
- .faye-button-root[aria-busy=true][data-pending-position=center]>.faye-button-label{opacity:0}
- [data-faye-motion=reduced] .faye-button-spinner{animation:none;border-style:dotted}
+ .faye-ui-button-root[data-tone=accent]{--_bg:var(--faye-ui-color-accent);--_fg:var(--faye-ui-color-on-accent);--_h:var(--faye-ui-color-accent-hover);--_a:var(--faye-ui-color-accent-active);--_s:var(--faye-ui-color-accent-soft);--_sh:var(--faye-ui-color-accent-soft-hover);--_sa:var(--faye-ui-color-accent-soft-active);--_t:var(--faye-ui-color-accent-text)}
+ .faye-ui-button-root[data-tone=danger]{--_bg:var(--faye-ui-color-danger);--_fg:var(--faye-ui-color-on-danger);--_h:var(--faye-ui-color-danger-hover);--_a:var(--faye-ui-color-danger-active);--_s:var(--faye-ui-color-danger-soft);--_sh:var(--faye-ui-color-danger-soft-hover);--_sa:var(--faye-ui-color-danger-soft-active);--_t:var(--faye-ui-color-danger-text)}
+ .faye-ui-button-root[data-tone=info]{--_bg:var(--faye-ui-color-info);--_fg:var(--faye-ui-color-on-info);--_h:var(--faye-ui-color-info-hover);--_a:var(--faye-ui-color-info-active);--_s:var(--faye-ui-color-info-soft);--_sh:var(--faye-ui-color-info-soft-hover);--_sa:var(--faye-ui-color-info-soft-active);--_t:var(--faye-ui-color-info-text)}
+ .faye-ui-button-root[data-tone=secondary]{--_bg:var(--faye-ui-color-secondary);--_fg:var(--faye-ui-color-on-secondary);--_h:var(--faye-ui-color-secondary-hover);--_a:var(--faye-ui-color-secondary-active);--_s:var(--faye-ui-color-secondary-soft);--_sh:var(--faye-ui-color-secondary-soft-hover);--_sa:var(--faye-ui-color-secondary-soft-active);--_t:var(--faye-ui-color-secondary-text)}
+ .faye-ui-button-root[data-tone=success]{--_bg:var(--faye-ui-color-success);--_fg:var(--faye-ui-color-on-success);--_h:var(--faye-ui-color-success-hover);--_a:var(--faye-ui-color-success-active);--_s:var(--faye-ui-color-success-soft);--_sh:var(--faye-ui-color-success-soft-hover);--_sa:var(--faye-ui-color-success-soft-active);--_t:var(--faye-ui-color-success-text)}
+ .faye-ui-button-root[data-tone=warning]{--_bg:var(--faye-ui-color-warning);--_fg:var(--faye-ui-color-on-warning);--_h:var(--faye-ui-color-warning-hover);--_a:var(--faye-ui-color-warning-active);--_s:var(--faye-ui-color-warning-soft);--_sh:var(--faye-ui-color-warning-soft-hover);--_sa:var(--faye-ui-color-warning-soft-active);--_t:var(--faye-ui-color-warning-text)}
+.faye-ui-button-root[aria-busy=true]{cursor:progress}
+ .faye-ui-button-indicator{flex:none;visibility:hidden;display:inline-grid;place-items:center;inline-size:var(--faye-ui-control-icon);block-size:var(--faye-ui-control-icon)}.faye-ui-button-indicator[data-visible]{visibility:visible}
+ .faye-ui-button-root[data-pending-position=end]>.faye-ui-button-indicator{order:1}
+ .faye-ui-button-root[data-pending-position=center]>.faye-ui-button-indicator{position:absolute}
+ .faye-ui-button-root[aria-busy=true][data-pending-position=center]>.faye-ui-button-label{opacity:0}
+ [data-faye-ui-motion=reduced] .faye-ui-button-spinner{animation:none;border-style:dotted}
 
- .faye-button-root.faye-inline-control{padding-block:0;min-block-size:var(--_inline,24px);min-inline-size:var(--_inline,24px);max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
- .faye-button-root[data-full-width]{inline-size:100%;aspect-ratio:auto}
+ .faye-ui-button-root.faye-ui-inline-control{padding-block:0;min-block-size:var(--_inline,24px);min-inline-size:var(--_inline,24px);max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+ .faye-ui-button-root[data-full-width]{inline-size:100%;aspect-ratio:auto}
 }
-@layer faye.variants{@media(pointer:coarse){.faye-button-root{min-block-size:44px;min-inline-size:44px}}}
+@layer faye-ui.variants{@media(pointer:coarse){.faye-ui-button-root{min-block-size:44px;min-inline-size:44px}}}
 
-@layer faye.components{.faye-button-group[data-orientation=vertical]{flex-direction:column;align-items:stretch}.faye-button-group[data-orientation=vertical]>.faye-button-root:not(:first-child){margin-block-start:calc(-1 * var(--faye-border-width));border-start-start-radius:0;border-start-end-radius:0}.faye-button-group[data-orientation=vertical]>.faye-button-root:not(:last-child){border-end-start-radius:0;border-end-end-radius:0}}
+@layer faye-ui.components{.faye-ui-button-group[data-orientation=vertical]{flex-direction:column;align-items:stretch}.faye-ui-button-group[data-orientation=vertical]>.faye-ui-button-root:not(:first-child){margin-block-start:calc(-1 * var(--faye-ui-border-width));border-start-start-radius:0;border-start-end-radius:0}.faye-ui-button-group[data-orientation=vertical]>.faye-ui-button-root:not(:last-child){border-end-start-radius:0;border-end-end-radius:0}}

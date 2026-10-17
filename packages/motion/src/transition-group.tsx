@@ -38,5 +38,5 @@ export function TransitionGroup({ children, mode = 'stack', effect = mode === 's
         initial.current.delete(key);
         setItems(current=>current.filter(item=>item.key!==key||item.present));onExitComplete?.(key);
     };
-    return <div {...props} className={cx('faye-transition-group',className)} data-mode={mode}>{items.map(item=><Presence key={item.key} present={item.present} effect={effect} appear={appear || !initial.current.has(item.key)} direction={direction} enterDuration={enterDuration} exitDuration={exitDuration} onExitComplete={()=>remove(item.key)}>{item.child}</Presence>)}</div>;
+    return <div {...props} className={cx('faye-ui-transition-group',className)} data-mode={mode}>{items.map(item=><Presence key={item.key} present={item.present} effect={effect} appear={appear || !initial.current.has(item.key)} direction={direction} enterDuration={enterDuration} exitDuration={exitDuration} onExitComplete={()=>remove(item.key)}>{item.child}</Presence>)}</div>;
 }

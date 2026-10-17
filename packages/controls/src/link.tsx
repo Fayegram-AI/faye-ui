@@ -5,4 +5,4 @@ export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
     subtle?: boolean;
     ref?: Ref<HTMLAnchorElement>;
 }
-export function Link({ subtle, className, target, rel, ...props }: LinkProps) { return <a {...props} target={target} rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)} className={cx('faye-link', className)} data-subtle={subtle || undefined}/>; }
+export function Link({ subtle, className, target, rel, ...props }: LinkProps) { return <a {...props} target={target} rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)} className={cx('faye-ui-link', className)} data-subtle={subtle || undefined}/>; }

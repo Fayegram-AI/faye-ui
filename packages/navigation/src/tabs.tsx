@@ -30,10 +30,10 @@ function ScrollableList(input:ScrollableTabsListProps){
         return()=>{observer?.disconnect();element.removeEventListener('scroll',update);element.removeEventListener('focusin',reveal);view.removeEventListener('resize',update);};
     },[children]);
     const scroll=(towards:'start'|'end')=>{const element=node.current;if(!element||!edges[towards])return;const view=element.ownerDocument.defaultView!;const sign=view.getComputedStyle(element).direction==='rtl'?-1:1;element.scrollBy({left:(towards==='end'?1:-1)*sign*element.clientWidth*.75,behavior:'auto'});};
-    return <div {...root.attributes} className={cx('faye-tabs-scrollable-list',root.className,containerClassName)}>
-        <button {...button.attributes} type="button" className={cx('faye-tabs-scroll-button',button.className)} aria-label={previousLabel} aria-controls={listId} aria-disabled={!edges.start} onClick={()=>scroll('start')}><Icon icon={ChevronLeft} mirrorInRtl/></button>
+    return <div {...root.attributes} className={cx('faye-ui-tabs-scrollable-list',root.className,containerClassName)}>
+        <button {...button.attributes} type="button" className={cx('faye-ui-tabs-scroll-button',button.className)} aria-label={previousLabel} aria-controls={listId} aria-disabled={!edges.start} onClick={()=>scroll('start')}><Icon icon={ChevronLeft} mirrorInRtl/></button>
         <List {...props} id={listId} ref={node}>{children}</List>
-        <button {...button.attributes} type="button" className={cx('faye-tabs-scroll-button',button.className)} aria-label={nextLabel} aria-controls={listId} aria-disabled={!edges.end} onClick={()=>scroll('end')}><Icon icon={ChevronRight} mirrorInRtl/></button>
+        <button {...button.attributes} type="button" className={cx('faye-ui-tabs-scroll-button',button.className)} aria-label={nextLabel} aria-controls={listId} aria-disabled={!edges.end} onClick={()=>scroll('end')}><Icon icon={ChevronRight} mirrorInRtl/></button>
     </div>;
 }
 export const Tabs = {

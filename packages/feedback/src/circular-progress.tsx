@@ -22,10 +22,10 @@ export function CircularProgress({ value = null, min = 0, max = 100, label = 'Lo
     return <span {...root.attributes} {...props} role="progressbar" aria-label={props['aria-label'] ?? label}
         aria-valuemin={min} aria-valuemax={max} aria-valuenow={progress.value ?? undefined}
         data-size={root.variants.size ?? 'md'} data-indeterminate={value === null || undefined}
-        className={cx('faye-circular-progress', root.className, className)}>
+        className={cx('faye-ui-circular-progress', root.className, className)}>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle {...track.attributes} className={cx('faye-circular-progress-track', track.className)} cx="12" cy="12" r="10" pathLength="100"/>
-            <circle {...indicator.attributes} className={cx('faye-circular-progress-indicator', indicator.className)} cx="12" cy="12" r="10" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - (progress.percent ?? 28)}/>
+            <circle {...track.attributes} className={cx('faye-ui-circular-progress-track', track.className)} cx="12" cy="12" r="10" pathLength="100"/>
+            <circle {...indicator.attributes} className={cx('faye-ui-circular-progress-indicator', indicator.className)} cx="12" cy="12" r="10" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - (progress.percent ?? 28)}/>
         </svg>
     </span>;
 }

@@ -16,23 +16,23 @@
     "./package.json": "./package.json",
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./presence.css": "./dist/presence.css",
     "./presence": {
       "types": "./dist/presence.d.ts",
-      "faye-ssr": "./dist/server/presence.js",
+      "faye-ui-ssr": "./dist/server/presence.js",
       "default": "./dist/presence.js"
     },
     "./timing": {
       "types": "./dist/timing.d.ts",
-      "faye-ssr": "./dist/server/timing.js",
+      "faye-ui-ssr": "./dist/server/timing.js",
       "default": "./dist/timing.js"
     },
     "./transition-group": {
       "types": "./dist/transition-group.d.ts",
-      "faye-ssr": "./dist/server/transition-group.js",
+      "faye-ui-ssr": "./dist/server/transition-group.js",
       "default": "./dist/transition-group.js"
     }
   },

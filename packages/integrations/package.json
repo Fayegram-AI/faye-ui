@@ -16,22 +16,22 @@
     "./package.json": "./package.json",
     "./bootstrap": {
       "types": "./dist/bootstrap.d.ts",
-      "faye-ssr": "./dist/server/bootstrap.js",
+      "faye-ui-ssr": "./dist/server/bootstrap.js",
       "default": "./dist/bootstrap.js"
     },
     "./deferred-assets": {
       "types": "./dist/deferred-assets.d.ts",
-      "faye-ssr": "./dist/server/deferred-assets.js",
+      "faye-ui-ssr": "./dist/server/deferred-assets.js",
       "default": "./dist/deferred-assets.js"
     },
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./react": {
       "types": "./dist/react.d.ts",
-      "faye-ssr": "./dist/server/react.js",
+      "faye-ui-ssr": "./dist/server/react.js",
       "default": "./dist/react.js"
     }
   },

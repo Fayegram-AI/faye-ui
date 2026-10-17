@@ -1,1 +1,1 @@
-@layer faye.components{.faye-checkbox-group-root{display:flex;flex-direction:column;gap:var(--faye-space-3);min-inline-size:0}}
+@layer faye-ui.components{.faye-ui-checkbox-group-root{display:flex;flex-direction:column;gap:var(--faye-ui-space-3);min-inline-size:0}}

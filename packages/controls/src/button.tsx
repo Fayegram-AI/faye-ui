@@ -34,9 +34,9 @@ export function Button(input: ButtonProps) {
     const config = useComponentStyle('button', 'root', { variant, size, tone });
     const label = useComponentStyle('button', 'label', { variant: config.variants.variant ?? 'outline', size: config.variants.size ?? 'md', tone: config.variants.tone ?? 'neutral' });
     const indicator = useComponentStyle('button', 'indicator', config.variants);
-    const labelProps = useConfiguredProps<HTMLAttributes<HTMLSpanElement>>('button', 'label', { className: cx('faye-button-label', label.className) });
-    return <BaseButton {...config.attributes} {...props} disabled={disabled || pending} aria-busy={pending || undefined} data-unavailable={disabled || undefined} data-pending-position={pendingPosition} data-variant={config.variants.variant ?? 'outline'} data-size={config.variants.size ?? 'md'} data-tone={config.variants.tone ?? 'neutral'} data-full-width={fullWidth || undefined} data-faye-component="button" data-faye-part="root" className={stateClass(cx('faye-button-root', config.className), className)}>
-  {pending !== undefined && <span {...indicator.attributes} data-faye-part="indicator" className={cx('faye-button-indicator', indicator.className)} aria-hidden="true" data-visible={pending || undefined}>{pendingIndicator ?? <span className="faye-button-spinner"/>}</span>}<span {...label.attributes} {...labelProps} data-faye-part="label">{children}</span>
+    const labelProps = useConfiguredProps<HTMLAttributes<HTMLSpanElement>>('button', 'label', { className: cx('faye-ui-button-label', label.className) });
+    return <BaseButton {...config.attributes} {...props} disabled={disabled || pending} aria-busy={pending || undefined} data-unavailable={disabled || undefined} data-pending-position={pendingPosition} data-variant={config.variants.variant ?? 'outline'} data-size={config.variants.size ?? 'md'} data-tone={config.variants.tone ?? 'neutral'} data-full-width={fullWidth || undefined} data-faye-ui-component="button" data-faye-ui-part="root" className={stateClass(cx('faye-ui-button-root', config.className), className)}>
+  {pending !== undefined && <span {...indicator.attributes} data-faye-ui-part="indicator" className={cx('faye-ui-button-indicator', indicator.className)} aria-hidden="true" data-visible={pending || undefined}>{pendingIndicator ?? <span className="faye-ui-button-spinner"/>}</span>}<span {...label.attributes} {...labelProps} data-faye-ui-part="label">{children}</span>
  </BaseButton>;
 }
 /** Square action sized to its frame and artwork. fullWidth explicitly opts into a rectangular action. */
@@ -44,7 +44,7 @@ export interface IconButtonProps extends Omit<ButtonProps, 'children'> {
     'aria-label': string;
     children: React.ReactNode;
 }
-export function IconButton({ className, pendingPosition = 'center', ...props }: IconButtonProps) { return <Button {...props} pendingPosition={pendingPosition} className={stateClass('faye-icon-button', className)}/>; }
+export function IconButton({ className, pendingPosition = 'center', ...props }: IconButtonProps) { return <Button {...props} pendingPosition={pendingPosition} className={stateClass('faye-ui-icon-button', className)}/>; }
 export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement>, GroupDefaults {
     orientation?: 'horizontal' | 'vertical';
     ref?: Ref<HTMLDivElement>;
@@ -52,5 +52,5 @@ export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement>, GroupD
 export function ButtonGroup(input: ButtonGroupProps) {
     const { className, orientation, size, tone, variant, disabled, children, ...props } = useConfiguredProps('button-group', 'root', input);
     const config = useComponentStyle('button-group', 'root', { orientation });
-    return <GroupContext.Provider value={{ size, tone, variant, disabled }}><div {...config.attributes} {...props} role="group" aria-disabled={disabled || undefined} data-orientation={config.variants.orientation ?? 'horizontal'} className={cx('faye-button-group', config.className, className)}>{children}</div></GroupContext.Provider>;
+    return <GroupContext.Provider value={{ size, tone, variant, disabled }}><div {...config.attributes} {...props} role="group" aria-disabled={disabled || undefined} data-orientation={config.variants.orientation ?? 'horizontal'} className={cx('faye-ui-button-group', config.className, className)}>{children}</div></GroupContext.Provider>;
 }

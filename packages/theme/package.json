@@ -16,62 +16,62 @@
     "./package.json": "./package.json",
     "./asset-controller": {
       "types": "./dist/asset-controller.d.ts",
-      "faye-ssr": "./dist/server/asset-controller.js",
+      "faye-ui-ssr": "./dist/server/asset-controller.js",
       "default": "./dist/asset-controller.js"
     },
     "./assets": {
       "types": "./dist/assets.d.ts",
-      "faye-ssr": "./dist/server/assets.js",
+      "faye-ui-ssr": "./dist/server/assets.js",
       "default": "./dist/assets.js"
     },
     "./audit": {
       "types": "./dist/audit.d.ts",
-      "faye-ssr": "./dist/server/audit.js",
+      "faye-ui-ssr": "./dist/server/audit.js",
       "default": "./dist/audit.js"
     },
     "./brand": {
       "types": "./dist/brand.d.ts",
-      "faye-ssr": "./dist/server/brand.js",
+      "faye-ui-ssr": "./dist/server/brand.js",
       "default": "./dist/brand.js"
     },
     "./color": {
       "types": "./dist/color.d.ts",
-      "faye-ssr": "./dist/server/color.js",
+      "faye-ui-ssr": "./dist/server/color.js",
       "default": "./dist/color.js"
     },
     "./contexts": {
       "types": "./dist/contexts.d.ts",
-      "faye-ssr": "./dist/server/contexts.js",
+      "faye-ui-ssr": "./dist/server/contexts.js",
       "default": "./dist/contexts.js"
     },
     "./css-values": {
       "types": "./dist/css-values.d.ts",
-      "faye-ssr": "./dist/server/css-values.js",
+      "faye-ui-ssr": "./dist/server/css-values.js",
       "default": "./dist/css-values.js"
     },
     "./dtcg": {
       "types": "./dist/dtcg.d.ts",
-      "faye-ssr": "./dist/server/dtcg.js",
+      "faye-ui-ssr": "./dist/server/dtcg.js",
       "default": "./dist/dtcg.js"
     },
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./metrics": {
       "types": "./dist/metrics.d.ts",
-      "faye-ssr": "./dist/server/metrics.js",
+      "faye-ui-ssr": "./dist/server/metrics.js",
       "default": "./dist/metrics.js"
     },
     "./migration": {
       "types": "./dist/migration.d.ts",
-      "faye-ssr": "./dist/server/migration.js",
+      "faye-ui-ssr": "./dist/server/migration.js",
       "default": "./dist/migration.js"
     },
     "./named-colors": {
       "types": "./dist/named-colors.d.ts",
-      "faye-ssr": "./dist/server/named-colors.js",
+      "faye-ui-ssr": "./dist/server/named-colors.js",
       "default": "./dist/named-colors.js"
     }
   },

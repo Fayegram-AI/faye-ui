@@ -17,7 +17,7 @@ export function packageExports(files) {
             const name = file.replace(/\.tsx?$/, '');
             put(name === 'index' ? '.' : `./${name}`, {
                 types: `./dist/${name}.d.ts`,
-                'faye-ssr': `./dist/server/${name}.js`,
+                'faye-ui-ssr': `./dist/server/${name}.js`,
                 default: `./dist/${name}.js`,
             });
         }

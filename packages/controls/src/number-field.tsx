@@ -10,7 +10,7 @@ function Root(input: ComponentProps<typeof Base.Root>) {
     const props = useConfiguredProps('number-field', 'root', input);
     const config = useComponentStyle('number-field', 'root');
     const environment = useEnvironment();
-    return <Base.Root {...config.attributes} {...props} locale={props.locale ?? environment.locale} data-faye-component="number-field" data-faye-part="root" className={stateClass(cx('faye-number-field-root', config.className), props.className)}/>;
+    return <Base.Root {...config.attributes} {...props} locale={props.locale ?? environment.locale} data-faye-ui-component="number-field" data-faye-ui-part="root" className={stateClass(cx('faye-ui-number-field-root', config.className), props.className)}/>;
 }
 export const NumberField = {
     Root,

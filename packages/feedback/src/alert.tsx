@@ -15,8 +15,8 @@ export function Alert({ profile, tone, title, icon, announce = false, children, 
     const root = profilePart(profile, 'alert', 'root', { tone });
     const titlePart = profilePart(profile, 'alert', 'title', root.variants);
     const description = profilePart(profile, 'alert', 'description', root.variants);
-    return <div {...root.attributes} {...props} role={props.role ?? (announce ? 'alert' : undefined)} className={cx('faye-alert', root.className, className)} data-tone={root.variants.tone ?? 'neutral'}>
+    return <div {...root.attributes} {...props} role={props.role ?? (announce ? 'alert' : undefined)} className={cx('faye-ui-alert', root.className, className)} data-tone={root.variants.tone ?? 'neutral'}>
         {icon && <span aria-hidden="true">{icon}</span>}
-        <div>{title && <div {...titlePart.attributes} className={cx('faye-alert-title', titlePart.className)}>{title}</div>}<div {...description.attributes} className={description.className}>{children}</div></div>
+        <div>{title && <div {...titlePart.attributes} className={cx('faye-ui-alert-title', titlePart.className)}>{title}</div>}<div {...description.attributes} className={description.className}>{children}</div></div>
     </div>;
 }

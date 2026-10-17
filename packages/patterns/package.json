@@ -17,63 +17,63 @@
     "./application-navigation.css": "./dist/application-navigation.css",
     "./application-navigation": {
       "types": "./dist/application-navigation.d.ts",
-      "faye-ssr": "./dist/server/application-navigation.js",
+      "faye-ui-ssr": "./dist/server/application-navigation.js",
       "default": "./dist/application-navigation.js"
     },
     "./collapsed-breadcrumbs": {
       "types": "./dist/collapsed-breadcrumbs.d.ts",
-      "faye-ssr": "./dist/server/collapsed-breadcrumbs.js",
+      "faye-ui-ssr": "./dist/server/collapsed-breadcrumbs.js",
       "default": "./dist/collapsed-breadcrumbs.js"
     },
     "./command-palette.css": "./dist/command-palette.css",
     "./command-palette": {
       "types": "./dist/command-palette.d.ts",
-      "faye-ssr": "./dist/server/command-palette.js",
+      "faye-ui-ssr": "./dist/server/command-palette.js",
       "default": "./dist/command-palette.js"
     },
     "./content.css": "./dist/content.css",
     "./content": {
       "types": "./dist/content.d.ts",
-      "faye-ssr": "./dist/server/content.js",
+      "faye-ui-ssr": "./dist/server/content.js",
       "default": "./dist/content.js"
     },
     "./floating-actions.css": "./dist/floating-actions.css",
     "./floating-actions": {
       "types": "./dist/floating-actions.d.ts",
-      "faye-ssr": "./dist/server/floating-actions.js",
+      "faye-ui-ssr": "./dist/server/floating-actions.js",
       "default": "./dist/floating-actions.js"
     },
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./navigation-drawer.css": "./dist/navigation-drawer.css",
     "./navigation-drawer": {
       "types": "./dist/navigation-drawer.d.ts",
-      "faye-ssr": "./dist/server/navigation-drawer.js",
+      "faye-ui-ssr": "./dist/server/navigation-drawer.js",
       "default": "./dist/navigation-drawer.js"
     },
     "./search-field": {
       "types": "./dist/search-field.d.ts",
-      "faye-ssr": "./dist/server/search-field.js",
+      "faye-ui-ssr": "./dist/server/search-field.js",
       "default": "./dist/search-field.js"
     },
     "./shell.css": "./dist/shell.css",
     "./shell": {
       "types": "./dist/shell.d.ts",
-      "faye-ssr": "./dist/server/shell.js",
+      "faye-ui-ssr": "./dist/server/shell.js",
       "default": "./dist/shell.js"
     },
     "./toaster": {
       "types": "./dist/toaster.d.ts",
-      "faye-ssr": "./dist/server/toaster.js",
+      "faye-ui-ssr": "./dist/server/toaster.js",
       "default": "./dist/toaster.js"
     },
     "./transfer-list.css": "./dist/transfer-list.css",
     "./transfer-list": {
       "types": "./dist/transfer-list.d.ts",
-      "faye-ssr": "./dist/server/transfer-list.js",
+      "faye-ui-ssr": "./dist/server/transfer-list.js",
       "default": "./dist/transfer-list.js"
     }
   },

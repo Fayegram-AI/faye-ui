@@ -13,11 +13,11 @@ export function styledPart<C extends ElementType, N extends string>(Component: C
         const { variants, ...props } = configured as Props;
         const style = useComponentStyle(name, part, variants as Readonly<Record<string, string | undefined>> | undefined);
         const incoming = (props as Record<string, unknown>).className;
-        const base = [`faye-${name}-${part}`, style.className].filter(Boolean).join(' ');
+        const base = [`faye-ui-${name}-${part}`, style.className].filter(Boolean).join(' ');
         const className = typeof incoming === 'function' ? (state: unknown) => [base, (incoming as (state: unknown) => string | undefined)(state)].filter(Boolean).join(' ') : [base, typeof incoming === 'string' ? incoming : undefined].filter(Boolean).join(' ');
-        const element = createElement(Component, { ...style.attributes, ...props, 'data-faye-component': name, 'data-faye-part': part, className });
+        const element = createElement(Component, { ...style.attributes, ...props, 'data-faye-ui-component': name, 'data-faye-ui-part': part, className });
         return <ComponentStyleScope name={name} variants={variants ?? emptyVariants}>{element}</ComponentStyleScope>;
     }
-    Part.displayName = `Faye.${name}.${part}`;
+    Part.displayName = `FayeUI.${name}.${part}`;
     return Part;
 }

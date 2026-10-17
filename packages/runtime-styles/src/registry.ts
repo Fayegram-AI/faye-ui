@@ -4,7 +4,7 @@ export function styleEntryForSheet(sheet: CompiledSheet, order = 0): StyleEntry 
     assertIdentifier(sheet.profile.id, 'sheet.profile.id');
     assertIdentifier(sheet.profile.component, 'sheet.profile.component');
     const component = sheet.profile.component;
-    const entry = Object.freeze({ id: `faye-sheet.${component.length}.${component}.${sheet.profile.id}`, css: sheet.css, order });
+    const entry = Object.freeze({ id: `faye-ui-sheet.${component.length}.${component}.${sheet.profile.id}`, css: sheet.css, order });
     const validation = createStyleCollector();
     validation.add(entry);
     return entry;
@@ -53,8 +53,8 @@ export function createStyleRegistry(container: HTMLElement, nonce?: string): Sty
         adopted: boolean;
     }>();
     let disposed = false;
-    for (const node of container.querySelectorAll<HTMLStyleElement>(':scope > style[data-faye-sheet]')) {
-        const entry = { id: node.dataset.fayeSheet!, css: node.textContent ?? '', order: Number(node.dataset.fayeOrder) };
+    for (const node of container.querySelectorAll<HTMLStyleElement>(':scope > style[data-faye-ui-sheet]')) {
+        const entry = { id: node.dataset.fayeUiSheet!, css: node.textContent ?? '', order: Number(node.dataset.fayeUiOrder) };
         const validation = createStyleCollector();
         validation.add(entry);
         if (records.has(entry.id))
@@ -80,12 +80,12 @@ export function createStyleRegistry(container: HTMLElement, nonce?: string): Sty
                 previous.count++;
             }
             else {
-                const existing = [...container.querySelectorAll<HTMLStyleElement>(':scope > style[data-faye-sheet]')].find(n => n.dataset.fayeSheet === entry.id);
-                if (existing && (existing.textContent !== entry.css || Number(existing.dataset.fayeOrder) !== entry.order))
+                const existing = [...container.querySelectorAll<HTMLStyleElement>(':scope > style[data-faye-ui-sheet]')].find(n => n.dataset.fayeUiSheet === entry.id);
+                if (existing && (existing.textContent !== entry.css || Number(existing.dataset.fayeUiOrder) !== entry.order))
                     throw new Error(`Hydrated style mismatch: ${entry.id}`);
                 const node = existing ?? container.ownerDocument.createElement('style');
-                node.dataset.fayeSheet = entry.id;
-                node.dataset.fayeOrder = String(entry.order);
+                node.dataset.fayeUiSheet = entry.id;
+                node.dataset.fayeUiOrder = String(entry.order);
                 if (nonce)
                     node.nonce = nonce;
                 node.textContent = entry.css;

@@ -1,1 +1,1 @@
-@layer faye.components{.faye-backdrop{position:fixed;inset:0;background:var(--faye-color-backdrop);z-index:calc(var(--faye-z-modal) + var(--faye-layer-offset,0))}}
+@layer faye-ui.components{.faye-ui-backdrop{position:fixed;inset:0;background:var(--faye-ui-color-backdrop);z-index:calc(var(--faye-ui-z-modal) + var(--faye-ui-layer-offset,0))}}

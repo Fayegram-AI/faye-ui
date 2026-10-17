@@ -16,40 +16,40 @@
     "./package.json": "./package.json",
     "./grid-item.descriptor": {
       "types": "./dist/grid-item.descriptor.d.ts",
-      "faye-ssr": "./dist/server/grid-item.descriptor.js",
+      "faye-ui-ssr": "./dist/server/grid-item.descriptor.js",
       "default": "./dist/grid-item.descriptor.js"
     },
     "./grid-item": {
       "types": "./dist/grid-item.d.ts",
-      "faye-ssr": "./dist/server/grid-item.js",
+      "faye-ui-ssr": "./dist/server/grid-item.js",
       "default": "./dist/grid-item.js"
     },
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./layout.css": "./dist/layout.css",
     "./layout": {
       "types": "./dist/layout.d.ts",
-      "faye-ssr": "./dist/server/layout.js",
+      "faye-ui-ssr": "./dist/server/layout.js",
       "default": "./dist/layout.js"
     },
     "./masonry.css": "./dist/masonry.css",
     "./masonry.descriptor": {
       "types": "./dist/masonry.descriptor.d.ts",
-      "faye-ssr": "./dist/server/masonry.descriptor.js",
+      "faye-ui-ssr": "./dist/server/masonry.descriptor.js",
       "default": "./dist/masonry.descriptor.js"
     },
     "./masonry": {
       "types": "./dist/masonry.d.ts",
-      "faye-ssr": "./dist/server/masonry.js",
+      "faye-ui-ssr": "./dist/server/masonry.js",
       "default": "./dist/masonry.js"
     },
     "./responsive.css": "./dist/responsive.css",
     "./responsive": {
       "types": "./dist/responsive.d.ts",
-      "faye-ssr": "./dist/server/responsive.js",
+      "faye-ui-ssr": "./dist/server/responsive.js",
       "default": "./dist/responsive.js"
     }
   },

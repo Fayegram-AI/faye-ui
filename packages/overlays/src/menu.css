@@ -1,55 +1,55 @@
-@layer faye.components{
- .faye-menu-positioner{z-index:calc(var(--faye-z-dropdown) + var(--faye-layer-offset,0));outline:none}.faye-menu-popup{--faye-popup-limit:min(var(--faye-overlay-popover),var(--available-width,100vw),calc(100vw - 2 * var(--faye-overlay-gutter)));inline-size:max-content;min-inline-size:min(10rem,var(--faye-popup-limit));max-inline-size:var(--faye-popup-limit);overflow-wrap:anywhere;max-block-size:var(--available-height);overflow-y:auto;padding:var(--faye-space-1);background:var(--faye-color-raised);color:var(--faye-color-text);border:var(--faye-border-width) solid var(--faye-color-border);border-radius:var(--faye-radius-panel);box-shadow:var(--faye-shadow-overlay);outline:none;transform-origin:var(--transform-origin);transition:opacity var(--faye-motion-fast),transform var(--faye-motion-fast) var(--faye-motion-ease)}
- .faye-menu-popup:is([data-starting-style],[data-ending-style]){opacity:0;transform:scale(.98) translateY(-2px)}
- .faye-menu-arrow{fill:var(--faye-color-raised)}.faye-menu-title{font-size:var(--faye-font-size-md);font-weight:var(--faye-font-weight-medium);margin:0}.faye-menu-description{font-size:var(--faye-font-size-sm);color:var(--faye-color-muted);margin-block:var(--faye-space-2) 0}
+@layer faye-ui.components{
+ .faye-ui-menu-positioner{z-index:calc(var(--faye-ui-z-dropdown) + var(--faye-ui-layer-offset,0));outline:none}.faye-ui-menu-popup{--faye-ui-popup-limit:min(var(--faye-ui-overlay-popover),var(--available-width,100vw),calc(100vw - 2 * var(--faye-ui-overlay-gutter)));inline-size:max-content;min-inline-size:min(10rem,var(--faye-ui-popup-limit));max-inline-size:var(--faye-ui-popup-limit);overflow-wrap:anywhere;max-block-size:var(--available-height);overflow-y:auto;padding:var(--faye-ui-space-1);background:var(--faye-ui-color-raised);color:var(--faye-ui-color-text);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-radius:var(--faye-ui-radius-panel);box-shadow:var(--faye-ui-shadow-overlay);outline:none;transform-origin:var(--transform-origin);transition:opacity var(--faye-ui-motion-fast),transform var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ .faye-ui-menu-popup:is([data-starting-style],[data-ending-style]){opacity:0;transform:scale(.98) translateY(-2px)}
+ .faye-ui-menu-arrow{fill:var(--faye-ui-color-raised)}.faye-ui-menu-title{font-size:var(--faye-ui-font-size-md);font-weight:var(--faye-ui-font-weight-medium);margin:0}.faye-ui-menu-description{font-size:var(--faye-ui-font-size-sm);color:var(--faye-ui-color-muted);margin-block:var(--faye-ui-space-2) 0}
  }
 
-@layer faye.components{
- .faye-menu-item,.faye-menu-link-item,.faye-menu-checkbox-item,.faye-menu-radio-item,.faye-menu-submenu-trigger{display:flex;align-items:center;gap:var(--faye-space-2);min-block-size:var(--faye-control-sm);position:relative;padding:var(--faye-space-1) var(--faye-space-3);line-height:round(up,calc(1em * var(--faye-line-normal)),1px);border-radius:var(--faye-radius-sm);font-size:var(--faye-font-size-sm);color:var(--faye-color-text);text-decoration:none;user-select:none;cursor:default;outline:none}
- .faye-menu-popup :is([role=menuitem],[role=menuitemcheckbox],[role=menuitemradio])[data-highlighted]{background:var(--faye-color-hover)}.faye-menu-popup [data-disabled]{opacity:var(--faye-opacity-disabled);pointer-events:none}
- .faye-menu-group-label{padding:var(--faye-space-2) var(--faye-space-3);font-size:var(--faye-font-size-xs);color:var(--faye-color-muted);font-weight:var(--faye-font-weight-medium)}
- .faye-menu-separator{block-size:1px;background:var(--faye-color-border);margin:var(--faye-space-1)}.faye-menu-checkbox-item-indicator,.faye-menu-radio-item-indicator{position:absolute;inset-inline-start:var(--faye-space-2);inline-size:1rem;display:inline-flex;align-items:center;justify-content:center}
+@layer faye-ui.components{
+ .faye-ui-menu-item,.faye-ui-menu-link-item,.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item,.faye-ui-menu-submenu-trigger{display:flex;align-items:center;gap:var(--faye-ui-space-2);min-block-size:var(--faye-ui-control-sm);position:relative;padding:var(--faye-ui-space-1) var(--faye-ui-space-3);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);border-radius:var(--faye-ui-radius-sm);font-size:var(--faye-ui-font-size-sm);color:var(--faye-ui-color-text);text-decoration:none;user-select:none;cursor:default;outline:none}
+ .faye-ui-menu-popup :is([role=menuitem],[role=menuitemcheckbox],[role=menuitemradio])[data-highlighted]{background:var(--faye-ui-color-hover)}.faye-ui-menu-popup [data-disabled]{opacity:var(--faye-ui-opacity-disabled);pointer-events:none}
+ .faye-ui-menu-group-label{padding:var(--faye-ui-space-2) var(--faye-ui-space-3);font-size:var(--faye-ui-font-size-xs);color:var(--faye-ui-color-muted);font-weight:var(--faye-ui-font-weight-medium)}
+ .faye-ui-menu-separator{block-size:1px;background:var(--faye-ui-color-border);margin:var(--faye-ui-space-1)}.faye-ui-menu-checkbox-item-indicator,.faye-ui-menu-radio-item-indicator{position:absolute;inset-inline-start:var(--faye-ui-space-2);inline-size:1rem;display:inline-flex;align-items:center;justify-content:center}
 }
 
-@layer faye.components{.faye-menu-popup{transition-duration:var(--faye-motion-enter);transition-timing-function:var(--faye-motion-ease-enter)}.faye-menu-popup[data-ending-style]{transition-duration:var(--faye-motion-exit);transition-timing-function:var(--faye-motion-ease-exit)}}
+@layer faye-ui.components{.faye-ui-menu-popup{transition-duration:var(--faye-ui-motion-enter);transition-timing-function:var(--faye-ui-motion-ease-enter)}.faye-ui-menu-popup[data-ending-style]{transition-duration:var(--faye-ui-motion-exit);transition-timing-function:var(--faye-ui-motion-ease-exit)}}
 
-@layer faye.components{
-.faye-menu-popup:has(.faye-menu-checkbox-item,.faye-menu-radio-item) :is(.faye-menu-item,.faye-menu-checkbox-item,.faye-menu-radio-item,.faye-menu-submenu-trigger){padding-inline-start:calc(var(--faye-space-2) + 1rem + var(--faye-space-2))}
-.faye-menu-submenu-chevron{margin-inline-start:auto;margin-inline-end:var(--faye-space-1)}
+@layer faye-ui.components{
+.faye-ui-menu-popup:has(.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item) :is(.faye-ui-menu-item,.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item,.faye-ui-menu-submenu-trigger){padding-inline-start:calc(var(--faye-ui-space-2) + 1rem + var(--faye-ui-space-2))}
+.faye-ui-menu-submenu-chevron{margin-inline-start:auto;margin-inline-end:var(--faye-ui-space-1)}
 }
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
-@layer faye.variants{
-.faye-menu-popup[data-size=sm]{--faye-popup-limit:min(var(--faye-overlay-width-sm),var(--available-width,100vw),calc(100vw - 2 * var(--faye-overlay-gutter)));font-size:var(--faye-font-size-xs)}
-.faye-menu-item[data-size=sm]{min-block-size:var(--faye-control-sm);padding-inline:var(--faye-space-2);font-size:var(--faye-font-size-xs)}
-.faye-menu-checkbox-item[data-size=sm]{min-block-size:var(--faye-control-sm);padding-inline:var(--faye-space-2);font-size:var(--faye-font-size-xs)}
-.faye-menu-radio-item[data-size=sm]{min-block-size:var(--faye-control-sm);padding-inline:var(--faye-space-2);font-size:var(--faye-font-size-xs)}
-.faye-menu-submenu-trigger[data-size=sm]{min-block-size:var(--faye-control-sm);padding-inline:var(--faye-space-2);font-size:var(--faye-font-size-xs)}
-.faye-menu-group-label[data-size=sm]{padding-inline:var(--faye-space-2)}
-.faye-menu-popup[data-size=md]{--faye-popup-limit:min(var(--faye-overlay-width-md),var(--available-width,100vw),calc(100vw - 2 * var(--faye-overlay-gutter)));font-size:var(--faye-font-size-sm)}
-.faye-menu-item[data-size=md]{min-block-size:var(--faye-control-sm);padding-inline:var(--faye-space-3);font-size:var(--faye-font-size-sm)}
-.faye-menu-checkbox-item[data-size=md]{min-block-size:var(--faye-control-sm);padding-inline:var(--faye-space-3);font-size:var(--faye-font-size-sm)}
-.faye-menu-radio-item[data-size=md]{min-block-size:var(--faye-control-sm);padding-inline:var(--faye-space-3);font-size:var(--faye-font-size-sm)}
-.faye-menu-submenu-trigger[data-size=md]{min-block-size:var(--faye-control-sm);padding-inline:var(--faye-space-3);font-size:var(--faye-font-size-sm)}
-.faye-menu-group-label[data-size=md]{padding-inline:var(--faye-space-3)}
-.faye-menu-popup[data-size=lg]{--faye-popup-limit:min(var(--faye-overlay-width-lg),var(--available-width,100vw),calc(100vw - 2 * var(--faye-overlay-gutter)));font-size:var(--faye-font-size-md)}
-.faye-menu-item[data-size=lg]{min-block-size:var(--faye-control-md);padding-inline:var(--faye-space-4);font-size:var(--faye-font-size-md)}
-.faye-menu-checkbox-item[data-size=lg]{min-block-size:var(--faye-control-md);padding-inline:var(--faye-space-4);font-size:var(--faye-font-size-md)}
-.faye-menu-radio-item[data-size=lg]{min-block-size:var(--faye-control-md);padding-inline:var(--faye-space-4);font-size:var(--faye-font-size-md)}
-.faye-menu-submenu-trigger[data-size=lg]{min-block-size:var(--faye-control-md);padding-inline:var(--faye-space-4);font-size:var(--faye-font-size-md)}
-.faye-menu-group-label[data-size=lg]{padding-inline:var(--faye-space-4)}
-.faye-menu-item[data-tone=neutral]{color:var(--faye-color-text)}
-.faye-menu-checkbox-item[data-tone=neutral]{color:var(--faye-color-text)}
-.faye-menu-radio-item[data-tone=neutral]{color:var(--faye-color-text)}
-.faye-menu-submenu-trigger[data-tone=neutral]{color:var(--faye-color-text)}
-.faye-menu-item[data-tone=accent]{color:var(--faye-color-accent-text)}
-.faye-menu-checkbox-item[data-tone=accent]{color:var(--faye-color-accent-text)}
-.faye-menu-radio-item[data-tone=accent]{color:var(--faye-color-accent-text)}
-.faye-menu-submenu-trigger[data-tone=accent]{color:var(--faye-color-accent-text)}
-.faye-menu-item[data-tone=danger]{color:var(--faye-color-danger-text)}
-.faye-menu-checkbox-item[data-tone=danger]{color:var(--faye-color-danger-text)}
-.faye-menu-radio-item[data-tone=danger]{color:var(--faye-color-danger-text)}
-.faye-menu-submenu-trigger[data-tone=danger]{color:var(--faye-color-danger-text)}
-.faye-menu-popup:has(.faye-menu-checkbox-item,.faye-menu-radio-item) :is(.faye-menu-item,.faye-menu-checkbox-item,.faye-menu-radio-item,.faye-menu-submenu-trigger,.faye-menu-group-label){padding-inline-start:calc(var(--faye-space-2) + 1rem + var(--faye-space-2))}
-@media(pointer:coarse){.faye-menu-popup :is(.faye-menu-item,.faye-menu-checkbox-item,.faye-menu-radio-item,.faye-menu-submenu-trigger){min-block-size:44px}}
+@layer faye-ui.variants{
+.faye-ui-menu-popup[data-size=sm]{--faye-ui-popup-limit:min(var(--faye-ui-overlay-width-sm),var(--available-width,100vw),calc(100vw - 2 * var(--faye-ui-overlay-gutter)));font-size:var(--faye-ui-font-size-xs)}
+.faye-ui-menu-item[data-size=sm]{min-block-size:var(--faye-ui-control-sm);padding-inline:var(--faye-ui-space-2);font-size:var(--faye-ui-font-size-xs)}
+.faye-ui-menu-checkbox-item[data-size=sm]{min-block-size:var(--faye-ui-control-sm);padding-inline:var(--faye-ui-space-2);font-size:var(--faye-ui-font-size-xs)}
+.faye-ui-menu-radio-item[data-size=sm]{min-block-size:var(--faye-ui-control-sm);padding-inline:var(--faye-ui-space-2);font-size:var(--faye-ui-font-size-xs)}
+.faye-ui-menu-submenu-trigger[data-size=sm]{min-block-size:var(--faye-ui-control-sm);padding-inline:var(--faye-ui-space-2);font-size:var(--faye-ui-font-size-xs)}
+.faye-ui-menu-group-label[data-size=sm]{padding-inline:var(--faye-ui-space-2)}
+.faye-ui-menu-popup[data-size=md]{--faye-ui-popup-limit:min(var(--faye-ui-overlay-width-md),var(--available-width,100vw),calc(100vw - 2 * var(--faye-ui-overlay-gutter)));font-size:var(--faye-ui-font-size-sm)}
+.faye-ui-menu-item[data-size=md]{min-block-size:var(--faye-ui-control-sm);padding-inline:var(--faye-ui-space-3);font-size:var(--faye-ui-font-size-sm)}
+.faye-ui-menu-checkbox-item[data-size=md]{min-block-size:var(--faye-ui-control-sm);padding-inline:var(--faye-ui-space-3);font-size:var(--faye-ui-font-size-sm)}
+.faye-ui-menu-radio-item[data-size=md]{min-block-size:var(--faye-ui-control-sm);padding-inline:var(--faye-ui-space-3);font-size:var(--faye-ui-font-size-sm)}
+.faye-ui-menu-submenu-trigger[data-size=md]{min-block-size:var(--faye-ui-control-sm);padding-inline:var(--faye-ui-space-3);font-size:var(--faye-ui-font-size-sm)}
+.faye-ui-menu-group-label[data-size=md]{padding-inline:var(--faye-ui-space-3)}
+.faye-ui-menu-popup[data-size=lg]{--faye-ui-popup-limit:min(var(--faye-ui-overlay-width-lg),var(--available-width,100vw),calc(100vw - 2 * var(--faye-ui-overlay-gutter)));font-size:var(--faye-ui-font-size-md)}
+.faye-ui-menu-item[data-size=lg]{min-block-size:var(--faye-ui-control-md);padding-inline:var(--faye-ui-space-4);font-size:var(--faye-ui-font-size-md)}
+.faye-ui-menu-checkbox-item[data-size=lg]{min-block-size:var(--faye-ui-control-md);padding-inline:var(--faye-ui-space-4);font-size:var(--faye-ui-font-size-md)}
+.faye-ui-menu-radio-item[data-size=lg]{min-block-size:var(--faye-ui-control-md);padding-inline:var(--faye-ui-space-4);font-size:var(--faye-ui-font-size-md)}
+.faye-ui-menu-submenu-trigger[data-size=lg]{min-block-size:var(--faye-ui-control-md);padding-inline:var(--faye-ui-space-4);font-size:var(--faye-ui-font-size-md)}
+.faye-ui-menu-group-label[data-size=lg]{padding-inline:var(--faye-ui-space-4)}
+.faye-ui-menu-item[data-tone=neutral]{color:var(--faye-ui-color-text)}
+.faye-ui-menu-checkbox-item[data-tone=neutral]{color:var(--faye-ui-color-text)}
+.faye-ui-menu-radio-item[data-tone=neutral]{color:var(--faye-ui-color-text)}
+.faye-ui-menu-submenu-trigger[data-tone=neutral]{color:var(--faye-ui-color-text)}
+.faye-ui-menu-item[data-tone=accent]{color:var(--faye-ui-color-accent-text)}
+.faye-ui-menu-checkbox-item[data-tone=accent]{color:var(--faye-ui-color-accent-text)}
+.faye-ui-menu-radio-item[data-tone=accent]{color:var(--faye-ui-color-accent-text)}
+.faye-ui-menu-submenu-trigger[data-tone=accent]{color:var(--faye-ui-color-accent-text)}
+.faye-ui-menu-item[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
+.faye-ui-menu-checkbox-item[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
+.faye-ui-menu-radio-item[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
+.faye-ui-menu-submenu-trigger[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
+.faye-ui-menu-popup:has(.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item) :is(.faye-ui-menu-item,.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item,.faye-ui-menu-submenu-trigger,.faye-ui-menu-group-label){padding-inline-start:calc(var(--faye-ui-space-2) + 1rem + var(--faye-ui-space-2))}
+@media(pointer:coarse){.faye-ui-menu-popup :is(.faye-ui-menu-item,.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item,.faye-ui-menu-submenu-trigger){min-block-size:44px}}
 }

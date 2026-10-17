@@ -29,10 +29,10 @@ export function Icon({ icon, size = 'md', label, mirrorInRtl, className, childre
     const artwork = icon ? renderNodes(icon.node) : children;
     return <svg width={intrinsic[size]} height={intrinsic[size]} viewBox={viewBox.join(' ')} fill="none" stroke="currentColor" strokeWidth={icon ? 2 : 1.6} strokeLinecap="round" strokeLinejoin="round"
         {...drawingProps(icon?.defaults)} {...props}
-        className={cx('faye-icon', className)} data-size={size} data-icon={icon?.name} data-rtl={mirror ? 'mirror' : undefined}
+        className={cx('faye-ui-icon', className)} data-size={size} data-icon={icon?.name} data-rtl={mirror ? 'mirror' : undefined}
         role={props.role ?? (hasName ? 'img' : undefined)}
         aria-label={accessibleLabel}
         aria-hidden={props['aria-hidden'] ?? (hasName ? undefined : true)} focusable={props.focusable ?? false}>
-        {mirror ? <g className="faye-icon-artwork">{artwork}</g> : artwork}
+        {mirror ? <g className="faye-ui-icon-artwork">{artwork}</g> : artwork}
     </svg>;
 }

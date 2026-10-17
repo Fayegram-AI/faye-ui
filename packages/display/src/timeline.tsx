@@ -7,7 +7,7 @@ export function Timeline({ profile, className, position, ...props }: HTMLAttribu
     profile?: ComponentProfile;
     ref?: Ref<HTMLOListElement>;
     position?: VisualVariant<'timeline', 'position'>;
-}) { const root = profilePart(profile, 'timeline', 'root', {position}); return <ol {...root.attributes} {...props} data-position={root.variants.position ?? 'end'} className={['faye-timeline', root.className, className].filter(Boolean).join(' ')}/>; }
+}) { const root = profilePart(profile, 'timeline', 'root', {position}); return <ol {...root.attributes} {...props} data-position={root.variants.position ?? 'end'} className={['faye-ui-timeline', root.className, className].filter(Boolean).join(' ')}/>; }
 export interface TimelineItemProps extends HTMLAttributes<HTMLLIElement> {
     ref?: Ref<HTMLLIElement>;
     profile?: ComponentProfile;
@@ -19,5 +19,5 @@ export interface TimelineItemProps extends HTMLAttributes<HTMLLIElement> {
 }
 export function TimelineItem({ profile, marker, timestamp, dateTime, opposite, tone, className, children, ...props }: TimelineItemProps) {
     const root = profilePart(profile, 'timeline-item', 'root', { tone }), dot = profilePart(profile, 'timeline-item', 'marker', root.variants), time = profilePart(profile, 'timeline-item', 'timestamp', root.variants), content = profilePart(profile, 'timeline-item', 'content', root.variants), oppositePart = profilePart(profile, 'timeline-item', 'opposite', root.variants);
-    return <li {...root.attributes} {...props} className={[root.className, className].filter(Boolean).join(' ')} data-opposite={opposite != null || undefined} data-tone={root.variants.tone ?? 'neutral'}><span {...dot.attributes} className={['faye-timeline-marker', dot.className].filter(Boolean).join(' ')} aria-hidden="true">{marker}</span><div className="faye-timeline-entry">{timestamp !== undefined && <time {...time.attributes} className={time.className} dateTime={dateTime}>{timestamp}</time>}<div {...content.attributes} className={content.className}>{children}</div></div>{opposite != null && <div {...oppositePart.attributes} className={['faye-timeline-opposite',oppositePart.className].filter(Boolean).join(' ')}>{opposite}</div>}</li>;
+    return <li {...root.attributes} {...props} className={[root.className, className].filter(Boolean).join(' ')} data-opposite={opposite != null || undefined} data-tone={root.variants.tone ?? 'neutral'}><span {...dot.attributes} className={['faye-ui-timeline-marker', dot.className].filter(Boolean).join(' ')} aria-hidden="true">{marker}</span><div className="faye-ui-timeline-entry">{timestamp !== undefined && <time {...time.attributes} className={time.className} dateTime={dateTime}>{timestamp}</time>}<div {...content.attributes} className={content.className}>{children}</div></div>{opposite != null && <div {...oppositePart.attributes} className={['faye-ui-timeline-opposite',oppositePart.className].filter(Boolean).join(' ')}>{opposite}</div>}</li>;
 }

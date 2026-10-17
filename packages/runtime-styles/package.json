@@ -16,32 +16,32 @@
     "./package.json": "./package.json",
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./react": {
       "types": "./dist/react.d.ts",
-      "faye-ssr": "./dist/server/react.js",
+      "faye-ui-ssr": "./dist/server/react.js",
       "default": "./dist/react.js"
     },
     "./registry": {
       "types": "./dist/registry.d.ts",
-      "faye-ssr": "./dist/server/registry.js",
+      "faye-ui-ssr": "./dist/server/registry.js",
       "default": "./dist/registry.js"
     },
     "./server": {
       "types": "./dist/server.d.ts",
-      "faye-ssr": "./dist/server/server.js",
+      "faye-ui-ssr": "./dist/server/server.js",
       "default": "./dist/server.js"
     },
     "./stream-dom": {
       "types": "./dist/stream-dom.d.ts",
-      "faye-ssr": "./dist/server/stream-dom.js",
+      "faye-ui-ssr": "./dist/server/stream-dom.js",
       "default": "./dist/stream-dom.js"
     },
     "./styled": {
       "types": "./dist/styled.d.ts",
-      "faye-ssr": "./dist/server/styled.js",
+      "faye-ui-ssr": "./dist/server/styled.js",
       "default": "./dist/styled.js"
     }
   },

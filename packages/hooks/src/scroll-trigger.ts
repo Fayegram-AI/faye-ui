@@ -6,7 +6,7 @@ export interface ScrollTriggerOptions {
     threshold?: number;
     /** Distance required before changing direction, to avoid jitter. */
     hysteresis?: number;
-    /** Force an immediate scroll in a custom motion policy outside a Faye theme. */
+    /** Force an immediate scroll in a custom motion policy outside a Faye UI theme. */
     reducedMotion?: boolean;
 }
 /** Server starts at the top; subscribe to the window or a mounted, stable scroll container. */
@@ -34,7 +34,7 @@ export function useScrollTrigger({ target, targetRef, threshold = 64, hysteresis
         const node = targetRef?.current ?? target ?? window;
         const view = 'ownerDocument' in node ? node.ownerDocument.defaultView! : node;
         const element = 'ownerDocument' in node ? node : node.document.documentElement;
-        const duration = view.getComputedStyle(element).getPropertyValue('--faye-motion-normal');
+        const duration = view.getComputedStyle(element).getPropertyValue('--faye-ui-motion-normal');
         const skipMotion = reducedMotion || view.matchMedia('(prefers-reduced-motion: reduce)').matches || Number.parseFloat(duration) === 0;
         node.scrollTo({top:0,behavior:skipMotion ? 'instant' : behavior});
     }, [target,targetRef,reducedMotion]);

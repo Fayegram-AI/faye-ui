@@ -1,8 +1,8 @@
 import type { TableHTMLAttributes, HTMLAttributes, ThHTMLAttributes, TdHTMLAttributes } from 'react';
 import { cx } from '@fayegram-ai/core/utils';
 import './table.css';
-function Root({ className, ...props }: TableHTMLAttributes<HTMLTableElement>) { return <table {...props} className={cx('faye-table', className)}/>; }
-function Container({ className, ...props }: HTMLAttributes<HTMLDivElement>) { return <div {...props} className={cx('faye-table-container', className)}/>; }
+function Root({ className, ...props }: TableHTMLAttributes<HTMLTableElement>) { return <table {...props} className={cx('faye-ui-table', className)}/>; }
+function Container({ className, ...props }: HTMLAttributes<HTMLDivElement>) { return <div {...props} className={cx('faye-ui-table-container', className)}/>; }
 function Head(props: HTMLAttributes<HTMLTableSectionElement>) { return <thead {...props}/>; }
 function Body(props: HTMLAttributes<HTMLTableSectionElement>) { return <tbody {...props}/>; }
 function Footer(props: HTMLAttributes<HTMLTableSectionElement>) { return <tfoot {...props}/>; }

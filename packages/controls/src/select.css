@@ -1,47 +1,47 @@
-@layer faye.components{
- .faye-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:var(--faye-space-2);inline-size:100%;min-inline-size:0;min-block-size:var(--faye-control-md);border:var(--faye-border-width) solid var(--faye-color-border-strong);border-radius:var(--faye-radius-control);padding-inline:var(--faye-space-3);background:var(--faye-color-surface);color:var(--faye-color-text);font:inherit;font-size:var(--faye-font-size-md);line-height:round(up,calc(1em * var(--faye-line-normal)),1px);padding-block:0;text-align:start}
- .faye-select-trigger:focus-visible,.faye-select-trigger:focus-within{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}
- .faye-select-trigger{box-sizing:border-box;font-family:var(--faye-font-body);vertical-align:middle}
- .faye-select-icon,.faye-select-value,.faye-select-popup,.faye-select-item{box-sizing:border-box}
- .faye-select-popup{font-family:var(--faye-font-body)}
- .faye-select-positioner{z-index:calc(var(--faye-z-dropdown) + var(--faye-layer-offset,0));outline:none}
- .faye-select-popup{--faye-popup-limit:min(var(--faye-overlay-tooltip),var(--available-width,100vw),calc(100vw - 2 * var(--faye-overlay-gutter)));inline-size:max-content;min-inline-size:min(var(--anchor-width,0px),var(--faye-popup-limit));max-inline-size:var(--faye-popup-limit);overflow-wrap:anywhere;max-block-size:min(var(--available-height),20rem);padding:var(--faye-space-1);overflow-y:auto;overscroll-behavior:contain;background:var(--faye-color-raised);color:var(--faye-color-text);border:var(--faye-border-width) solid var(--faye-color-border);border-radius:var(--faye-radius-panel);box-shadow:var(--faye-shadow-overlay);outline:none;transform-origin:var(--transform-origin);transition:opacity var(--faye-motion-fast),transform var(--faye-motion-fast) var(--faye-motion-ease)}
- .faye-select-popup:is([data-starting-style],[data-ending-style]){opacity:0;transform:scale(.98)}
- .faye-select-item{display:flex;align-items:center;gap:var(--faye-space-2);padding:var(--faye-space-half) var(--faye-space-3);line-height:round(up,calc(1em * var(--faye-line-normal)),1px);font-size:var(--faye-font-size-md);border-radius:var(--faye-radius-sm);min-block-size:var(--faye-control-sm);cursor:default;user-select:none;outline:none;position:relative}
- .faye-select-item[data-highlighted]{background:var(--faye-color-hover)}.faye-select-item[data-selected]{color:var(--faye-color-accent-text)}.faye-select-item[data-disabled]{opacity:var(--faye-opacity-disabled);pointer-events:none}
- .faye-select-item-indicator{margin-inline-start:auto}
- .faye-select-group-label{font-size:var(--faye-font-size-xs);font-weight:var(--faye-font-weight-medium);color:var(--faye-color-muted);padding:var(--faye-space-2) var(--faye-space-3)}
- .faye-select-trigger{padding-inline-end:var(--faye-space-2)}
- .faye-select-value{min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .faye-select-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 calc(var(--faye-size-icon-sm) + 2 * var(--faye-space-1));block-size:calc(var(--faye-size-icon-sm) + 2 * var(--faye-space-1));color:var(--faye-color-muted)}
- .faye-select-icon>svg{display:block;flex-shrink:0}
- .faye-select-item-indicator{display:inline-flex;align-items:center;justify-content:center}
+@layer faye-ui.components{
+ .faye-ui-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:var(--faye-ui-space-2);inline-size:100%;min-inline-size:0;min-block-size:var(--faye-ui-control-md);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-control);padding-inline:var(--faye-ui-space-3);background:var(--faye-ui-color-surface);color:var(--faye-ui-color-text);font:inherit;font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);padding-block:0;text-align:start}
+ .faye-ui-select-trigger:focus-visible,.faye-ui-select-trigger:focus-within{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}
+ .faye-ui-select-trigger{box-sizing:border-box;font-family:var(--faye-ui-font-body);vertical-align:middle}
+ .faye-ui-select-icon,.faye-ui-select-value,.faye-ui-select-popup,.faye-ui-select-item{box-sizing:border-box}
+ .faye-ui-select-popup{font-family:var(--faye-ui-font-body)}
+ .faye-ui-select-positioner{z-index:calc(var(--faye-ui-z-dropdown) + var(--faye-ui-layer-offset,0));outline:none}
+ .faye-ui-select-popup{--faye-ui-popup-limit:min(var(--faye-ui-overlay-tooltip),var(--available-width,100vw),calc(100vw - 2 * var(--faye-ui-overlay-gutter)));inline-size:max-content;min-inline-size:min(var(--anchor-width,0px),var(--faye-ui-popup-limit));max-inline-size:var(--faye-ui-popup-limit);overflow-wrap:anywhere;max-block-size:min(var(--available-height),20rem);padding:var(--faye-ui-space-1);overflow-y:auto;overscroll-behavior:contain;background:var(--faye-ui-color-raised);color:var(--faye-ui-color-text);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-radius:var(--faye-ui-radius-panel);box-shadow:var(--faye-ui-shadow-overlay);outline:none;transform-origin:var(--transform-origin);transition:opacity var(--faye-ui-motion-fast),transform var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ .faye-ui-select-popup:is([data-starting-style],[data-ending-style]){opacity:0;transform:scale(.98)}
+ .faye-ui-select-item{display:flex;align-items:center;gap:var(--faye-ui-space-2);padding:var(--faye-ui-space-half) var(--faye-ui-space-3);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);font-size:var(--faye-ui-font-size-md);border-radius:var(--faye-ui-radius-sm);min-block-size:var(--faye-ui-control-sm);cursor:default;user-select:none;outline:none;position:relative}
+ .faye-ui-select-item[data-highlighted]{background:var(--faye-ui-color-hover)}.faye-ui-select-item[data-selected]{color:var(--faye-ui-color-accent-text)}.faye-ui-select-item[data-disabled]{opacity:var(--faye-ui-opacity-disabled);pointer-events:none}
+ .faye-ui-select-item-indicator{margin-inline-start:auto}
+ .faye-ui-select-group-label{font-size:var(--faye-ui-font-size-xs);font-weight:var(--faye-ui-font-weight-medium);color:var(--faye-ui-color-muted);padding:var(--faye-ui-space-2) var(--faye-ui-space-3)}
+ .faye-ui-select-trigger{padding-inline-end:var(--faye-ui-space-2)}
+ .faye-ui-select-value{min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .faye-ui-select-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 calc(var(--faye-ui-size-icon-sm) + 2 * var(--faye-ui-space-1));block-size:calc(var(--faye-ui-size-icon-sm) + 2 * var(--faye-ui-space-1));color:var(--faye-ui-color-muted)}
+ .faye-ui-select-icon>svg{display:block;flex-shrink:0}
+ .faye-ui-select-item-indicator{display:inline-flex;align-items:center;justify-content:center}
  }
-@layer faye.components{.faye-select-trigger[data-disabled]{opacity:var(--faye-opacity-disabled)}.faye-select-value[data-placeholder]{color:var(--faye-color-placeholder)}.faye-select-scroll-up-arrow,.faye-select-scroll-down-arrow{display:flex;justify-content:center;padding:var(--faye-space-1);background:var(--faye-color-raised)}}
+@layer faye-ui.components{.faye-ui-select-trigger[data-disabled]{opacity:var(--faye-ui-opacity-disabled)}.faye-ui-select-value[data-placeholder]{color:var(--faye-ui-color-placeholder)}.faye-ui-select-scroll-up-arrow,.faye-ui-select-scroll-down-arrow{display:flex;justify-content:center;padding:var(--faye-ui-space-1);background:var(--faye-ui-color-raised)}}
 
 
 
-@layer faye.components{
-.faye-select-trigger:where([data-variant=filled]){background:var(--faye-color-subtle);border-color:transparent;border-block-end-color:var(--faye-color-border-strong)}
-.faye-select-trigger:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-color-border-strong);border-radius:0}
+@layer faye-ui.components{
+.faye-ui-select-trigger:where([data-variant=filled]){background:var(--faye-ui-color-subtle);border-color:transparent;border-block-end-color:var(--faye-ui-color-border-strong)}
+.faye-ui-select-trigger:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-ui-color-border-strong);border-radius:0}
 }
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
-@layer faye.variants{
-.faye-select-trigger[data-size=sm]{min-block-size:var(--faye-control-sm);font-size:var(--faye-font-size-sm)}
-.faye-select-item[data-size=sm]{min-block-size:var(--faye-control-sm);font-size:var(--faye-font-size-sm)}
-.faye-select-trigger[data-size=md]{min-block-size:var(--faye-control-md);font-size:var(--faye-font-size-md)}
-.faye-select-item[data-size=md]{min-block-size:var(--faye-control-sm);font-size:var(--faye-font-size-md)}
-.faye-select-trigger[data-size=lg]{min-block-size:var(--faye-control-lg);font-size:var(--faye-font-size-md)}
-.faye-select-item[data-size=lg]{min-block-size:var(--faye-control-md);font-size:var(--faye-font-size-md)}
-.faye-select-trigger[data-tone=neutral]{border-color:var(--faye-color-border-strong)}
-.faye-select-item[data-tone=neutral][data-selected]{color:var(--faye-color-text)}
-.faye-select-trigger[data-tone=accent]{border-color:var(--faye-color-accent-text)}
-.faye-select-item[data-tone=accent][data-selected]{color:var(--faye-color-accent-text)}
-.faye-select-trigger[data-tone=danger]{border-color:var(--faye-color-danger-text)}
-.faye-select-item[data-tone=danger][data-selected]{color:var(--faye-color-danger-text)}
-.faye-select-trigger.faye-inline-control{display:inline-flex;vertical-align:baseline;font-family:inherit;font-size:inherit;line-height:var(--faye-line-normal);inline-size:auto;max-inline-size:100%;min-block-size:24px}
-.faye-select-trigger.faye-inline-control[data-size=lg]{min-block-size:28px}
-.faye-select-trigger.faye-inline-control .faye-select-icon{block-size:var(--faye-size-icon-sm)}
-@media(pointer:coarse){.faye-select-trigger,.faye-select-trigger[data-size],.faye-select-trigger.faye-inline-control,.faye-select-trigger.faye-inline-control[data-size],.faye-select-item,.faye-select-item[data-size]{min-block-size:44px}.faye-select-trigger,.faye-select-trigger[data-size],.faye-select-trigger.faye-inline-control,.faye-select-trigger.faye-inline-control[data-size]{font-size:var(--faye-font-size-touch)}}
+@layer faye-ui.variants{
+.faye-ui-select-trigger[data-size=sm]{min-block-size:var(--faye-ui-control-sm);font-size:var(--faye-ui-font-size-sm)}
+.faye-ui-select-item[data-size=sm]{min-block-size:var(--faye-ui-control-sm);font-size:var(--faye-ui-font-size-sm)}
+.faye-ui-select-trigger[data-size=md]{min-block-size:var(--faye-ui-control-md);font-size:var(--faye-ui-font-size-md)}
+.faye-ui-select-item[data-size=md]{min-block-size:var(--faye-ui-control-sm);font-size:var(--faye-ui-font-size-md)}
+.faye-ui-select-trigger[data-size=lg]{min-block-size:var(--faye-ui-control-lg);font-size:var(--faye-ui-font-size-md)}
+.faye-ui-select-item[data-size=lg]{min-block-size:var(--faye-ui-control-md);font-size:var(--faye-ui-font-size-md)}
+.faye-ui-select-trigger[data-tone=neutral]{border-color:var(--faye-ui-color-border-strong)}
+.faye-ui-select-item[data-tone=neutral][data-selected]{color:var(--faye-ui-color-text)}
+.faye-ui-select-trigger[data-tone=accent]{border-color:var(--faye-ui-color-accent-text)}
+.faye-ui-select-item[data-tone=accent][data-selected]{color:var(--faye-ui-color-accent-text)}
+.faye-ui-select-trigger[data-tone=danger]{border-color:var(--faye-ui-color-danger-text)}
+.faye-ui-select-item[data-tone=danger][data-selected]{color:var(--faye-ui-color-danger-text)}
+.faye-ui-select-trigger.faye-ui-inline-control{display:inline-flex;vertical-align:baseline;font-family:inherit;font-size:inherit;line-height:var(--faye-ui-line-normal);inline-size:auto;max-inline-size:100%;min-block-size:24px}
+.faye-ui-select-trigger.faye-ui-inline-control[data-size=lg]{min-block-size:28px}
+.faye-ui-select-trigger.faye-ui-inline-control .faye-ui-select-icon{block-size:var(--faye-ui-size-icon-sm)}
+@media(pointer:coarse){.faye-ui-select-trigger,.faye-ui-select-trigger[data-size],.faye-ui-select-trigger.faye-ui-inline-control,.faye-ui-select-trigger.faye-ui-inline-control[data-size],.faye-ui-select-item,.faye-ui-select-item[data-size]{min-block-size:44px}.faye-ui-select-trigger,.faye-ui-select-trigger[data-size],.faye-ui-select-trigger.faye-ui-inline-control,.faye-ui-select-trigger.faye-ui-inline-control[data-size]{font-size:var(--faye-ui-font-size-touch)}}
 }

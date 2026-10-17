@@ -1,3 +1,3 @@
-@layer faye.components{.faye-link{color:var(--faye-color-link);text-decoration:underline;text-underline-offset:3px;border-radius:var(--faye-radius-sm)}.faye-link[data-subtle]{color:var(--faye-color-muted);text-decoration:none}.faye-link:hover{text-decoration:underline}.faye-link:focus-visible{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}}
+@layer faye-ui.components{.faye-ui-link{color:var(--faye-ui-color-link);text-decoration:underline;text-underline-offset:3px;border-radius:var(--faye-ui-radius-sm)}.faye-ui-link[data-subtle]{color:var(--faye-ui-color-muted);text-decoration:none}.faye-ui-link:hover{text-decoration:underline}.faye-ui-link:focus-visible{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}}
 
-@layer faye.components{.faye-link:visited:not([data-subtle]){color:var(--faye-color-link-visited)}}
+@layer faye-ui.components{.faye-ui-link:visited:not([data-subtle]){color:var(--faye-ui-color-link-visited)}}

@@ -27,7 +27,7 @@ export interface FieldLayoutProps extends Omit<ComponentProps<typeof Root>, 'chi
 /** Native field anatomy for any labelable control; children receive stable ARIA relationships. */
 export function FieldLayout({ label, controlId, description, error, required, invalid, describedBy, children, ...props }: FieldLayoutProps) {
     const generated = useId();
-    const id = controlId ?? `faye-field-${generated}`;
+    const id = controlId ?? `faye-ui-field-${generated}`;
     const hasDescription = description !== undefined && description !== null && typeof description !== 'boolean';
     const hasError = error !== undefined && error !== null && typeof error !== 'boolean';
     const attributes: FieldControlAttributes = {
@@ -59,10 +59,10 @@ export interface ControlLabelProps extends Omit<LabelHTMLAttributes<HTMLLabelEle
 }
 /** A native label for a checkbox, radio or switch, aligned with the first line of its copy. */
 export function ControlLabel({ label, description, controlId, describedBy, disabled, children, className, ...props }: ControlLabelProps) {
-    const generated = useId(), id = controlId ?? `faye-choice-${generated}`;
+    const generated = useId(), id = controlId ?? `faye-ui-choice-${generated}`;
     const hasDescription = description != null && typeof description !== 'boolean';
-    return <label {...props} htmlFor={id} className={['faye-control-label', className].filter(Boolean).join(' ')} data-disabled={disabled || undefined}>
-        <span className="faye-control-label-control">{children({ id, 'aria-labelledby': `${id}-label`, 'aria-describedby': [describedBy, hasDescription ? `${id}-description` : ''].filter(Boolean).join(' ') || undefined, disabled })}</span>
-        <span className="faye-control-label-copy"><span id={`${id}-label`}>{label}</span>{hasDescription && <span className="faye-control-label-description" id={`${id}-description`}>{description}</span>}</span>
+    return <label {...props} htmlFor={id} className={['faye-ui-control-label', className].filter(Boolean).join(' ')} data-disabled={disabled || undefined}>
+        <span className="faye-ui-control-label-control">{children({ id, 'aria-labelledby': `${id}-label`, 'aria-describedby': [describedBy, hasDescription ? `${id}-description` : ''].filter(Boolean).join(' ') || undefined, disabled })}</span>
+        <span className="faye-ui-control-label-copy"><span id={`${id}-label`}>{label}</span>{hasDescription && <span className="faye-ui-control-label-description" id={`${id}-description`}>{description}</span>}</span>
     </label>;
 }

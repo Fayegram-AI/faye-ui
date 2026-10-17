@@ -10,4 +10,4 @@ export function Masonry({ profile, columns = 3, gap = '4', className, style, ...
     profile?: ComponentProfile;
     columns?: Responsive<1 | 2 | 3 | 4 | 5 | 6>;
     gap?: Space;
-}) { const styled = profilePart(profile, 'masonry', 'root'); return <div {...styled.attributes} {...props} className={['faye-masonry', styled.className, responsiveClasses('masonry', columns), className].filter(Boolean).join(' ')} style={{ '--faye-masonry-gap': `var(--faye-space-${gap})`, ...style } as CSSProperties}/>; }
+}) { const styled = profilePart(profile, 'masonry', 'root'); return <div {...styled.attributes} {...props} className={['faye-ui-masonry', styled.className, responsiveClasses('masonry', columns), className].filter(Boolean).join(' ')} style={{ '--faye-ui-masonry-gap': `var(--faye-ui-space-${gap})`, ...style } as CSSProperties}/>; }

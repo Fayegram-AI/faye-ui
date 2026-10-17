@@ -25,7 +25,7 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
 }
 export function Text({ as = 'span', size, tone, weight, variant, profile, truncate, balance, className, ...props }: TextProps) {
     const styled = profilePart(profile, 'text', 'root', { size, tone, weight, variant });
-    return createElement(as, { ...props, ...styled.attributes, className: cx('faye-text', styled.className, className), 'data-variant': styled.variants.variant ?? 'body', 'data-size': styled.variants.size, 'data-tone': styled.variants.tone ?? 'default', 'data-weight': styled.variants.weight, 'data-truncate': truncate || undefined, 'data-balance': balance || undefined });
+    return createElement(as, { ...props, ...styled.attributes, className: cx('faye-ui-text', styled.className, className), 'data-variant': styled.variants.variant ?? 'body', 'data-size': styled.variants.size, 'data-tone': styled.variants.tone ?? 'default', 'data-weight': styled.variants.weight, 'data-truncate': truncate || undefined, 'data-balance': balance || undefined });
 }
 export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
     level?: 1 | 2 | 3 | 4 | 5 | 6;
@@ -37,5 +37,5 @@ export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
 export function Heading({ level = 2, size, variant, profile, className, ...props }: HeadingProps) {
     const styled = profilePart(profile, 'heading', 'root', { size, variant });
     // Existing size conventions are retained; explicit semantic roles cover all six heading levels.
-    return createElement(`h${level}`, { ...props, ...styled.attributes, className: cx('faye-heading', styled.className, className), 'data-variant': styled.variants.variant ?? 'heading-2', 'data-size': styled.variants.size });
+    return createElement(`h${level}`, { ...props, ...styled.attributes, className: cx('faye-ui-heading', styled.className, className), 'data-variant': styled.variants.variant ?? 'heading-2', 'data-size': styled.variants.size });
 }

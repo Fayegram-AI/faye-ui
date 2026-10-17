@@ -1,5 +1,5 @@
-@layer faye.components{.faye-floating-action{position:fixed;inset-inline-end:max(var(--faye-space-6),env(safe-area-inset-right));inset-block-end:max(var(--faye-space-6),env(safe-area-inset-bottom));z-index:var(--faye-z-sticky)}.faye-floating-action[data-edge=start]{inset-inline-start:max(var(--faye-space-6),env(safe-area-inset-left));inset-inline-end:auto}}
-@layer faye.components {
- .faye-floating-actions-popup:is([data-direction=start],[data-direction=end]){display:flex;flex-direction:row;gap:var(--faye-space-1)}
- .faye-floating-actions-popup .faye-menu-item{display:flex;align-items:center;gap:var(--faye-space-2)}
+@layer faye-ui.components{.faye-ui-floating-action{position:fixed;inset-inline-end:max(var(--faye-ui-space-6),env(safe-area-inset-right));inset-block-end:max(var(--faye-ui-space-6),env(safe-area-inset-bottom));z-index:var(--faye-ui-z-sticky)}.faye-ui-floating-action[data-edge=start]{inset-inline-start:max(var(--faye-ui-space-6),env(safe-area-inset-left));inset-inline-end:auto}}
+@layer faye-ui.components {
+ .faye-ui-floating-actions-popup:is([data-direction=start],[data-direction=end]){display:flex;flex-direction:row;gap:var(--faye-ui-space-1)}
+ .faye-ui-floating-actions-popup .faye-ui-menu-item{display:flex;align-items:center;gap:var(--faye-ui-space-2)}
 }

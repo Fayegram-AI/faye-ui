@@ -1,21 +1,21 @@
-@layer faye.components{.faye-field-root{display:flex;flex-direction:column;align-items:stretch;min-inline-size:0;gap:var(--faye-space-2)}.faye-field-label,.faye-field-description,.faye-field-error{margin:0;overflow-wrap:anywhere}.faye-field-label{font-weight:var(--faye-font-weight-medium);font-size:var(--faye-font-size-sm)}.faye-field-description{color:var(--faye-color-muted);font-size:var(--faye-font-size-xs)}.faye-field-error{color:var(--faye-color-danger-text);font-size:var(--faye-font-size-xs)}}
+@layer faye-ui.components{.faye-ui-field-root{display:flex;flex-direction:column;align-items:stretch;min-inline-size:0;gap:var(--faye-ui-space-2)}.faye-ui-field-label,.faye-ui-field-description,.faye-ui-field-error{margin:0;overflow-wrap:anywhere}.faye-ui-field-label{font-weight:var(--faye-ui-font-weight-medium);font-size:var(--faye-ui-font-size-sm)}.faye-ui-field-description{color:var(--faye-ui-color-muted);font-size:var(--faye-ui-font-size-xs)}.faye-ui-field-error{color:var(--faye-ui-color-danger-text);font-size:var(--faye-ui-font-size-xs)}}
 
-@layer faye.components {
- .faye-field-root{font-family:var(--faye-font-body);line-height:var(--faye-line-normal)}
- .faye-control-label{display:inline-grid;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:var(--faye-space-3);min-inline-size:0;padding-block:var(--faye-space-1);font-family:var(--faye-font-body);font-size:var(--faye-font-size-md);line-height:round(up,calc(1em * var(--faye-line-normal)),1px);color:var(--faye-color-text);cursor:pointer}
- .faye-control-label-control{display:flex;align-items:center;justify-content:center;min-block-size:1lh}
- .faye-control-label-copy{display:grid;gap:var(--faye-space-1);min-inline-size:0;overflow-wrap:anywhere}
- .faye-control-label-description{font-size:var(--faye-font-size-sm);line-height:var(--faye-line-normal);color:var(--faye-color-muted)}
- .faye-control-label[data-disabled]{cursor:not-allowed}.faye-control-label[data-disabled]>.faye-control-label-copy{opacity:var(--faye-opacity-disabled)}
- @media(pointer:coarse){.faye-control-label{box-sizing:border-box;min-block-size:44px;padding-block:max(var(--faye-space-1),calc((44px - 1lh)/2))}}
+@layer faye-ui.components {
+ .faye-ui-field-root{font-family:var(--faye-ui-font-body);line-height:var(--faye-ui-line-normal)}
+ .faye-ui-control-label{display:inline-grid;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:var(--faye-ui-space-3);min-inline-size:0;padding-block:var(--faye-ui-space-1);font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);color:var(--faye-ui-color-text);cursor:pointer}
+ .faye-ui-control-label-control{display:flex;align-items:center;justify-content:center;min-block-size:1lh}
+ .faye-ui-control-label-copy{display:grid;gap:var(--faye-ui-space-1);min-inline-size:0;overflow-wrap:anywhere}
+ .faye-ui-control-label-description{font-size:var(--faye-ui-font-size-sm);line-height:var(--faye-ui-line-normal);color:var(--faye-ui-color-muted)}
+ .faye-ui-control-label[data-disabled]{cursor:not-allowed}.faye-ui-control-label[data-disabled]>.faye-ui-control-label-copy{opacity:var(--faye-ui-opacity-disabled)}
+ @media(pointer:coarse){.faye-ui-control-label{box-sizing:border-box;min-block-size:44px;padding-block:max(var(--faye-ui-space-1),calc((44px - 1lh)/2))}}
 }
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
-@layer faye.variants{
-.faye-field-label[data-size=sm]{font-size:var(--faye-font-size-xs)}
-.faye-field-label[data-size=md]{font-size:var(--faye-font-size-sm)}
-.faye-field-label[data-size=lg]{font-size:var(--faye-font-size-md)}
-.faye-field-label[data-tone=neutral]{color:var(--faye-color-text)}
-.faye-field-label[data-tone=accent]{color:var(--faye-color-accent-text)}
-.faye-field-label[data-tone=danger]{color:var(--faye-color-danger-text)}
+@layer faye-ui.variants{
+.faye-ui-field-label[data-size=sm]{font-size:var(--faye-ui-font-size-xs)}
+.faye-ui-field-label[data-size=md]{font-size:var(--faye-ui-font-size-sm)}
+.faye-ui-field-label[data-size=lg]{font-size:var(--faye-ui-font-size-md)}
+.faye-ui-field-label[data-tone=neutral]{color:var(--faye-ui-color-text)}
+.faye-ui-field-label[data-tone=accent]{color:var(--faye-ui-color-accent-text)}
+.faye-ui-field-label[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
 }

@@ -7,5 +7,5 @@ export function CollectedStyles({ entries, nonce }: {
     const collector = createStyleCollector();
     for (const entry of entries)
         collector.add(entry);
-    return <>{collector.entries().map(entry => <style key={entry.id} nonce={nonce} data-faye-sheet={entry.id} data-faye-order={entry.order}>{entry.css}</style>)}</>;
+    return <>{collector.entries().map(entry => <style key={entry.id} nonce={nonce} data-faye-ui-sheet={entry.id} data-faye-ui-order={entry.order}>{entry.css}</style>)}</>;
 }

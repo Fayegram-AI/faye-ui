@@ -9,7 +9,7 @@ export function axisAttributes(axes: AxisSelection): Readonly<Record<string, str
         assertIdentifier(axes[name], `scope.axes.${name}`);
         if (name.includes('.') || axes[name]!.includes('.') || ['scheme', 'density', 'direction', 'theme'].includes(name))
             throw new ContractError('scope.axes', 'expected nonreserved flat axis names and values');
-        attributes[`data-faye-axis-${name}`] = axes[name]!;
+        attributes[`data-faye-ui-axis-${name}`] = axes[name]!;
     }
     return Object.freeze(attributes);
 }
@@ -24,5 +24,5 @@ export function themeScopeAttributes(options: {
     assertIdentifier(options.themeId, 'scope.themeId');
     if (!['light', 'dark'].includes(options.scheme) || !['comfortable', 'compact'].includes(options.density ?? 'comfortable') || !['ltr', 'rtl'].includes(options.direction ?? 'ltr') || !['system', 'reduced'].includes(options.motion ?? 'system'))
         throw new ContractError('scope', 'unsupported environment value');
-    return Object.freeze({ 'data-faye-theme': options.themeId, 'data-faye-scheme': options.scheme, 'data-faye-density': options.density ?? 'comfortable', dir: options.direction ?? 'ltr', ...(options.motion === 'reduced' ? { 'data-faye-motion': 'reduced' } : {}), ...axisAttributes(options.axes ?? {}) });
+    return Object.freeze({ 'data-faye-ui-theme': options.themeId, 'data-faye-ui-scheme': options.scheme, 'data-faye-ui-density': options.density ?? 'comfortable', dir: options.direction ?? 'ltr', ...(options.motion === 'reduced' ? { 'data-faye-ui-motion': 'reduced' } : {}), ...axisAttributes(options.axes ?? {}) });
 }

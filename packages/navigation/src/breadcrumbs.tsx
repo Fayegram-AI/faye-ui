@@ -18,8 +18,8 @@ export function Breadcrumbs({ items, label = 'Breadcrumb', separator: separatorC
     const root = profilePart(profile, 'breadcrumbs', 'root');
     const itemPart = profilePart(profile, 'breadcrumbs', 'item');
     const separator = profilePart(profile, 'breadcrumbs', 'separator');
-    return <nav {...root.attributes} {...props} aria-label={props['aria-label'] ?? label} className={cx(root.className, className)}><ol className="faye-breadcrumbs">{items.map((item, index) => <li {...itemPart.attributes} className={itemPart.className} key={index}>
-        {index > 0 && <span {...separator.attributes} aria-hidden="true" className={cx('faye-breadcrumb-separator', separator.className)}>{separatorContent}</span>}
+    return <nav {...root.attributes} {...props} aria-label={props['aria-label'] ?? label} className={cx(root.className, className)}><ol className="faye-ui-breadcrumbs">{items.map((item, index) => <li {...itemPart.attributes} className={itemPart.className} key={index}>
+        {index > 0 && <span {...separator.attributes} aria-hidden="true" className={cx('faye-ui-breadcrumb-separator', separator.className)}>{separatorContent}</span>}
         {item.href ? <a href={item.href} aria-current={index === items.length - 1 ? 'page' : undefined}>{item.label}</a> : <span aria-current={index === items.length - 1 ? 'page' : undefined}>{item.label}</span>}
     </li>)}</ol></nav>;
 }

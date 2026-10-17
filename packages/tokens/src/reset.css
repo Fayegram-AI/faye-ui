@@ -1,14 +1,14 @@
-@layer faye.reset {
+@layer faye-ui.reset {
  /* Explicit scope direction survives compilers that approximate :dir() with language. */
- :where([dir="ltr"]){--faye-direction-sign:1}
- :where([dir="rtl"]){--faye-direction-sign:-1}
- :where(.faye-root){font-family:var(--faye-font-body);font-size:var(--faye-font-size-md);line-height:var(--faye-line-normal);color:var(--faye-color-text);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
- :where(.faye-root,.faye-root *,.faye-root *::before,.faye-root *::after){box-sizing:border-box}
- :where(.faye-root) :where(button,input,textarea,select){font:inherit;letter-spacing:inherit}
- :where(.faye-root) :where(button,a,input,textarea,select,[tabindex]):focus-visible{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}
- :where(.faye-root) ::selection{background:var(--faye-color-selection);color:var(--faye-color-on-selection)}
- :where(.faye-root) :where(img,svg){vertical-align:middle}
- :where(.faye-root) :where(button){touch-action:manipulation}
- :where(.faye-root) [hidden]{display:none!important}
- @media(prefers-reduced-motion:reduce){:where(.faye-root) *{scroll-behavior:auto!important}}
+ :where([dir="ltr"]){--faye-ui-direction-sign:1}
+ :where([dir="rtl"]){--faye-ui-direction-sign:-1}
+ :where(.faye-ui-root){font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:var(--faye-ui-line-normal);color:var(--faye-ui-color-text);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+ :where(.faye-ui-root,.faye-ui-root *,.faye-ui-root *::before,.faye-ui-root *::after){box-sizing:border-box}
+ :where(.faye-ui-root) :where(button,input,textarea,select){font:inherit;letter-spacing:inherit}
+ :where(.faye-ui-root) :where(button,a,input,textarea,select,[tabindex]):focus-visible{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}
+ :where(.faye-ui-root) ::selection{background:var(--faye-ui-color-selection);color:var(--faye-ui-color-on-selection)}
+ :where(.faye-ui-root) :where(img,svg){vertical-align:middle}
+ :where(.faye-ui-root) :where(button){touch-action:manipulation}
+ :where(.faye-ui-root) [hidden]{display:none!important}
+ @media(prefers-reduced-motion:reduce){:where(.faye-ui-root) *{scroll-behavior:auto!important}}
 }

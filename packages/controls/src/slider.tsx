@@ -21,8 +21,8 @@ function Root<Value extends number | readonly number[]>(input: SliderRootProps<V
 }
 function StyledRoot<Value extends number | readonly number[]>({ variants, className, scale = (value:number) => value, formatValue, ...props }: SliderRootProps<Value>) {
     const style = useComponentStyle('slider', 'root', variants);
-    const names = typeof className === 'function' ? (state: Base.Root.State) => cx('faye-slider-root', style.className, className(state)) : cx('faye-slider-root', style.className, className);
-    const element = <Base.Root<Value> {...style.attributes} {...props} data-faye-component="slider" data-faye-part="root" className={names}/>;
+    const names = typeof className === 'function' ? (state: Base.Root.State) => cx('faye-ui-slider-root', style.className, className(state)) : cx('faye-ui-slider-root', style.className, className);
+    const element = <Base.Root<Value> {...style.attributes} {...props} data-faye-ui-component="slider" data-faye-ui-part="root" className={names}/>;
     const scoped = <ComponentStyleScope name="slider" variants={variants ?? emptyVariants}>{element}</ComponentStyleScope>;
     return <Model.Provider value={{min:props.min ?? 0,max:props.max ?? 100,orientation:props.orientation ?? 'horizontal',scale,formatValue}}>{scoped}</Model.Provider>;
 }
@@ -38,7 +38,7 @@ export interface SliderMark { value:number; label?:ReactNode }
 function SliderMarks({marks,className,...props}: HTMLAttributes<HTMLDivElement> & {marks:readonly SliderMark[]}) {
     const model = useContext(Model);
     if (marks.some(mark => !Number.isFinite(mark.value) || mark.value < model.min || mark.value > model.max)) throw new RangeError('Slider marks must be inside its domain');
-    return <div {...props} className={cx('faye-slider-marks',className)} data-orientation={model.orientation} aria-hidden="true">{marks.map((mark,index) => <span key={index} className="faye-slider-mark" data-edge={mark.value === model.min ? 'start' : mark.value === model.max ? 'end' : undefined} style={{'--_mark-position':`${100*(mark.value-model.min)/(model.max-model.min)}%`} as React.CSSProperties}><span className="faye-slider-mark-dot"/>{mark.label != null && <span className="faye-slider-mark-label">{mark.label}</span>}</span>)}</div>;
+    return <div {...props} className={cx('faye-ui-slider-marks',className)} data-orientation={model.orientation} aria-hidden="true">{marks.map((mark,index) => <span key={index} className="faye-ui-slider-mark" data-edge={mark.value === model.min ? 'start' : mark.value === model.max ? 'end' : undefined} style={{'--_mark-position':`${100*(mark.value-model.min)/(model.max-model.min)}%`} as React.CSSProperties}><span className="faye-ui-slider-mark-dot"/>{mark.label != null && <span className="faye-ui-slider-mark-label">{mark.label}</span>}</span>)}</div>;
 }
 export type DiscreteSliderProps<Value extends number | readonly number[]> = Omit<SliderRootProps<Value>, 'min' | 'max' | 'step' | 'thumbCollisionBehavior'> & {allowedValues:readonly number[]};
 /** Nonuniform values retain their numeric positions; keyboard advances through allowed values without getting stuck. */

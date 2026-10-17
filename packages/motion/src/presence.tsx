@@ -77,7 +77,7 @@ export function Presence({ present, keepMounted = false, appear = false, effect 
     }, [present, appear]);
     if (!rendered && !keepMounted)
         return null;
-    return <div {...props} ref={node} className={cx('faye-presence', className)} data-effect={effect} data-state={phase} data-direction={direction} data-orientation={orientation} style={{ '--_presence-enter': enterDuration === undefined ? undefined : `${enterDuration}ms`, '--_presence-exit': exitDuration === undefined ? undefined : `${exitDuration}ms`, transformOrigin: scaleOrigin, ...style } as CSSProperties} aria-hidden={present ? undefined : true} inert={!present} hidden={!rendered}><div className="faye-presence-content">{children}</div></div>;
+    return <div {...props} ref={node} className={cx('faye-ui-presence', className)} data-effect={effect} data-state={phase} data-direction={direction} data-orientation={orientation} style={{ '--_presence-enter': enterDuration === undefined ? undefined : `${enterDuration}ms`, '--_presence-exit': exitDuration === undefined ? undefined : `${exitDuration}ms`, transformOrigin: scaleOrigin, ...style } as CSSProperties} aria-hidden={present ? undefined : true} inert={!present} hidden={!rendered}><div className="faye-ui-presence-content">{children}</div></div>;
 }
 export function Fade(props: Omit<PresenceProps, 'effect'>) { return <Presence {...props} effect="fade"/>; }
 export function Collapse(props: Omit<PresenceProps, 'effect'>) { return <Presence {...props} effect="collapse"/>; }

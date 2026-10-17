@@ -17,128 +17,128 @@
     "./alert-dialog.css": "./dist/alert-dialog.css",
     "./alert-dialog.descriptor": {
       "types": "./dist/alert-dialog.descriptor.d.ts",
-      "faye-ssr": "./dist/server/alert-dialog.descriptor.js",
+      "faye-ui-ssr": "./dist/server/alert-dialog.descriptor.js",
       "default": "./dist/alert-dialog.descriptor.js"
     },
     "./alert-dialog": {
       "types": "./dist/alert-dialog.d.ts",
-      "faye-ssr": "./dist/server/alert-dialog.js",
+      "faye-ui-ssr": "./dist/server/alert-dialog.js",
       "default": "./dist/alert-dialog.js"
     },
     "./backdrop.css": "./dist/backdrop.css",
     "./backdrop": {
       "types": "./dist/backdrop.d.ts",
-      "faye-ssr": "./dist/server/backdrop.js",
+      "faye-ui-ssr": "./dist/server/backdrop.js",
       "default": "./dist/backdrop.js"
     },
     "./context-menu.css": "./dist/context-menu.css",
     "./context-menu.descriptor": {
       "types": "./dist/context-menu.descriptor.d.ts",
-      "faye-ssr": "./dist/server/context-menu.descriptor.js",
+      "faye-ui-ssr": "./dist/server/context-menu.descriptor.js",
       "default": "./dist/context-menu.descriptor.js"
     },
     "./context-menu": {
       "types": "./dist/context-menu.d.ts",
-      "faye-ssr": "./dist/server/context-menu.js",
+      "faye-ui-ssr": "./dist/server/context-menu.js",
       "default": "./dist/context-menu.js"
     },
     "./dialog.css": "./dist/dialog.css",
     "./dialog.descriptor": {
       "types": "./dist/dialog.descriptor.d.ts",
-      "faye-ssr": "./dist/server/dialog.descriptor.js",
+      "faye-ui-ssr": "./dist/server/dialog.descriptor.js",
       "default": "./dist/dialog.descriptor.js"
     },
     "./dialog": {
       "types": "./dist/dialog.d.ts",
-      "faye-ssr": "./dist/server/dialog.js",
+      "faye-ui-ssr": "./dist/server/dialog.js",
       "default": "./dist/dialog.js"
     },
     "./drawer.css": "./dist/drawer.css",
     "./drawer": {
       "types": "./dist/drawer.d.ts",
-      "faye-ssr": "./dist/server/drawer.js",
+      "faye-ui-ssr": "./dist/server/drawer.js",
       "default": "./dist/drawer.js"
     },
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./menu.css": "./dist/menu.css",
     "./menu.descriptor": {
       "types": "./dist/menu.descriptor.d.ts",
-      "faye-ssr": "./dist/server/menu.descriptor.js",
+      "faye-ui-ssr": "./dist/server/menu.descriptor.js",
       "default": "./dist/menu.descriptor.js"
     },
     "./menu": {
       "types": "./dist/menu.d.ts",
-      "faye-ssr": "./dist/server/menu.js",
+      "faye-ui-ssr": "./dist/server/menu.js",
       "default": "./dist/menu.js"
     },
     "./modal.css": "./dist/modal.css",
     "./modal": {
       "types": "./dist/modal.d.ts",
-      "faye-ssr": "./dist/server/modal.js",
+      "faye-ui-ssr": "./dist/server/modal.js",
       "default": "./dist/modal.js"
     },
     "./popover.css": "./dist/popover.css",
     "./popover.descriptor": {
       "types": "./dist/popover.descriptor.d.ts",
-      "faye-ssr": "./dist/server/popover.descriptor.js",
+      "faye-ui-ssr": "./dist/server/popover.descriptor.js",
       "default": "./dist/popover.descriptor.js"
     },
     "./popover": {
       "types": "./dist/popover.d.ts",
-      "faye-ssr": "./dist/server/popover.js",
+      "faye-ui-ssr": "./dist/server/popover.js",
       "default": "./dist/popover.js"
     },
     "./popper.css": "./dist/popper.css",
     "./popper.descriptor": {
       "types": "./dist/popper.descriptor.d.ts",
-      "faye-ssr": "./dist/server/popper.descriptor.js",
+      "faye-ui-ssr": "./dist/server/popper.descriptor.js",
       "default": "./dist/popper.descriptor.js"
     },
     "./popper": {
       "types": "./dist/popper.d.ts",
-      "faye-ssr": "./dist/server/popper.js",
+      "faye-ui-ssr": "./dist/server/popper.js",
       "default": "./dist/popper.js"
     },
     "./portal": {
       "types": "./dist/portal.d.ts",
-      "faye-ssr": "./dist/server/portal.js",
+      "faye-ui-ssr": "./dist/server/portal.js",
       "default": "./dist/portal.js"
     },
     "./preview-card.css": "./dist/preview-card.css",
     "./preview-card.descriptor": {
       "types": "./dist/preview-card.descriptor.d.ts",
-      "faye-ssr": "./dist/server/preview-card.descriptor.js",
+      "faye-ui-ssr": "./dist/server/preview-card.descriptor.js",
       "default": "./dist/preview-card.descriptor.js"
     },
     "./preview-card": {
       "types": "./dist/preview-card.d.ts",
-      "faye-ssr": "./dist/server/preview-card.js",
+      "faye-ui-ssr": "./dist/server/preview-card.js",
       "default": "./dist/preview-card.js"
     },
     "./swipe-drawer.css": "./dist/swipe-drawer.css",
     "./swipe-drawer.descriptor": {
       "types": "./dist/swipe-drawer.descriptor.d.ts",
-      "faye-ssr": "./dist/server/swipe-drawer.descriptor.js",
+      "faye-ui-ssr": "./dist/server/swipe-drawer.descriptor.js",
       "default": "./dist/swipe-drawer.descriptor.js"
     },
     "./swipe-drawer": {
       "types": "./dist/swipe-drawer.d.ts",
-      "faye-ssr": "./dist/server/swipe-drawer.js",
+      "faye-ui-ssr": "./dist/server/swipe-drawer.js",
       "default": "./dist/swipe-drawer.js"
     },
     "./tooltip.css": "./dist/tooltip.css",
     "./tooltip.descriptor": {
       "types": "./dist/tooltip.descriptor.d.ts",
-      "faye-ssr": "./dist/server/tooltip.descriptor.js",
+      "faye-ui-ssr": "./dist/server/tooltip.descriptor.js",
       "default": "./dist/tooltip.descriptor.js"
     },
     "./tooltip": {
       "types": "./dist/tooltip.d.ts",
-      "faye-ssr": "./dist/server/tooltip.js",
+      "faye-ui-ssr": "./dist/server/tooltip.js",
       "default": "./dist/tooltip.js"
     }
   },

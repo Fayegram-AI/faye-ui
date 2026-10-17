@@ -10,7 +10,7 @@ export function readComputedTokens<const Names extends readonly string[]>(elemen
     for (const name of names) {
         if (!/^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/.test(name))
             throw new Error(`Invalid token name: ${name}`);
-        values[name] = style.getPropertyValue('--faye-' + name.replaceAll('.', '-')).trim();
+        values[name] = style.getPropertyValue('--faye-ui-' + name.replaceAll('.', '-')).trim();
     }
     return Object.freeze(values) as Readonly<Record<Names[number], string>>;
 }

@@ -1,12 +1,12 @@
-@layer faye.components{.faye-collapsible-panel{height:var(--collapsible-panel-height);overflow:hidden;transition:height var(--faye-motion-normal) var(--faye-motion-ease),opacity var(--faye-motion-normal)}.faye-collapsible-panel:is([data-starting-style],[data-ending-style]){height:0;opacity:0}.faye-collapsible-trigger{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--faye-space-1) + var(--faye-space-half));padding:0 var(--faye-space-2);font:inherit;font-family:var(--faye-font-body);font-size:var(--faye-font-size-md);line-height:round(up,calc(1em * var(--faye-line-normal)),1px);border:0;background:transparent;color:var(--faye-color-text);cursor:pointer;min-block-size:var(--faye-control-md)}}
+@layer faye-ui.components{.faye-ui-collapsible-panel{height:var(--collapsible-panel-height);overflow:hidden;transition:height var(--faye-ui-motion-normal) var(--faye-ui-motion-ease),opacity var(--faye-ui-motion-normal)}.faye-ui-collapsible-panel:is([data-starting-style],[data-ending-style]){height:0;opacity:0}.faye-ui-collapsible-trigger{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--faye-ui-space-1) + var(--faye-ui-space-half));padding:0 var(--faye-ui-space-2);font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);border:0;background:transparent;color:var(--faye-ui-color-text);cursor:pointer;min-block-size:var(--faye-ui-control-md)}}
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
-@layer faye.variants{
-.faye-collapsible-trigger[data-size=sm]{min-block-size:var(--faye-control-sm);font-size:var(--faye-font-size-sm);padding-inline:var(--faye-space-2);gap:var(--faye-space-1)}
-.faye-collapsible-trigger[data-size=md]{min-block-size:var(--faye-control-md);font-size:var(--faye-font-size-md);padding-inline:var(--faye-space-2);gap:calc(var(--faye-space-1) + var(--faye-space-half))}
-.faye-collapsible-trigger[data-size=lg]{min-block-size:var(--faye-control-lg);font-size:var(--faye-font-size-md);padding-inline:var(--faye-space-3);gap:var(--faye-space-2)}
-.faye-collapsible-trigger[data-tone=neutral]{color:var(--faye-color-text)}
-.faye-collapsible-trigger[data-tone=accent]{color:var(--faye-color-accent-text)}
-.faye-collapsible-trigger[data-tone=danger]{color:var(--faye-color-danger-text)}
-@media(pointer:coarse){.faye-collapsible-trigger[data-size],.faye-collapsible-trigger{min-block-size:44px;min-inline-size:44px}}
+@layer faye-ui.variants{
+.faye-ui-collapsible-trigger[data-size=sm]{min-block-size:var(--faye-ui-control-sm);font-size:var(--faye-ui-font-size-sm);padding-inline:var(--faye-ui-space-2);gap:var(--faye-ui-space-1)}
+.faye-ui-collapsible-trigger[data-size=md]{min-block-size:var(--faye-ui-control-md);font-size:var(--faye-ui-font-size-md);padding-inline:var(--faye-ui-space-2);gap:calc(var(--faye-ui-space-1) + var(--faye-ui-space-half))}
+.faye-ui-collapsible-trigger[data-size=lg]{min-block-size:var(--faye-ui-control-lg);font-size:var(--faye-ui-font-size-md);padding-inline:var(--faye-ui-space-3);gap:var(--faye-ui-space-2)}
+.faye-ui-collapsible-trigger[data-tone=neutral]{color:var(--faye-ui-color-text)}
+.faye-ui-collapsible-trigger[data-tone=accent]{color:var(--faye-ui-color-accent-text)}
+.faye-ui-collapsible-trigger[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
+@media(pointer:coarse){.faye-ui-collapsible-trigger[data-size],.faye-ui-collapsible-trigger{min-block-size:44px;min-inline-size:44px}}
 }

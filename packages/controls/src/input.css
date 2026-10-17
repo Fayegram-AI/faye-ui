@@ -1,19 +1,19 @@
-@layer faye.components {
- .faye-input-root,.faye-textarea{box-sizing:border-box;inline-size:100%;min-inline-size:0;background:var(--faye-color-surface);color:var(--faye-color-text);border:var(--faye-border-width) solid var(--faye-color-border-strong);border-radius:var(--faye-radius-control);font:inherit;font-family:var(--faye-font-body);font-size:var(--faye-font-size-md);line-height:var(--faye-line-normal);padding:var(--faye-space-2) var(--faye-space-3);transition:border-color var(--faye-motion-fast) var(--faye-motion-ease),outline-color var(--faye-motion-fast) var(--faye-motion-ease)}
- .faye-input-root{block-size:max(var(--faye-control-md),calc(round(up,1lh,1px) + 2 * var(--faye-border-width)));padding-block:0}.faye-input-root[data-size=sm]{block-size:max(var(--faye-control-sm),calc(round(up,1lh,1px) + 2 * var(--faye-border-width)));font-size:var(--faye-font-size-sm)}.faye-input-root[data-size=lg]{block-size:max(var(--faye-control-lg),calc(round(up,1lh,1px) + 2 * var(--faye-border-width)))}
- .faye-input-root::placeholder,.faye-textarea::placeholder{color:var(--faye-color-placeholder)}
- .faye-input-root:focus-visible,.faye-textarea:focus-visible{border-color:var(--faye-color-focus);outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}
- .faye-input-root[aria-invalid=true],.faye-textarea[aria-invalid=true]{border-color:var(--faye-color-danger-text)}
- .faye-input-root:disabled,.faye-textarea:disabled{color:var(--faye-color-disabled);cursor:not-allowed;background:var(--faye-color-disabled-surface);border-color:var(--faye-color-disabled-border)}
- .faye-input-root[readonly],.faye-textarea[readonly]{background:var(--faye-color-readonly-surface)}
- @media(pointer:coarse){.faye-input-root,.faye-textarea{font-size:var(--faye-font-size-touch)}}
+@layer faye-ui.components {
+ .faye-ui-input-root,.faye-ui-textarea{box-sizing:border-box;inline-size:100%;min-inline-size:0;background:var(--faye-ui-color-surface);color:var(--faye-ui-color-text);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-control);font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:var(--faye-ui-line-normal);padding:var(--faye-ui-space-2) var(--faye-ui-space-3);transition:border-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),outline-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ .faye-ui-input-root{block-size:max(var(--faye-ui-control-md),calc(round(up,1lh,1px) + 2 * var(--faye-ui-border-width)));padding-block:0}.faye-ui-input-root[data-size=sm]{block-size:max(var(--faye-ui-control-sm),calc(round(up,1lh,1px) + 2 * var(--faye-ui-border-width)));font-size:var(--faye-ui-font-size-sm)}.faye-ui-input-root[data-size=lg]{block-size:max(var(--faye-ui-control-lg),calc(round(up,1lh,1px) + 2 * var(--faye-ui-border-width)))}
+ .faye-ui-input-root::placeholder,.faye-ui-textarea::placeholder{color:var(--faye-ui-color-placeholder)}
+ .faye-ui-input-root:focus-visible,.faye-ui-textarea:focus-visible{border-color:var(--faye-ui-color-focus);outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}
+ .faye-ui-input-root[aria-invalid=true],.faye-ui-textarea[aria-invalid=true]{border-color:var(--faye-ui-color-danger-text)}
+ .faye-ui-input-root:disabled,.faye-ui-textarea:disabled{color:var(--faye-ui-color-disabled);cursor:not-allowed;background:var(--faye-ui-color-disabled-surface);border-color:var(--faye-ui-color-disabled-border)}
+ .faye-ui-input-root[readonly],.faye-ui-textarea[readonly]{background:var(--faye-ui-color-readonly-surface)}
+ @media(pointer:coarse){.faye-ui-input-root,.faye-ui-textarea{font-size:var(--faye-ui-font-size-touch)}}
 }
 
-@layer faye.variants{@media(pointer:coarse){.faye-input-root{min-block-size:44px}}}
+@layer faye-ui.variants{@media(pointer:coarse){.faye-ui-input-root{min-block-size:44px}}}
 
-@layer faye.components{.faye-textarea[data-size=sm]{font-size:var(--faye-font-size-sm);padding:var(--faye-space-1) var(--faye-space-2)}.faye-textarea[data-size=lg]{font-size:var(--faye-font-size-lg);padding:var(--faye-space-3)}}
+@layer faye-ui.components{.faye-ui-textarea[data-size=sm]{font-size:var(--faye-ui-font-size-sm);padding:var(--faye-ui-space-1) var(--faye-ui-space-2)}.faye-ui-textarea[data-size=lg]{font-size:var(--faye-ui-font-size-lg);padding:var(--faye-ui-space-3)}}
 
-@layer faye.components{
-.faye-input-root:where([data-variant=filled]),.faye-textarea:where([data-variant=filled]){background:var(--faye-color-subtle);border-color:transparent;border-block-end-color:var(--faye-color-border-strong)}
-.faye-input-root:where([data-variant=plain]),.faye-textarea:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-color-border-strong);border-radius:0}
+@layer faye-ui.components{
+.faye-ui-input-root:where([data-variant=filled]),.faye-ui-textarea:where([data-variant=filled]){background:var(--faye-ui-color-subtle);border-color:transparent;border-block-end-color:var(--faye-ui-color-border-strong)}
+.faye-ui-input-root:where([data-variant=plain]),.faye-ui-textarea:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-ui-color-border-strong);border-radius:0}
 }

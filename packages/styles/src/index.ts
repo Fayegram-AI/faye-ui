@@ -1,7 +1,7 @@
 import { assertIdentifier, assertPortable, assertRecord, validateTokenContract, ContractError, deepFreeze, validateDescriptor, type ComponentDescriptor, type ComponentSheet, type SheetPatch, type StyleRule, type Declarations, type CompiledSheet, type TokenContract } from '@fayegram-ai/contracts';
 import { contract as defaultContract } from '@fayegram-ai/tokens/contract';
 import { breakpoints } from '@fayegram-ai/tokens/scales';
-export const LAYERS = '@layer faye.reset,faye.tokens,faye.base,faye.components,faye.variants,faye.brand,faye.product,faye.local;';
+export const LAYERS = '@layer faye-ui.reset,faye-ui.tokens,faye-ui.base,faye-ui.components,faye-ui.variants,faye-ui.brand,faye-ui.product,faye-ui.local;';
 import { declarations } from './_declarations.js';
 const states: Record<string, string> = { hover: ':hover', active: ':active', 'focus-visible': ':focus-visible', disabled: ':is(:disabled,[data-disabled],[aria-disabled="true"])', checked: ':is(:checked,[data-checked],[aria-checked="true"])', selected: ':is([data-selected],[aria-selected="true"])', open: ':is([data-open],[data-popup-open])', invalid: ':is([data-invalid],[aria-invalid="true"])' };
 function validateSheetShape(sheet: ComponentSheet): void {
@@ -95,7 +95,7 @@ export function compileSheet(sheet: ComponentSheet, descriptor: ComponentDescrip
     assertIdentifier(sheet.id, 'sheet.id');
     if (sheet.schemaVersion !== 1 || sheet.component !== descriptor.name)
         throw new ContractError('sheet', 'schema or component mismatch');
-    const classes = Object.fromEntries(descriptor.parts.map(part => [part, `faye-s-${sheet.id.replaceAll('.', '_')}__${descriptor.name.replaceAll('.', '_')}__${part}`]));
+    const classes = Object.fromEntries(descriptor.parts.map(part => [part, `faye-ui-s-${sheet.id.replaceAll('.', '_')}__${descriptor.name.replaceAll('.', '_')}__${part}`]));
     const provenance: Record<string, string> = {};
     for (const [key, value] of Object.entries(sheet.defaults ?? {})) {
         if (!descriptor.variants || !Object.hasOwn(descriptor.variants, key) || !descriptor.variants[key]?.includes(String(value)))
@@ -130,7 +130,7 @@ export function compileSheet(sheet: ComponentSheet, descriptor: ComponentDescrip
         }
         return rule.media ? `@media ${rule.media}{${body}}` : body;
     }).join('\n');
-    return deepFreeze({ css: `${LAYERS}\n@layer faye.${layer}{\n${css}\n}`, profile: { schemaVersion: 1, id: sheet.id, component: sheet.component, classes, defaults: { ...sheet.defaults } }, provenance });
+    return deepFreeze({ css: `${LAYERS}\n@layer faye-ui.${layer}{\n${css}\n}`, profile: { schemaVersion: 1, id: sheet.id, component: sheet.component, classes, defaults: { ...sheet.defaults } }, provenance });
 }
 /** Named rules replace in place; newly named rules append. Invalid removals fail loudly. */
 export function extendSheet(base: ComponentSheet, patch: SheetPatch): ComponentSheet {

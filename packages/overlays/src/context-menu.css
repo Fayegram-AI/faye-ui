@@ -1,11 +1,11 @@
-@layer faye.components{.faye-context-menu-trigger{touch-action:manipulation}}
+@layer faye-ui.components{.faye-ui-context-menu-trigger{touch-action:manipulation}}
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
-@layer faye.variants{
-.faye-context-menu-trigger[data-size=sm]{min-block-size:var(--faye-control-sm)}
-.faye-context-menu-trigger[data-size=md]{min-block-size:var(--faye-control-md)}
-.faye-context-menu-trigger[data-size=lg]{min-block-size:var(--faye-control-lg)}
-.faye-context-menu-trigger[data-tone=neutral]{color:var(--faye-color-text)}
-.faye-context-menu-trigger[data-tone=accent]{color:var(--faye-color-accent-text)}
-.faye-context-menu-trigger[data-tone=danger]{color:var(--faye-color-danger-text)}
+@layer faye-ui.variants{
+.faye-ui-context-menu-trigger[data-size=sm]{min-block-size:var(--faye-ui-control-sm)}
+.faye-ui-context-menu-trigger[data-size=md]{min-block-size:var(--faye-ui-control-md)}
+.faye-ui-context-menu-trigger[data-size=lg]{min-block-size:var(--faye-ui-control-lg)}
+.faye-ui-context-menu-trigger[data-tone=neutral]{color:var(--faye-ui-color-text)}
+.faye-ui-context-menu-trigger[data-tone=accent]{color:var(--faye-ui-color-accent-text)}
+.faye-ui-context-menu-trigger[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
 }

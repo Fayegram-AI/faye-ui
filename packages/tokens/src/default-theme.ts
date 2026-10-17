@@ -2,11 +2,11 @@
 import type {ThemeDefinition} from '@fayegram-ai/contracts';
 export const defaultTheme={
   "schemaVersion": 1,
-  "id": "faye",
+  "id": "faye-ui",
   "tokens": {
     "color.canvas": {
       "$type": "color",
-      "$value": "#fafaf9",
+      "$value": "#fafafd",
       "description": "color canvas"
     },
     "color.surface": {
@@ -21,57 +21,57 @@ export const defaultTheme={
     },
     "color.subtle": {
       "$type": "color",
-      "$value": "#f3f4f3",
+      "$value": "#f3f4fa",
       "description": "color subtle"
     },
     "color.hover": {
       "$type": "color",
-      "$value": "#eceeec",
+      "$value": "#eceef6",
       "description": "color hover"
     },
     "color.pressed": {
       "$type": "color",
-      "$value": "#e1e5e2",
+      "$value": "#e2e5f0",
       "description": "color pressed"
     },
     "color.text": {
       "$type": "color",
-      "$value": "#202522",
+      "$value": "#252936",
       "description": "color text"
     },
     "color.muted": {
       "$type": "color",
-      "$value": "#59635d",
+      "$value": "#5d6375",
       "description": "color muted"
     },
     "color.faint": {
       "$type": "color",
-      "$value": "#657269",
+      "$value": "#676e82",
       "description": "color faint"
     },
     "color.border": {
       "$type": "color",
-      "$value": "#d9dfda",
+      "$value": "#dce0eb",
       "description": "color border"
     },
     "color.border-strong": {
       "$type": "color",
-      "$value": "#819087",
+      "$value": "#838b9f",
       "description": "color border strong"
     },
     "color.accent": {
       "$type": "color",
-      "$value": "#246858",
+      "$value": "#606fbd",
       "description": "accent solid fill; use color.accent-text for text on neutral surfaces"
     },
     "color.accent-hover": {
       "$type": "color",
-      "$value": "#205e4f",
+      "$value": "#5664aa",
       "description": "accent hover solid interaction fill"
     },
     "color.accent-soft": {
       "$type": "color",
-      "$value": "#e6f1eb",
+      "$value": "#eceef7",
       "description": "Low-emphasis accent surface, paired with color.accent-text"
     },
     "color.on-accent": {
@@ -81,7 +81,7 @@ export const defaultTheme={
     },
     "color.focus": {
       "$type": "color",
-      "$value": "#28765e",
+      "$value": "#515d9f",
       "description": "color focus"
     },
     "color.danger": {
@@ -91,7 +91,7 @@ export const defaultTheme={
     },
     "color.danger-soft": {
       "$type": "color",
-      "$value": "#faeeee",
+      "$value": "#f4e7e7",
       "description": "Low-emphasis danger surface, paired with color.danger-text"
     },
     "color.success": {
@@ -101,7 +101,7 @@ export const defaultTheme={
     },
     "color.success-soft": {
       "$type": "color",
-      "$value": "#eaf3ec",
+      "$value": "#e5ede8",
       "description": "Low-emphasis success surface, paired with color.success-text"
     },
     "color.warning": {
@@ -111,7 +111,7 @@ export const defaultTheme={
     },
     "color.warning-soft": {
       "$type": "color",
-      "$value": "#f8f1e2",
+      "$value": "#f0ebe4",
       "description": "Low-emphasis warning surface, paired with color.warning-text"
     },
     "color.info": {
@@ -121,12 +121,12 @@ export const defaultTheme={
     },
     "color.info-soft": {
       "$type": "color",
-      "$value": "#ecf1f8",
+      "$value": "#e7ecf2",
       "description": "Low-emphasis info surface, paired with color.info-text"
     },
     "color.backdrop": {
       "$type": "color",
-      "$value": "rgb(15 22 18 / 0.32)",
+      "$value": "rgb(21 25 40 / 0.32)",
       "description": "color backdrop"
     },
     "font.body": {
@@ -431,40 +431,40 @@ export const defaultTheme={
     },
     "color.accent-active": {
       "$type": "color",
-      "$value": "#1e5548",
+      "$value": "#4f5b9b",
       "description": "accent active solid interaction fill"
     },
     "color.accent-text": {
       "$type": "color",
-      "$value": "#246858"
+      "$value": "#515d9f"
     },
     "color.secondary": {
       "$type": "color",
-      "$value": "#56558b",
+      "$value": "#a16b63",
       "description": "secondary solid fill; use color.secondary-text for text on neutral surfaces"
     },
     "color.secondary-hover": {
       "$type": "color",
-      "$value": "#4d4d7d",
+      "$value": "#aa7a73",
       "description": "secondary hover solid interaction fill"
     },
     "color.secondary-active": {
       "$type": "color",
-      "$value": "#474672",
+      "$value": "#b2867f",
       "description": "secondary active solid interaction fill"
     },
     "color.secondary-soft": {
       "$type": "color",
-      "$value": "#eeeef5",
+      "$value": "#f4edec",
       "description": "Low-emphasis secondary surface, paired with color.secondary-text"
     },
     "color.secondary-text": {
       "$type": "color",
-      "$value": "#56558b"
+      "$value": "#825750"
     },
     "color.on-secondary": {
       "$type": "color",
-      "$value": "#ffffff",
+      "$value": "#000000",
       "description": "Text and icons on secondary solid fills and their hover/active states"
     },
     "color.on-danger": {
@@ -559,12 +559,12 @@ export const defaultTheme={
     },
     "color.neutral-hover": {
       "$type": "color",
-      "$value": "#343c36",
+      "$value": "#3c4255",
       "description": "Neutral solid hover fill"
     },
     "color.neutral-active": {
       "$type": "color",
-      "$value": "#455047",
+      "$value": "#50576d",
       "description": "Neutral solid active fill"
     },
     "color.inverse": {
@@ -1385,19 +1385,19 @@ export const defaultTheme={
     },
     "color.accent-soft-hover": {
       "$type": "color",
-      "$value": "#d8e4e1"
+      "$value": "#e2e5f3"
     },
     "color.accent-soft-active": {
       "$type": "color",
-      "$value": "#cadbd7"
+      "$value": "#d9dcef"
     },
     "color.secondary-soft-hover": {
       "$type": "color",
-      "$value": "#e1e0ea"
+      "$value": "#eee4e3"
     },
     "color.secondary-soft-active": {
       "$type": "color",
-      "$value": "#d6d6e3"
+      "$value": "#e8dbda"
     },
     "color.danger-soft-hover": {
       "$type": "color",
@@ -1448,59 +1448,59 @@ export const defaultTheme={
     "dark": {
       "color.canvas": {
         "$type": "color",
-        "$value": "#171b19"
+        "$value": "#181b25"
       },
       "color.surface": {
         "$type": "color",
-        "$value": "#1e2420"
+        "$value": "#202431"
       },
       "color.raised": {
         "$type": "color",
-        "$value": "#242c26"
+        "$value": "#282d3c"
       },
       "color.subtle": {
         "$type": "color",
-        "$value": "#252d27"
+        "$value": "#292e3e"
       },
       "color.hover": {
         "$type": "color",
-        "$value": "#2e3831"
+        "$value": "#303648"
       },
       "color.pressed": {
         "$type": "color",
-        "$value": "#39443c"
+        "$value": "#3b4257"
       },
       "color.text": {
         "$type": "color",
-        "$value": "#ecf0ed"
+        "$value": "#eef0f8"
       },
       "color.muted": {
         "$type": "color",
-        "$value": "#b1beb4"
+        "$value": "#b8bfd2"
       },
       "color.faint": {
         "$type": "color",
-        "$value": "#93a298"
+        "$value": "#a0a9bf"
       },
       "color.border": {
         "$type": "color",
-        "$value": "#39453c"
+        "$value": "#3c4358"
       },
       "color.border-strong": {
         "$type": "color",
-        "$value": "#697b6e"
+        "$value": "#7a849e"
       },
       "color.accent": {
         "$type": "color",
-        "$value": "#92cbb1"
+        "$value": "#adb9ee"
       },
       "color.accent-hover": {
         "$type": "color",
-        "$value": "#9dd0b9"
+        "$value": "#b5c0f0"
       },
       "color.accent-soft": {
         "$type": "color",
-        "$value": "#253e32"
+        "$value": "#313648"
       },
       "color.on-accent": {
         "$type": "color",
@@ -1508,7 +1508,7 @@ export const defaultTheme={
       },
       "color.focus": {
         "$type": "color",
-        "$value": "#a4dbbf"
+        "$value": "#adb9ee"
       },
       "color.danger": {
         "$type": "color",
@@ -1516,7 +1516,7 @@ export const defaultTheme={
       },
       "color.danger-soft": {
         "$type": "color",
-        "$value": "#442b2c"
+        "$value": "#393440"
       },
       "color.success": {
         "$type": "color",
@@ -1524,7 +1524,7 @@ export const defaultTheme={
       },
       "color.success-soft": {
         "$type": "color",
-        "$value": "#273c2c"
+        "$value": "#2f3940"
       },
       "color.warning": {
         "$type": "color",
@@ -1532,7 +1532,7 @@ export const defaultTheme={
       },
       "color.warning-soft": {
         "$type": "color",
-        "$value": "#3e3624"
+        "$value": "#37373b"
       },
       "color.info": {
         "$type": "color",
@@ -1540,11 +1540,11 @@ export const defaultTheme={
       },
       "color.info-soft": {
         "$type": "color",
-        "$value": "#27364a"
+        "$value": "#303748"
       },
       "color.backdrop": {
         "$type": "color",
-        "$value": "rgb(0 0 0 / 0.50)"
+        "$value": "rgb(9 12 23 / 0.55)"
       },
       "shadow.overlay": {
         "$type": "shadow",
@@ -1552,31 +1552,31 @@ export const defaultTheme={
       },
       "color.accent-active": {
         "$type": "color",
-        "$value": "#a6d4bf"
+        "$value": "#bcc6f1"
       },
       "color.accent-text": {
         "$type": "color",
-        "$value": "#92cbb1"
+        "$value": "#adb9ee"
       },
       "color.secondary": {
         "$type": "color",
-        "$value": "#bdbcec"
+        "$value": "#e1b3ab"
       },
       "color.secondary-hover": {
         "$type": "color",
-        "$value": "#c4c3ee"
+        "$value": "#e4bbb3"
       },
       "color.secondary-active": {
         "$type": "color",
-        "$value": "#c9c8ef"
+        "$value": "#e6c1ba"
       },
       "color.secondary-soft": {
         "$type": "color",
-        "$value": "#282735"
+        "$value": "#373540"
       },
       "color.secondary-text": {
         "$type": "color",
-        "$value": "#bdbcec"
+        "$value": "#e1b3ab"
       },
       "color.on-secondary": {
         "$type": "color",
@@ -1648,11 +1648,11 @@ export const defaultTheme={
       },
       "color.neutral-hover": {
         "$type": "color",
-        "$value": "#d7e0d9"
+        "$value": "#d8def0"
       },
       "color.neutral-active": {
         "$type": "color",
-        "$value": "#c3cfc6"
+        "$value": "#c5cde4"
       },
       "shadow.raised": {
         "$type": "shadow",
@@ -1664,51 +1664,51 @@ export const defaultTheme={
       },
       "color.accent-soft-hover": {
         "$type": "color",
-        "$value": "#33423a"
+        "$value": "#393f53"
       },
       "color.accent-soft-active": {
         "$type": "color",
-        "$value": "#3a4c43"
+        "$value": "#42485e"
       },
       "color.secondary-soft-hover": {
         "$type": "color",
-        "$value": "#3b3f45"
+        "$value": "#433e47"
       },
       "color.secondary-soft-active": {
         "$type": "color",
-        "$value": "#444851"
+        "$value": "#4e464e"
       },
       "color.danger-soft-hover": {
         "$type": "color",
-        "$value": "#443c39"
+        "$value": "#453c47"
       },
       "color.danger-soft-active": {
         "$type": "color",
-        "$value": "#504441"
+        "$value": "#52444e"
       },
       "color.success-soft-hover": {
         "$type": "color",
-        "$value": "#36443a"
+        "$value": "#374448"
       },
       "color.success-soft-active": {
         "$type": "color",
-        "$value": "#3d4e42"
+        "$value": "#3f4e4f"
       },
       "color.warning-soft-hover": {
         "$type": "color",
-        "$value": "#414032"
+        "$value": "#434040"
       },
       "color.warning-soft-active": {
         "$type": "color",
-        "$value": "#4d4a38"
+        "$value": "#4f4a44"
       },
       "color.info-soft-hover": {
         "$type": "color",
-        "$value": "#364145"
+        "$value": "#384153"
       },
       "color.info-soft-active": {
         "$type": "color",
-        "$value": "#3e4b51"
+        "$value": "#404b5e"
       }
     }
   },

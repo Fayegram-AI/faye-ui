@@ -17,14 +17,14 @@ export function PackedMasonry({ profile, columns = 3, gap = '4', className, styl
     useImperativeHandle(ref, () => root.current!, []);
     const config = profilePart(profile,'packed-masonry','root');
     const responsive = typeof columns === 'number' ? { base: columns } : columns;
-    const variables = Object.fromEntries(Object.entries(responsive).map(([key,value]) => [`--faye-packed-${key}`,value]));
+    const variables = Object.fromEntries(Object.entries(responsive).map(([key,value]) => [`--faye-ui-packed-${key}`,value]));
     useLayoutEffect(() => {
         const node = root.current, view = node?.ownerDocument.defaultView;
         if (!node || !view) return;
         let frame = 0;
         const items = Array.from(node.children) as HTMLElement[];
         const measure = () => {
-            const computed = view.getComputedStyle(node), count = Math.max(1, Math.min(6, parseInt(computed.getPropertyValue('--faye-packed-columns')) || 1));
+            const computed = view.getComputedStyle(node), count = Math.max(1, Math.min(6, parseInt(computed.getPropertyValue('--faye-ui-packed-columns')) || 1));
             const spacing = parseFloat(computed.columnGap) || 0;
             const width = node.clientWidth;
             if (!width) return;
@@ -51,5 +51,5 @@ export function PackedMasonry({ profile, columns = 3, gap = '4', className, styl
         return () => { view.cancelAnimationFrame(frame); observer?.disconnect(); view.removeEventListener('resize',schedule); node.removeEventListener('load',schedule,true); };
     }, [children, columns, gap]);
     const item = profilePart(profile,'packed-masonry','item');
-    return <div {...config.attributes} {...props} ref={root} className={['faye-packed-masonry',config.className,className].filter(Boolean).join(' ')} style={{...variables,'--faye-packed-gap':`var(--faye-space-${gap})`,...style} as CSSProperties}>{Children.toArray(children).map((child,index) => <div key={typeof child === 'object' && child !== null && 'key' in child ? child.key : index} {...item.attributes} className={['faye-packed-masonry-item',item.className].filter(Boolean).join(' ')}>{child}</div>)}</div>;
+    return <div {...config.attributes} {...props} ref={root} className={['faye-ui-packed-masonry',config.className,className].filter(Boolean).join(' ')} style={{...variables,'--faye-ui-packed-gap':`var(--faye-ui-space-${gap})`,...style} as CSSProperties}>{Children.toArray(children).map((child,index) => <div key={typeof child === 'object' && child !== null && 'key' in child ? child.key : index} {...item.attributes} className={['faye-ui-packed-masonry-item',item.className].filter(Boolean).join(' ')}>{child}</div>)}</div>;
 }

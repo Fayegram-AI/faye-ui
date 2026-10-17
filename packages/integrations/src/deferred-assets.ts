@@ -99,7 +99,7 @@ export async function loadDeferredModule<T>(options: DeferredModuleOptions<T>): 
             if (!record) {
                 const link = document.createElement('link');
                 link.rel = 'stylesheet'; link.href = asset.href; link.media = 'not all';
-                link.dataset.fayeDeferred = ''; link.dataset.fayeOrder = String(asset.order);
+                link.dataset.fayeUiDeferred = ''; link.dataset.fayeUiOrder = String(asset.order);
                 if (nonce) link.nonce = nonce;
                 if (asset.integrity) { link.integrity = asset.integrity; link.crossOrigin = 'anonymous'; }
                 let cancel!: () => void;

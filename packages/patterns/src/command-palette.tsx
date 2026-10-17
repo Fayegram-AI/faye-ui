@@ -34,11 +34,11 @@ export function CommandPalette(input: CommandPaletteProps) {
             onOpenChange(next);
             if (!next)
                 setQuery('');
-        }}><Dialog.Portal><Dialog.Backdrop /><Dialog.Popup className="faye-command-palette"><Dialog.Title>{title}</Dialog.Title><Combobox.Root<Command> inline open filter={null} items={filtered} value={null} inputValue={query} onInputValueChange={setQuery} onValueChange={value => {
+        }}><Dialog.Portal><Dialog.Backdrop /><Dialog.Popup className="faye-ui-command-palette"><Dialog.Title>{title}</Dialog.Title><Combobox.Root<Command> inline open filter={null} items={filtered} value={null} inputValue={query} onInputValueChange={setQuery} onValueChange={value => {
             if (value) {
                 onSelect(value);
                 onOpenChange(false);
                 setQuery('');
             }
-        }} itemToStringLabel={item => item.label}><Combobox.Input aria-label={title} placeholder={placeholder} className="faye-command-input"/><Combobox.List className="faye-command-list">{(command: Command) => <Combobox.Item key={command.id} value={command} disabled={command.disabled}><div>{command.label}{command.description && <small>{command.description}</small>}</div></Combobox.Item>}</Combobox.List><Combobox.Empty>{emptyMessage}</Combobox.Empty></Combobox.Root><Dialog.Close className="faye-command-close">{closeLabel}</Dialog.Close></Dialog.Popup></Dialog.Portal></Dialog.Root>;
+        }} itemToStringLabel={item => item.label}><Combobox.Input aria-label={title} placeholder={placeholder} className="faye-ui-command-input"/><Combobox.List className="faye-ui-command-list">{(command: Command) => <Combobox.Item key={command.id} value={command} disabled={command.disabled}><div>{command.label}{command.description && <small>{command.description}</small>}</div></Combobox.Item>}</Combobox.List><Combobox.Empty>{emptyMessage}</Combobox.Empty></Combobox.Root><Dialog.Close className="faye-ui-command-close">{closeLabel}</Dialog.Close></Dialog.Popup></Dialog.Portal></Dialog.Root>;
 }

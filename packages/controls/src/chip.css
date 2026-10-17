@@ -1,28 +1,28 @@
-@layer faye.components{
-.faye-chip{--_chip-frame:1.75rem;box-sizing:border-box;font-family:var(--faye-font-body);display:inline-flex;align-items:center;min-block-size:var(--_chip-frame);max-inline-size:100%;min-inline-size:0;vertical-align:middle;line-height:round(up,calc(1em * var(--faye-line-normal)),1px);border:var(--faye-border-width) solid var(--faye-color-border);border-radius:var(--faye-radius-control);background:var(--faye-color-subtle);color:var(--faye-color-text);font-size:var(--faye-font-size-xs)}
-.faye-chip[data-size=sm]{--_chip-frame:1.5rem;font-size:var(--faye-font-size-xs)}
-.faye-chip[data-tone=accent],.faye-chip[data-selected]{background:var(--faye-color-accent-soft);color:var(--faye-color-accent-text);border-color:var(--faye-color-accent-text)}
-.faye-chip[data-tone=danger]{background:var(--faye-color-danger-soft);color:var(--faye-color-danger-text)}
-.faye-chip[data-variant=outline]{background:transparent}
-.faye-chip[data-disabled]{opacity:var(--faye-opacity-disabled)}
-.faye-chip-content,.faye-chip-action{display:inline-flex;align-items:center;justify-content:center;gap:var(--faye-space-1);min-inline-size:0;min-block-size:calc(var(--_chip-frame) - 2 * var(--faye-border-width));padding:0 var(--faye-space-2)}
-.faye-chip-label{display:inline-flex;align-items:center;gap:var(--faye-space-1);min-inline-size:0;overflow-wrap:anywhere}.faye-chip[data-overflow=nowrap] .faye-chip-label{white-space:nowrap}
-.faye-chip-content>svg,.faye-chip-action>svg{flex:none}
-.faye-chip :is(button,a){box-sizing:border-box;border:0;border-radius:inherit;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-.faye-chip-remove{display:inline-grid;place-items:center;align-self:center;flex:none;min-inline-size:1.5rem;min-block-size:1.5rem;padding:0}
-.faye-chip :is(button,a):is(:disabled,[aria-disabled=true]){cursor:not-allowed}
-.faye-chip :is(button,a):focus-visible{outline:var(--faye-focus-width) solid var(--faye-color-focus);outline-offset:var(--faye-focus-offset)}
-@media(hover:hover){.faye-chip :is(button,a):not(:disabled,[aria-disabled=true]):hover{background:var(--faye-color-hover)}}
-.faye-chip :is(button,a):not(:disabled,[aria-disabled=true]):active{background:var(--faye-color-pressed)}
+@layer faye-ui.components{
+.faye-ui-chip{--_chip-frame:1.75rem;box-sizing:border-box;font-family:var(--faye-ui-font-body);display:inline-flex;align-items:center;min-block-size:var(--_chip-frame);max-inline-size:100%;min-inline-size:0;vertical-align:middle;line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-radius:var(--faye-ui-radius-control);background:var(--faye-ui-color-subtle);color:var(--faye-ui-color-text);font-size:var(--faye-ui-font-size-xs)}
+.faye-ui-chip[data-size=sm]{--_chip-frame:1.5rem;font-size:var(--faye-ui-font-size-xs)}
+.faye-ui-chip[data-tone=accent],.faye-ui-chip[data-selected]{background:var(--faye-ui-color-accent-soft);color:var(--faye-ui-color-accent-text);border-color:var(--faye-ui-color-accent-text)}
+.faye-ui-chip[data-tone=danger]{background:var(--faye-ui-color-danger-soft);color:var(--faye-ui-color-danger-text)}
+.faye-ui-chip[data-variant=outline]{background:transparent}
+.faye-ui-chip[data-disabled]{opacity:var(--faye-ui-opacity-disabled)}
+.faye-ui-chip-content,.faye-ui-chip-action{display:inline-flex;align-items:center;justify-content:center;gap:var(--faye-ui-space-1);min-inline-size:0;min-block-size:calc(var(--_chip-frame) - 2 * var(--faye-ui-border-width));padding:0 var(--faye-ui-space-2)}
+.faye-ui-chip-label{display:inline-flex;align-items:center;gap:var(--faye-ui-space-1);min-inline-size:0;overflow-wrap:anywhere}.faye-ui-chip[data-overflow=nowrap] .faye-ui-chip-label{white-space:nowrap}
+.faye-ui-chip-content>svg,.faye-ui-chip-action>svg{flex:none}
+.faye-ui-chip :is(button,a){box-sizing:border-box;border:0;border-radius:inherit;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.faye-ui-chip-remove{display:inline-grid;place-items:center;align-self:center;flex:none;min-inline-size:1.5rem;min-block-size:1.5rem;padding:0}
+.faye-ui-chip :is(button,a):is(:disabled,[aria-disabled=true]){cursor:not-allowed}
+.faye-ui-chip :is(button,a):focus-visible{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}
+@media(hover:hover){.faye-ui-chip :is(button,a):not(:disabled,[aria-disabled=true]):hover{background:var(--faye-ui-color-hover)}}
+.faye-ui-chip :is(button,a):not(:disabled,[aria-disabled=true]):active{background:var(--faye-ui-color-pressed)}
 }
-@layer faye.variants{
-@media(pointer:coarse){.faye-chip :is(button,a){min-inline-size:44px;min-block-size:44px}}
-@media(forced-colors:active){.faye-chip{border-color:CanvasText}.faye-chip[data-selected]{outline:2px solid Highlight}}
+@layer faye-ui.variants{
+@media(pointer:coarse){.faye-ui-chip :is(button,a){min-inline-size:44px;min-block-size:44px}}
+@media(forced-colors:active){.faye-ui-chip{border-color:CanvasText}.faye-ui-chip[data-selected]{outline:2px solid Highlight}}
 }
 
-@layer faye.components{.faye-chip{inline-size:fit-content}}
+@layer faye-ui.components{.faye-ui-chip{inline-size:fit-content}}
 
-@layer faye.components {
- .faye-chip{transition:background-color var(--faye-motion-fast) var(--faye-motion-ease),border-color var(--faye-motion-fast) var(--faye-motion-ease),color var(--faye-motion-fast) var(--faye-motion-ease)}
- .faye-chip :is(button,a){transition:background-color var(--faye-motion-fast) var(--faye-motion-ease)}
+@layer faye-ui.components {
+ .faye-ui-chip{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),border-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ .faye-ui-chip :is(button,a){transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
 }

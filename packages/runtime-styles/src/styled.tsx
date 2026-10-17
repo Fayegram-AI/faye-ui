@@ -27,8 +27,8 @@ export function styled<E extends ElementType>(element: E, { sheet, part = 'root'
             return [`data-${key}`, String(value)];
         }));
         const forwarded = Object.fromEntries(Object.entries(rest).filter(([key]) => shouldForwardProp?.(key) ?? true));
-        return <><RuntimeSheet entry={entry}/>{createElement(element, { ...attributes, ...forwarded, className: [className, localClass].filter(Boolean).join(' '), 'data-faye-component': sheet.profile.component, 'data-faye-part': part })}</>;
+        return <><RuntimeSheet entry={entry}/>{createElement(element, { ...attributes, ...forwarded, className: [className, localClass].filter(Boolean).join(' '), 'data-faye-ui-component': sheet.profile.component, 'data-faye-ui-part': part })}</>;
     }
-    StyledComponent.displayName = `FayeStyled(${typeof element === 'string' ? element : sheet.profile.component})`;
+    StyledComponent.displayName = `FayeUIStyled(${typeof element === 'string' ? element : sheet.profile.component})`;
     return StyledComponent;
 }

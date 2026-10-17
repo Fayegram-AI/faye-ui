@@ -16,27 +16,27 @@
     "./package.json": "./package.json",
     "./extend-descriptor": {
       "types": "./dist/extend-descriptor.d.ts",
-      "faye-ssr": "./dist/server/extend-descriptor.js",
+      "faye-ui-ssr": "./dist/server/extend-descriptor.js",
       "default": "./dist/extend-descriptor.js"
     },
     "./icon": {
       "types": "./dist/icon.d.ts",
-      "faye-ssr": "./dist/server/icon.js",
+      "faye-ui-ssr": "./dist/server/icon.js",
       "default": "./dist/icon.js"
     },
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./scope": {
       "types": "./dist/scope.d.ts",
-      "faye-ssr": "./dist/server/scope.js",
+      "faye-ui-ssr": "./dist/server/scope.js",
       "default": "./dist/scope.js"
     },
     "./visual-variants": {
       "types": "./dist/visual-variants.d.ts",
-      "faye-ssr": "./dist/server/visual-variants.js",
+      "faye-ui-ssr": "./dist/server/visual-variants.js",
       "default": "./dist/visual-variants.js"
     }
   },

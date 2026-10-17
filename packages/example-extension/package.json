@@ -17,22 +17,22 @@
     "./activity.css": "./dist/activity.css",
     "./activity.manifest": {
       "types": "./dist/activity.manifest.d.ts",
-      "faye-ssr": "./dist/server/activity.manifest.js",
+      "faye-ui-ssr": "./dist/server/activity.manifest.js",
       "default": "./dist/activity.manifest.js"
     },
     "./assets": {
       "types": "./dist/assets.d.ts",
-      "faye-ssr": "./dist/server/assets.js",
+      "faye-ui-ssr": "./dist/server/assets.js",
       "default": "./dist/assets.js"
     },
     ".": {
       "types": "./dist/index.d.ts",
-      "faye-ssr": "./dist/server/index.js",
+      "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
     "./unstyled": {
       "types": "./dist/unstyled.d.ts",
-      "faye-ssr": "./dist/server/unstyled.js",
+      "faye-ui-ssr": "./dist/server/unstyled.js",
       "default": "./dist/unstyled.js"
     }
   },

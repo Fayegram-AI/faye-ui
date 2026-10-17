@@ -14,5 +14,5 @@ export function AvatarGroup({ profile, max = 5, children, total, remainderLabel 
     const styled = profilePart(profile, 'avatar-group', 'root'), more = profilePart(profile, 'avatar-group', 'remainder');
     const items = Children.toArray(children);
     const { shown, remainder } = avatarGroupCounts(items.length, max, total);
-    return <div {...styled.attributes} {...props} className={['faye-avatar-group', styled.className, className].filter(Boolean).join(' ')}>{items.slice(0, shown)}{remainder > 0 && <span {...more.attributes} className={['faye-avatar-remainder', more.className].filter(Boolean).join(' ')} ><span aria-hidden="true">+{remainder}</span><VisuallyHidden>{remainderLabel(remainder)}</VisuallyHidden></span>}</div>;
+    return <div {...styled.attributes} {...props} className={['faye-ui-avatar-group', styled.className, className].filter(Boolean).join(' ')}>{items.slice(0, shown)}{remainder > 0 && <span {...more.attributes} className={['faye-ui-avatar-remainder', more.className].filter(Boolean).join(' ')} ><span aria-hidden="true">+{remainder}</span><VisuallyHidden>{remainderLabel(remainder)}</VisuallyHidden></span>}</div>;
 }

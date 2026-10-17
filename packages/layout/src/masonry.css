@@ -1,1 +1,1 @@
-@layer faye.components{.faye-masonry{--faye-masonry-gap:var(--faye-space-4);column-gap:var(--faye-masonry-gap)}.faye-masonry>*{break-inside:avoid;margin-block:0}.faye-masonry>*+*{margin-block-start:var(--faye-masonry-gap)}}
+@layer faye-ui.components{.faye-ui-masonry{--faye-ui-masonry-gap:var(--faye-ui-space-4);column-gap:var(--faye-ui-masonry-gap)}.faye-ui-masonry>*{break-inside:avoid;margin-block:0}.faye-ui-masonry>*+*{margin-block-start:var(--faye-ui-masonry-gap)}}

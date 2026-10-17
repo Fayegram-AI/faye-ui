@@ -5,9 +5,9 @@ import { Icon } from '@fayegram-ai/core/icon';
 import { Accordion as Base } from '@base-ui/react/accordion';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import './accordion.css';
-function Trigger({ children, ...props }: ComponentProps<typeof Base.Trigger>) { return <Base.Trigger {...props}><span className="faye-accordion-label">{children}</span><Icon icon={ChevronDown} size="sm" className="faye-accordion-chevron"/></Base.Trigger>; }
+function Trigger({ children, ...props }: ComponentProps<typeof Base.Trigger>) { return <Base.Trigger {...props}><span className="faye-ui-accordion-label">{children}</span><Icon icon={ChevronDown} size="sm" className="faye-ui-accordion-chevron"/></Base.Trigger>; }
 const Panel: typeof Base.Panel = forwardRef<HTMLDivElement, Omit<ComponentProps<typeof Base.Panel>, 'ref'>>(function Panel({ children, ...props }, ref) {
-    return <Base.Panel {...props} ref={ref}><div className="faye-accordion-content">{children}</div></Base.Panel>;
+    return <Base.Panel {...props} ref={ref}><div className="faye-ui-accordion-content">{children}</div></Base.Panel>;
 });
 export const Accordion = {
     Root: Base.Root,

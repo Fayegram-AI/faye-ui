@@ -1,27 +1,27 @@
-@layer faye.components{.faye-progress-root{font-family:var(--faye-font-body);inline-size:100%}.faye-progress-track{block-size:var(--faye-size-progress);inline-size:100%;overflow:hidden;border-radius:var(--faye-radius-full);background:var(--faye-color-border)}.faye-progress-indicator{block-size:100%;background:var(--faye-color-accent-text);border-radius:inherit;transition:width var(--faye-motion-normal) var(--faye-motion-ease)}.faye-progress-value{font-size:var(--faye-font-size-xs);color:var(--faye-color-muted);font-variant-numeric:tabular-nums}.faye-progress-label{font-size:var(--faye-font-size-sm)}}
+@layer faye-ui.components{.faye-ui-progress-root{font-family:var(--faye-ui-font-body);inline-size:100%}.faye-ui-progress-track{block-size:var(--faye-ui-size-progress);inline-size:100%;overflow:hidden;border-radius:var(--faye-ui-radius-full);background:var(--faye-ui-color-border)}.faye-ui-progress-indicator{block-size:100%;background:var(--faye-ui-color-accent-text);border-radius:inherit;transition:width var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}.faye-ui-progress-value{font-size:var(--faye-ui-font-size-xs);color:var(--faye-ui-color-muted);font-variant-numeric:tabular-nums}.faye-ui-progress-label{font-size:var(--faye-ui-font-size-sm)}}
 
-@layer faye.components{.faye-progress-indicator[data-indeterminate]{inline-size:35%;animation:faye-progress-slide var(--faye-motion-progress) var(--faye-motion-ease-in-out) var(--faye-motion-loop-count)}@keyframes faye-progress-slide{from{transform:translateX(-100%)}to{transform:translateX(350%)}}@media(prefers-reduced-motion:reduce){.faye-progress-indicator[data-indeterminate]{animation:none;inline-size:100%;opacity:var(--faye-opacity-muted)}}}
+@layer faye-ui.components{.faye-ui-progress-indicator[data-indeterminate]{inline-size:35%;animation:faye-ui-progress-slide var(--faye-ui-motion-progress) var(--faye-ui-motion-ease-in-out) var(--faye-ui-motion-loop-count)}@keyframes faye-ui-progress-slide{from{transform:translateX(-100%)}to{transform:translateX(350%)}}@media(prefers-reduced-motion:reduce){.faye-ui-progress-indicator[data-indeterminate]{animation:none;inline-size:100%;opacity:var(--faye-ui-opacity-muted)}}}
 
-@layer faye.variants{@media(forced-colors:active){.faye-progress-track{forced-color-adjust:none;background:GrayText}.faye-progress-root .faye-progress-indicator,.faye-progress-root .faye-progress-indicator[data-tone]{forced-color-adjust:none;background:Highlight}}}
+@layer faye-ui.variants{@media(forced-colors:active){.faye-ui-progress-track{forced-color-adjust:none;background:GrayText}.faye-ui-progress-root .faye-ui-progress-indicator,.faye-ui-progress-root .faye-ui-progress-indicator[data-tone]{forced-color-adjust:none;background:Highlight}}}
 
 
-@layer faye.components{
-.faye-progress-root{display:grid;gap:var(--faye-space-2)}
-.faye-progress-track{position:relative}.faye-progress-indicator{position:relative}
-.faye-progress-buffer{position:absolute;inset-block:0;inset-inline-start:0;background:var(--faye-color-accent-soft);transition:width var(--faye-motion-normal) var(--faye-motion-ease)}
-.faye-progress-root[data-mode=query] .faye-progress-indicator{animation-direction:reverse}
-.faye-progress-root:dir(rtl) .faye-progress-indicator[data-indeterminate]{animation-name:faye-progress-slide-rtl}
-@keyframes faye-progress-slide-rtl{from{transform:translateX(100%)}to{transform:translateX(-350%)}}
-[data-faye-motion=reduced] .faye-progress-indicator[data-indeterminate]{animation:none;inline-size:100%;opacity:var(--faye-opacity-muted)}
-@media(forced-colors:active){.faye-progress-buffer{background:Canvas;border:1px dashed Highlight}}
+@layer faye-ui.components{
+.faye-ui-progress-root{display:grid;gap:var(--faye-ui-space-2)}
+.faye-ui-progress-track{position:relative}.faye-ui-progress-indicator{position:relative}
+.faye-ui-progress-buffer{position:absolute;inset-block:0;inset-inline-start:0;background:var(--faye-ui-color-accent-soft);transition:width var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}
+.faye-ui-progress-root[data-mode=query] .faye-ui-progress-indicator{animation-direction:reverse}
+.faye-ui-progress-root:dir(rtl) .faye-ui-progress-indicator[data-indeterminate]{animation-name:faye-ui-progress-slide-rtl}
+@keyframes faye-ui-progress-slide-rtl{from{transform:translateX(100%)}to{transform:translateX(-350%)}}
+[data-faye-ui-motion=reduced] .faye-ui-progress-indicator[data-indeterminate]{animation:none;inline-size:100%;opacity:var(--faye-ui-opacity-muted)}
+@media(forced-colors:active){.faye-ui-progress-buffer{background:Canvas;border:1px dashed Highlight}}
 }
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
-@layer faye.variants{
-.faye-progress-track[data-size=sm]{block-size:calc(var(--faye-size-progress) / 2)}
-.faye-progress-track[data-size=md]{block-size:var(--faye-size-progress)}
-.faye-progress-track[data-size=lg]{block-size:calc(var(--faye-size-progress) * 2)}
-.faye-progress-indicator[data-tone=neutral]{background:var(--faye-color-text)}
-.faye-progress-indicator[data-tone=accent]{background:var(--faye-color-accent-text)}
-.faye-progress-indicator[data-tone=danger]{background:var(--faye-color-danger-text)}
+@layer faye-ui.variants{
+.faye-ui-progress-track[data-size=sm]{block-size:calc(var(--faye-ui-size-progress) / 2)}
+.faye-ui-progress-track[data-size=md]{block-size:var(--faye-ui-size-progress)}
+.faye-ui-progress-track[data-size=lg]{block-size:calc(var(--faye-ui-size-progress) * 2)}
+.faye-ui-progress-indicator[data-tone=neutral]{background:var(--faye-ui-color-text)}
+.faye-ui-progress-indicator[data-tone=accent]{background:var(--faye-ui-color-accent-text)}
+.faye-ui-progress-indicator[data-tone=danger]{background:var(--faye-ui-color-danger-text)}
 }

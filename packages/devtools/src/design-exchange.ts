@@ -29,7 +29,7 @@ function ids(input: Readonly<Record<string, string>>, schema: TokenContract): Re
 export async function createDesignExchange(theme: ThemeDefinition, sourceRevision: string, stableIds?: Readonly<Record<string, string>>, schema: TokenContract = contract): Promise<DesignExchange> {
     if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(sourceRevision)) throw new ContractError('exchange.sourceRevision', 'expected a source revision identifier');
     const checked = defineTheme(theme, schema), hash = await digest(checked);
-    return deepFreeze({ schemaVersion: 1, authority: 'repository', sourceRevision, baseDigest: hash, payloadDigest: hash, stableIds: ids(stableIds ?? Object.fromEntries(Object.keys(schema).map(name => [name, 'faye:' + name])), schema), theme: checked });
+    return deepFreeze({ schemaVersion: 1, authority: 'repository', sourceRevision, baseDigest: hash, payloadDigest: hash, stableIds: ids(stableIds ?? Object.fromEntries(Object.keys(schema).map(name => [name, 'faye-ui:' + name])), schema), theme: checked });
 }
 /** Prepare an edited payload while retaining the repository base for conflict checking. */
 export async function updateDesignExchange(base: DesignExchange, theme: ThemeDefinition, schema: TokenContract = contract): Promise<DesignExchange> {
@@ -48,7 +48,7 @@ export async function validateDesignExchange(input: DesignExchange, schema: Toke
 export async function applyDesignExchange(current: ThemeDefinition, incoming: DesignExchange, expectedRevision: string, schema: TokenContract = contract, expectedStableIds?: Readonly<Record<string, string>>): Promise<ThemeDefinition> {
     const checked = await validateDesignExchange(incoming, schema);
     if (checked.sourceRevision !== expectedRevision || checked.baseDigest !== await digest(defineTheme(current, schema))) throw new ContractError('exchange', 'repository revision conflict; export a new base and review the changes');
-    const expectedIds = ids(expectedStableIds ?? Object.fromEntries(Object.keys(schema).map(name => [name, 'faye:' + name])), schema);
+    const expectedIds = ids(expectedStableIds ?? Object.fromEntries(Object.keys(schema).map(name => [name, 'faye-ui:' + name])), schema);
     if (canonicalJson(checked.stableIds) !== canonicalJson(expectedIds)) throw new ContractError('exchange', 'stable token identity conflict; review explicit ID migration');
     return checked.theme;
 }

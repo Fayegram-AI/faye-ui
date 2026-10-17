@@ -8,7 +8,7 @@ import { Portal } from '@fayegram-ai/overlays/portal';
 import './floating-actions.css';
 export function FloatingAction({ edge = 'end', className, ...props }: ButtonProps & {
     edge?: 'start' | 'end';
-}) { return <Portal><div className="faye-floating-action" data-edge={edge}><Button {...props} className={className}/></div></Portal>; }
+}) { return <Portal><div className="faye-ui-floating-action" data-edge={edge}><Button {...props} className={className}/></div></Portal>; }
 export interface FloatingActionItem {
     id: string;
     label: ReactNode;
@@ -31,5 +31,5 @@ export function FloatingActions({ label, items, edge = 'end', direction = 'up', 
     const horizontal = direction === 'start' || direction === 'end';
     const side = direction === 'up' ? 'top' : direction === 'down' ? 'bottom' : direction === 'start' ? 'inline-start' : 'inline-end';
     const popupClassName = popupProps?.className;
-    return <Menu.Root {...rootProps} orientation={horizontal ? 'horizontal' : 'vertical'}><Portal><div className="faye-floating-action" data-edge={edge}><Menu.Trigger openOnHover={openOnHover} render={<IconButton aria-label={label} variant="solid" tone="accent" size="lg"><Icon icon={Plus}/></IconButton>} {...triggerProps}/></div></Portal><Menu.Portal><Menu.Positioner side={side} align="end" {...positionerProps}><Menu.Popup {...popupProps} className={typeof popupClassName === 'function' ? state => `faye-floating-actions-popup ${popupClassName(state)}` : ['faye-floating-actions-popup',popupClassName].filter(Boolean).join(' ')} data-direction={direction}>{items.map(item => <Menu.Item key={item.id} disabled={item.disabled} onClick={item.onSelect}>{item.icon && <span aria-hidden="true">{item.icon}</span>}<span>{item.label}</span></Menu.Item>)}</Menu.Popup></Menu.Positioner></Menu.Portal></Menu.Root>;
+    return <Menu.Root {...rootProps} orientation={horizontal ? 'horizontal' : 'vertical'}><Portal><div className="faye-ui-floating-action" data-edge={edge}><Menu.Trigger openOnHover={openOnHover} render={<IconButton aria-label={label} variant="solid" tone="accent" size="lg"><Icon icon={Plus}/></IconButton>} {...triggerProps}/></div></Portal><Menu.Portal><Menu.Positioner side={side} align="end" {...positionerProps}><Menu.Popup {...popupProps} className={typeof popupClassName === 'function' ? state => `faye-ui-floating-actions-popup ${popupClassName(state)}` : ['faye-ui-floating-actions-popup',popupClassName].filter(Boolean).join(' ')} data-direction={direction}>{items.map(item => <Menu.Item key={item.id} disabled={item.disabled} onClick={item.onSelect}>{item.icon && <span aria-hidden="true">{item.icon}</span>}<span>{item.label}</span></Menu.Item>)}</Menu.Popup></Menu.Positioner></Menu.Portal></Menu.Root>;
 }
