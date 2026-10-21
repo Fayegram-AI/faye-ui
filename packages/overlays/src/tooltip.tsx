@@ -4,6 +4,7 @@ import { styledPart } from '@fayegram-ai/provider/parts';
 import { createContext, forwardRef, useContext, useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
 import './tooltip.css';
+import { usePopupScrollRef } from './_popup-scroll.js';
 const DescriptionContext = createContext<{
     generatedId: string;
     descriptionId?: string;
@@ -24,7 +25,7 @@ const AccessiblePopup: typeof Base.Popup = forwardRef<HTMLDivElement, ComponentP
     const id = props.id ?? context?.generatedId ?? fallbackId;
     const register = context?.register;
     useEffect(() => { register?.(id); return () => register?.(undefined); }, [register, id]);
-    return <Base.Popup {...props} ref={ref} id={id} role={props.role ?? 'tooltip'}/>;
+    return <Base.Popup {...props} ref={usePopupScrollRef(ref)} id={id} role={props.role ?? 'tooltip'}/>;
 });
 function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
 export const Tooltip = {

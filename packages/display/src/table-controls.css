@@ -1,1 +1,17 @@
 @layer faye-ui.components{.faye-ui-table-pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--faye-ui-space-3);padding:var(--faye-ui-space-3);font-size:var(--faye-ui-font-size-sm)}.faye-ui-table-pagination :is(button,select){min-block-size:var(--faye-ui-control-sm);min-inline-size:var(--faye-ui-control-sm);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-radius:var(--faye-ui-radius-control);background:var(--faye-ui-color-surface);color:var(--faye-ui-color-text)}.faye-ui-table-pagination button{display:inline-grid;place-items:center}.faye-ui-table-sort span{display:inline-flex;align-items:center}.faye-ui-table-pagination button:disabled{opacity:var(--faye-ui-opacity-disabled)}.faye-ui-table-sort{display:inline-flex;align-items:center;gap:var(--faye-ui-space-2);min-block-size:var(--faye-ui-control-sm);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.faye-ui-table-sort span{opacity:var(--faye-ui-opacity-muted)}.faye-ui-table-sort[data-active] span{opacity:1;color:var(--faye-ui-color-accent-text)}}
+
+@layer faye-ui.components{
+ .faye-ui-table-page-size,.faye-ui-table-page-actions{display:flex;align-items:center;gap:var(--faye-ui-space-2);min-inline-size:0}
+ .faye-ui-table-page-actions{flex:none;gap:var(--faye-ui-space-1)}
+ .faye-ui-table-page-size label{overflow-wrap:anywhere}
+ .faye-ui-table-pagination output{font-variant-numeric:tabular-nums}
+ .faye-ui-table-pagination :is(button,select),.faye-ui-table-sort{box-sizing:border-box;font:inherit;user-select:none;transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ .faye-ui-table-pagination select{max-inline-size:100%;padding-inline:var(--faye-ui-space-2);cursor:pointer}
+ .faye-ui-table-pagination button{padding:0;cursor:pointer}
+ .faye-ui-table-sort{border-radius:var(--faye-ui-radius-control);padding-inline:var(--faye-ui-space-1)}
+ .faye-ui-table-pagination :is(button,select):is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)),.faye-ui-table-sort:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}
+ @media(hover:hover){.faye-ui-table-pagination :is(button,select):not(:disabled):hover,.faye-ui-table-sort:not(:disabled):hover{background:var(--faye-ui-color-hover)}}
+ .faye-ui-table-pagination button:not(:disabled):active,.faye-ui-table-sort:not(:disabled):active{background:var(--faye-ui-color-pressed)}
+ .faye-ui-table-pagination button:disabled,.faye-ui-table-sort:disabled{opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}
+ @media(pointer:coarse){.faye-ui-table-pagination :is(button,select),.faye-ui-table-sort{min-block-size:44px;min-inline-size:44px}.faye-ui-table-pagination select{font-size:var(--faye-ui-font-size-touch)}}
+}

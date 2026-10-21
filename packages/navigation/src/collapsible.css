@@ -1,5 +1,14 @@
 @layer faye-ui.components{.faye-ui-collapsible-panel{height:var(--collapsible-panel-height);overflow:hidden;transition:height var(--faye-ui-motion-normal) var(--faye-ui-motion-ease),opacity var(--faye-ui-motion-normal)}.faye-ui-collapsible-panel:is([data-starting-style],[data-ending-style]){height:0;opacity:0}.faye-ui-collapsible-trigger{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--faye-ui-space-1) + var(--faye-ui-space-half));padding:0 var(--faye-ui-space-2);font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);border:0;background:transparent;color:var(--faye-ui-color-text);cursor:pointer;min-block-size:var(--faye-ui-control-md)}}
 
+
+@layer faye-ui.components {
+ .faye-ui-collapsible-trigger[data-disabled]{opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}
+ .faye-ui-collapsible-trigger{user-select:none;transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ @media(hover:hover){.faye-ui-collapsible-trigger:not(:disabled,[data-disabled],[aria-disabled=true]):hover{background:var(--faye-ui-color-hover)}}
+ .faye-ui-collapsible-trigger:not(:disabled,[data-disabled],[aria-disabled=true]):active{background:var(--faye-ui-color-pressed)}
+ .faye-ui-collapsible-trigger:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}
+}
+
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye-ui.variants{
 .faye-ui-collapsible-trigger[data-size=sm]{min-block-size:var(--faye-ui-control-sm);font-size:var(--faye-ui-font-size-sm);padding-inline:var(--faye-ui-space-2);gap:var(--faye-ui-space-1)}

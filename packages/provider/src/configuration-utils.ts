@@ -1,4 +1,5 @@
 import { assertIdentifier } from '@fayegram-ai/contracts';
+import { mergeInteractionOptions, type InteractionOptions } from '@fayegram-ai/contracts/interaction';
 export interface ComponentSettings {
     readonly component: string;
     readonly parts: Readonly<Record<string, Readonly<Record<string, unknown>>>>;
@@ -18,7 +19,9 @@ export function mergeConfiguredProps<T extends object>(defaults: Readonly<Record
         if (value === undefined)
             continue;
         const previous = result[key];
-        if (/^on[A-Z]/.test(key) && typeof previous === 'function' && typeof value === 'function')
+        if (key === 'interaction')
+            result[key] = mergeInteractionOptions(previous as InteractionOptions | undefined, value as InteractionOptions);
+        else if (/^on[A-Z]/.test(key) && typeof previous === 'function' && typeof value === 'function')
             result[key] = (...args: unknown[]) => {
                 value(...args);
                 // Base UI change callbacks carry (value, eventDetails); the value

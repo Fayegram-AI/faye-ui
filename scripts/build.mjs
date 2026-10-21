@@ -9,6 +9,7 @@ const order = JSON.parse(await fs.readFile(path.join(root, 'workspace-order.json
 const walk = async (dir) => (await Promise.all((await fs.readdir(dir, { withFileTypes: true })).map(e => e.isDirectory() ? walk(path.join(dir, e.name)) : path.join(dir, e.name)))).flat();
 const diagnostics = [];
 let count = 0;
+let layerOrder;
 try {
     // Invalidate the whole output set before visiting sources, including later packages.
     await fs.rm(path.join(root, distributionDirectory, 'dist'), {recursive:true,force:true});
@@ -49,7 +50,16 @@ try {
             else if (/\.(css|json)$/.test(file)) {
                 const out = path.join(pkg, 'dist', relative);
                 await fs.mkdir(path.dirname(out), { recursive: true });
-                await fs.copyFile(file, out);
+                if (file.endsWith('.css')) {
+                    // Frameworks may hoist route CSS ahead of application CSS.
+                    // The first loaded asset must establish the full order before
+                    // any layer is created; a later prelude cannot reorder it.
+                    layerOrder ??= await fs.readFile(path.join(root, 'packages/tokens/src/layers.css'), 'utf8');
+                    const css = await fs.readFile(file, 'utf8');
+                    await fs.writeFile(out, css.startsWith(layerOrder) ? css : layerOrder + css);
+                } else {
+                    await fs.copyFile(file, out);
+                }
             }
         }
         manifest.exports = exports;

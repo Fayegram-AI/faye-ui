@@ -8,11 +8,11 @@
 .faye-ui-input-group[data-frame]>.faye-ui-input-root{border:0;border-radius:inherit;background:transparent;block-size:max(calc(var(--_group-frame) - 2 * var(--faye-ui-border-width)),round(up,1lh,1px))}
 .faye-ui-input-group[data-frame]:has(>.faye-ui-input-root[data-size=sm]){--_group-frame:var(--faye-ui-control-sm)}
 .faye-ui-input-group[data-frame]:has(>.faye-ui-input-root[data-size=lg]){--_group-frame:var(--faye-ui-control-lg)}
-.faye-ui-input-group[data-frame]>.faye-ui-input-root:focus-visible{outline:0}
-.faye-ui-input-group[data-frame]:has(.faye-ui-input-root:focus-visible){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset);border-color:var(--faye-ui-color-focus)}
+.faye-ui-input-group[data-frame]>.faye-ui-input-root:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:0}
+.faye-ui-input-group[data-frame]:has(.faye-ui-input-root:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus))){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width));border-color:var(--faye-ui-color-focus)}
 .faye-ui-input-group[data-frame]:is([data-invalid],:has([aria-invalid=true])){border-color:var(--faye-ui-color-danger-text)}
 .faye-ui-input-group[data-frame]:is([data-disabled],:has(.faye-ui-input-root:disabled)){background:var(--faye-ui-color-disabled-surface);border-color:var(--faye-ui-color-disabled-border);color:var(--faye-ui-color-disabled)}
-.faye-ui-input-group[data-frame]:not([data-disabled]):is([data-readonly],:has(.faye-ui-input-root[readonly]:not(:disabled))){background:var(--faye-ui-color-readonly-surface)}
+.faye-ui-input-group[data-frame]:not([data-disabled],:has(.faye-ui-input-root:disabled)):is([data-readonly],:has(.faye-ui-input-root[readonly]:not(:disabled))){background:var(--faye-ui-color-readonly-surface)}
 .faye-ui-input-group[data-frame]>.faye-ui-input-adornment{align-self:stretch;padding-inline:var(--faye-ui-space-3);gap:var(--faye-ui-space-1)}
 .faye-ui-input-group[data-frame]>.faye-ui-input-adornment:has(button){padding-inline:var(--faye-ui-space-1)}
 .faye-ui-input-group[data-frame]>.faye-ui-input-adornment[data-position=start]{padding-inline-end:0}

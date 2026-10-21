@@ -3,7 +3,7 @@ import { contract as defaultContract } from '@fayegram-ai/tokens/contract';
 import { breakpoints } from '@fayegram-ai/tokens/scales';
 export const LAYERS = '@layer faye-ui.reset,faye-ui.tokens,faye-ui.base,faye-ui.components,faye-ui.variants,faye-ui.brand,faye-ui.product,faye-ui.local;';
 import { declarations } from './_declarations.js';
-const states: Record<string, string> = { hover: ':hover', active: ':active', 'focus-visible': ':focus-visible', disabled: ':is(:disabled,[data-disabled],[aria-disabled="true"])', checked: ':is(:checked,[data-checked],[aria-checked="true"])', selected: ':is([data-selected],[aria-selected="true"])', open: ':is([data-open],[data-popup-open])', invalid: ':is([data-invalid],[aria-invalid="true"])' };
+const states: Record<string, string> = { hover: ':hover', active: ':active', 'focus-visible': ':is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus))', disabled: ':is(:disabled,[data-disabled],[aria-disabled="true"])', checked: ':is(:checked,[data-checked],[aria-checked="true"])', selected: ':is([data-selected],[aria-selected="true"])', open: ':is([data-open],[data-popup-open])', invalid: ':is([data-invalid],[aria-invalid="true"])' };
 function validateSheetShape(sheet: ComponentSheet): void {
     assertPortable(sheet);
     assertRecord(sheet, 'sheet');

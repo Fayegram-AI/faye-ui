@@ -14,6 +14,11 @@
   ],
   "exports": {
     "./package.json": "./package.json",
+    "./accessibility": {
+      "types": "./dist/accessibility.d.ts",
+      "faye-ui-ssr": "./dist/server/accessibility.js",
+      "default": "./dist/accessibility.js"
+    },
     "./extend-descriptor": {
       "types": "./dist/extend-descriptor.d.ts",
       "faye-ui-ssr": "./dist/server/extend-descriptor.js",
@@ -28,6 +33,11 @@
       "types": "./dist/index.d.ts",
       "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
+    },
+    "./interaction": {
+      "types": "./dist/interaction.d.ts",
+      "faye-ui-ssr": "./dist/server/interaction.js",
+      "default": "./dist/interaction.js"
     },
     "./scope": {
       "types": "./dist/scope.d.ts",

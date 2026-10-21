@@ -1442,6 +1442,16 @@ export const defaultTheme={
     "size.slider-vertical": {
       "$type": "length",
       "$value": "10rem"
+    },
+    "interaction.track-scale.standard": {
+      "$type": "number",
+      "$value": 1.3,
+      "description": "Standard interactive track expansion ratio"
+    },
+    "interaction.track-scale.enhanced": {
+      "$type": "number",
+      "$value": 1.5,
+      "description": "Enhanced interactive track expansion ratio"
     }
   },
   "schemes": {

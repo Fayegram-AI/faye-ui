@@ -9,6 +9,7 @@ export const accordionDescriptor = {
         "panel"
     ],
     "variants": {
+        "variant": ["divided", "plain", "outlined"],
         "size": [
             "sm",
             "md",
@@ -21,6 +22,7 @@ export const accordionDescriptor = {
         ]
     },
     "defaults": {
+        "variant": "divided",
         "size": "md",
         "tone": "neutral"
     }

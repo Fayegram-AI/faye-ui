@@ -3,7 +3,7 @@ import { defineMessageCatalog } from './messages.js';
 export const japaneseCatalog = defineMessageCatalog({
     "schemaVersion": 1,
     "locale": "ja",
-    "revision": "1",
+    "revision": "3",
     "messages": {
         "firstPage": "最初のページ",
         "lastPage": "最後のページ",
@@ -17,8 +17,8 @@ export const japaneseCatalog = defineMessageCatalog({
         "available": "選択可能な項目",
         "chosen": "選択済みの項目",
         "noItems": "項目がありません",
-        "add": "追加 →",
-        "remove": "← 削除",
+        "add": "追加",
+        "remove": "削除",
         "moveSelected": "選択した項目を{destination}へ移動",
         "moved": "{count}件の項目を{destination}へ移動しました",
         "clearRating": "評価をクリア",
@@ -32,6 +32,18 @@ export const japaneseCatalog = defineMessageCatalog({
         "page": "{page}ページ",
         "allRows": "すべての行",
         "range": "全{total}件中{from}–{to}件",
-        "unknown": "不明"
+        "unknown": "不明",
+        "accessibilityPreferences": "アクセシビリティ",
+        "focusIndicators": "フォーカス表示",
+        "interactionHints": "操作のヒント",
+        "contrast": "コントラスト",
+        "motion": "動き",
+        "automatic": "自動",
+        "keyboardFocus": "キーボードのフォーカス時",
+        "everyFocus": "すべてのフォーカス時",
+        "systemPreference": "システム設定に従う",
+        "higherContrast": "コントラストを上げる",
+        "reducedMotion": "動きを減らす",
+        "resetAccessibility": "アクセシビリティ設定をリセット"
     }
 });

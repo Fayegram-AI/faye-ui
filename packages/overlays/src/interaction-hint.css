@@ -1,0 +1,4 @@
+@layer faye-ui.components{
+ .faye-ui-interaction-hint{max-inline-size:min(18rem,var(--available-width,100vw),calc(100vw - 2 * var(--faye-ui-overlay-gutter)));font-size:var(--faye-ui-font-size-sm);line-height:var(--faye-ui-line-normal);transform:none;transition:opacity var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ .faye-ui-interaction-hint:is([data-starting-style],[data-ending-style]){opacity:0;transform:none}
+}

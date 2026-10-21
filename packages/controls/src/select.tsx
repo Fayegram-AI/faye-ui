@@ -1,25 +1,118 @@
 'use client';
 import { Select as Base } from '@base-ui/react/select';
 import { styledPart } from '@fayegram-ai/provider/parts';
-import type { ComponentProps } from 'react';
+import { useCallback, useEffect, useRef, type ComponentProps, type HTMLAttributes, type Ref } from 'react';
+import { useControllableState, useMediaQuery } from '@fayegram-ai/hooks';
+import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
+import { NativeSelect } from './native-select.js';
 import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
 import './select.css';
 import { DropdownIndicator, CheckIndicator } from './_indicators.js';
 function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
+function scrollArrow(Part: typeof Base.ScrollDownArrow, direction: -1 | 1) {
+    return function ScrollArrow({onMouseMove, onMouseLeave, ...props}: ComponentProps<typeof Part>) {
+        const previous = useRef<{x:number;y:number} | null>(null);
+        const cancel = useRef<(() => void) | null>(null);
+        useEffect(() => () => cancel.current?.(), []);
+        return <Part {...props} onMouseMove={event => {
+            onMouseMove?.(event);
+            if (event.baseUIHandlerPrevented) return;
+            const last = previous.current;
+            previous.current = {x:event.clientX,y:event.clientY};
+            // Some WebKit hosts report zero movementX/Y for moving pointers.
+            // Keep Base UI's normal path; use coordinate changes only for that case.
+            if (event.movementX || event.movementY) { cancel.current?.(); return; }
+            if (!last || (last.x === event.clientX && last.y === event.clientY) || cancel.current) return;
+            const arrow = event.currentTarget;
+            const popup = arrow.closest<HTMLElement>('.faye-ui-select-popup');
+            const list = popup?.querySelector<HTMLElement>('.faye-ui-select-list') ?? popup;
+            const view = arrow.ownerDocument.defaultView;
+            if (!list || !view) return;
+            const stop = () => { view.clearInterval(timer); cancel.current = null; };
+            const timer = view.setInterval(() => {
+                if (!arrow.isConnected || !arrow.getClientRects().length) { stop(); return; }
+                const before = list.scrollTop;
+                const item = list.querySelector<HTMLElement>('[role=option]');
+                list.scrollTop += direction * (item?.offsetHeight || arrow.offsetHeight);
+                if (list.scrollTop === before) stop();
+            }, 40);
+            cancel.current = stop;
+        }} onMouseLeave={event => { cancel.current?.(); previous.current = null; onMouseLeave?.(event); }}/>;
+    };
+}
+const ScrollUpArrow = scrollArrow(Base.ScrollUpArrow, -1);
+const ScrollDownArrow = scrollArrow(Base.ScrollDownArrow, 1);
 export const Select = {
-    Root: Base.Root,
-    List: Base.List,
+    Root: ((props) => <Base.Root modal={false} {...props}/>) as typeof Base.Root,
+    List: styledPart(Base.List, 'select', 'list'),
     Trigger: styledPart(Base.Trigger, 'select', 'trigger'),
     Value: styledPart(Base.Value, 'select', 'value'),
     Icon: styledPart(Base.Icon, 'select', 'icon', { children: <DropdownIndicator/> }),
-    Positioner: styledPart(Base.Positioner, 'select', 'positioner', { sideOffset: 6 }),
+    Positioner: styledPart(Base.Positioner, 'select', 'positioner', { sideOffset: 4, align: 'start', alignItemWithTrigger: false }),
     Popup: styledPart(Base.Popup, 'select', 'popup'),
     Item: styledPart(Base.Item, 'select', 'item'),
     ItemText: styledPart(Base.ItemText, 'select', 'item-text'),
     ItemIndicator: styledPart(Base.ItemIndicator, 'select', 'item-indicator', { children: <CheckIndicator/> }),
     Group: styledPart(Base.Group, 'select', 'group'),
     GroupLabel: styledPart(Base.GroupLabel, 'select', 'group-label'),
-    ScrollUpArrow: styledPart(Base.ScrollUpArrow, 'select', 'scroll-up-arrow'),
-    ScrollDownArrow: styledPart(Base.ScrollDownArrow, 'select', 'scroll-down-arrow'),
+    ScrollUpArrow: styledPart(ScrollUpArrow, 'select', 'scroll-up-arrow', { children: <DropdownIndicator style={{transform:'rotate(180deg)'}}/> }),
+    ScrollDownArrow: styledPart(ScrollDownArrow, 'select', 'scroll-down-arrow', { children: <DropdownIndicator/> }),
     Portal,
 } as const;
+
+export interface SelectFieldItem { value: string; label: string; disabled?: boolean; }
+export interface SelectFieldProps extends Pick<HTMLAttributes<HTMLElement>, 'id' | 'className' | 'style' | 'tabIndex' | 'onFocus' | 'onBlur' | 'aria-label' | 'aria-labelledby' | 'aria-describedby' | 'aria-invalid'> {
+    items: readonly SelectFieldItem[];
+    value?: string | null;
+    defaultValue?: string | null;
+    onValueChange?: (value: string | null) => void;
+    name?: string;
+    form?: string;
+    required?: boolean;
+    disabled?: boolean;
+    invalid?: boolean;
+    placeholder?: string;
+    /** Use the operating system picker when the primary pointer is coarse. */
+    nativeOnMobile?: boolean;
+    /** Explicit native picker on every device. */
+    native?: boolean;
+    size?: VisualVariant<'select', 'size'>;
+    variant?: VisualVariant<'select', 'variant'>;
+    tone?: VisualVariant<'select', 'tone'>;
+    ref?: Ref<HTMLButtonElement | HTMLSelectElement>;
+}
+/** String-valued convenience control; compound Select remains available for richer collections. */
+export function SelectField({ items, value, defaultValue = null, onValueChange, name, form, required, disabled, invalid, placeholder, nativeOnMobile = false, native = false, size, variant, tone, ref, ...props }: SelectFieldProps) {
+    const environment = useEnvironment();
+    const coarse = useMediaQuery('(pointer: coarse)', false, environment.ownerDocument?.defaultView ?? undefined);
+    const usingNative = native || (nativeOnMobile && coarse);
+    const [selected, setSelected] = useControllableState<string | null>({ value, defaultValue, onChange: onValueChange });
+    const control = useRef<HTMLButtonElement | HTMLSelectElement | null>(null);
+    const setRef = useCallback((node: HTMLButtonElement | HTMLSelectElement | null) => {
+        control.current = node;
+        const cleanup = typeof ref === 'function' ? ref(node) : undefined;
+        if (ref && typeof ref !== 'function') ref.current = node;
+        return () => { control.current = null; if (typeof cleanup === 'function') cleanup(); else if (typeof ref === 'function') ref(null); else if (ref) ref.current = null; };
+    }, [ref]);
+    useEffect(() => {
+        const owner = control.current?.form;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const reset = (event: Event) => { clearTimeout(timer); timer = setTimeout(() => {
+            if (event.defaultPrevented || !control.current?.isConnected) return;
+            const next = value === undefined ? defaultValue : selected;
+            if (control.current.tagName === 'SELECT') (control.current as HTMLSelectElement).value = next ?? '';
+            if (value === undefined) setSelected(next);
+        }, 0); };
+        owner?.addEventListener('reset', reset);
+        return () => { clearTimeout(timer); owner?.removeEventListener('reset', reset); };
+    }, [usingNative, form, value, defaultValue, selected, setSelected]);
+    if (items.some(item => !item.value) || new Set(items.map(item => item.value)).size !== items.length) throw new Error('SelectField requires unique nonempty string values');
+    const common = { ...props, ref: setRef, 'aria-invalid': invalid || props['aria-invalid'], 'data-native-select-field': usingNative || undefined };
+    if (usingNative) return <NativeSelect {...common} className={['faye-ui-select-field', props.className].filter(Boolean).join(' ')} name={name} form={form} required={required} disabled={disabled} data-tone={tone} size={size} variant={variant} value={selected ?? ''} onChange={event => setSelected(event.target.value || null)}>
+        <option value="" disabled={required}>{placeholder ?? ''}</option>{items.map(item => <option key={item.value} value={item.value} disabled={item.disabled}>{item.label}</option>)}
+    </NativeSelect>;
+    return <Select.Root items={items} value={selected} onValueChange={next => setSelected(next)} name={name} form={form} required={required} disabled={disabled}>
+        <Select.Trigger {...common} form={form} variants={{ size, variant, tone }}><Select.Value placeholder={placeholder}/><Select.Icon/></Select.Trigger>
+        <Select.Portal><Select.Positioner><Select.Popup><Select.List>{items.map(item => <Select.Item key={item.value} value={item.value} disabled={item.disabled}><Select.ItemText>{item.label}</Select.ItemText><Select.ItemIndicator/></Select.Item>)}</Select.List></Select.Popup></Select.Positioner></Select.Portal>
+    </Select.Root>;
+}

@@ -1,13 +1,27 @@
 'use client';
 import { Tabs as Base } from '@base-ui/react/tabs';
 import { styledPart } from '@fayegram-ai/provider/parts';
-import { useConfiguredProps, useComponentStyle } from '@fayegram-ai/provider/provider';
-import { useId, useImperativeHandle, useLayoutEffect, useRef, useState, type ComponentProps } from 'react';
+import { useConfiguredProps, useComponentStyle, useEnvironment, useVisualScope } from '@fayegram-ai/provider/provider';
+import { useEffect, useId, useImperativeHandle, useLayoutEffect, useReducer, useRef, useState, type ComponentProps } from 'react';
 import { ChevronLeft, ChevronRight } from '@lucide/icons';
 import { Icon } from '@fayegram-ai/core/icon';
 import { cx } from '@fayegram-ai/core/utils';
 import './tabs.css';
 const List=styledPart(Base.List, 'tabs', 'list');
+const StyledIndicator=styledPart(Base.Indicator, 'tabs', 'indicator');
+function Indicator(props:ComponentProps<typeof StyledIndicator>){
+    const {direction}=useVisualScope(),{ownerDocument}=useEnvironment();
+    const [,remeasure]=useReducer(value=>value+1,0);
+    useEffect(()=>{
+        // Base UI measures during render. A direction change moves tabs after that
+        // render without resizing them, so its ResizeObserver cannot detect it.
+        // Wait for provider document styles to commit, then ask Base UI to measure.
+        const view=(ownerDocument??document).defaultView;if(!view)return;
+        const frame=view.requestAnimationFrame(()=>remeasure());
+        return()=>view.cancelAnimationFrame(frame);
+    },[direction,ownerDocument]);
+    return <StyledIndicator {...props}/>;
+}
 export interface ScrollableTabsListProps extends ComponentProps<typeof List> {
     previousLabel?: string;
     nextLabel?: string;
@@ -42,5 +56,5 @@ export const Tabs = {
     ScrollableList,
     Tab: styledPart(Base.Tab, 'tabs', 'tab'),
     Panel: styledPart(Base.Panel, 'tabs', 'panel'),
-    Indicator: styledPart(Base.Indicator, 'tabs', 'indicator'),
+    Indicator,
 } as const;

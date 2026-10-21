@@ -1,14 +1,16 @@
 import { type ReactNode, type HTMLAttributes } from 'react';
-import { Text, Heading } from '@fayegram-ai/core/text';
+import { Text, Heading, type HeadingProps } from '@fayegram-ai/core/text';
 import { cx } from '@fayegram-ai/core/utils';
 import './content.css';
-export function PageHeader({ eyebrow, title, description, actions, headingLevel = 1, className, ...props }: Omit<HTMLAttributes<HTMLElement>, 'title'> & {
+export function PageHeader({ eyebrow, title, description, actions, headingLevel = 1, titleSize = 'lg', className, ...props }: Omit<HTMLAttributes<HTMLElement>, 'title'> & {
     eyebrow?: ReactNode;
     headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+    /** Visual size is independent of the semantic heading level. */
+    titleSize?: HeadingProps['size'];
     title: ReactNode;
     description?: ReactNode;
     actions?: ReactNode;
-}) { return <header {...props} className={cx('faye-ui-page-header', className)}><div>{eyebrow && <div className="faye-ui-page-eyebrow">{eyebrow}</div>}<Heading level={headingLevel} size="xl">{title}</Heading>{description && <Text as="p" tone="muted" className="faye-ui-page-description">{description}</Text>}</div>{actions && <div className="faye-ui-page-actions">{actions}</div>}</header>; }
+}) { return <header {...props} className={cx('faye-ui-page-header', className)}><div>{eyebrow && <div className="faye-ui-page-eyebrow">{eyebrow}</div>}<Heading level={headingLevel} size={titleSize}>{title}</Heading>{description && <Text as="p" tone="muted" className="faye-ui-page-description">{description}</Text>}</div>{actions && <div className="faye-ui-page-actions">{actions}</div>}</header>; }
 export function EmptyState({ title, description, icon, action, className, ...props }: Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
     title: ReactNode;
     description?: ReactNode;

@@ -2,7 +2,8 @@
 
 @layer faye-ui.components {
  .faye-ui-field-root{font-family:var(--faye-ui-font-body);line-height:var(--faye-ui-line-normal)}
- .faye-ui-control-label{display:inline-grid;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:var(--faye-ui-space-3);min-inline-size:0;padding-block:var(--faye-ui-space-1);font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);color:var(--faye-ui-color-text);cursor:pointer}
+ .faye-ui-control-label{display:inline-grid;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:var(--faye-ui-space-3);min-inline-size:0;padding-block:var(--faye-ui-space-1);font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);color:var(--faye-ui-color-text);cursor:pointer;user-select:none}
+ .faye-ui-control-label:has(>.faye-ui-control-label-control>[data-readonly]:not([data-disabled])){cursor:default}
  .faye-ui-control-label-control{display:flex;align-items:center;justify-content:center;min-block-size:1lh}
  .faye-ui-control-label-copy{display:grid;gap:var(--faye-ui-space-1);min-inline-size:0;overflow-wrap:anywhere}
  .faye-ui-control-label-description{font-size:var(--faye-ui-font-size-sm);line-height:var(--faye-ui-line-normal);color:var(--faye-ui-color-muted)}

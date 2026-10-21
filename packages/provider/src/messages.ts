@@ -3,11 +3,12 @@ export const MESSAGE_SCHEMA_VERSION = 1;
 export const englishMessages = /* @__PURE__ */ Object.freeze({
     close: 'Close', closeDialog: 'Close dialog', dismissNotification: 'Dismiss notification',
     commands: 'Commands', searchCommands: 'Search commands…', noCommands: 'No matching commands',
-    available: 'Available', chosen: 'Chosen', noItems: 'No items', add: 'Add →', remove: '← Remove',
+    available: 'Available', chosen: 'Chosen', noItems: 'No items', add: 'Add', remove: 'Remove',
     moveSelected: 'Move selected to {destination}', moved: '{count} moved to {destination}', selectAll: 'Select all',
     clearRating: 'Clear rating', ratingValue: '{value} of {max}', removeItem: 'Remove',
     pagination: 'Pagination', tablePagination: 'Table pagination', rowsPerPage: 'Rows per page',
     previousPage: 'Previous page', nextPage: 'Next page', firstPage: 'First page', lastPage: 'Last page', page: 'Page {page}', allRows: 'All rows',
+    accessibilityPreferences: 'Accessibility', focusIndicators: 'Focus indicators', interactionHints: 'Interaction hints', contrast: 'Contrast', motion: 'Motion', automatic: 'Automatic', keyboardFocus: 'Keyboard', everyFocus: 'Every focus', systemPreference: 'System', higherContrast: 'Higher', reducedMotion: 'Reduced', resetAccessibility: 'Reset accessibility settings',
     range: '{from}–{to} of {total}', unknown: 'unknown',
 });
 export type MessageKey = keyof typeof englishMessages;

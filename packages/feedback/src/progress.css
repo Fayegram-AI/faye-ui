@@ -1,6 +1,6 @@
-@layer faye-ui.components{.faye-ui-progress-root{font-family:var(--faye-ui-font-body);inline-size:100%}.faye-ui-progress-track{block-size:var(--faye-ui-size-progress);inline-size:100%;overflow:hidden;border-radius:var(--faye-ui-radius-full);background:var(--faye-ui-color-border)}.faye-ui-progress-indicator{block-size:100%;background:var(--faye-ui-color-accent-text);border-radius:inherit;transition:width var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}.faye-ui-progress-value{font-size:var(--faye-ui-font-size-xs);color:var(--faye-ui-color-muted);font-variant-numeric:tabular-nums}.faye-ui-progress-label{font-size:var(--faye-ui-font-size-sm)}}
+@layer faye-ui.components{.faye-ui-progress-root{--faye-ui-progress-animation:faye-ui-progress-slide;font-family:var(--faye-ui-font-body);inline-size:100%}.faye-ui-progress-track{block-size:var(--faye-ui-size-progress);inline-size:100%;overflow:hidden;border-radius:var(--faye-ui-radius-full);background:var(--faye-ui-color-border)}.faye-ui-progress-indicator{block-size:100%;background:var(--faye-ui-color-accent-text);border-radius:inherit;transition:width var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}.faye-ui-progress-value{font-size:var(--faye-ui-font-size-xs);color:var(--faye-ui-color-muted);font-variant-numeric:tabular-nums}.faye-ui-progress-label{font-size:var(--faye-ui-font-size-sm)}}
 
-@layer faye-ui.components{.faye-ui-progress-indicator[data-indeterminate]{inline-size:35%;animation:faye-ui-progress-slide var(--faye-ui-motion-progress) var(--faye-ui-motion-ease-in-out) var(--faye-ui-motion-loop-count)}@keyframes faye-ui-progress-slide{from{transform:translateX(-100%)}to{transform:translateX(350%)}}@media(prefers-reduced-motion:reduce){.faye-ui-progress-indicator[data-indeterminate]{animation:none;inline-size:100%;opacity:var(--faye-ui-opacity-muted)}}}
+@layer faye-ui.components{.faye-ui-progress-indicator[data-indeterminate]{inline-size:35%;animation:var(--faye-ui-progress-animation) var(--faye-ui-motion-progress) var(--faye-ui-motion-ease-in-out) var(--faye-ui-motion-loop-count)}@keyframes faye-ui-progress-slide{from{transform:translateX(-100%)}to{transform:translateX(350%)}}@media(prefers-reduced-motion:reduce){.faye-ui-progress-indicator[data-indeterminate]{animation:none;inline-size:100%;opacity:var(--faye-ui-opacity-muted)}}}
 
 @layer faye-ui.variants{@media(forced-colors:active){.faye-ui-progress-track{forced-color-adjust:none;background:GrayText}.faye-ui-progress-root .faye-ui-progress-indicator,.faye-ui-progress-root .faye-ui-progress-indicator[data-tone]{forced-color-adjust:none;background:Highlight}}}
 
@@ -9,8 +9,7 @@
 .faye-ui-progress-root{display:grid;gap:var(--faye-ui-space-2)}
 .faye-ui-progress-track{position:relative}.faye-ui-progress-indicator{position:relative}
 .faye-ui-progress-buffer{position:absolute;inset-block:0;inset-inline-start:0;background:var(--faye-ui-color-accent-soft);transition:width var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}
-.faye-ui-progress-root[data-mode=query] .faye-ui-progress-indicator{animation-direction:reverse}
-.faye-ui-progress-root:dir(rtl) .faye-ui-progress-indicator[data-indeterminate]{animation-name:faye-ui-progress-slide-rtl}
+.faye-ui-progress-root[data-animation-direction=rtl]{--faye-ui-progress-animation:faye-ui-progress-slide-rtl}
 @keyframes faye-ui-progress-slide-rtl{from{transform:translateX(100%)}to{transform:translateX(-350%)}}
 [data-faye-ui-motion=reduced] .faye-ui-progress-indicator[data-indeterminate]{animation:none;inline-size:100%;opacity:var(--faye-ui-opacity-muted)}
 @media(forced-colors:active){.faye-ui-progress-buffer{background:Canvas;border:1px dashed Highlight}}

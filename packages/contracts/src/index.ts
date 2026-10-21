@@ -1,4 +1,5 @@
 /** Portable contracts. This package has no React, DOM, styling or component imports. */
+export type { InteractionOptions, InteractionVariant, InteractionLevel, TrackInteractionEffect, InteractionVariantOverrides } from './interaction.js';
 export type { IconAttribute, IconAttributes, IconNode, IconDefinition } from './icon.js';
 export const SCHEMA_VERSION = 1 as const;
 export type Scheme = 'light' | 'dark';
@@ -282,4 +283,34 @@ export function validateDescriptor(value: ComponentDescriptor): ComponentDescrip
     if (value.states && (!Array.isArray(value.states) || new Set(value.states).size !== value.states.length || value.states.some(state => !states.includes(state))))
         throw new ContractError('component.states', 'invalid or duplicated state');
     return deepFreeze(structuredClone(value));
+}
+
+/** Presentation preferences. Semantics and keyboard operation are always available. */
+export interface AccessibilityOptions {
+    readonly focus?: 'auto' | 'always';
+    readonly hints?: 'auto' | 'always';
+    readonly contrast?: 'system' | 'more';
+}
+export type AccessibilityPreferences = Readonly<Required<AccessibilityOptions>>;
+export const defaultAccessibility: AccessibilityPreferences = /* @__PURE__ */ Object.freeze({ focus: 'auto', hints: 'auto', contrast: 'system' });
+
+/** Undefined properties inherit; explicit auto/system restores automatic behavior. */
+export function resolveAccessibility(...sources: readonly (AccessibilityOptions | undefined)[]): AccessibilityPreferences {
+    const value = { ...defaultAccessibility };
+    for (const source of sources) {
+        if (source === undefined) continue;
+        if (!source || typeof source !== 'object' || Array.isArray(source)) throw new TypeError('accessibility must be a configuration object');
+        for (const [key, entry] of Object.entries(source)) {
+            if (!['focus', 'hints', 'contrast'].includes(key)) throw new TypeError('Unknown accessibility preference: ' + key);
+            if (entry === undefined) continue;
+            if (!(key === 'contrast' ? ['system', 'more'] : ['auto', 'always']).includes(entry as string)) throw new TypeError('Invalid accessibility.' + key);
+            Object.assign(value, { [key]: entry });
+        }
+    }
+    return Object.freeze(value);
+}
+
+export function accessibilityAttributes(options?: AccessibilityOptions) {
+    const value = resolveAccessibility(options);
+    return { 'data-faye-ui-focus': value.focus, 'data-faye-ui-hints': value.hints, 'data-faye-ui-contrast': value.contrast } as const;
 }

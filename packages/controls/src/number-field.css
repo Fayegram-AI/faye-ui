@@ -1,4 +1,21 @@
-@layer faye-ui.components{.faye-ui-number-field-root{display:flex;flex-direction:column;gap:var(--faye-ui-space-2)}.faye-ui-number-field-group{display:flex;align-items:center;border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-control);overflow:hidden;background:var(--faye-ui-color-surface);inline-size:fit-content}.faye-ui-number-field-input{inline-size:5rem;min-inline-size:0;block-size:calc(var(--faye-ui-control-md) - 2 * var(--faye-ui-border-width));text-align:center;font:inherit;font-variant-numeric:tabular-nums;background:transparent;border:0;color:var(--faye-ui-color-text)}.faye-ui-number-field-increment,.faye-ui-number-field-decrement{inline-size:var(--faye-ui-control-md);block-size:calc(var(--faye-ui-control-md) - 2 * var(--faye-ui-border-width));border:0;background:transparent;color:var(--faye-ui-color-text);cursor:pointer;font:inherit}.faye-ui-number-field-increment:hover,.faye-ui-number-field-decrement:hover{background:var(--faye-ui-color-hover)}.faye-ui-number-field-scrub-area{cursor:ew-resize}.faye-ui-number-field-group:focus-within{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}}
+@layer faye-ui.components{.faye-ui-number-field-root{display:flex;flex-direction:column;gap:var(--faye-ui-space-2)}.faye-ui-number-field-group{display:flex;align-items:center;border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-control);overflow:hidden;background:var(--faye-ui-color-surface);inline-size:fit-content}.faye-ui-number-field-input{inline-size:5rem;min-inline-size:0;block-size:calc(var(--faye-ui-control-md) - 2 * var(--faye-ui-border-width));text-align:center;font:inherit;font-variant-numeric:tabular-nums;background:transparent;border:0;color:var(--faye-ui-color-text)}.faye-ui-number-field-increment,.faye-ui-number-field-decrement{inline-size:var(--faye-ui-control-md);block-size:calc(var(--faye-ui-control-md) - 2 * var(--faye-ui-border-width));border:0;background:transparent;color:var(--faye-ui-color-text);cursor:pointer;font:inherit}.faye-ui-number-field-scrub-area{cursor:ew-resize}.faye-ui-number-field-group:has(.faye-ui-number-field-input:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus))){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}}
+
+@layer faye-ui.components{
+ .faye-ui-number-field-input:focus{outline:none}
+ .faye-ui-number-field-increment,.faye-ui-number-field-decrement{display:inline-grid;place-items:center;padding:0;flex-shrink:0;user-select:none}
+ .faye-ui-number-field-increment:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)),.faye-ui-number-field-decrement:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}
+}
+
+
+@layer faye-ui.components {
+ .faye-ui-number-field-input::placeholder{color:var(--faye-ui-color-placeholder);opacity:1}
+ .faye-ui-number-field-increment,.faye-ui-number-field-decrement{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ :is(.faye-ui-number-field-increment,.faye-ui-number-field-decrement):is(:disabled,[data-disabled],[aria-disabled=true]){color:var(--faye-ui-color-disabled);opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}
+ @media(hover:hover){:is(.faye-ui-number-field-increment,.faye-ui-number-field-decrement):not(:disabled,[data-disabled],[aria-disabled=true]):hover{background:var(--faye-ui-color-hover)}}
+ :is(.faye-ui-number-field-increment,.faye-ui-number-field-decrement):not(:disabled,[data-disabled],[aria-disabled=true]):active{background:var(--faye-ui-color-pressed)}
+ .faye-ui-number-field-scrub-area[data-readonly]{cursor:default}
+ .faye-ui-number-field-scrub-area[data-disabled]{cursor:not-allowed}
+}
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye-ui.variants{

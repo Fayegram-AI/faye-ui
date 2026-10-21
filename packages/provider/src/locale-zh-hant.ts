@@ -3,7 +3,7 @@ import { defineMessageCatalog } from './messages.js';
 export const traditionalChineseCatalog = defineMessageCatalog({
     "schemaVersion": 1,
     "locale": "zh-Hant",
-    "revision": "1",
+    "revision": "3",
     "messages": {
         "firstPage": "第一頁",
         "lastPage": "最後一頁",
@@ -17,8 +17,8 @@ export const traditionalChineseCatalog = defineMessageCatalog({
         "available": "可選項目",
         "chosen": "已選項目",
         "noItems": "沒有項目",
-        "add": "新增 →",
-        "remove": "← 移除",
+        "add": "新增",
+        "remove": "移除",
         "moveSelected": "將所選項目移至{destination}",
         "moved": "已將 {count} 個項目移至{destination}",
         "clearRating": "清除評分",
@@ -32,6 +32,18 @@ export const traditionalChineseCatalog = defineMessageCatalog({
         "page": "第 {page} 頁",
         "allRows": "所有列",
         "range": "{from}–{to}，共 {total}",
-        "unknown": "未知"
+        "unknown": "未知",
+        "accessibilityPreferences": "無障礙",
+        "focusIndicators": "焦點指示",
+        "interactionHints": "操作提示",
+        "contrast": "對比度",
+        "motion": "動態效果",
+        "automatic": "自動",
+        "keyboardFocus": "鍵盤焦點",
+        "everyFocus": "每次取得焦點時",
+        "systemPreference": "使用系統設定",
+        "higherContrast": "提高對比度",
+        "reducedMotion": "減少動態效果",
+        "resetAccessibility": "重設無障礙設定"
     }
 });

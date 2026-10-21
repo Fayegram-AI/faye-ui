@@ -1,5 +1,6 @@
 import { themeScopeAttributes, type AxisSelection } from '@fayegram-ai/contracts/scope';
 import { assertRecord, type Scheme, type Density, type Direction } from '@fayegram-ai/contracts';
+import type { AccessibilityOptions } from '@fayegram-ai/contracts/accessibility';
 export interface DocumentThemeSnapshot {
     themeId: string;
     scheme: Scheme;
@@ -7,6 +8,8 @@ export interface DocumentThemeSnapshot {
     direction: Direction;
     axes?: AxisSelection;
     motion?: 'system' | 'reduced';
+    accessibility?: AccessibilityOptions;
+    systemContrast?: 'normal' | 'more';
     variables?: Readonly<Record<`--faye-ui-${string}`, string>>;
 }
 export interface DocumentThemeLease {
@@ -54,7 +57,7 @@ export function createDocumentTheme(target: HTMLElement): DocumentThemeLease {
             if (disposed)
                 throw new Error('Document theme lease is disposed');
             // Complete validation precedes any mutation, including removal of old axes.
-            const next: Record<string, string | null> = { ...themeScopeAttributes(snapshot), 'data-faye-ui-motion': snapshot.motion === 'reduced' ? 'reduced' : null };
+            const next: Record<string, string | null> = { ...themeScopeAttributes(snapshot), 'data-faye-ui-motion': snapshot.motion === 'reduced' ? 'reduced' : null, 'data-faye-ui-system-contrast': snapshot.systemContrast ?? null };
             const incoming = snapshot.variables ?? {};
             assertRecord(incoming, 'scope.variables');
             for (const [name, value] of Object.entries(incoming)) {

@@ -17,13 +17,13 @@ for(const size of ['sm','md','lg']){
  for(const name of ['checkbox','radio'])add(`controls/${name}`,selector(name,'root','size',size),{'inline-size':size==='sm'?`calc(${token('control.indicator')} - 2px)`:size==='lg'?`calc(${token('control.indicator')} + 4px)`:token('control.indicator'),'block-size':size==='sm'?`calc(${token('control.indicator')} - 2px)`:size==='lg'?`calc(${token('control.indicator')} + 4px)`:token('control.indicator')});
  for(const [name,part] of [['field','label'],['fieldset','legend']])add(`controls/${name}`,selector(name,part,'size',size),{'font-size':font(size)});
  add('controls/slider',selector('slider','control','size',size),{'block-size':height});
- add('controls/slider',`.faye-ui-slider-root[data-orientation=vertical] ${selector('slider','control','size',size)}`,{'block-size':'100%'});
+ add('controls/slider',`.faye-ui-slider-root[data-orientation=vertical] ${selector('slider','control','size',size)}`,{'block-size':'auto'});
  for(const name of ['progress','meter'])add(`feedback/${name}`,selector(name,'track','size',size),{'block-size':size==='sm'?`calc(${token('size.progress')} / 2)`:size==='lg'?`calc(${token('size.progress')} * 2)`:token('size.progress')});
  for(const [name,parts] of Object.entries({'accordion':['trigger'],'collapsible':['trigger'],'tabs':['tab'],'toolbar':['button','link','input'],'navigation-menu':['trigger','link']}))for(const part of parts)add(`navigation/${name}`,selector(name,part,'size',size),{'min-block-size':name==='toolbar'?`calc(${height} - 2 * var(--faye-ui-border-width))`:height,'font-size':token(`font.size-${size==='sm'?'sm':'md'}`),'padding-inline':token(`space.${size==='lg'?'3':'2'}`),'gap':size==='sm'?token('space.1'):size==='lg'?token('space.2'):`calc(${token('space.1')} + ${token('space.half')})`});
  add('navigation/accordion',selector('accordion','trigger','size',size),{'padding-block':`max(${token('space.1')},calc((${height} - 1lh)/2))`});
  add('navigation/accordion',selector('accordion','panel','size',size)+'>.faye-ui-accordion-content',{'padding-inline':token(`space.${size==='lg'?'3':'2'}`)});
  add('navigation/toolbar',selector('toolbar','root','size',size),{'--faye-ui-toolbar-size':height,'min-block-size':height});
- add('feedback/toast',selector('toast','root','size',size),{padding:spacing,'font-size':font(size)});
+ add('feedback/toast',selector('toast','root','size',size),{'--faye-ui-toast-padding-inline':spacing,'--faye-ui-toast-padding-block':size==='sm'?token('space.1'):size==='lg'?token('space.2'):`calc(${token('space.1')} + ${token('space.half')})`,'--faye-ui-toast-control':size==='sm'?token('control.xs'):size==='lg'?token('control.md'):token('control.sm'),'--faye-ui-toast-min':size==='sm'?'40px':size==='lg'?'56px':'48px','font-size':font(size)});
  for(const name of ['menu','popover','preview-card','tooltip']){
   const width=name==='tooltip'?token(`overlay.${size==='sm'?'popover':size==='lg'?'width-sm':'tooltip'}`):token(`overlay.width-${size}`);
   add(`overlays/${name}`,selector(name,'popup','size',size),{'--faye-ui-popup-limit':`min(${width},var(--available-width,100vw),calc(100vw - 2 * ${token('overlay.gutter')}))`,'font-size':font(size)});
@@ -32,8 +32,7 @@ for(const size of ['sm','md','lg']){
  add('overlays/menu',selector('menu','group-label','size',size),{'padding-inline':spacing});
  add('overlays/context-menu',selector('context-menu','trigger','size',size),{'min-block-size':height});
  const bar=size==='sm'?'6px':size==='lg'?'12px':'9px';
- add('display/scroll-area',selector('scroll-area','scrollbar','size',size),{'inline-size':bar});
- add('display/scroll-area',selector('scroll-area','scrollbar','size',size)+'[data-orientation=horizontal]',{'inline-size':'auto','block-size':bar});
+ add('display/scroll-area',selector('scroll-area','scrollbar','size',size),{'--_scrollbar-base-size':bar});
 }
 for(const tone of ['neutral','accent','danger']){
  for(const name of ['checkbox','radio','switch']){
@@ -41,25 +40,50 @@ for(const tone of ['neutral','accent','danger']){
   if(name==='switch')add(`controls/${name}`,selector(name,'root','tone',tone)+' .faye-ui-switch-thumb[data-checked]',{background:on(tone)});
  }
  for(const [name,part] of [['field','label'],['fieldset','legend']])add(`controls/${name}`,selector(name,part,'tone',tone),{color:text(tone)});
- for(const [name,part] of [['select','trigger'],['combobox','input-group'],['number-field','group']])add(`controls/${name}`,selector(name,part,'tone',tone),{'border-color':tone==='neutral'?token('color.border-strong'):text(tone)});
+ for(const [name,part] of [['select','trigger'],['combobox','input-group'],['number-field','group']]) {
+  const base=selector(name,part,'tone',tone),color=tone==='neutral'?token('color.border-strong'):text(tone);
+  if(name==='number-field')add(`controls/${name}`,base,{'border-color':color});
+  else {
+   add(`controls/${name}`,base+':not([data-variant=plain],[data-variant=filled])',{'border-color':color});
+   add(`controls/${name}`,base+':is([data-variant=plain],[data-variant=filled])',{'border-block-end-color':color});
+  }
+ }
  for(const name of ['select','combobox'])add(`controls/${name}`,selector(name,'item','tone',tone)+'[data-selected]',{color:text(tone)});
- for(const name of ['slider']){add(`controls/${name}`,selector(name,'indicator','tone',tone),{background:text(tone)});add(`controls/${name}`,selector(name,'thumb','tone',tone),{'border-color':text(tone)});}
+ for(const name of ['slider']){add(`controls/${name}`,selector(name,'indicator','tone',tone),{background:text(tone)});add(`controls/${name}`,selector(name,'thumb','tone',tone),{'border-color':`var(--_slider-thumb-border,${text(tone)})`});}
  for(const name of ['progress','meter'])add(`feedback/${name}`,selector(name,'indicator','tone',tone),{background:text(tone)});
  add('display/avatar',selector('avatar','root','tone',tone),{background:soft(tone),color:text(tone)});
- add('display/scroll-area',selector('scroll-area','thumb','tone',tone),{background:tone==='neutral'?token('color.border-strong'):text(tone)});
+ add('display/scroll-area',selector('scroll-area','thumb','tone',tone),{'--faye-ui-scroll-thumb':tone==='neutral'?token('color.border-strong'):text(tone)});
  for(const [name,parts] of Object.entries({'accordion':['trigger'],'collapsible':['trigger'],'toolbar':['button','link'],'navigation-menu':['trigger','link']}))for(const part of parts)add(`navigation/${name}`,selector(name,part,'tone',tone),{color:text(tone)});
  add('navigation/tabs',selector('tabs','tab','tone',tone)+'[data-active]',{color:text(tone),'--faye-ui-tab-color':text(tone),'border-block-end-color':text(tone)});add('navigation/tabs',selector('tabs','indicator','tone',tone),{background:text(tone)});
  for(const name of ['dialog','alert-dialog','popover'])add(`overlays/${name}`,selector(name,'title','tone',tone),{color:text(tone)});
- for(const name of ['preview-card','tooltip'])add(`overlays/${name}`,selector(name,'popup','tone',tone),{color:text(tone),background:tone==='neutral'?token('color.raised'):soft(tone)});
+ for(const name of ['preview-card','tooltip'])add(`overlays/${name}`,selector(name,'popup','tone',tone),{color:text(tone),background:tone==='neutral'?token('color.raised'):soft(tone),'--faye-ui-arrow-background':tone==='neutral'?token('color.raised'):soft(tone)});
  for(const part of ['item','checkbox-item','radio-item','submenu-trigger'])add('overlays/menu',selector('menu',part,'tone',tone),{color:text(tone)});
  add('overlays/context-menu',selector('context-menu','trigger','tone',tone),{color:text(tone)});
 }
-for(const tone of ['neutral','accent','secondary','info','success','warning','danger'])add('feedback/toast',selector('toast','root','tone',tone),{background:tone==='neutral'?token('color.raised'):soft(tone),'border-color':tone==='neutral'?token('color.border'):text(tone),color:text(tone)});
+for(const tone of ['neutral','accent','secondary','info','success','warning','danger'])add('feedback/toast',selector('toast','root','tone',tone),{'--faye-ui-toast-status-color':tone==='neutral'?token('color.info-text'):text(tone),background:token('color.raised'),'border-color':token('color.border'),color:token('color.text')});
 // Switch dimensions scale together; the thumb's travel equation consumes these variables.
 for(const [size,scale] of [['sm','.875'],['md','1'],['lg','1.25']]) {
  add('controls/switch',selector('switch','root','size',size),{'inline-size':`calc(${token('size.switch-width')} * ${scale})`,'block-size':`calc(${token('size.switch-height')} * ${scale})`,'min-block-size':`calc(${token('size.switch-thumb')} * ${scale} + 2 * (${token('space.half')} + ${token('border.width')}))`});
  add('controls/switch',selector('switch','root','size',size)+' .faye-ui-switch-thumb',{'inline-size':`calc(${token('size.switch-thumb')} * ${scale})`,'block-size':`calc(${token('size.switch-thumb')} * ${scale})`});
  add('controls/switch',selector('switch','root','size',size)+' .faye-ui-switch-thumb[data-checked]',{transform:`translateX(calc(var(--faye-ui-direction-sign,1) * ((${token('size.switch-width')} - ${token('size.switch-thumb')}) * ${scale} - 2 * (${token('space.half')} + ${token('border.width')}))))`});
+}
+// Empty Arrow parts have usable default artwork; children/render remain available for custom artwork.
+// A transformed scroll container clips its absolutely positioned arrow. Arrow compositions fade
+// without a transform, retaining the Positioner as containing block and the popup's native scrolling.
+for(const name of ['popover','preview-card','tooltip','menu','autocomplete']) {
+ const file=`${name==='autocomplete'?'controls':'overlays'}/${name}`,arrow=`.faye-ui-${name}-arrow`;
+ add(file,`.faye-ui-${name}-popup`,{'--faye-ui-arrow-background':token('color.raised')});
+ add(file,`.faye-ui-${name}-popup:has(${arrow})`,{transform:'none'});
+ add(file,arrow,{'inline-size':'12px','block-size':'6px','pointer-events':'none',fill:`var(--faye-ui-arrow-background,${token('color.raised')})`});
+ add(file,`${arrow}:empty`,{overflow:'hidden'});
+ add(file,`${arrow}:empty::before`,{content:'""',position:'absolute',left:'2px',top:'-4px','box-sizing':'border-box',width:'8px',height:'8px',transform:'rotate(45deg)',background:`var(--faye-ui-arrow-background,${token('color.raised')})`,'border-right':`${token('border.width')} solid ${token('color.border')}`,'border-bottom':`${token('border.width')} solid ${token('color.border')}`});
+ add(file,`${arrow}[data-side=top]`,{bottom:'-5px'});
+ add(file,`${arrow}[data-side=bottom]`,{top:'-5px',transform:'rotate(180deg)'});
+ // Logical insets use computed direction, without compiler approximations based on language.
+ add(file,`${arrow}[data-side=left]`,{right:'-8px',transform:'rotate(-90deg)'});
+ add(file,`${arrow}[data-side=right]`,{left:'-8px',transform:'rotate(90deg)'});
+ add(file,`${arrow}[data-side=inline-start]`,{'inset-inline-end':'-8px',transform:'rotate(calc(-90deg * var(--faye-ui-direction-sign,1)))'});
+ add(file,`${arrow}[data-side=inline-end]`,{'inset-inline-start':'-8px',transform:'rotate(calc(90deg * var(--faye-ui-direction-sign,1)))'});
 }
 // Apply the class directly or through a component profile.
 for(const name of ['select','combobox','autocomplete']) {
@@ -94,7 +118,7 @@ let rules=0;
 for(const [file,items] of outputs){const target=path.join(root,'packages',file.split('/')[0],'src',file.split('/')[1]+'.css');let text;try{text=await fs.readFile(target,'utf8');}catch(error){if(error.code!=='ENOENT')throw error;text='';}
  const prefix=text.split(marker)[0].trimEnd();
  const navigationParts={'navigation/toolbar':['button','link','input'],'navigation/tabs':['tab'],'navigation/accordion':['trigger'],'navigation/collapsible':['trigger'],'navigation/navigation-menu':['trigger','link']};
- const coarse = navigationParts[file] ? navigationParts[file].flatMap(part=>[`.faye-ui-${file.split('/')[1]}-${part}[data-size]`,`.faye-ui-${file.split('/')[1]}-${part}`]).join(',')+'{min-block-size:44px;min-inline-size:44px}' : file==='controls/number-field' ? '.faye-ui-number-field-input[data-size],.faye-ui-number-field-input,.faye-ui-number-field-increment[data-size],.faye-ui-number-field-increment,.faye-ui-number-field-decrement[data-size],.faye-ui-number-field-decrement{block-size:44px;font-size:var(--faye-ui-font-size-touch)}.faye-ui-number-field-increment,.faye-ui-number-field-decrement{min-inline-size:44px}' : file==='overlays/menu' ? '.faye-ui-menu-popup :is(.faye-ui-menu-item,.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item,.faye-ui-menu-submenu-trigger){min-block-size:44px}' : ['controls/select','controls/combobox','controls/autocomplete'].includes(file) ? pickerCoarseRules(file.split('/')[1]) : '';
+ const coarse = file==='controls/slider' ? '.faye-ui-slider-root:not([data-orientation=vertical]) .faye-ui-slider-control{min-block-size:44px}.faye-ui-slider-root[data-orientation=vertical]{min-inline-size:44px}.faye-ui-slider-root[data-orientation=vertical]:has(.faye-ui-slider-mark-label){min-inline-size:calc(44px + var(--faye-ui-space-8))}' : file==='feedback/toast' ? '.faye-ui-toast-root,.faye-ui-toast-root[data-size]{--faye-ui-toast-control:44px;--faye-ui-toast-padding-block:var(--faye-ui-space-half);--faye-ui-toast-min:52px}' : navigationParts[file] ? navigationParts[file].flatMap(part=>[`.faye-ui-${file.split('/')[1]}-${part}[data-size]`,`.faye-ui-${file.split('/')[1]}-${part}`]).join(',')+'{min-block-size:44px;min-inline-size:44px}' : file==='controls/number-field' ? '.faye-ui-number-field-input[data-size],.faye-ui-number-field-input,.faye-ui-number-field-increment[data-size],.faye-ui-number-field-increment,.faye-ui-number-field-decrement[data-size],.faye-ui-number-field-decrement{block-size:44px;font-size:var(--faye-ui-font-size-touch)}.faye-ui-number-field-increment,.faye-ui-number-field-decrement{min-inline-size:44px}' : file==='overlays/menu' ? '.faye-ui-menu-popup :is(.faye-ui-menu-item,.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item,.faye-ui-menu-submenu-trigger){min-block-size:44px}' : ['controls/select','controls/combobox','controls/autocomplete'].includes(file) ? pickerCoarseRules(file.split('/')[1]) : '';
  const result=(prefix?prefix+'\n\n':'')+marker+'\n@layer faye-ui.variants{\n'+items.join('\n')+(coarse?'\n@media(pointer:coarse){'+coarse+'}':'')+'\n}\n';
  if(process.argv.includes('--check')){if(text!==result)throw Error(`Stale component variant CSS: ${file}`);}else await fs.writeFile(target,result);rules+=items.length;
 }

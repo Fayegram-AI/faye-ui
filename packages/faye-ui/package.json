@@ -11,6 +11,11 @@
   ],
   "exports": {
     "./package.json": "./package.json",
+    "./contracts/accessibility": {
+      "types": "./dist/contracts/accessibility.d.ts",
+      "faye-ui-ssr": "./dist/contracts/server/accessibility.js",
+      "default": "./dist/contracts/accessibility.js"
+    },
     "./contracts/extend-descriptor": {
       "types": "./dist/contracts/extend-descriptor.d.ts",
       "faye-ui-ssr": "./dist/contracts/server/extend-descriptor.js",
@@ -25,6 +30,11 @@
       "types": "./dist/contracts/index.d.ts",
       "faye-ui-ssr": "./dist/contracts/server/index.js",
       "default": "./dist/contracts/index.js"
+    },
+    "./contracts/interaction": {
+      "types": "./dist/contracts/interaction.d.ts",
+      "faye-ui-ssr": "./dist/contracts/server/interaction.js",
+      "default": "./dist/contracts/interaction.js"
     },
     "./contracts/scope": {
       "types": "./dist/contracts/scope.d.ts",
@@ -683,6 +693,12 @@
       "faye-ui-ssr": "./dist/overlays/server/index.js",
       "default": "./dist/overlays/index.js"
     },
+    "./overlays/interaction-hint.css": "./dist/overlays/interaction-hint.css",
+    "./overlays/interaction-hint": {
+      "types": "./dist/overlays/interaction-hint.d.ts",
+      "faye-ui-ssr": "./dist/overlays/server/interaction-hint.js",
+      "default": "./dist/overlays/interaction-hint.js"
+    },
     "./overlays/menu.css": "./dist/overlays/menu.css",
     "./overlays/menu.descriptor": {
       "types": "./dist/overlays/menu.descriptor.d.ts",
@@ -1112,6 +1128,12 @@
       "types": "./dist/motion/transition-group.d.ts",
       "faye-ui-ssr": "./dist/motion/server/transition-group.js",
       "default": "./dist/motion/transition-group.js"
+    },
+    "./patterns/accessibility-preferences.css": "./dist/patterns/accessibility-preferences.css",
+    "./patterns/accessibility-preferences": {
+      "types": "./dist/patterns/accessibility-preferences.d.ts",
+      "faye-ui-ssr": "./dist/patterns/server/accessibility-preferences.js",
+      "default": "./dist/patterns/accessibility-preferences.js"
     },
     "./patterns/application-navigation.css": "./dist/patterns/application-navigation.css",
     "./patterns/application-navigation": {

@@ -24,15 +24,17 @@ export function Presence({ present, keepMounted = false, appear = false, effect 
     for (const duration of [enterDuration, exitDuration]) if (duration !== undefined && (!Number.isFinite(duration) || duration < 0)) throw new RangeError('Motion durations must be finite and nonnegative');
     const [rendered, setRendered] = useState(present);
     const [phase, setPhase] = useState<'entering' | 'entered' | 'exiting' | 'exited'>(present ? (appear ? 'entering' : 'entered') : 'exited');
+    const [starting, setStarting] = useState(present && appear);
     const node = useRef<HTMLDivElement>(null);
-    useImperativeHandle(ref, () => node.current!, [rendered]);
+    const mounted = rendered || keepMounted;
+    useImperativeHandle(ref, () => node.current!, [mounted]);
     useLayoutEffect(() => {
         const element = node.current, view = element?.ownerDocument.defaultView;
         if (!element || !view) return;
-        const boundary = container && 'current' in container ? container.current : container;
         const content = element.firstElementChild as HTMLElement | null;
         let frame = 0;
         const measure = () => {
+            const boundary = container && 'current' in container ? container.current : container;
             if (effect === 'slide' && boundary) {
                 const computed = view.getComputedStyle(element), matrix = new view.DOMMatrix(computed.transform === 'none' ? undefined : computed.transform);
                 const box = element.getBoundingClientRect(), bounds = boundary.getBoundingClientRect();
@@ -44,13 +46,17 @@ export function Presence({ present, keepMounted = false, appear = false, effect 
         };
         const schedule = () => { view.cancelAnimationFrame(frame); frame = view.requestAnimationFrame(measure); };
         measure();
+        // Parent host refs can attach after a child's layout effect. Re-read the
+        // boundary before starting the entrance, while initial transitions are off.
+        schedule();
         const Observer = (view as Window & typeof globalThis).ResizeObserver;
         const observer = Observer ? new Observer(schedule) : undefined;
+        const boundary = container && 'current' in container ? container.current : container;
         if (boundary) observer?.observe(boundary);
         if (content) observer?.observe(content);
         view.addEventListener('resize',schedule);
         return () => { view.cancelAnimationFrame(frame); observer?.disconnect(); view.removeEventListener('resize',schedule); };
-    }, [rendered, effect, direction, orientation, container, children]);
+    }, [mounted, effect, direction, orientation, container, children]);
     const latestPresent = useRef(present); latestPresent.current = present;
     const callback = useRef(onExitComplete);
     useEffect(() => { callback.current = onExitComplete; }, [onExitComplete]);
@@ -64,11 +70,13 @@ export function Presence({ present, keepMounted = false, appear = false, effect 
         const finish = () => { if (finished || latestPresent.current || !node.current?.isConnected) return; finished = true; setRendered(false); setPhase('exited'); callback.current?.(); };
         const canceled = (event: TransitionEvent) => { if (event.target === element && !present && element) { const style = view.getComputedStyle(element); if (maxTransitionTime(style.transitionDuration, style.transitionDelay, style.transitionProperty) === 0) { view.clearTimeout(timer); finish(); } } };
         if (present) {
+            if (!rendered || phase === 'exited') setStarting(true);
             setRendered(true);
             setPhase('entering');
-            firstFrame = view.requestAnimationFrame(() => { secondFrame = view.requestAnimationFrame(() => setPhase('entered')); });
+            firstFrame = view.requestAnimationFrame(() => { secondFrame = view.requestAnimationFrame(() => { setStarting(false); setPhase('entered'); }); });
         }
         else if (rendered) {
+            setStarting(false);
             setPhase('exiting');
             firstFrame = view.requestAnimationFrame(() => { const style = node.current ? view.getComputedStyle(node.current) : null; const time = style ? maxTransitionTime(style.transitionDuration, style.transitionDelay, style.transitionProperty) : 0; timer = view.setTimeout(finish, time + 16); });
         }
@@ -77,7 +85,7 @@ export function Presence({ present, keepMounted = false, appear = false, effect 
     }, [present, appear]);
     if (!rendered && !keepMounted)
         return null;
-    return <div {...props} ref={node} className={cx('faye-ui-presence', className)} data-effect={effect} data-state={phase} data-direction={direction} data-orientation={orientation} style={{ '--_presence-enter': enterDuration === undefined ? undefined : `${enterDuration}ms`, '--_presence-exit': exitDuration === undefined ? undefined : `${exitDuration}ms`, transformOrigin: scaleOrigin, ...style } as CSSProperties} aria-hidden={present ? undefined : true} inert={!present} hidden={!rendered}><div className="faye-ui-presence-content">{children}</div></div>;
+    return <div {...props} ref={node} className={cx('faye-ui-presence', className)} data-effect={effect} data-state={phase} data-starting={starting || undefined} data-direction={direction} data-orientation={orientation} style={{ '--_presence-enter': enterDuration === undefined ? undefined : `${enterDuration}ms`, '--_presence-exit': exitDuration === undefined ? undefined : `${exitDuration}ms`, transformOrigin: scaleOrigin, ...style } as CSSProperties} aria-hidden={present ? undefined : true} inert={!present} hidden={!rendered}><div className="faye-ui-presence-content">{children}</div></div>;
 }
 export function Fade(props: Omit<PresenceProps, 'effect'>) { return <Presence {...props} effect="fade"/>; }
 export function Collapse(props: Omit<PresenceProps, 'effect'>) { return <Presence {...props} effect="collapse"/>; }

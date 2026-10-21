@@ -8,3 +8,5 @@ export * from './application-navigation.js';
 export * from './floating-actions.js';
 export * from './collapsed-breadcrumbs.js';
 export * from './navigation-drawer.js';
+
+export * from './accessibility-preferences.js';

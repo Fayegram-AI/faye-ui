@@ -1,5 +1,5 @@
 @layer faye-ui.components{
- .faye-ui-menu-positioner{z-index:calc(var(--faye-ui-z-dropdown) + var(--faye-ui-layer-offset,0));outline:none}.faye-ui-menu-popup{--faye-ui-popup-limit:min(var(--faye-ui-overlay-popover),var(--available-width,100vw),calc(100vw - 2 * var(--faye-ui-overlay-gutter)));inline-size:max-content;min-inline-size:min(10rem,var(--faye-ui-popup-limit));max-inline-size:var(--faye-ui-popup-limit);overflow-wrap:anywhere;max-block-size:var(--available-height);overflow-y:auto;padding:var(--faye-ui-space-1);background:var(--faye-ui-color-raised);color:var(--faye-ui-color-text);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-radius:var(--faye-ui-radius-panel);box-shadow:var(--faye-ui-shadow-overlay);outline:none;transform-origin:var(--transform-origin);transition:opacity var(--faye-ui-motion-fast),transform var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ .faye-ui-menu-positioner{z-index:calc(var(--faye-ui-z-dropdown) + var(--faye-ui-layer-offset,0));outline:none}.faye-ui-menu-popup{--faye-ui-popup-limit:min(var(--faye-ui-overlay-popover),var(--available-width,100vw),calc(100vw - 2 * var(--faye-ui-overlay-gutter)));inline-size:max-content;min-inline-size:min(10rem,var(--faye-ui-popup-limit));max-inline-size:var(--faye-ui-popup-limit);overflow-wrap:anywhere;max-block-size:var(--available-height);overflow-y:auto;overscroll-behavior:contain;padding:var(--faye-ui-space-1);background:var(--faye-ui-color-raised);color:var(--faye-ui-color-text);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-radius:var(--faye-ui-radius-panel);box-shadow:var(--faye-ui-shadow-overlay);outline:none;transform-origin:var(--transform-origin);transition:opacity var(--faye-ui-motion-fast),transform var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
  .faye-ui-menu-popup:is([data-starting-style],[data-ending-style]){opacity:0;transform:scale(.98) translateY(-2px)}
  .faye-ui-menu-arrow{fill:var(--faye-ui-color-raised)}.faye-ui-menu-title{font-size:var(--faye-ui-font-size-md);font-weight:var(--faye-ui-font-weight-medium);margin:0}.faye-ui-menu-description{font-size:var(--faye-ui-font-size-sm);color:var(--faye-ui-color-muted);margin-block:var(--faye-ui-space-2) 0}
  }
@@ -50,6 +50,17 @@
 .faye-ui-menu-checkbox-item[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
 .faye-ui-menu-radio-item[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
 .faye-ui-menu-submenu-trigger[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
+.faye-ui-menu-popup{--faye-ui-arrow-background:var(--faye-ui-color-raised)}
+.faye-ui-menu-popup:has(.faye-ui-menu-arrow){transform:none}
+.faye-ui-menu-arrow{inline-size:12px;block-size:6px;pointer-events:none;fill:var(--faye-ui-arrow-background,var(--faye-ui-color-raised))}
+.faye-ui-menu-arrow:empty{overflow:hidden}
+.faye-ui-menu-arrow:empty::before{content:"";position:absolute;left:2px;top:-4px;box-sizing:border-box;width:8px;height:8px;transform:rotate(45deg);background:var(--faye-ui-arrow-background,var(--faye-ui-color-raised));border-right:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-bottom:var(--faye-ui-border-width) solid var(--faye-ui-color-border)}
+.faye-ui-menu-arrow[data-side=top]{bottom:-5px}
+.faye-ui-menu-arrow[data-side=bottom]{top:-5px;transform:rotate(180deg)}
+.faye-ui-menu-arrow[data-side=left]{right:-8px;transform:rotate(-90deg)}
+.faye-ui-menu-arrow[data-side=right]{left:-8px;transform:rotate(90deg)}
+.faye-ui-menu-arrow[data-side=inline-start]{inset-inline-end:-8px;transform:rotate(calc(-90deg * var(--faye-ui-direction-sign,1)))}
+.faye-ui-menu-arrow[data-side=inline-end]{inset-inline-start:-8px;transform:rotate(calc(90deg * var(--faye-ui-direction-sign,1)))}
 .faye-ui-menu-popup:has(.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item) :is(.faye-ui-menu-item,.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item,.faye-ui-menu-submenu-trigger,.faye-ui-menu-group-label){padding-inline-start:calc(var(--faye-ui-space-2) + 1rem + var(--faye-ui-space-2))}
 @media(pointer:coarse){.faye-ui-menu-popup :is(.faye-ui-menu-item,.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item,.faye-ui-menu-submenu-trigger){min-block-size:44px}}
 }

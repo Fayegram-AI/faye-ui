@@ -53,14 +53,17 @@ export function AutosizeTextarea({ minRows = 3, maxRows = 12, ref, value, defaul
         observer?.observe(el);
         if (!observer)
             view.addEventListener('resize', scheduleResize);
-        const form = el.form;
+        const document = el.ownerDocument;
         const reset = (event: Event) => queueMicrotask(() => {
-            if (!active || event.defaultPrevented)
+            if (!active || event.defaultPrevented || event.target !== el.form)
                 return;
             scheduleResize();
         });
-        form?.addEventListener('reset', reset);
-        return () => { active = false; view.cancelAnimationFrame(frame); observer?.disconnect(); view.removeEventListener('resize', scheduleResize); form?.removeEventListener('reset', reset); };
+        // Native resets do not update React's value tracker. Repeating the same
+        // edit must still resize even if React suppresses its change callback.
+        el.addEventListener('input', scheduleResize);
+        document.addEventListener('reset', reset, true);
+        return () => { active = false; el.removeEventListener('input', scheduleResize); view.cancelAnimationFrame(frame); observer?.disconnect(); view.removeEventListener('resize', scheduleResize); document.removeEventListener('reset', reset, true); };
     }, [minRows, maxRows, props.form]);
     return <Textarea {...props} ref={node} value={value} defaultValue={defaultValue} rows={minRows} resize="none" style={{ ...style, boxSizing: 'border-box' }} onChange={(event: ChangeEvent<HTMLTextAreaElement>) => { onChange?.(event); resize(); }}/>;
 }

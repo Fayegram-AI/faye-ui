@@ -2,7 +2,7 @@
 /** Augment keys such as 'button.tone' with a union of additional string values. */
 export interface ComponentVariantOverrides {}
 export interface BuiltinVisualVariants {
-  'accordion': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
+  'accordion': {'variant':"divided"|"plain"|"outlined";'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
   'alert': {'tone':"neutral"|"info"|"success"|"warning"|"danger"};
   'alert-dialog': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
   'autocomplete': {'variant':"outline"|"filled"|"plain";'size':"sm"|"md"|"lg"};

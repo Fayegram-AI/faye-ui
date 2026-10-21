@@ -1,5 +1,10 @@
 @layer faye-ui.components{.faye-ui-floating-action{position:fixed;inset-inline-end:max(var(--faye-ui-space-6),env(safe-area-inset-right));inset-block-end:max(var(--faye-ui-space-6),env(safe-area-inset-bottom));z-index:var(--faye-ui-z-sticky)}.faye-ui-floating-action[data-edge=start]{inset-inline-start:max(var(--faye-ui-space-6),env(safe-area-inset-left));inset-inline-end:auto}}
 @layer faye-ui.components {
- .faye-ui-floating-actions-popup:is([data-direction=start],[data-direction=end]){display:flex;flex-direction:row;gap:var(--faye-ui-space-1)}
+ .faye-ui-floating-actions-popup:is([data-direction=start],[data-direction=end]){display:flex;flex-direction:row;gap:var(--faye-ui-space-1);overflow-x:auto;overscroll-behavior:contain}
+ .faye-ui-floating-actions-popup:is([data-direction=start],[data-direction=end]) .faye-ui-menu-item{flex:0 0 auto;max-inline-size:100%}
  .faye-ui-floating-actions-popup .faye-ui-menu-item{display:flex;align-items:center;gap:var(--faye-ui-space-2)}
+ .faye-ui-floating-actions-popup .faye-ui-menu-item>span{min-inline-size:0}
+ .faye-ui-floating-actions-icon{display:inline-flex;flex-shrink:0}
+ .faye-ui-floating-actions-indicator{transition:transform var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ .faye-ui-floating-action [data-popup-open] .faye-ui-floating-actions-indicator{transform:rotate(45deg)}
 }

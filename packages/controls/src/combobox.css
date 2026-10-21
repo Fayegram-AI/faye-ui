@@ -1,11 +1,12 @@
 /* Round native input line metrics up to whole pixels; explicit dimensions still override. */
 @layer faye-ui.components{
+ .faye-ui-combobox-input::placeholder{color:var(--faye-ui-color-placeholder);opacity:1}
  .faye-ui-combobox-input-group{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--faye-ui-space-2);inline-size:100%;min-inline-size:0;min-block-size:var(--faye-ui-control-md);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-control);padding-inline:var(--faye-ui-space-3);background:var(--faye-ui-color-surface);color:var(--faye-ui-color-text);font:inherit;text-align:start}
- .faye-ui-combobox-input-group:focus-visible,.faye-ui-combobox-input-group:focus-within{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}
+ .faye-ui-combobox-input-group:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)),.faye-ui-combobox-input-group:has(.faye-ui-combobox-input:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus))){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}
  .faye-ui-combobox-input-group{box-sizing:border-box;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);vertical-align:middle;--faye-ui-group-height:var(--faye-ui-field-height)}
  .faye-ui-combobox-input,.faye-ui-combobox-trigger,.faye-ui-combobox-clear,.faye-ui-combobox-popup,.faye-ui-combobox-item{box-sizing:border-box;font-family:var(--faye-ui-font-body)}
  .faye-ui-combobox-positioner{z-index:calc(var(--faye-ui-z-dropdown) + var(--faye-ui-layer-offset,0));outline:none}
- .faye-ui-combobox-popup{--faye-ui-popup-limit:min(var(--faye-ui-overlay-tooltip),var(--available-width,100vw),calc(100vw - 2 * var(--faye-ui-overlay-gutter)));inline-size:max-content;min-inline-size:min(var(--anchor-width,0px),var(--faye-ui-popup-limit));max-inline-size:var(--faye-ui-popup-limit);overflow-wrap:anywhere;max-block-size:min(var(--available-height),20rem);padding:var(--faye-ui-space-1);overflow-y:auto;overscroll-behavior:contain;background:var(--faye-ui-color-raised);color:var(--faye-ui-color-text);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-radius:var(--faye-ui-radius-panel);box-shadow:var(--faye-ui-shadow-overlay);outline:none;transform-origin:var(--transform-origin);transition:opacity var(--faye-ui-motion-fast),transform var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ .faye-ui-combobox-popup{--faye-ui-popup-limit:min(var(--available-width,100vw),calc(100vw - 2 * var(--faye-ui-overlay-gutter)));inline-size:var(--anchor-width,max-content);min-inline-size:min(var(--anchor-width,0px),var(--faye-ui-popup-limit));max-inline-size:var(--faye-ui-popup-limit);overflow-wrap:anywhere;max-block-size:min(var(--available-height),20rem);padding:var(--faye-ui-space-1);overflow-y:auto;overscroll-behavior:contain;background:var(--faye-ui-color-raised);color:var(--faye-ui-color-text);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-radius:var(--faye-ui-radius-panel);box-shadow:var(--faye-ui-shadow-overlay);outline:none;transform-origin:var(--transform-origin);transition:opacity var(--faye-ui-motion-fast),transform var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
  .faye-ui-combobox-popup:is([data-starting-style],[data-ending-style]){opacity:0;transform:scale(.98)}
  .faye-ui-combobox-item{display:flex;align-items:center;gap:var(--faye-ui-space-2);padding:var(--faye-ui-space-half) var(--faye-ui-space-3);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);font-size:var(--faye-ui-font-size-md);border-radius:var(--faye-ui-radius-sm);min-block-size:var(--faye-ui-control-sm);cursor:default;user-select:none;outline:none;position:relative}
  .faye-ui-combobox-item[data-highlighted]{background:var(--faye-ui-color-hover)}.faye-ui-combobox-item[data-selected]{color:var(--faye-ui-color-accent-text)}.faye-ui-combobox-item[data-disabled]{opacity:var(--faye-ui-opacity-disabled);pointer-events:none}
@@ -17,7 +18,7 @@
 
 
 @layer faye-ui.components{
-.faye-ui-combobox-input:focus-visible{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}
+.faye-ui-combobox-input:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}
 .faye-ui-combobox-input-group{--faye-ui-field-height:var(--faye-ui-control-md)}
 .faye-ui-combobox-input-group{padding-inline-end:var(--faye-ui-space-2);gap:var(--faye-ui-space-1)}
 .faye-ui-combobox-trigger,.faye-ui-combobox-clear{flex:0 0 calc(var(--faye-ui-size-icon-sm) + 2 * var(--faye-ui-space-1))}
@@ -26,9 +27,9 @@
 .faye-ui-combobox-input-group .faye-ui-combobox-input{border:0;border-radius:0;background:transparent;padding:0;block-size:auto;min-block-size:calc(var(--faye-ui-group-height) - 2 * var(--faye-ui-border-width));outline:none}
 .faye-ui-combobox-input[aria-invalid=true],.faye-ui-combobox-input-group:has([aria-invalid=true]){border-color:var(--faye-ui-color-danger-text)}
 .faye-ui-combobox-input:disabled,.faye-ui-combobox-input-group:has(input:disabled){background:var(--faye-ui-color-disabled-surface);color:var(--faye-ui-color-disabled);cursor:not-allowed}
-.faye-ui-combobox-input[readonly],.faye-ui-combobox-input-group:has(input[readonly]){background:var(--faye-ui-color-readonly-surface)}
-.faye-ui-combobox-chip-remove:is(:disabled,[data-disabled],[aria-disabled=true]){opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}
-.faye-ui-combobox-trigger:focus-visible,.faye-ui-combobox-clear:focus-visible,.faye-ui-combobox-chip-remove:focus-visible{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}
+.faye-ui-combobox-input[readonly]:not(:disabled),.faye-ui-combobox-input-group:has(input[readonly]:not(:disabled)){background:var(--faye-ui-color-readonly-surface)}
+:is(.faye-ui-combobox-trigger,.faye-ui-combobox-clear,.faye-ui-combobox-chip-remove):is(:disabled,[data-disabled],[aria-disabled=true]){opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}
+.faye-ui-combobox-trigger:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)),.faye-ui-combobox-clear:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)),.faye-ui-combobox-chip-remove:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}
 }
 
 @layer faye-ui.variants{@media(pointer:coarse){.faye-ui-combobox-chip-remove{min-inline-size:44px;min-block-size:44px}}}
@@ -42,6 +43,14 @@
 .faye-ui-combobox-input-group:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-ui-color-border-strong);border-radius:0}
 }
 
+
+@layer faye-ui.components {
+ .faye-ui-combobox-empty:empty,.faye-ui-combobox-status:empty{padding:0;min-block-size:0}
+ :is(.faye-ui-combobox-trigger,.faye-ui-combobox-clear,.faye-ui-combobox-chip-remove){transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease);user-select:none}
+ @media(hover:hover){:is(.faye-ui-combobox-trigger,.faye-ui-combobox-clear,.faye-ui-combobox-chip-remove):not(:disabled,[data-disabled],[aria-disabled=true]):hover{background:var(--faye-ui-color-hover)}}
+ :is(.faye-ui-combobox-trigger,.faye-ui-combobox-clear,.faye-ui-combobox-chip-remove):not(:disabled,[data-disabled],[aria-disabled=true]):active{background:var(--faye-ui-color-pressed)}
+}
+
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye-ui.variants{
 .faye-ui-combobox-input-group[data-size=sm]{min-block-size:var(--faye-ui-control-sm);--faye-ui-field-height:var(--faye-ui-control-sm);font-size:var(--faye-ui-font-size-sm)}
@@ -53,11 +62,14 @@
 .faye-ui-combobox-input-group[data-size=lg]{min-block-size:var(--faye-ui-control-lg);--faye-ui-field-height:var(--faye-ui-control-lg);font-size:var(--faye-ui-font-size-md)}
 .faye-ui-combobox-input[data-size=lg]{--faye-ui-field-height:var(--faye-ui-control-lg);font-size:var(--faye-ui-font-size-md)}
 .faye-ui-combobox-item[data-size=lg]{min-block-size:var(--faye-ui-control-md);font-size:var(--faye-ui-font-size-md)}
-.faye-ui-combobox-input-group[data-tone=neutral]{border-color:var(--faye-ui-color-border-strong)}
+.faye-ui-combobox-input-group[data-tone=neutral]:not([data-variant=plain],[data-variant=filled]){border-color:var(--faye-ui-color-border-strong)}
+.faye-ui-combobox-input-group[data-tone=neutral]:is([data-variant=plain],[data-variant=filled]){border-block-end-color:var(--faye-ui-color-border-strong)}
 .faye-ui-combobox-item[data-tone=neutral][data-selected]{color:var(--faye-ui-color-text)}
-.faye-ui-combobox-input-group[data-tone=accent]{border-color:var(--faye-ui-color-accent-text)}
+.faye-ui-combobox-input-group[data-tone=accent]:not([data-variant=plain],[data-variant=filled]){border-color:var(--faye-ui-color-accent-text)}
+.faye-ui-combobox-input-group[data-tone=accent]:is([data-variant=plain],[data-variant=filled]){border-block-end-color:var(--faye-ui-color-accent-text)}
 .faye-ui-combobox-item[data-tone=accent][data-selected]{color:var(--faye-ui-color-accent-text)}
-.faye-ui-combobox-input-group[data-tone=danger]{border-color:var(--faye-ui-color-danger-text)}
+.faye-ui-combobox-input-group[data-tone=danger]:not([data-variant=plain],[data-variant=filled]){border-color:var(--faye-ui-color-danger-text)}
+.faye-ui-combobox-input-group[data-tone=danger]:is([data-variant=plain],[data-variant=filled]){border-block-end-color:var(--faye-ui-color-danger-text)}
 .faye-ui-combobox-item[data-tone=danger][data-selected]{color:var(--faye-ui-color-danger-text)}
 .faye-ui-combobox-input-group.faye-ui-inline-control{display:inline-flex;vertical-align:baseline;font-family:inherit;font-size:inherit;line-height:var(--faye-ui-line-normal);inline-size:max-content;max-inline-size:100%;min-block-size:24px;--faye-ui-field-height:24px}
 .faye-ui-combobox-input-group.faye-ui-inline-control[data-size=lg]{min-block-size:28px;--faye-ui-field-height:28px}

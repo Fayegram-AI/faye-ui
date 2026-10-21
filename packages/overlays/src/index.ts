@@ -11,3 +11,5 @@ export * from './preview-card.js';
 export * from './tooltip.js';
 export * from './popper.js';
 export * from './swipe-drawer.js';
+
+export * from './interaction-hint.js';

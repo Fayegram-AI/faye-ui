@@ -5,16 +5,18 @@ import { Menu as Base } from '@base-ui/react/menu';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import type { ComponentProps } from 'react';
 import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
+import { usePopupScrollRef } from './_popup-scroll.js';
 import './menu.css';
+function Popup(props: ComponentProps<typeof Base.Popup>) { return <Base.Popup {...props} ref={usePopupScrollRef(props.ref)}/>; }
 function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
 function SubmenuTrigger({ children, ...props }: ComponentProps<typeof Base.SubmenuTrigger>) { return <Base.SubmenuTrigger {...props}>{children}<Icon icon={ChevronRight} size="sm" mirrorInRtl className="faye-ui-menu-submenu-chevron"/></Base.SubmenuTrigger>; }
 export const Menu = {
-    Root: Base.Root,
+    Root: ((props) => <Base.Root modal={false} {...props}/>) as typeof Base.Root,
     SubmenuRoot: Base.SubmenuRoot,
     RadioGroup: Base.RadioGroup,
     Trigger: styledPart(Base.Trigger, 'menu', 'trigger'),
     Positioner: styledPart(Base.Positioner, 'menu', 'positioner', { sideOffset: 6 }),
-    Popup: styledPart(Base.Popup, 'menu', 'popup'),
+    Popup: styledPart(Popup, 'menu', 'popup'),
     Item: styledPart(Base.Item, 'menu', 'item'),
     LinkItem: styledPart(Base.LinkItem, 'menu', 'item'),
     CheckboxItemIndicator: styledPart(Base.CheckboxItemIndicator, 'menu', 'checkbox-item-indicator', { children: <Icon icon={Check} size="sm"/> }),

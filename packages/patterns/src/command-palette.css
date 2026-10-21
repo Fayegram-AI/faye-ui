@@ -1,1 +1,11 @@
-@layer faye-ui.components{.faye-ui-command-palette{padding:var(--faye-ui-space-4)}.faye-ui-command-input{margin-block:var(--faye-ui-space-3)}.faye-ui-command-list{max-block-size:22rem;overflow:auto}.faye-ui-command-list small{display:block;color:var(--faye-ui-color-muted);margin-block-start:var(--faye-ui-space-1)}.faye-ui-command-close{display:block;margin-block-start:var(--faye-ui-space-3);border:0;background:transparent;color:var(--faye-ui-color-muted);font:inherit;cursor:pointer;padding:var(--faye-ui-space-2)}}
+@layer faye-ui.components{
+ .faye-ui-command-palette{padding:var(--faye-ui-space-4);gap:var(--faye-ui-space-3)}
+ .faye-ui-command-search{display:flex;flex-direction:column;min-block-size:0;gap:var(--faye-ui-space-2)}
+ .faye-ui-command-input{flex:none}
+ .faye-ui-command-list{min-block-size:0;max-block-size:min(22rem,50dvh);overflow:auto;overscroll-behavior:contain}
+ .faye-ui-command-list:empty{display:none}
+ .faye-ui-command-list small{display:block;color:var(--faye-ui-color-muted);margin-block-start:var(--faye-ui-space-1)}
+ .faye-ui-command-close{flex:none}
+ .faye-ui-command-palette .faye-ui-dialog-header{--_header-action-size:var(--faye-ui-control-sm)}
+ @media(pointer:coarse){.faye-ui-command-palette .faye-ui-dialog-header{--_header-action-size:44px}}
+}

@@ -1,0 +1,8 @@
+@layer faye-ui.components{
+ .faye-ui-accessibility-preferences{container:faye-ui-accessibility/inline-size;min-inline-size:0;margin:0;padding:0;border:0;color:var(--faye-ui-color-text)}
+ .faye-ui-accessibility-preferences>legend{padding:0;margin-block-end:var(--faye-ui-space-3);font-weight:var(--faye-ui-font-weight-medium)}
+ .faye-ui-accessibility-preferences-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--faye-ui-space-3)}
+ .faye-ui-accessibility-preference{display:grid;gap:var(--faye-ui-space-1);min-inline-size:0;font-size:var(--faye-ui-font-size-sm);line-height:var(--faye-ui-line-normal)}
+ .faye-ui-accessibility-preferences>.faye-ui-button-root{margin-block-start:var(--faye-ui-space-3);max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+ @container faye-ui-accessibility (max-width:24rem){.faye-ui-accessibility-preferences-grid{grid-template-columns:minmax(0,1fr)}}
+}

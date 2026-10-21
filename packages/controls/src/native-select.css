@@ -1,6 +1,6 @@
 @layer faye-ui.components{.faye-ui-native-select{font:inherit;min-inline-size:0;min-block-size:var(--faye-ui-control-md);padding:0 var(--faye-ui-space-3);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-control);background:var(--faye-ui-color-surface);color:var(--faye-ui-color-text)}.faye-ui-native-select[data-size=sm]{min-block-size:var(--faye-ui-control-sm)}.faye-ui-native-select[data-size=lg]{min-block-size:var(--faye-ui-control-lg)}.faye-ui-native-select[aria-invalid=true]{border-color:var(--faye-ui-color-danger-text)}.faye-ui-native-select:disabled{opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}}
 
-@layer faye-ui.components{.faye-ui-native-select:focus-visible{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}}
+@layer faye-ui.components{.faye-ui-native-select:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}}
 @layer faye-ui.components{
  .faye-ui-native-select{box-sizing:border-box;font-family:var(--faye-ui-font-body)}
  .faye-ui-native-select[data-size=sm]{font-size:var(--faye-ui-font-size-sm)}
@@ -26,4 +26,15 @@
 @layer faye-ui.components{
 .faye-ui-native-select:where([data-variant=filled]){background:var(--faye-ui-color-subtle);border-color:transparent;border-block-end-color:var(--faye-ui-color-border-strong)}
 .faye-ui-native-select:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-ui-color-border-strong);border-radius:0}
+}
+
+@layer faye-ui.components{.faye-ui-native-select option{background:var(--faye-ui-color-surface);color:var(--faye-ui-color-text)}}
+
+@layer faye-ui.components{.faye-ui-native-select-container:has(>.faye-ui-select-field){inline-size:100%}.faye-ui-native-select{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),border-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}@media(hover:hover){.faye-ui-native-select:not(:disabled):hover{background-color:var(--faye-ui-color-hover)}}}
+
+@layer faye-ui.components{
+ .faye-ui-native-select[data-tone=accent]:not([data-variant=plain],[data-variant=filled]){border-color:var(--faye-ui-color-accent-text)}
+ .faye-ui-native-select[data-tone=danger]:not([data-variant=plain],[data-variant=filled]){border-color:var(--faye-ui-color-danger-text)}
+ .faye-ui-native-select[data-tone=accent]:is([data-variant=plain],[data-variant=filled]){border-block-end-color:var(--faye-ui-color-accent-text)}
+ .faye-ui-native-select[data-tone=danger]:is([data-variant=plain],[data-variant=filled]){border-block-end-color:var(--faye-ui-color-danger-text)}
 }

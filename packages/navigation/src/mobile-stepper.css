@@ -1,7 +1,10 @@
 @layer faye-ui.components {
  .faye-ui-mobile-stepper{display:flex;align-items:center;justify-content:space-between;gap:var(--faye-ui-space-3);min-inline-size:0;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-sm);color:var(--faye-ui-color-text)}
- .faye-ui-mobile-stepper-indicator{flex:1;min-inline-size:0;text-align:center}.faye-ui-mobile-stepper-indicator progress{display:block;inline-size:100%;accent-color:var(--faye-ui-color-accent);block-size:var(--faye-ui-space-2)}
- .faye-ui-mobile-stepper-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--faye-ui-space-2)}.faye-ui-mobile-stepper-dots>span{inline-size:var(--faye-ui-space-2);block-size:var(--faye-ui-space-2);border-radius:var(--faye-ui-radius-full);background:var(--faye-ui-color-border-strong)}.faye-ui-mobile-stepper-dots>[data-active]{background:var(--faye-ui-color-accent)}
+ .faye-ui-mobile-stepper-indicator{flex:1;min-inline-size:0;text-align:center}
+ /* Preserve native progress semantics while painting a consistent, animated track in every engine. */
+ .faye-ui-mobile-stepper-track{display:block;inline-size:100%;block-size:var(--faye-ui-size-progress);overflow:hidden;border-radius:var(--faye-ui-radius-full);background:var(--faye-ui-color-border)}
+ .faye-ui-mobile-stepper-fill{display:block;block-size:100%;border-radius:inherit;background:var(--faye-ui-color-accent-text);transition:inline-size var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}
+ .faye-ui-mobile-stepper-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--faye-ui-space-2)}.faye-ui-mobile-stepper-dots>span{inline-size:var(--faye-ui-space-2);block-size:var(--faye-ui-space-2);border-radius:var(--faye-ui-radius-full);background:var(--faye-ui-color-border-strong);transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}.faye-ui-mobile-stepper-dots>[data-active]{background:var(--faye-ui-color-accent)}
  .faye-ui-mobile-stepper-label{position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
- @media(forced-colors:active){.faye-ui-mobile-stepper-dots>span{border:1px solid CanvasText}.faye-ui-mobile-stepper-dots>[data-active]{background:Highlight}}
+ @media(forced-colors:active){.faye-ui-mobile-stepper-dots>span{border:1px solid CanvasText}.faye-ui-mobile-stepper-dots>[data-active]{background:Highlight}.faye-ui-mobile-stepper-track{forced-color-adjust:none;background:GrayText}.faye-ui-mobile-stepper-fill{forced-color-adjust:none;background:Highlight}}
 }

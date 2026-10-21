@@ -4,8 +4,13 @@ import { styledPart } from '@fayegram-ai/provider/parts';
 import type { ComponentProps, ReactNode } from 'react';
 import { progressValue } from './_progress-value.js';
 import './progress.css';
+export interface ProgressRootProps extends ComponentProps<typeof Base.Root> {
+    /** Physical direction of indeterminate/query motion, independent of text direction. */
+    animationDirection?: 'ltr' | 'rtl';
+}
+function Root({ animationDirection = 'ltr', ...props }: ProgressRootProps) { return <Base.Root {...props} data-animation-direction={animationDirection}/>; }
 export const Progress = {
-    Root: styledPart(Base.Root, 'progress', 'root'),
+    Root: styledPart(Root, 'progress', 'root'),
     Track: styledPart(Base.Track, 'progress', 'track'),
     Indicator: styledPart(Base.Indicator, 'progress', 'indicator'),
     Value: styledPart(Base.Value, 'progress', 'value'),

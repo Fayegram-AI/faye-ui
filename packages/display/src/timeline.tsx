@@ -3,11 +3,12 @@ import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import type { ComponentProfile } from '@fayegram-ai/contracts';
 import { profilePart } from '@fayegram-ai/core/profile';
 import './timeline.css';
-export function Timeline({ profile, className, position, ...props }: HTMLAttributes<HTMLOListElement> & {
+export function Timeline({ profile, className, position, orientation = 'vertical', tabIndex, ...props }: HTMLAttributes<HTMLOListElement> & {
     profile?: ComponentProfile;
     ref?: Ref<HTMLOListElement>;
     position?: VisualVariant<'timeline', 'position'>;
-}) { const root = profilePart(profile, 'timeline', 'root', {position}); return <ol {...root.attributes} {...props} data-position={root.variants.position ?? 'end'} className={['faye-ui-timeline', root.className, className].filter(Boolean).join(' ')}/>; }
+    orientation?: 'vertical' | 'horizontal';
+}) { const root = profilePart(profile, 'timeline', 'root', {position}); return <ol {...root.attributes} {...props} data-position={root.variants.position ?? 'end'} data-orientation={orientation} tabIndex={tabIndex ?? (orientation === 'horizontal' ? 0 : undefined)} className={['faye-ui-timeline', root.className, className].filter(Boolean).join(' ')}/>; }
 export interface TimelineItemProps extends HTMLAttributes<HTMLLIElement> {
     ref?: Ref<HTMLLIElement>;
     profile?: ComponentProfile;

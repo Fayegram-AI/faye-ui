@@ -1,13 +1,15 @@
 'use client';
 import { Slider as Base, type SliderRootProps as BaseSliderRootProps } from '@base-ui/react/slider';
 import { createContext, useContext, useEffect, useId, useRef, useState, type ComponentProps, type HTMLAttributes, type ReactNode, type Ref } from 'react';
+import type { InteractionOptions } from '@fayegram-ai/contracts/interaction';
 import type { VisualVariants } from '@fayegram-ai/contracts/visual-variants';
 import { cx } from '@fayegram-ai/core/utils';
 import { styledPart } from '@fayegram-ai/provider/parts';
-import { ComponentStyleScope, useComponentStyle, useConfiguredProps } from '@fayegram-ai/provider/provider';
+import { ComponentStyleScope, useComponentStyle, useConfiguredProps, useInteractionVisuals } from '@fayegram-ai/provider/provider';
 import './slider.css';
 export type SliderRootProps<Value extends number | readonly number[] = number | readonly number[]> = BaseSliderRootProps<Value> & {
     variants?: VisualVariants<'slider'>;
+    interaction?: InteractionOptions;
     ref?: Ref<HTMLDivElement>;
     /** Transform displayed/announced values while retaining raw values for forms and positioning. */
     scale?: (value: number) => number;
@@ -17,12 +19,34 @@ const Model = createContext({min:0,max:100,orientation:'horizontal',scale:(value
 const emptyVariants = Object.freeze({});
 /** Preserve scalar/range inference through the styling boundary. */
 function Root<Value extends number | readonly number[]>(input: SliderRootProps<Value>) {
-    return <StyledRoot<Value> {...useConfiguredProps('slider', 'root', input)}/>;
+    const { value, defaultValue, onValueChange, children, ...props } = useConfiguredProps('slider', 'root', input);
+    const [internal, setInternal] = useState<Value>(defaultValue ?? (props.min ?? 0) as Value);
+    const controlled = useRef(value !== undefined);
+    if (controlled.current !== (value !== undefined)) throw new Error('A slider changed controlledness');
+    const anchor = useRef<HTMLInputElement>(null), latest = useRef({ value, initial: defaultValue ?? (props.min ?? 0) as Value });
+    latest.current = { value, initial: defaultValue ?? (props.min ?? 0) as Value };
+    useEffect(() => {
+        const doc = anchor.current?.ownerDocument;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const reset = (event: Event) => {
+            if (event.target !== anchor.current?.form) return;
+            clearTimeout(timer);
+            timer = setTimeout(() => { if (!event.defaultPrevented && latest.current.value === undefined) setInternal(latest.current.initial); }, 0);
+        };
+        doc?.addEventListener('reset', reset, true);
+        return () => { clearTimeout(timer); doc?.removeEventListener('reset', reset, true); };
+    }, []);
+    return <StyledRoot<Value> {...props} value={value ?? internal} onValueChange={(next, details) => {
+        onValueChange?.(next, details);
+        if (!details.isCanceled && value === undefined) setInternal(next as Value);
+    }}>{children}<input type="hidden" disabled ref={anchor} form={props.form}/></StyledRoot>;
 }
-function StyledRoot<Value extends number | readonly number[]>({ variants, className, scale = (value:number) => value, formatValue, ...props }: SliderRootProps<Value>) {
+function StyledRoot<Value extends number | readonly number[]>({ variants, className, interaction, style: incomingStyle, scale = (value:number) => value, formatValue, ...props }: SliderRootProps<Value>) {
     const style = useComponentStyle('slider', 'root', variants);
+    const feedback = useInteractionVisuals(interaction);
+    const mergedStyle: BaseSliderRootProps<Value>['style'] = typeof incomingStyle === 'function' ? state => ({ ...feedback.style, ...incomingStyle(state) }) : { ...feedback.style, ...incomingStyle };
     const names = typeof className === 'function' ? (state: Base.Root.State) => cx('faye-ui-slider-root', style.className, className(state)) : cx('faye-ui-slider-root', style.className, className);
-    const element = <Base.Root<Value> {...style.attributes} {...props} data-faye-ui-component="slider" data-faye-ui-part="root" className={names}/>;
+    const element = <Base.Root<Value> {...style.attributes} {...props} {...feedback.attributes} style={mergedStyle} data-faye-ui-component="slider" data-faye-ui-part="root" className={names}/>;
     const scoped = <ComponentStyleScope name="slider" variants={variants ?? emptyVariants}>{element}</ComponentStyleScope>;
     return <Model.Provider value={{min:props.min ?? 0,max:props.max ?? 100,orientation:props.orientation ?? 'horizontal',scale,formatValue}}>{scoped}</Model.Provider>;
 }

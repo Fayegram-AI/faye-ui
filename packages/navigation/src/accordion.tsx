@@ -1,11 +1,16 @@
 'use client';
-import { forwardRef, type ComponentProps } from 'react';
+import { forwardRef, type ComponentProps, type ReactNode } from 'react';
 import { ChevronDown } from '@lucide/icons';
 import { Icon } from '@fayegram-ai/core/icon';
 import { Accordion as Base } from '@base-ui/react/accordion';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import './accordion.css';
-function Trigger({ children, ...props }: ComponentProps<typeof Base.Trigger>) { return <Base.Trigger {...props}><span className="faye-ui-accordion-label">{children}</span><Icon icon={ChevronDown} size="sm" className="faye-ui-accordion-chevron"/></Base.Trigger>; }
+export interface AccordionTriggerProps extends ComponentProps<typeof Base.Trigger> {
+    indicatorPosition?: 'start' | 'end';
+    indicator?: ReactNode;
+    hideIndicator?: boolean;
+}
+function Trigger({ children, indicatorPosition = 'end', indicator, hideIndicator, ...props }: AccordionTriggerProps) { return <Base.Trigger {...props} data-indicator-position={indicatorPosition}><span className="faye-ui-accordion-label">{children}</span>{!hideIndicator && <span className="faye-ui-accordion-chevron" aria-hidden="true">{indicator ?? <Icon icon={ChevronDown} size="sm"/>}</span>}</Base.Trigger>; }
 const Panel: typeof Base.Panel = forwardRef<HTMLDivElement, Omit<ComponentProps<typeof Base.Panel>, 'ref'>>(function Panel({ children, ...props }, ref) {
     return <Base.Panel {...props} ref={ref}><div className="faye-ui-accordion-content">{children}</div></Base.Panel>;
 });

@@ -3,8 +3,14 @@
  .faye-ui-list{font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:var(--faye-ui-line-normal);color:var(--faye-ui-color-text);min-inline-size:0}
  .faye-ui-list-item{position:relative;min-inline-size:0;overflow-wrap:anywhere}.faye-ui-list-leading,.faye-ui-list-trailing{flex:none;position:relative;z-index:1}.faye-ui-list-content{overflow-wrap:anywhere}
  .faye-ui-list-button{box-sizing:border-box;display:block;inline-size:100%;min-block-size:var(--faye-ui-control-md);padding:var(--faye-ui-space-2);border:0;background:transparent;color:inherit;text-align:inherit;font:inherit;cursor:pointer;border-radius:var(--faye-ui-radius-control);overflow-wrap:anywhere}
- .faye-ui-list-button:hover{background:var(--faye-ui-color-hover)}.faye-ui-list-button[data-selected]{background:var(--faye-ui-color-accent-soft);color:var(--faye-ui-color-accent-text)}
- .faye-ui-list-button:focus-visible{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}.faye-ui-list-button:disabled{color:var(--faye-ui-color-muted);background:var(--faye-ui-color-subtle);cursor:default}
+ .faye-ui-list-button[data-selected]{background:var(--faye-ui-color-accent-soft);color:var(--faye-ui-color-accent-text)}
+ .faye-ui-list-button:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}.faye-ui-list-button:disabled{color:var(--faye-ui-color-muted);background:var(--faye-ui-color-subtle);cursor:default}
  .faye-ui-list-subheader{padding-block:var(--faye-ui-space-3) var(--faye-ui-space-1);font-size:var(--faye-ui-font-size-xs);font-weight:var(--faye-ui-font-weight-semibold);color:var(--faye-ui-color-muted)}
  @media(pointer:coarse){.faye-ui-list-button{min-block-size:44px}}
+}
+
+@layer faye-ui.components {
+ .faye-ui-list-button{user-select:none;transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ @media(hover:hover){.faye-ui-list-button:not(:disabled,[aria-disabled=true]):hover{background:var(--faye-ui-color-hover)}.faye-ui-list-button[data-selected]:not(:disabled,[aria-disabled=true]):hover{background:var(--faye-ui-color-accent-soft-hover)}}
+ .faye-ui-list-button:not(:disabled,[aria-disabled=true]):active{background:var(--faye-ui-color-pressed)}.faye-ui-list-button[data-selected]:not(:disabled,[aria-disabled=true]):active{background:var(--faye-ui-color-accent-soft-active)}
 }

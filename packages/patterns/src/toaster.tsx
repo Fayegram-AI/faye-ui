@@ -1,11 +1,16 @@
 'use client';
-import { useCallback, useEffect, useId, useRef, useState, type ComponentProps } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
 import { Toast } from '@fayegram-ai/feedback/toast';
+import { Spinner } from '@fayegram-ai/feedback/loading';
 export type ToastPlacement = 'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end';
 export type ToastTone = NonNullable<NonNullable<ComponentProps<typeof Toast.Root>['variants']>['tone']>;
 /** Mount inside Toast.Provider. Timing, limits and message content remain provider/manager options. */
 export interface ToasterProps {
+    /** Semantic icons are supplied by default. Pass null to hide or a renderer to replace them. */
+    icon?: ReactNode | ((tone: ToastTone) => ReactNode);
+    /** Hide the dismiss control only when another dismissal/timing policy is appropriate. */
+    dismissible?: boolean;
     dismissLabel?: string;
     placement?: ToastPlacement;
     /** Default for notifications without a recognized semantic type. */
@@ -23,7 +28,7 @@ function notificationTone(type: string | undefined, fallback: ToastTone): ToastT
 }
 export function Toaster(input: ToasterProps = {}) {
     const { message } = useEnvironment();
-    const { dismissLabel = message('dismissNotification'), placement = 'bottom-end', tone = 'neutral', dismissOnEscape = true, dismissOnClickAway = false, swipeDirection, viewportProps } = useConfiguredProps('toaster', 'root', input);
+    const { icon, dismissible = true, dismissLabel = message('dismissNotification'), placement = 'bottom-end', tone = 'neutral', dismissOnEscape = true, dismissOnClickAway = false, swipeDirection, viewportProps } = useConfiguredProps('toaster', 'root', input);
     const { toasts, close } = Toast.useToastManager();
     const viewport = useRef<HTMLDivElement>(null);
     useEffect(() => {
@@ -53,10 +58,16 @@ export function Toaster(input: ToasterProps = {}) {
     }, [toasts, close, dismissOnEscape]);
     return <Toast.Portal><Toast.Viewport {...viewportProps} ref={viewport} data-placement={placement}>
         {toasts.map(toast => <Toast.Root key={toast.id} toast={toast} swipeDirection={swipeDirection} variants={{ tone: notificationTone(toast.type, tone) }}>
-            <Toast.Content><Toast.Title>{toast.title}</Toast.Title>
+            <Toast.Content>
+                {icon !== null && icon !== false && <Toast.Icon>{typeof icon === 'function' ? icon(notificationTone(toast.type, tone)) : icon ?? (toast.type === 'loading' ? <Spinner size="sm" aria-hidden="true"/> : undefined)}</Toast.Icon>}
+                <Toast.Message>
+                {toast.title != null && typeof toast.title !== 'boolean' && <Toast.Title>{toast.title}</Toast.Title>}
                 {toast.description != null && typeof toast.description !== 'boolean' && <Toast.Description>{toast.description}</Toast.Description>}
-                {toast.actionProps && <Toast.Action/>}
-                <Toast.Close aria-label={dismissLabel}/>
+                </Toast.Message>
+                {(toast.actionProps || dismissible) && <Toast.Actions>
+                    {toast.actionProps && <Toast.Action/>}
+                    {dismissible && <Toast.Close aria-label={dismissLabel}/>}
+                </Toast.Actions>}
             </Toast.Content>
         </Toast.Root>)}
     </Toast.Viewport></Toast.Portal>;

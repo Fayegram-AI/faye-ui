@@ -1,12 +1,14 @@
 @layer faye-ui.components {
  .faye-ui-presence{--_presence-enter:initial;--_presence-exit:initial;--_presence-width:initial;opacity:1;min-inline-size:0;transition-property:opacity,transform,grid-template-rows,inline-size;transition-duration:var(--_presence-enter,var(--faye-ui-motion-enter));transition-timing-function:var(--faye-ui-motion-ease-enter)}
+ .faye-ui-presence[data-starting]{transition:none}
  .faye-ui-presence[data-state=exiting]{transition-duration:var(--_presence-exit,var(--faye-ui-motion-exit));transition-timing-function:var(--faye-ui-motion-ease-exit)}
  .faye-ui-presence:is([data-state=entering],[data-state=exiting],[data-state=exited]){opacity:0;pointer-events:none}
  .faye-ui-presence[data-effect=slide]{--_presence-x:0px;--_presence-y:.375rem}
  .faye-ui-presence[data-effect=slide][data-direction=up]{--_presence-y:-.375rem}
- .faye-ui-presence[data-effect=slide]:is([data-direction=left],[data-direction=start]){--_presence-x:-.375rem;--_presence-y:0px}
- .faye-ui-presence[data-effect=slide]:is([data-direction=right],[data-direction=end]){--_presence-x:.375rem;--_presence-y:0px}
- .faye-ui-presence[data-effect=slide][data-direction=start]:dir(rtl){--_presence-x:.375rem}.faye-ui-presence[data-effect=slide][data-direction=end]:dir(rtl){--_presence-x:-.375rem}
+ .faye-ui-presence[data-effect=slide][data-direction=left]{--_presence-x:-.375rem;--_presence-y:0px}
+ .faye-ui-presence[data-effect=slide][data-direction=right]{--_presence-x:.375rem;--_presence-y:0px}
+ .faye-ui-presence[data-effect=slide][data-direction=start]{--_presence-x:calc(-.375rem * var(--faye-ui-direction-sign,1));--_presence-y:0px}
+ .faye-ui-presence[data-effect=slide][data-direction=end]{--_presence-x:calc(.375rem * var(--faye-ui-direction-sign,1));--_presence-y:0px}
  .faye-ui-presence[data-effect=slide]:is([data-state=entering],[data-state=exiting],[data-state=exited]){transform:translate(var(--_presence-x),var(--_presence-y))}
  .faye-ui-presence[data-effect=collapse]{display:grid;grid-template-rows:1fr}
  .faye-ui-presence[data-effect=collapse]:is([data-state=entering],[data-state=exiting],[data-state=exited]){grid-template-rows:0fr}
@@ -18,6 +20,14 @@
  .faye-ui-presence[hidden]{display:none}
  @media(prefers-reduced-motion:reduce){.faye-ui-presence{transition:none!important;transform:none!important}}
  [data-faye-ui-motion=reduced] .faye-ui-presence{transition:none!important;transform:none!important}
- .faye-ui-transition-group{display:grid;gap:var(--faye-ui-space-3);min-inline-size:0}
+ .faye-ui-transition-group{display:grid;gap:0;min-inline-size:0}
+ /* Spacing belongs to the presence lifecycle, so no grid gap disappears at unmount. */
+ .faye-ui-transition-group[data-mode=stack]>.faye-ui-presence{margin-block-start:var(--faye-ui-space-3);transition-property:opacity,transform,grid-template-rows,inline-size,margin-block-start}
+ .faye-ui-transition-group[data-mode=stack]>.faye-ui-presence:is([data-state=entering],[data-state=exiting],[data-state=exited]),
+ .faye-ui-transition-group[data-mode=stack]>.faye-ui-presence:nth-child(1 of :not([data-state=exiting],[data-state=exited])){margin-block-start:0}
+ .faye-ui-transition-group-item{min-inline-size:0}
+ .faye-ui-presence-content:has(>.faye-ui-transition-group-item){transition:translate var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}
+ @media(prefers-reduced-motion:reduce){.faye-ui-presence-content:has(>.faye-ui-transition-group-item){transition:none!important;translate:none!important}}
+ [data-faye-ui-motion=reduced] .faye-ui-presence-content:has(>.faye-ui-transition-group-item){transition:none!important;translate:none!important}
  .faye-ui-transition-group[data-mode=overlap]>.faye-ui-presence{grid-area:1/1}
 }

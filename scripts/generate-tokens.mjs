@@ -27,11 +27,13 @@ for(const role of ['accent','secondary','danger','success','warning','info']){
  forced[role+'-text']='CanvasText';forced['on-'+role]='HighlightText';
 }
 const forcedDecl=Object.entries(forced).map(([key,value])=>`--faye-ui-color-${key}:${value}!important`).concat(Object.entries(specs).filter(([,spec])=>spec.type==='shadow').map(([key])=>`--faye-ui-${key.replaceAll('.','-')}:none!important`)).join(';');
+const moreContrast = ['border','border-strong','divider','muted','faint','placeholder'].map(name => `--faye-ui-color-${name}:var(--faye-ui-color-text)!important`).join(';');
 const accessibility=`/* Generated preference policy. Import independently of any brand asset. */
 @layer faye-ui.local{
  @media(prefers-reduced-motion:reduce){:root,[data-faye-ui-theme]{${reduced}}}
  [data-faye-ui-motion="reduced"],[data-faye-ui-motion="reduced"] :where([data-faye-ui-theme]){${reduced}}
- @media(prefers-contrast:more){:root,[data-faye-ui-theme]{--faye-ui-color-border:var(--faye-ui-color-border-strong)!important}}
+ @media(prefers-contrast:more){:root:not([data-faye-ui-system-contrast]),[data-faye-ui-theme]:not([data-faye-ui-system-contrast]){${moreContrast}}}
+ [data-faye-ui-system-contrast="more"],[data-faye-ui-contrast="more"]{${moreContrast}}
  @media(forced-colors:active){
   :root,[data-faye-ui-theme]{${forcedDecl}}
   :where(.faye-ui-root) :where(button,input,select,textarea,[role=checkbox],[role=radio],[role=switch]){border-color:CanvasText}

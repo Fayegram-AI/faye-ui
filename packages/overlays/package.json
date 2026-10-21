@@ -64,6 +64,12 @@
       "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
     },
+    "./interaction-hint.css": "./dist/interaction-hint.css",
+    "./interaction-hint": {
+      "types": "./dist/interaction-hint.d.ts",
+      "faye-ui-ssr": "./dist/server/interaction-hint.js",
+      "default": "./dist/interaction-hint.js"
+    },
     "./menu.css": "./dist/menu.css",
     "./menu.descriptor": {
       "types": "./dist/menu.descriptor.d.ts",

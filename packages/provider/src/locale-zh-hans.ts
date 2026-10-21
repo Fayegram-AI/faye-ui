@@ -3,7 +3,7 @@ import { defineMessageCatalog } from './messages.js';
 export const simplifiedChineseCatalog = defineMessageCatalog({
     "schemaVersion": 1,
     "locale": "zh-Hans",
-    "revision": "1",
+    "revision": "3",
     "messages": {
         "firstPage": "第一页",
         "lastPage": "最后一页",
@@ -17,8 +17,8 @@ export const simplifiedChineseCatalog = defineMessageCatalog({
         "available": "可选项目",
         "chosen": "已选项目",
         "noItems": "没有项目",
-        "add": "添加 →",
-        "remove": "← 移除",
+        "add": "添加",
+        "remove": "移除",
         "moveSelected": "将所选项目移至{destination}",
         "moved": "已将 {count} 个项目移至{destination}",
         "clearRating": "清除评分",
@@ -32,6 +32,18 @@ export const simplifiedChineseCatalog = defineMessageCatalog({
         "page": "第 {page} 页",
         "allRows": "所有行",
         "range": "{from}–{to}，共 {total}",
-        "unknown": "未知"
+        "unknown": "未知",
+        "accessibilityPreferences": "无障碍",
+        "focusIndicators": "焦点指示",
+        "interactionHints": "操作提示",
+        "contrast": "对比度",
+        "motion": "动态效果",
+        "automatic": "自动",
+        "keyboardFocus": "键盘焦点",
+        "everyFocus": "每次获得焦点时",
+        "systemPreference": "使用系统设置",
+        "higherContrast": "提高对比度",
+        "reducedMotion": "减少动态效果",
+        "resetAccessibility": "重置无障碍设置"
     }
 });

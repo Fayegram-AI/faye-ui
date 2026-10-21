@@ -1290,6 +1290,14 @@ export const contract={
     "type": "length",
     "description": "Default vertical slider extent; container styling can override it.",
     "runtime": true
+  },
+  "interaction.track-scale.standard": {
+    "type": "number",
+    "description": "Standard interactive track expansion ratio"
+  },
+  "interaction.track-scale.enhanced": {
+    "type": "number",
+    "description": "Enhanced interactive track expansion ratio"
   }
 } as const satisfies TokenContract;
 export type TokenName = keyof typeof contract;

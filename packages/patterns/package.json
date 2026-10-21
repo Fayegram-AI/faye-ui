@@ -14,6 +14,12 @@
   ],
   "exports": {
     "./package.json": "./package.json",
+    "./accessibility-preferences.css": "./dist/accessibility-preferences.css",
+    "./accessibility-preferences": {
+      "types": "./dist/accessibility-preferences.d.ts",
+      "faye-ui-ssr": "./dist/server/accessibility-preferences.js",
+      "default": "./dist/accessibility-preferences.js"
+    },
     "./application-navigation.css": "./dist/application-navigation.css",
     "./application-navigation": {
       "types": "./dist/application-navigation.d.ts",
@@ -89,7 +95,8 @@
     "@fayegram-ai/navigation": "0.1.0-alpha.1",
     "@fayegram-ai/provider": "0.1.0-alpha.1",
     "@lucide/icons": "1.52.0",
-    "@fayegram-ai/hooks": "0.1.0-alpha.1"
+    "@fayegram-ai/hooks": "0.1.0-alpha.1",
+    "@fayegram-ai/contracts": "0.1.0-alpha.1"
   },
   "peerDependencies": {
     "react": "^19.3.0",

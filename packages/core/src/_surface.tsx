@@ -1,3 +1,4 @@
+import { Children, cloneElement, isValidElement, type ImgHTMLAttributes } from 'react';
 import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import type { HTMLAttributes, Ref, ReactNode, CSSProperties, ButtonHTMLAttributes, AnchorHTMLAttributes } from 'react';
 import type { ComponentProfile } from '@fayegram-ai/contracts';
@@ -26,9 +27,9 @@ export function CardBody({ profile, className, ...props }: CardPartProps) { retu
 export function CardActions({ profile, className, ...props }: CardPartProps) { return <div {...part(profile, 'actions', className)} {...props}/>; }
 /** Compatibility name for the card's actions region. */
 export function CardFooter({ className, ...props }: CardPartProps) { return <CardActions {...props} className={cx('faye-ui-card-footer', className)}/>; }
-export function CardMedia({ profile, className, ratio = 16 / 9, style, ...props }: CardPartProps & { ratio?: number }) {
+export function CardMedia({ profile, className, ratio = 16 / 9, style, children, ...props }: CardPartProps & { ratio?: number }) {
     if (!Number.isFinite(ratio) || ratio <= 0) throw new RangeError('Card media ratio must be positive');
-    return <div {...part(profile, 'media', className)} {...props} style={{ '--faye-ui-card-ratio': ratio, ...style } as CSSProperties}/>;
+    return <div {...part(profile, 'media', className)} {...props} style={{ '--faye-ui-card-ratio': ratio, ...style } as CSSProperties}>{Children.map(children, child => isValidElement<ImgHTMLAttributes<HTMLImageElement>>(child) && child.type === 'img' ? cloneElement(child, { draggable: child.props.draggable ?? false }) : child)}</div>;
 }
 export type CardPrimaryActionProps = ({ href: string; ref?: Ref<HTMLAnchorElement> } & AnchorHTMLAttributes<HTMLAnchorElement> | { href?: never; ref?: Ref<HTMLButtonElement> } & ButtonHTMLAttributes<HTMLButtonElement>) & { profile?: ComponentProfile };
 /** A stretched native primary control; actions in CardActions/Header.action remain independent. */

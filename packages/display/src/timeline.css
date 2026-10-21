@@ -3,17 +3,28 @@
  .faye-ui-timeline{container-type:inline-size}
  .faye-ui-timeline-entry,.faye-ui-timeline-opposite{min-inline-size:0;overflow-wrap:anywhere}
  .faye-ui-timeline-opposite{color:var(--faye-ui-color-muted);font-size:var(--faye-ui-font-size-sm)}
- .faye-ui-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li{--_entry-column:3;--_opposite-column:1;--_entry-align:start;display:grid;grid-template-columns:minmax(0,1fr) 1.25rem minmax(0,1fr)}
- .faye-ui-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-ui-timeline-marker{grid-column:2;grid-row:1}
- .faye-ui-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-ui-timeline-entry{grid-column:var(--_entry-column);grid-row:1;text-align:var(--_entry-align)}
- .faye-ui-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-ui-timeline-opposite{grid-column:var(--_opposite-column);grid-row:1}
- .faye-ui-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li:not(:last-child)::before{inset-inline-start:calc(50% - .0625rem)}
- .faye-ui-timeline[data-position=start]>li,.faye-ui-timeline[data-position=alternate]>li:nth-child(even),.faye-ui-timeline[data-position=alternate-reverse]>li:nth-child(odd){--_entry-column:1;--_opposite-column:3;--_entry-align:end}
+ .faye-ui-timeline:where(:not([data-orientation=horizontal])):is(:not([data-position=end]),:has(>[data-opposite]))>li{--_entry-column:3;--_opposite-column:1;--_entry-align:start;display:grid;grid-template-columns:minmax(0,1fr) 1.25rem minmax(0,1fr)}
+ .faye-ui-timeline:where(:not([data-orientation=horizontal])):is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-ui-timeline-marker{grid-column:2;grid-row:1}
+ .faye-ui-timeline:where(:not([data-orientation=horizontal])):is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-ui-timeline-entry{grid-column:var(--_entry-column);grid-row:1;text-align:var(--_entry-align)}
+ .faye-ui-timeline:where(:not([data-orientation=horizontal])):is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-ui-timeline-opposite{grid-column:var(--_opposite-column);grid-row:1}
+ .faye-ui-timeline:where(:not([data-orientation=horizontal])):is(:not([data-position=end]),:has(>[data-opposite]))>li:not(:last-child)::before{inset-inline-start:calc(50% - .0625rem)}
+ .faye-ui-timeline:where(:not([data-orientation=horizontal]))[data-position=start]>li,.faye-ui-timeline:where(:not([data-orientation=horizontal]))[data-position=alternate]>li:nth-child(even),.faye-ui-timeline:where(:not([data-orientation=horizontal]))[data-position=alternate-reverse]>li:nth-child(odd){--_entry-column:1;--_opposite-column:3;--_entry-align:end}
  @container(max-width:30rem){
-  .faye-ui-timeline[data-position]>li:nth-child(n){--_entry-column:2;--_entry-align:start}
-  .faye-ui-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li{grid-template-columns:1.25rem minmax(0,1fr);--_entry-column:2;--_entry-align:start}
-  .faye-ui-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-ui-timeline-marker{grid-column:1}
-  .faye-ui-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-ui-timeline-opposite{grid-column:2;grid-row:2}
-  .faye-ui-timeline:is(:not([data-position=end]),:has(>[data-opposite]))>li:not(:last-child)::before{inset-inline-start:.56rem}
+  .faye-ui-timeline:where(:not([data-orientation=horizontal]))[data-position]>li:nth-child(n){--_entry-column:2;--_entry-align:start}
+  .faye-ui-timeline:where(:not([data-orientation=horizontal])):is(:not([data-position=end]),:has(>[data-opposite]))>li{grid-template-columns:1.25rem minmax(0,1fr);--_entry-column:2;--_entry-align:start}
+  .faye-ui-timeline:where(:not([data-orientation=horizontal])):is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-ui-timeline-marker{grid-column:1}
+  .faye-ui-timeline:where(:not([data-orientation=horizontal])):is(:not([data-position=end]),:has(>[data-opposite]))>li>.faye-ui-timeline-opposite{grid-column:2;grid-row:2}
+  .faye-ui-timeline:where(:not([data-orientation=horizontal])):is(:not([data-position=end]),:has(>[data-opposite]))>li:not(:last-child)::before{inset-inline-start:.56rem}
  }
 }
+
+@layer faye-ui.components {
+ .faye-ui-timeline[data-orientation=horizontal]{display:flex;overflow-x:auto;scroll-snap-type:x proximity}
+ .faye-ui-timeline[data-orientation=horizontal]>li{flex:1 0 10rem;min-inline-size:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start;padding-inline-end:var(--faye-ui-space-5);padding-block-end:var(--faye-ui-space-3);scroll-snap-align:start}
+ .faye-ui-timeline[data-orientation=horizontal]>li>.faye-ui-timeline-marker{grid-column:1;grid-row:1}
+ .faye-ui-timeline[data-orientation=horizontal]>li>.faye-ui-timeline-entry{grid-column:1;grid-row:2;text-align:start}
+ .faye-ui-timeline[data-orientation=horizontal]>li>.faye-ui-timeline-opposite{grid-column:1;grid-row:3;text-align:start}
+ .faye-ui-timeline[data-orientation=horizontal]>li:not(:last-child)::before{inset-inline-start:1rem;inset-inline-end:-.25rem;inset-block-start:.625rem;inset-block-end:auto;border-inline-start:0;border-block-start:var(--faye-ui-border-width) solid var(--faye-ui-color-border)}
+}
+
+@layer faye-ui.components{.faye-ui-timeline:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}}
