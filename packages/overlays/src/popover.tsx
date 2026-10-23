@@ -11,7 +11,7 @@ function Portal({ children, container, ...props }: ComponentProps<typeof Base.Po
 export const Popover = {
     Root: Base.Root,
     Trigger: styledPart(Base.Trigger, 'popover', 'trigger'),
-    Positioner: styledPart(Base.Positioner, 'popover', 'positioner', { sideOffset: 6 }),
+    Positioner: styledPart(Base.Positioner, 'popover', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),
     Popup: styledPart(Popup, 'popover', 'popup'),
     Title: styledPart(Base.Title, 'popover', 'title'),
     Description: styledPart(Base.Description, 'popover', 'description'),

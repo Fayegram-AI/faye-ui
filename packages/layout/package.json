@@ -1,6 +1,6 @@
 {
   "name": "@fayegram-ai/layout",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0",
   "description": "Faye UI — layout.",
   "license": "MIT",
   "type": "module",
@@ -57,9 +57,9 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@fayegram-ai/core": "0.1.0-alpha.1",
-    "@fayegram-ai/tokens": "0.1.0-alpha.1",
-    "@fayegram-ai/contracts": "0.1.0-alpha.1"
+    "@fayegram-ai/core": "0.1.0",
+    "@fayegram-ai/tokens": "0.1.0",
+    "@fayegram-ai/contracts": "0.1.0"
   },
   "peerDependencies": {
     "react": "^19.3.0",

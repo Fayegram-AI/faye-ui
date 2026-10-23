@@ -19,7 +19,7 @@ export const Autocomplete = { Root, List: Base.List, Collection: Base.Collection
     Icon: styledPart(Base.Icon, 'autocomplete', 'icon', { children: <DropdownIndicator/> }),
     Clear: styledPart(Clear, 'autocomplete', 'clear', { children: <ClearIndicator/> }),
     Backdrop: styledPart(Base.Backdrop, 'autocomplete', 'backdrop'),
-    Positioner: styledPart(Base.Positioner, 'autocomplete', 'positioner', { sideOffset: 6 }),
+    Positioner: styledPart(Base.Positioner, 'autocomplete', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),
     Popup: styledPart(Base.Popup, 'autocomplete', 'popup'),
     Arrow: styledPart(Base.Arrow, 'autocomplete', 'arrow'),
     Status: styledPart(Base.Status, 'autocomplete', 'status'),

@@ -24,7 +24,7 @@ export const Combobox = {
     Trigger: styledPart(Base.Trigger, 'combobox', 'trigger', { children: <DropdownIndicator/> }),
     Clear: styledPart(Clear, 'combobox', 'clear', { children: <ClearIndicator/> }),
     Icon: styledPart(Base.Icon, 'combobox', 'icon', { children: <DropdownIndicator/> }),
-    Positioner: styledPart(Base.Positioner, 'combobox', 'positioner', { sideOffset: 6 }),
+    Positioner: styledPart(Base.Positioner, 'combobox', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),
     Popup: styledPart(Base.Popup, 'combobox', 'popup'),
     Item: styledPart(Base.Item, 'combobox', 'item'),
     ItemIndicator: styledPart(Base.ItemIndicator, 'combobox', 'item-indicator', { children: <CheckIndicator/> }),

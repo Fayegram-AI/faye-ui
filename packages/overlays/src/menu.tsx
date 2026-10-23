@@ -15,7 +15,7 @@ export const Menu = {
     SubmenuRoot: Base.SubmenuRoot,
     RadioGroup: Base.RadioGroup,
     Trigger: styledPart(Base.Trigger, 'menu', 'trigger'),
-    Positioner: styledPart(Base.Positioner, 'menu', 'positioner', { sideOffset: 6 }),
+    Positioner: styledPart(Base.Positioner, 'menu', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),
     Popup: styledPart(Popup, 'menu', 'popup'),
     Item: styledPart(Base.Item, 'menu', 'item'),
     LinkItem: styledPart(Base.LinkItem, 'menu', 'item'),

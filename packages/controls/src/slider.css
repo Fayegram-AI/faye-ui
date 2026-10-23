@@ -4,8 +4,10 @@
  .faye-ui-slider-mark{position:absolute;inset-inline-start:var(--_mark-position);display:grid;justify-items:center;transform:translateX(calc(-50% * var(--faye-ui-direction-sign,1)));gap:var(--faye-ui-space-2)}
  .faye-ui-slider-mark-dot{inline-size:var(--faye-ui-size-slider-track);block-size:var(--faye-ui-size-slider-track);border-radius:var(--faye-ui-radius-full);background:var(--faye-ui-color-muted);transform:translateY(-50%)}
  .faye-ui-slider-mark-label{font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-xs);line-height:var(--faye-ui-line-normal);color:var(--faye-ui-color-muted);white-space:nowrap}
- .faye-ui-slider-marks[data-orientation=horizontal] .faye-ui-slider-mark[data-edge=start] .faye-ui-slider-mark-label{justify-self:start;transform:translateX(calc(50% * var(--faye-ui-direction-sign,1)))}
- .faye-ui-slider-marks[data-orientation=horizontal] .faye-ui-slider-mark[data-edge=end] .faye-ui-slider-mark-label{justify-self:end;transform:translateX(calc(-50% * var(--faye-ui-direction-sign,1)))}
+ .faye-ui-slider-marks[data-orientation=horizontal] .faye-ui-slider-mark[data-edge=start]{transform:none;justify-items:start}
+ .faye-ui-slider-marks[data-orientation=horizontal] .faye-ui-slider-mark[data-edge=end]{inset-inline-start:auto;inset-inline-end:0;transform:none;justify-items:end}
+ .faye-ui-slider-marks[data-orientation=horizontal] .faye-ui-slider-mark[data-edge=start] .faye-ui-slider-mark-dot{transform:translate(calc(-50% * var(--faye-ui-direction-sign,1)),-50%)}
+ .faye-ui-slider-marks[data-orientation=horizontal] .faye-ui-slider-mark[data-edge=end] .faye-ui-slider-mark-dot{transform:translate(calc(50% * var(--faye-ui-direction-sign,1)),-50%)}
  .faye-ui-slider-marks[data-orientation=vertical]{inset-block:0;inset-inline-start:50%}
  .faye-ui-slider-marks[data-orientation=vertical] .faye-ui-slider-mark{inset-inline-start:calc(-.5 * var(--faye-ui-size-slider-track));inset-block-end:var(--_mark-position);grid-auto-flow:column;align-items:center;transform:translateY(50%)}
  .faye-ui-slider-marks[data-orientation=vertical] .faye-ui-slider-mark-dot{transform:none}

@@ -48,7 +48,7 @@ export const Select = {
     Trigger: styledPart(Base.Trigger, 'select', 'trigger'),
     Value: styledPart(Base.Value, 'select', 'value'),
     Icon: styledPart(Base.Icon, 'select', 'icon', { children: <DropdownIndicator/> }),
-    Positioner: styledPart(Base.Positioner, 'select', 'positioner', { sideOffset: 4, align: 'start', alignItemWithTrigger: false }),
+    Positioner: styledPart(Base.Positioner, 'select', 'positioner', { positionMethod: 'fixed', sideOffset: 4, align: 'start', alignItemWithTrigger: false }),
     Popup: styledPart(Base.Popup, 'select', 'popup'),
     Item: styledPart(Base.Item, 'select', 'item'),
     ItemText: styledPart(Base.ItemText, 'select', 'item-text'),

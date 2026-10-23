@@ -12,7 +12,7 @@ export const NavigationMenu = {
     Trigger: styledPart(Base.Trigger, 'navigation-menu', 'trigger'),
     Content: styledPart(Base.Content, 'navigation-menu', 'content'),
     Link: styledPart(Base.Link, 'navigation-menu', 'link'),
-    Positioner: styledPart(Base.Positioner, 'navigation-menu', 'positioner', { sideOffset: 6 }),
+    Positioner: styledPart(Base.Positioner, 'navigation-menu', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),
     Popup: styledPart(Base.Popup, 'navigation-menu', 'popup'),
     Viewport: styledPart(Base.Viewport, 'navigation-menu', 'viewport'),
     Arrow: styledPart(Base.Arrow, 'navigation-menu', 'arrow'),

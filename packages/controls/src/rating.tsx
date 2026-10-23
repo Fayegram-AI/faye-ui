@@ -35,6 +35,15 @@ export function Rating(input: RatingProps) {
     const [preview, setPreview] = useState<number | null>(null);
     const [focusedStar, setFocusedStar] = useState<number | null>(null);
     const previewValue = (next: number | null) => { if (preview !== next) { setPreview(next); onPreviewChange?.(next); } };
+    const focusStar = (control: HTMLInputElement, step: number) => {
+        const star = Math.ceil(step);
+        setFocusedStar(star);
+        // Native focus only reveals the clipped 1px radio. Reveal the whole
+        // artwork/focus frame, including when a fractional target is focused.
+        control.closest('.faye-ui-rating-options')?.querySelector<HTMLElement>(`.faye-ui-rating-star:nth-child(${star})`)
+            ?.scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+        if (control.matches(':focus-visible')) previewValue(null);
+    };
     useEffect(() => {
         if ((disabled || readOnly) && preview !== null) {
             setPreview(null);
@@ -85,5 +94,5 @@ export function Rating(input: RatingProps) {
     };
     if (readOnly)
         return <><input ref={readOnlyInput} form={formId} type="hidden" name={name} value={current} disabled={disabled}/><span {...root.attributes} role="img" data-disabled={disabled || undefined} aria-label={`${label}: ${getValueLabel(current, max)}`} className={['faye-ui-rating', root.className].filter(Boolean).join(' ')}>{visual}</span></>;
-    return <fieldset {...root.attributes} ref={field} form={formId} className={['faye-ui-rating', root.className].filter(Boolean).join(' ')} disabled={disabled} onKeyDown={event => { if (/^(Arrow|Home$|End$| )/.test(event.key)) previewValue(null); }}><legend>{label}</legend><div className="faye-ui-rating-row"><div className="faye-ui-rating-options" onPointerLeave={() => previewValue(null)}>{visual}{values.map((step, i) => { const previous = values[i - 1] ?? 0; return <label {...item.attributes} className={['faye-ui-rating-option', item.className].filter(Boolean).join(' ')} key={step} onPointerEnter={event => { if (!disabled && event.pointerType !== 'touch') previewValue(step); }} data-selected={Math.abs(current - step) < 1e-9 || undefined} style={{ insetInlineStart: boundary(previous), inlineSize: `calc(${boundary(step)} - ${boundary(previous)})` } as CSSProperties}><input type="radio" name={name ?? id} form={formId} value={step} checked={Math.abs(current - step) < 1e-9} aria-label={getValueLabel(step, max)} onFocus={event => { setFocusedStar(Math.ceil(step)); if (event.currentTarget.matches(':focus-visible')) previewValue(null); }} onBlur={() => setFocusedStar(null)} onChange={() => { setCurrent(step); previewValue(null); }}/></label>; })}</div>{clearable && <button type="button" className="faye-ui-rating-clear" aria-label={clearLabel} disabled={disabled || current === 0} onClick={() => setCurrent(0)}><Icon icon={X} size="sm"/></button>}</div></fieldset>;
+    return <fieldset {...root.attributes} ref={field} form={formId} className={['faye-ui-rating', root.className].filter(Boolean).join(' ')} disabled={disabled} onKeyDown={event => { if (/^(Arrow|Home$|End$| )/.test(event.key)) previewValue(null); }}><legend>{label}</legend><div className="faye-ui-rating-row"><div className="faye-ui-rating-options" onPointerLeave={() => previewValue(null)}>{visual}{values.map((step, i) => { const previous = values[i - 1] ?? 0; return <label {...item.attributes} className={['faye-ui-rating-option', item.className].filter(Boolean).join(' ')} key={step} onPointerEnter={event => { if (!disabled && event.pointerType !== 'touch') previewValue(step); }} data-selected={Math.abs(current - step) < 1e-9 || undefined} style={{ insetInlineStart: boundary(previous), inlineSize: `calc(${boundary(step)} - ${boundary(previous)})` } as CSSProperties}><input type="radio" name={name ?? id} form={formId} value={step} checked={Math.abs(current - step) < 1e-9} aria-label={getValueLabel(step, max)} onFocus={event => focusStar(event.currentTarget, step)} onBlur={() => setFocusedStar(null)} onChange={() => { setCurrent(step); previewValue(null); }}/></label>; })}</div>{clearable && <button type="button" className="faye-ui-rating-clear" aria-label={clearLabel} disabled={disabled || current === 0} onClick={() => setCurrent(0)}><Icon icon={X} size="sm"/></button>}</div></fieldset>;
 }

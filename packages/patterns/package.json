@@ -1,6 +1,6 @@
 {
   "name": "@fayegram-ai/patterns",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0",
   "description": "Faye UI — patterns.",
   "license": "MIT",
   "type": "module",
@@ -87,16 +87,16 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@fayegram-ai/core": "0.1.0-alpha.1",
-    "@fayegram-ai/layout": "0.1.0-alpha.1",
-    "@fayegram-ai/controls": "0.1.0-alpha.1",
-    "@fayegram-ai/overlays": "0.1.0-alpha.1",
-    "@fayegram-ai/feedback": "0.1.0-alpha.1",
-    "@fayegram-ai/navigation": "0.1.0-alpha.1",
-    "@fayegram-ai/provider": "0.1.0-alpha.1",
+    "@fayegram-ai/core": "0.1.0",
+    "@fayegram-ai/layout": "0.1.0",
+    "@fayegram-ai/controls": "0.1.0",
+    "@fayegram-ai/overlays": "0.1.0",
+    "@fayegram-ai/feedback": "0.1.0",
+    "@fayegram-ai/navigation": "0.1.0",
+    "@fayegram-ai/provider": "0.1.0",
     "@lucide/icons": "1.52.0",
-    "@fayegram-ai/hooks": "0.1.0-alpha.1",
-    "@fayegram-ai/contracts": "0.1.0-alpha.1"
+    "@fayegram-ai/hooks": "0.1.0",
+    "@fayegram-ai/contracts": "0.1.0"
   },
   "peerDependencies": {
     "react": "^19.3.0",

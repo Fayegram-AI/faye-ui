@@ -32,7 +32,7 @@ export const Tooltip = {
     Provider: Base.Provider,
     Root: AccessibleRoot,
     Trigger: styledPart(AccessibleTrigger, 'tooltip', 'trigger'),
-    Positioner: styledPart(Base.Positioner, 'tooltip', 'positioner', { sideOffset: 6 }),
+    Positioner: styledPart(Base.Positioner, 'tooltip', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),
     Popup: styledPart(AccessiblePopup, 'tooltip', 'popup'),
     Arrow: styledPart(Base.Arrow, 'tooltip', 'arrow'),
     Portal,

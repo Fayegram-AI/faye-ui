@@ -1,6 +1,6 @@
 {
   "name": "@fayegram-ai/icons",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0",
   "description": "Faye-owned, framework-independent icon artwork.",
   "license": "MIT",
   "type": "module",
@@ -28,7 +28,7 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@fayegram-ai/contracts": "0.1.0-alpha.1"
+    "@fayegram-ai/contracts": "0.1.0"
   },
   "private": true
 }

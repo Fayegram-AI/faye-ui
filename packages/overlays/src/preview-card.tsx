@@ -10,7 +10,7 @@ function Portal({ children, container, ...props }: ComponentProps<typeof Base.Po
 export const PreviewCard = {
     Root: Base.Root,
     Trigger: styledPart(Base.Trigger, 'preview-card', 'trigger'),
-    Positioner: styledPart(Base.Positioner, 'preview-card', 'positioner', { sideOffset: 6 }),
+    Positioner: styledPart(Base.Positioner, 'preview-card', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),
     Popup: styledPart(Popup, 'preview-card', 'popup'),
     Arrow: styledPart(Base.Arrow, 'preview-card', 'arrow'),
     Portal,
