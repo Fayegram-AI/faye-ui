@@ -1,7 +1,7 @@
 {
   "name": "@fayegram-ai/icons",
   "version": "0.1.0",
-  "description": "Faye-owned, framework-independent icon artwork.",
+  "description": "Framework-independent Faye artwork and attributed Lucide control glyphs.",
   "license": "MIT",
   "type": "module",
   "files": [
@@ -22,6 +22,11 @@
       "types": "./dist/index.d.ts",
       "faye-ui-ssr": "./dist/server/index.js",
       "default": "./dist/index.js"
+    },
+    "./lucide": {
+      "types": "./dist/lucide.d.ts",
+      "faye-ui-ssr": "./dist/server/lucide.js",
+      "default": "./dist/lucide.js"
     }
   },
   "engines": {

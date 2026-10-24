@@ -78,7 +78,7 @@ export type ToastQueueOptions = Parameters<ReturnType<typeof Toast.useToastManag
 export function useToastQueue() {
     const manager = Toast.useToastManager();
     const prefix = useId(), sequence = useRef(0);
-    const pending = useRef<ToastQueueOptions[]>([]), active = useRef<string | undefined>(undefined);
+    const pending = useRef<ToastQueueOptions[]>([]), active = useRef<{id: string; seen: boolean} | undefined>(undefined);
     const alive = useRef(true), [pendingCount, setPendingCount] = useState(0);
     const latest = useRef(manager); latest.current = manager;
     const drain = useCallback(function advance() {
@@ -86,27 +86,41 @@ export function useToastQueue() {
         const options = pending.current.shift()!;
         setPendingCount(pending.current.length);
         const id = options.id!;
-        active.current = id;
+        const admission = { id, seen: false };
+        active.current = admission;
         latest.current.add({ ...options, onRemove: () => {
             queueMicrotask(() => {
-                if (active.current === id) active.current = undefined;
+                if (active.current === admission) active.current = undefined;
                 try { options.onRemove?.(); } finally { advance(); }
             });
         } });
     }, []);
     useEffect(() => { alive.current = true; return () => {
         alive.current = false; pending.current = [];
-        if (active.current) latest.current.close(active.current);
+        if (active.current) latest.current.close(active.current.id);
         active.current = undefined;
     }; }, []);
+    useEffect(() => {
+        const admission = active.current;
+        if (!admission) return;
+        if (manager.toasts.some(toast => toast.id === admission.id)) { admission.seen = true; return; }
+        if (!admission.seen) return;
+        // Updates/replacements may replace onRemove. Observe actual removal too,
+        // without admitting the next message before the current one has appeared.
+        queueMicrotask(() => {
+            if (!alive.current || active.current !== admission || latest.current.toasts.some(toast => toast.id === admission.id)) return;
+            active.current = undefined;
+            drain();
+        });
+    }, [manager.toasts, drain]);
     const enqueue = useCallback((options: ToastQueueOptions) => {
-        const id = options.id ?? `${prefix}-queued-${++sequence.current}`;
-        if (id === active.current || pending.current.some(item => item.id === id)) throw new Error('Queued notification IDs must be unique');
+        const id = options.id || `${prefix}-queued-${++sequence.current}`;
+        if (id === active.current?.id || pending.current.some(item => item.id === id)) throw new Error('Queued notification IDs must be unique');
         pending.current.push({ ...options, id }); setPendingCount(pending.current.length); drain(); return id;
     }, [prefix, drain]);
     const clear = useCallback(() => {
         pending.current = []; setPendingCount(0);
-        if (active.current) latest.current.close(active.current);
+        if (active.current) latest.current.close(active.current.id);
     }, []);
     return { enqueue, clear, pendingCount };
 }

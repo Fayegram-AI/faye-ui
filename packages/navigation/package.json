@@ -144,7 +144,7 @@
     "@fayegram-ai/provider": "0.1.0",
     "@base-ui/react": "1.8.0",
     "@fayegram-ai/contracts": "0.1.0",
-    "@lucide/icons": "1.52.0"
+    "@fayegram-ai/icons": "0.1.0"
   },
   "peerDependencies": {
     "react": "^19.3.0",

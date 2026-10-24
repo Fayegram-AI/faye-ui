@@ -1,5 +1,5 @@
 'use client';
-import { MoreHorizontal } from '@lucide/icons';
+import { MoreHorizontal } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { IconButton } from '@fayegram-ai/controls/button';
 import { Breadcrumbs, type BreadcrumbsProps } from '@fayegram-ai/navigation/breadcrumbs';

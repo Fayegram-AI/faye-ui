@@ -22,6 +22,7 @@
 }
 
 @layer faye-ui.components{
-.faye-ui-input-group[data-frame]:where([data-variant=filled]){background:var(--faye-ui-color-subtle);border-color:transparent;border-block-end-color:var(--faye-ui-color-border-strong)}
-.faye-ui-input-group[data-frame]:where([data-variant=plain]){background:transparent;border-color:transparent;border-block-end-color:var(--faye-ui-color-border-strong);border-radius:0}
+/* A server-safe frame follows its control when no explicit group variant wins. */
+.faye-ui-input-group[data-frame]:where([data-variant=filled],:not([data-variant]):has(>.faye-ui-input-root[data-variant=filled])){background:var(--faye-ui-color-subtle);border-color:transparent;border-block-end-color:var(--faye-ui-color-border-strong)}
+.faye-ui-input-group[data-frame]:where([data-variant=plain],:not([data-variant]):has(>.faye-ui-input-root[data-variant=plain])){background:transparent;border-color:transparent;border-block-end-color:var(--faye-ui-color-border-strong);border-radius:0}
 }

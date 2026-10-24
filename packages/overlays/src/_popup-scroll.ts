@@ -3,7 +3,7 @@ import { useCallback, type Ref, type RefCallback } from 'react';
 
 /** Contain vertical wheel handoff even in hosts that ignore CSS containment on floating RTL surfaces. */
 function containWheel(event: WheelEvent, popup: HTMLElement) {
-    if (event.defaultPrevented || event.ctrlKey || event.shiftKey || !event.deltaY) return;
+    if (event.defaultPrevented || event.ctrlKey || event.shiftKey || event.deltaX || !event.deltaY) return;
     const view = popup.ownerDocument.defaultView;
     if (!view || !(event.target instanceof view.Element)) return;
     // Native input/select wheel actions retain their own behavior.
@@ -12,11 +12,11 @@ function containWheel(event: WheelEvent, popup: HTMLElement) {
     let scrollable = false;
     while (element && popup.contains(element)) {
         const range = element.scrollHeight - element.clientHeight;
-        const style = range > 1 ? view.getComputedStyle(element) : undefined;
-        if (style && /auto|scroll|overlay/.test(style.overflowY)) {
+        const style = view.getComputedStyle(element);
+        if (/^(auto|scroll|overlay)$/.test(style.overflowY)) {
             const nestedBoundary = scrollable;
             scrollable = true;
-            if (event.deltaY > 0 ? element.scrollTop < range - 1 : element.scrollTop > 1) {
+            if (range > 1 && (event.deltaY > 0 ? element.scrollTop < range - 1 : element.scrollTop > 1)) {
                 // Some hosts also lose handoff from an exhausted nested scroller. Normalize
                 // pixel/line/page units and transfer only to an ancestor inside this popup.
                 if (nestedBoundary) {
@@ -24,6 +24,11 @@ function containWheel(event: WheelEvent, popup: HTMLElement) {
                     element.scrollTop = Math.max(0, Math.min(range, element.scrollTop + event.deltaY * unit));
                     event.preventDefault();
                 }
+                return;
+            }
+            // Explicit inner containment wins over the popup's fallback handoff.
+            if (style.overscrollBehaviorY === 'contain' || style.overscrollBehaviorY === 'none') {
+                event.preventDefault();
                 return;
             }
         }

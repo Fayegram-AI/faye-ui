@@ -1,11 +1,18 @@
 'use client';
-import { useLayoutEffect, useRef, useImperativeHandle, type ChangeEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useImperativeHandle, type ChangeEvent } from 'react';
 import { Textarea, type TextareaProps } from './input.js';
+import { useComponentStyle, useConfiguredProps, useVisualScope } from '@fayegram-ai/provider/provider';
 export interface AutosizeTextareaProps extends TextareaProps {
     minRows?: number;
     maxRows?: number;
 }
 export function AutosizeTextarea({ minRows = 3, maxRows = 12, ref, value, defaultValue, onChange, style, ...props }: AutosizeTextareaProps) {
+    // The control can update from context while this wrapper's children/props
+    // stay stable. Remeasure in the same commit as settings, profiles or tokens.
+    // Textarea still owns applying configuration, so callbacks merge only once.
+    useConfiguredProps('textarea', 'root', props);
+    useComponentStyle('textarea');
+    const visual = useVisualScope();
     if (!Number.isInteger(minRows) || !Number.isInteger(maxRows) || minRows < 1 || maxRows < minRows)
         throw new RangeError('Invalid textarea row bounds');
     const node = useRef<HTMLTextAreaElement>(null);
@@ -26,6 +33,14 @@ export function AutosizeTextarea({ minRows = 3, maxRows = 12, ref, value, defaul
     // Typography, padding and classes can change without a value/width change.
     // Measure after each commit; writing DOM geometry does not trigger a render.
     useLayoutEffect(() => { resize(); });
+    useEffect(() => {
+        // A root provider applies document tokens in its own effect. Measure
+        // after that write too; nested scopes already measure during layout.
+        const view = node.current?.ownerDocument.defaultView;
+        if (!view) return;
+        const frame = view.requestAnimationFrame(resize);
+        return () => view.cancelAnimationFrame(frame);
+    }, [visual, minRows, maxRows]);
     useLayoutEffect(() => {
         const el = node.current;
         if (!el)

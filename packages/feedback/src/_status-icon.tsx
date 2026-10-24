@@ -1,4 +1,4 @@
-import { CircleAlert, CircleCheck, Info, TriangleAlert } from '@lucide/icons';
+import { CircleAlert, CircleCheck, Info, TriangleAlert } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 
 /** Shared decorative artwork; the surrounding message supplies the announcement. */

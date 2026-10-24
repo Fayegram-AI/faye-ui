@@ -1,5 +1,5 @@
 'use client';
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from '@lucide/icons';
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';

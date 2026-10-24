@@ -2,8 +2,8 @@
 import { Tabs as Base } from '@base-ui/react/tabs';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import { useConfiguredProps, useComponentStyle, useEnvironment, useVisualScope } from '@fayegram-ai/provider/provider';
-import { useEffect, useId, useImperativeHandle, useLayoutEffect, useReducer, useRef, useState, type ComponentProps } from 'react';
-import { ChevronLeft, ChevronRight } from '@lucide/icons';
+import { useCallback, useEffect, useId, useLayoutEffect, useReducer, useState, type ComponentProps } from 'react';
+import { ChevronLeft, ChevronRight } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { cx } from '@fayegram-ai/core/utils';
 import './tabs.css';
@@ -30,23 +30,37 @@ export interface ScrollableTabsListProps extends ComponentProps<typeof List> {
 /** Horizontal tab list that keeps the focused tab in view and provides scroll controls. */
 function ScrollableList(input:ScrollableTabsListProps){
     const {previousLabel='Scroll to previous tabs',nextLabel='Scroll to next tabs',containerClassName,children,ref,id,...props}=useConfiguredProps('tabs','scrollable-list',input);
-    const generated=useId(),listId=id??generated,node=useRef<HTMLDivElement>(null);
-    useImperativeHandle(ref,()=>node.current!,[]);
+    const generated=useId(),listId=id??generated;
+    const [node,setNode]=useState<HTMLDivElement|null>(null);
+    const listRef=useCallback((element:HTMLDivElement|null)=>{
+        setNode(element);
+        const cleanup=typeof ref==='function'?ref(element):undefined;
+        if(ref&&typeof ref!=='function')ref.current=element;
+        if(element)return()=>{
+            setNode(null);
+            if(typeof cleanup==='function')cleanup();
+            else if(typeof ref==='function')ref(null);
+            else if(ref)ref.current=null;
+        };
+    },[ref]);
     const [edges,setEdges]=useState({start:false,end:false});
     const root=useComponentStyle('tabs','scrollable-list'),button=useComponentStyle('tabs','scroll-button');
     useLayoutEffect(()=>{
-        const element=node.current,view=element?.ownerDocument.defaultView;if(!element||!view)return;
+        const element=node,view=element?.ownerDocument.defaultView;if(!element||!view)return;
         const update=()=>{const position=Math.abs(element.scrollLeft),max=element.scrollWidth-element.clientWidth;const next={start:position>1,end:position<max-1};setEdges(old=>old.start===next.start&&old.end===next.end?old:next);};
         const reveal=(event:FocusEvent)=>{const tab=(event.target as HTMLElement).closest('[role=tab]');if(tab&&element.contains(tab))tab.scrollIntoView({block:'nearest',inline:'nearest'});};
         const Observer=(view as Window & typeof globalThis).ResizeObserver,observer=Observer?new Observer(update):undefined;
-        observer?.observe(element);Array.from(element.children).forEach(child=>observer?.observe(child));
+        const observeChildren=()=>{observer?.disconnect();observer?.observe(element);Array.from(element.children).forEach(child=>observer?.observe(child));update();};
+        // A nested collection can add/remove tabs without rerendering this wrapper.
+        const mutations=new view.MutationObserver(observeChildren);
+        mutations.observe(element,{childList:true});observeChildren();
         element.addEventListener('scroll',update);element.addEventListener('focusin',reveal);view.addEventListener('resize',update);update();
-        return()=>{observer?.disconnect();element.removeEventListener('scroll',update);element.removeEventListener('focusin',reveal);view.removeEventListener('resize',update);};
-    },[children]);
-    const scroll=(towards:'start'|'end')=>{const element=node.current;if(!element||!edges[towards])return;const view=element.ownerDocument.defaultView!;const sign=view.getComputedStyle(element).direction==='rtl'?-1:1;element.scrollBy({left:(towards==='end'?1:-1)*sign*element.clientWidth*.75,behavior:'auto'});};
+        return()=>{mutations.disconnect();observer?.disconnect();element.removeEventListener('scroll',update);element.removeEventListener('focusin',reveal);view.removeEventListener('resize',update);};
+    },[node,children]);
+    const scroll=(towards:'start'|'end')=>{const element=node;if(!element||!edges[towards])return;const view=element.ownerDocument.defaultView!;const sign=view.getComputedStyle(element).direction==='rtl'?-1:1;element.scrollBy({left:(towards==='end'?1:-1)*sign*element.clientWidth*.75,behavior:'auto'});};
     return <div {...root.attributes} className={cx('faye-ui-tabs-scrollable-list',root.className,containerClassName)}>
         <button {...button.attributes} type="button" className={cx('faye-ui-tabs-scroll-button',button.className)} aria-label={previousLabel} aria-controls={listId} aria-disabled={!edges.start} onClick={()=>scroll('start')}><Icon icon={ChevronLeft} mirrorInRtl/></button>
-        <List {...props} id={listId} ref={node}>{children}</List>
+        <List {...props} id={listId} ref={listRef}>{children}</List>
         <button {...button.attributes} type="button" className={cx('faye-ui-tabs-scroll-button',button.className)} aria-label={nextLabel} aria-controls={listId} aria-disabled={!edges.end} onClick={()=>scroll('end')}><Icon icon={ChevronRight} mirrorInRtl/></button>
     </div>;
 }

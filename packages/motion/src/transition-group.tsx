@@ -16,13 +16,24 @@ export interface TransitionGroupProps extends Omit<HTMLAttributes<HTMLDivElement
     layout?: boolean;
 }
 /** Snapshot before React moves keyed DOM nodes, including an interrupted transition's visual position. */
-class LayoutItem extends Component<{ children: ReactElement }> {
+class LayoutItem extends Component<{ children: ReactElement; enabled: boolean }> {
     private node = createRef<HTMLDivElement>();
-    getSnapshotBeforeUpdate() { return this.node.current?.parentElement?.getBoundingClientRect() ?? null; }
-    componentDidUpdate(_props: Readonly<{ children: ReactElement }>, _state: unknown, previous: DOMRect | null) {
+    getSnapshotBeforeUpdate() { return this.props.enabled ? this.node.current?.parentElement?.getBoundingClientRect() ?? null : null; }
+    componentDidUpdate(_props: Readonly<{ children: ReactElement; enabled: boolean }>, _state: unknown, previous: DOMRect | null) {
         // Move the clipping frame with its content; translating inside it clips reordered cards.
         const node = this.node.current?.parentElement;
-        if (!node || !previous) return;
+        if (!node) return;
+        if (!this.props.enabled) {
+            if (node.style.translate) {
+                node.style.transition = 'none';
+                node.style.removeProperty('translate');
+                // Cancel in-flight layout movement before restoring CSS timing.
+                void node.offsetWidth;
+                node.style.removeProperty('transition');
+            }
+            return;
+        }
+        if (!previous) return;
         node.style.transition = 'none';
         node.style.translate = 'none';
         const next = node.getBoundingClientRect(), x = previous.left - next.left, y = previous.top - next.top;
@@ -61,5 +72,6 @@ export function TransitionGroup({ children, mode = 'stack', effect = mode === 's
         initial.current.delete(key);
         setItems(current=>current.filter(item=>item.key!==key||item.present));onExitComplete?.(key);
     };
-    return <div {...props} className={cx('faye-ui-transition-group',className)} data-mode={mode}>{items.map(item=><Presence key={item.key} present={item.present} effect={effect} appear={appear || !initial.current.has(item.key)} direction={direction} enterDuration={enterDuration} exitDuration={exitDuration} onExitComplete={()=>remove(item.key)}>{layout && mode === 'stack' ? <LayoutItem>{item.child}</LayoutItem> : item.child}</Presence>)}</div>;
+    // Visual settings must not change the child's parent and reset keyed state.
+    return <div {...props} className={cx('faye-ui-transition-group',className)} data-mode={mode}>{items.map(item=><Presence key={item.key} present={item.present} effect={effect} appear={appear || !initial.current.has(item.key)} direction={direction} enterDuration={enterDuration} exitDuration={exitDuration} onExitComplete={()=>remove(item.key)}><LayoutItem enabled={layout && mode === 'stack'}>{item.child}</LayoutItem></Presence>)}</div>;
 }

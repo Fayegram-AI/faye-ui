@@ -2,7 +2,7 @@
 import { Toast as Base } from '@base-ui/react/toast';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import { isValidElement, useRef, type ComponentProps, type ComponentPropsWithRef } from 'react';
-import { X } from '@lucide/icons';
+import { X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { PortalTheme, useEnvironment, useComponentStyle } from '@fayegram-ai/provider/provider';
 import { StatusGlyph } from './_status-icon.js';

@@ -1,4 +1,4 @@
-import { ChevronDown, X, Check } from '@lucide/icons';
+import { ChevronDown, X, Check } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import type { SVGProps } from 'react';
 

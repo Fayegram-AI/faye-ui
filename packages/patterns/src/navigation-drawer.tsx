@@ -2,7 +2,7 @@
 import { useCallback, useId, useRef, type ComponentProps, type HTMLAttributes, type ReactNode } from 'react';
 import { Drawer } from '@fayegram-ai/overlays/drawer';
 import { Button, IconButton, type ButtonProps, type IconButtonProps } from '@fayegram-ai/controls/button';
-import { Menu as MenuIcon, X } from '@lucide/icons';
+import { Menu as MenuIcon, X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { useMediaQuery } from '@fayegram-ai/hooks';
 import { useEnvironment } from '@fayegram-ai/provider/provider';

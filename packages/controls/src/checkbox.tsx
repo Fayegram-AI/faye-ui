@@ -1,5 +1,5 @@
 'use client';
-import { Check, Minus } from '@lucide/icons';
+import { Check, Minus } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { Checkbox as Base } from '@base-ui/react/checkbox';
 import type { ComponentProps } from 'react';

@@ -7,6 +7,7 @@ import { cx } from '@fayegram-ai/core/utils';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import { ComponentStyleScope, useComponentStyle, useConfiguredProps, useInteractionVisuals } from '@fayegram-ai/provider/provider';
 import './slider.css';
+import { useFieldsetDisabled } from './_fieldset-disabled.js';
 export type SliderRootProps<Value extends number | readonly number[] = number | readonly number[]> = BaseSliderRootProps<Value> & {
     variants?: VisualVariants<'slider'>;
     interaction?: InteractionOptions;
@@ -19,11 +20,12 @@ const Model = createContext({min:0,max:100,orientation:'horizontal',scale:(value
 const emptyVariants = Object.freeze({});
 /** Preserve scalar/range inference through the styling boundary. */
 function Root<Value extends number | readonly number[]>(input: SliderRootProps<Value>) {
-    const { value, defaultValue, onValueChange, children, ...props } = useConfiguredProps('slider', 'root', input);
+    const { value, defaultValue, onValueChange, onValueCommitted, children, ...props } = useConfiguredProps('slider', 'root', input);
     const [internal, setInternal] = useState<Value>(defaultValue ?? (props.min ?? 0) as Value);
     const controlled = useRef(value !== undefined);
     if (controlled.current !== (value !== undefined)) throw new Error('A slider changed controlledness');
     const anchor = useRef<HTMLInputElement>(null), latest = useRef({ value, initial: defaultValue ?? (props.min ?? 0) as Value });
+    const fieldsetDisabled = useFieldsetDisabled(anchor);
     latest.current = { value, initial: defaultValue ?? (props.min ?? 0) as Value };
     useEffect(() => {
         const doc = anchor.current?.ownerDocument;
@@ -36,10 +38,13 @@ function Root<Value extends number | readonly number[]>(input: SliderRootProps<V
         doc?.addEventListener('reset', reset, true);
         return () => { clearTimeout(timer); doc?.removeEventListener('reset', reset, true); };
     }, []);
-    return <StyledRoot<Value> {...props} value={value ?? internal} onValueChange={(next, details) => {
+    return <StyledRoot<Value> {...props} disabled={props.disabled || fieldsetDisabled} value={value ?? internal} onValueChange={(next, details) => {
+        if (anchor.current?.matches(':disabled')) { details.cancel(); return; }
         onValueChange?.(next, details);
         if (!details.isCanceled && value === undefined) setInternal(next as Value);
-    }}>{children}<input type="hidden" disabled ref={anchor} form={props.form}/></StyledRoot>;
+    }} onValueCommitted={(next, details) => { if (!anchor.current?.matches(':disabled')) onValueCommitted?.(next, details); }}>
+        {children}<input type="hidden" ref={anchor} form={props.form}/>
+    </StyledRoot>;
 }
 function StyledRoot<Value extends number | readonly number[]>({ variants, className, interaction, style: incomingStyle, scale = (value:number) => value, formatValue, ...props }: SliderRootProps<Value>) {
     const style = useComponentStyle('slider', 'root', variants);
@@ -76,6 +81,7 @@ function DiscreteRoot<Value extends number | readonly number[]>(input: DiscreteS
     const [internal,setInternal] = useState<Value>(initial), current = value ?? internal;
     const latest = useRef({value,initial}); latest.current = {value,initial};
     const resetAnchor = useRef<HTMLInputElement>(null), fallbackId = useId();
+    const fieldsetDisabled = useFieldsetDisabled(resetAnchor);
     const rawCurrent: number | readonly number[] = current;
     const values: readonly number[] = typeof rawCurrent === 'number' ? [rawCurrent] : rawCurrent;
     if (!values.length || values.some((n,index) => !allowedValues.includes(n) || index > 0 && allowedValues.indexOf(n)-allowedValues.indexOf(values[index-1]!) < minStepsBetweenValues)) throw new RangeError('Slider value must belong to its allowed values and respect minimum distance');
@@ -99,8 +105,8 @@ function DiscreteRoot<Value extends number | readonly number[]>(input: DiscreteS
         const next = [...values]; next[index] = selected;
         return (typeof current === 'number' ? selected : next) as Value;
     };
-    return <StyledRoot<Value> {...props} id={props.id ?? fallbackId} value={current} min={allowedValues[0]} max={allowedValues.at(-1)!} step={step} minStepsBetweenValues={0} thumbCollisionBehavior="none" onValueChange={(candidate,details) => {
-        if (props.disabled) { details.cancel(); return; }
+    return <StyledRoot<Value> {...props} disabled={props.disabled || fieldsetDisabled} id={props.id ?? fallbackId} value={current} min={allowedValues[0]} max={allowedValues.at(-1)!} step={step} minStepsBetweenValues={0} thumbCollisionBehavior="none" onValueChange={(candidate,details) => {
+        if (props.disabled || resetAnchor.current?.matches(':disabled')) { details.cancel(); return; }
         const next = snap(candidate,details);
         const nextValues: readonly number[] = typeof next === 'number' ? [next] : next as readonly number[];
         if (nextValues.every((n,index) => n === values[index])) { details.cancel(); return; }
@@ -109,9 +115,10 @@ function DiscreteRoot<Value extends number | readonly number[]>(input: DiscreteS
         onValueChange?.(next as Value extends number ? number : Value,details);
         if (!details.isCanceled) { lastChange.current = {next}; if (value === undefined) setInternal(next); }
     }} onValueCommitted={(candidate,details) => {
+        if (props.disabled || resetAnchor.current?.matches(':disabled')) return;
         const next = lastChange.current?.next ?? current;
         onValueCommitted?.(next as Value extends number ? number : Value,details);
-    }}>{children}<input ref={resetAnchor} type="hidden" disabled form={props.form}/></StyledRoot>;
+    }}>{children}<input ref={resetAnchor} type="hidden" form={props.form}/></StyledRoot>;
 }
 export const Slider = {
     Root,

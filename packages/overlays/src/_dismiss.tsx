@@ -1,6 +1,6 @@
 'use client';
 import { createElement, isValidElement, type ComponentPropsWithRef, type ElementType } from 'react';
-import { X } from '@lucide/icons';
+import { X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import { useEnvironment } from '@fayegram-ai/provider/provider';

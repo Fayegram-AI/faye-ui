@@ -1,5 +1,5 @@
 'use client';
-import { Check, ChevronRight } from '@lucide/icons';
+import { Check, ChevronRight } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { Menu as Base } from '@base-ui/react/menu';
 import { styledPart } from '@fayegram-ai/provider/parts';

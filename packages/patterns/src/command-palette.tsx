@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
 import { Dialog } from '@fayegram-ai/overlays/dialog';
-import { X } from '@lucide/icons';
+import { X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { IconButton } from '@fayegram-ai/controls/button';
 import { Combobox } from '@fayegram-ai/controls/combobox';

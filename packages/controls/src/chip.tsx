@@ -1,5 +1,5 @@
 'use client';
-import { X } from '@lucide/icons';
+import { X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import type { ReactNode, HTMLAttributes, ButtonHTMLAttributes, AnchorHTMLAttributes, MouseEventHandler, Ref } from 'react';

@@ -1,6 +1,6 @@
 'use client';
 import { forwardRef, type ComponentProps, type ReactNode } from 'react';
-import { ChevronDown } from '@lucide/icons';
+import { ChevronDown } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { Accordion as Base } from '@base-ui/react/accordion';
 import { styledPart } from '@fayegram-ai/provider/parts';

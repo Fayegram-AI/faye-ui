@@ -87,6 +87,8 @@ export function SelectField({ items, value, defaultValue = null, onValueChange, 
     const coarse = useMediaQuery('(pointer: coarse)', false, environment.ownerDocument?.defaultView ?? undefined);
     const usingNative = native || (nativeOnMobile && coarse);
     const [selected, setSelected] = useControllableState<string | null>({ value, defaultValue, onChange: onValueChange });
+    const resetState = useRef({ value, defaultValue, selected, setSelected });
+    resetState.current = { value, defaultValue, selected, setSelected };
     const control = useRef<HTMLButtonElement | HTMLSelectElement | null>(null);
     const setRef = useCallback((node: HTMLButtonElement | HTMLSelectElement | null) => {
         control.current = node;
@@ -95,17 +97,25 @@ export function SelectField({ items, value, defaultValue = null, onValueChange, 
         return () => { control.current = null; if (typeof cleanup === 'function') cleanup(); else if (typeof ref === 'function') ref(null); else if (ref) ref.current = null; };
     }, [ref]);
     useEffect(() => {
-        const owner = control.current?.form;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const reset = (event: Event) => { clearTimeout(timer); timer = setTimeout(() => {
-            if (event.defaultPrevented || !control.current?.isConnected) return;
-            const next = value === undefined ? defaultValue : selected;
-            if (control.current.tagName === 'SELECT') (control.current as HTMLSelectElement).value = next ?? '';
-            if (value === undefined) setSelected(next);
-        }, 0); };
-        owner?.addEventListener('reset', reset);
-        return () => { clearTimeout(timer); owner?.removeEventListener('reset', reset); };
-    }, [usingNative, form, value, defaultValue, selected, setSelected]);
+        const document = control.current?.ownerDocument, view = document?.defaultView;
+        if (!document || !view) return;
+        let timer = 0;
+        const reset = (event: Event) => {
+            if (event.target !== control.current?.form) return;
+            view.clearTimeout(timer);
+            timer = view.setTimeout(() => {
+                if (event.defaultPrevented || !control.current?.isConnected || event.target !== control.current.form) return;
+                const current = resetState.current;
+                const next = current.value === undefined ? current.defaultValue : current.selected;
+                if (control.current.tagName === 'SELECT') (control.current as HTMLSelectElement).value = next ?? '';
+                if (current.value === undefined) current.setSelected(next);
+            }, 0);
+        };
+        // Form ownership can change without a prop update (late/replaced forms).
+        // Capture on the owner document, then resolve the live owner per event.
+        document.addEventListener('reset', reset, true);
+        return () => { view.clearTimeout(timer); document.removeEventListener('reset', reset, true); };
+    }, [usingNative, environment.ownerDocument]);
     if (items.some(item => !item.value) || new Set(items.map(item => item.value)).size !== items.length) throw new Error('SelectField requires unique nonempty string values');
     const common = { ...props, ref: setRef, 'aria-invalid': invalid || props['aria-invalid'], 'data-native-select-field': usingNative || undefined };
     if (usingNative) return <NativeSelect {...common} className={['faye-ui-select-field', props.className].filter(Boolean).join(' ')} name={name} form={form} required={required} disabled={disabled} data-tone={tone} size={size} variant={variant} value={selected ?? ''} onChange={event => setSelected(event.target.value || null)}>

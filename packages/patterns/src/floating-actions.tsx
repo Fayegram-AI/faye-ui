@@ -1,6 +1,6 @@
 "use client";
 import type { ComponentProps, ReactNode } from 'react';
-import { Plus } from '@lucide/icons';
+import { Plus } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { Button, IconButton, type ButtonProps } from '@fayegram-ai/controls/button';
 import { Menu } from '@fayegram-ai/overlays/menu';

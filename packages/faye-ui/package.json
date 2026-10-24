@@ -1,7 +1,7 @@
 {
   "name": "@fayegram-ai/faye-ui",
   "version": "0.1.0",
-  "description": "Faye UI: React components, theme tokens, styles, and tooling in one package.",
+  "description": "React UI components, layouts, themes and motion for building interactive applications.",
   "keywords": [
     "react",
     "components",
@@ -159,6 +159,11 @@
       "types": "./dist/icons/index.d.ts",
       "faye-ui-ssr": "./dist/icons/server/index.js",
       "default": "./dist/icons/index.js"
+    },
+    "./icons/lucide": {
+      "types": "./dist/icons/lucide.d.ts",
+      "faye-ui-ssr": "./dist/icons/server/lucide.js",
+      "default": "./dist/icons/lucide.js"
     },
     "./core/box.css": "./dist/core/box.css",
     "./core/box": {
@@ -1331,9 +1336,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "dependencies": {
-    "@base-ui/react": "1.8.0",
-    "@lucide/icons": "1.52.0",
-    "@floating-ui/dom": "1.8.0"
+    "@base-ui/react": "1.8.0"
   },
   "peerDependencies": {
     "react": "^19.3.0",
@@ -1350,5 +1353,6 @@
     "./dist/core/text.js",
     "./dist/core/surface.js"
   ],
+  "homepage": "https://faye-ui.fayegram.com/",
   "private": true
 }

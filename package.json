@@ -14,8 +14,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build:source": "node scripts/build.mjs",
     "tokens:build": "node scripts/generate-token-source.mjs && npm run build:source && node scripts/generate-tokens.mjs",
-    "generate": "npm run tokens:build && node scripts/generate-layout.mjs && node scripts/generate-component-variants.mjs && node scripts/generate-variant-types.mjs && npm run build",
-    "check:generated": "node scripts/generate-token-source.mjs --check && node scripts/generate-tokens.mjs --check && node scripts/generate-layout.mjs --check && node scripts/generate-component-variants.mjs --check && node scripts/generate-variant-types.mjs --check"
+    "generate": "npm run tokens:build && node scripts/generate-layout.mjs && node scripts/generate-component-variants.mjs && node scripts/generate-variant-types.mjs && node scripts/generate-control-icons.mjs && npm run build",
+    "check:generated": "node scripts/generate-token-source.mjs --check && node scripts/generate-tokens.mjs --check && node scripts/generate-layout.mjs --check && node scripts/generate-component-variants.mjs --check && node scripts/generate-variant-types.mjs --check && node scripts/generate-control-icons.mjs --check"
   },
   "devDependencies": {
     "@base-ui/react": "1.8.0",

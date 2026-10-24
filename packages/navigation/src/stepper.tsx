@@ -1,4 +1,4 @@
-import { Check, CircleAlert } from '@lucide/icons';
+import { Check, CircleAlert } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { profilePart } from '@fayegram-ai/core/profile';
 import { cx } from '@fayegram-ai/core/utils';
