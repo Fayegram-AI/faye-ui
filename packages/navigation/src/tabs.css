@@ -28,17 +28,12 @@
  .faye-ui-tabs-scrollable-list{display:flex;align-items:center;gap:var(--faye-ui-space-1);min-inline-size:0;max-inline-size:100%}
  .faye-ui-tabs-scrollable-list>.faye-ui-tabs-list{flex:1;min-inline-size:0;scrollbar-width:none}.faye-ui-tabs-scrollable-list>.faye-ui-tabs-list::-webkit-scrollbar{display:none}
  .faye-ui-tabs-scroll-button{box-sizing:border-box;display:inline-grid;place-items:center;flex:none;inline-size:var(--faye-ui-control-md);block-size:var(--faye-ui-control-md);padding:0;border:0;border-radius:var(--faye-ui-radius-control);background:transparent;color:var(--faye-ui-color-text);cursor:pointer}
- .faye-ui-tabs-scroll-button[aria-disabled=true]{color:var(--faye-ui-color-muted);opacity:var(--faye-ui-opacity-disabled);cursor:default}.faye-ui-tabs-scroll-button:not([aria-disabled=true]):hover{background:var(--faye-ui-color-hover)}
- .faye-ui-tabs-scroll-button:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}
+ .faye-ui-tabs-scroll-button[aria-disabled=true]{color:var(--faye-ui-color-muted);opacity:var(--faye-ui-opacity-disabled);cursor:default}
  @media(pointer:coarse){.faye-ui-tabs-scroll-button{inline-size:max(44px,var(--faye-ui-control-md));block-size:max(44px,var(--faye-ui-control-md))}}
 }
 
-
 @layer faye-ui.components {
  .faye-ui-tabs-tab{user-select:none;transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
- @media(hover:hover){.faye-ui-tabs-tab:not(:disabled,[data-disabled],[aria-disabled=true]):hover{background:var(--faye-ui-color-hover)}}
- .faye-ui-tabs-tab:not(:disabled,[data-disabled],[aria-disabled=true]):active{background:var(--faye-ui-color-pressed)}
- .faye-ui-tabs-tab:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}
 }
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */

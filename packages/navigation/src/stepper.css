@@ -3,10 +3,7 @@
  .faye-ui-stepper[data-orientation=vertical]{flex-direction:column;flex-wrap:nowrap}
  .faye-ui-stepper li{position:relative}.faye-ui-step-action{display:flex;align-items:flex-start;gap:var(--faye-ui-space-3);min-inline-size:0;padding:0;border:0;background:transparent;color:inherit;text-align:inherit;font:inherit;cursor:pointer;border-radius:var(--faye-ui-radius-control)}
  .faye-ui-step-action{user-select:none;transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
- .faye-ui-step-number{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),border-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
- .faye-ui-step-action:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}.faye-ui-step-action:disabled{opacity:var(--faye-ui-opacity-disabled);cursor:default}
- @media(hover:hover){.faye-ui-step-action:not(:disabled):hover{background:var(--faye-ui-color-hover)}}
- .faye-ui-step-action:not(:disabled):active{background:var(--faye-ui-color-pressed)}
+ .faye-ui-step-number{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),border-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}.faye-ui-step-action:disabled{opacity:var(--faye-ui-opacity-disabled);cursor:default}
  .faye-ui-step-content{min-inline-size:0}.faye-ui-step-content>span{box-sizing:border-box;display:block;min-block-size:var(--faye-ui-control-sm);padding-block:max(0px,calc((var(--faye-ui-control-sm) - 1lh) / 2));overflow-wrap:anywhere}
  .faye-ui-step-content small{display:block;font-size:var(--faye-ui-font-size-xs);color:var(--faye-ui-color-muted)}
  .faye-ui-stepper [data-active] .faye-ui-step-number{border-color:var(--faye-ui-color-accent);color:var(--faye-ui-color-accent-text)}

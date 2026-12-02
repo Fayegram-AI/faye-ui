@@ -9,7 +9,7 @@ import { useModalScrollLock } from './_scroll-lock.js';
 const OpenContext = createContext(false);
 const Root: typeof Base.Root = ({open, defaultOpen = false, onOpenChange, ...props}) => {
     const [uncontrolled,setUncontrolled] = useState(defaultOpen);
-    return <OpenContext.Provider value={open ?? uncontrolled}><Base.Root {...props} open={open} defaultOpen={defaultOpen} onOpenChange={(next,details)=>{
+    return <OpenContext.Provider value={open ?? uncontrolled}><Base.Root highlightItemOnHover={false} {...props} open={open} defaultOpen={defaultOpen} onOpenChange={(next,details)=>{
         onOpenChange?.(next,details);
         if (!details.isCanceled) setUncontrolled(next);
     }}/></OpenContext.Provider>;

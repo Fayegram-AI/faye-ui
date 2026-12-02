@@ -1,7 +1,8 @@
 @layer faye-ui.components{
 .faye-ui-chip{--_chip-frame:1.75rem;box-sizing:border-box;font-family:var(--faye-ui-font-body);display:inline-flex;align-items:center;min-block-size:var(--_chip-frame);max-inline-size:100%;min-inline-size:0;vertical-align:middle;line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-radius:var(--faye-ui-radius-control);background:var(--faye-ui-color-subtle);color:var(--faye-ui-color-text);font-size:var(--faye-ui-font-size-xs)}
 .faye-ui-chip[data-size=sm]{--_chip-frame:1.5rem;font-size:var(--faye-ui-font-size-xs)}
-.faye-ui-chip[data-tone=accent],.faye-ui-chip[data-selected]{background:var(--faye-ui-color-accent-soft);color:var(--faye-ui-color-accent-text);border-color:var(--faye-ui-color-accent-text)}
+.faye-ui-chip[data-tone=accent]{background:var(--faye-ui-color-accent-soft);color:var(--faye-ui-color-accent-text);border-color:var(--faye-ui-color-accent-text)}
+.faye-ui-chip[data-selected]{color: var(--faye-ui-color-accent-text)}
 .faye-ui-chip[data-tone=danger]{background:var(--faye-ui-color-danger-soft);color:var(--faye-ui-color-danger-text)}
 .faye-ui-chip[data-variant=outline]{background:transparent}
 .faye-ui-chip[data-disabled]{opacity:var(--faye-ui-opacity-disabled)}
@@ -11,13 +12,10 @@
 .faye-ui-chip :is(button,a){user-select:none;box-sizing:border-box;border:0;border-radius:inherit;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
 .faye-ui-chip-remove{display:inline-grid;place-items:center;align-self:center;flex:none;min-inline-size:1.5rem;min-block-size:1.5rem;padding:0}
 .faye-ui-chip :is(button,a):is(:disabled,[aria-disabled=true]){cursor:not-allowed}
-.faye-ui-chip :is(button,a):is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}
-@media(hover:hover){.faye-ui-chip :is(button,a):not(:disabled,[aria-disabled=true]):hover{background:var(--faye-ui-color-hover)}}
-.faye-ui-chip :is(button,a):not(:disabled,[aria-disabled=true]):active{background:var(--faye-ui-color-pressed)}
 }
 @layer faye-ui.variants{
 @media(pointer:coarse){.faye-ui-chip :is(button,a){min-inline-size:44px;min-block-size:44px}}
-@media(forced-colors:active){.faye-ui-chip{border-color:CanvasText}.faye-ui-chip[data-selected]{outline:2px solid Highlight}}
+@media(forced-colors:active){.faye-ui-chip{border-color:CanvasText}}
 }
 
 @layer faye-ui.components{.faye-ui-chip{inline-size:fit-content}}

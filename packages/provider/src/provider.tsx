@@ -1,4 +1,5 @@
 'use client';
+import './_focus.css';
 import { createContext, useContext, useMemo, useState, useEffect, useRef, useSyncExternalStore, type ReactNode, type CSSProperties, type HTMLAttributes } from 'react';
 import { createMessageFormatter, type MessageCatalog, type MessageFormatter } from './messages.js';
 import { CSPProvider } from '@base-ui/react/csp-provider';
@@ -12,8 +13,9 @@ import { createPreferenceStore, type PreferenceStore } from './preferences.js';
 import { createDocumentTheme, type DocumentThemeLease } from './document-theme.js';
 import { mergeInteractionOptions, resolveInteractionOptions, type InteractionOptions } from '@fayegram-ai/contracts/interaction';
 import { resolveAccessibility, accessibilityAttributes, defaultAccessibility, type AccessibilityOptions, type AccessibilityPreferences } from '@fayegram-ai/contracts/accessibility';
+import { useHostedFocus } from './_focus-host.js';
 import { connectFocusPolicy, refreshFocusPolicy } from './_focus-policy.js';
-import { connectInputModality, useDocumentInputModality, type InputModality } from './_input-modality.js';
+import { useDocumentInputModality, type InputModality } from './_input-modality.js';
 export type { InputModality } from './_input-modality.js';
 import { useSystemContrast, type SystemContrast } from './_system-contrast.js';
 const InteractionContext = createContext<InteractionOptions>({});
@@ -41,7 +43,7 @@ export interface ComponentConfiguration {
     profiles: Readonly<Record<string, ComponentProfile>>;
 }
 function useFocusPolicy(ownerDocument: Document | undefined, focus: AccessibilityPreferences['focus']) {
-    useEffect(() => { const releaseFocus = connectFocusPolicy(ownerDocument ?? document), releaseInput = connectInputModality(ownerDocument ?? document); return () => { releaseFocus(); releaseInput(); }; }, [ownerDocument]);
+    useEffect(() => connectFocusPolicy(ownerDocument ?? document), [ownerDocument]);
     useEffect(() => { refreshFocusPolicy(ownerDocument ?? document); }, [ownerDocument, focus]);
 }
 const emptyCatalogs: readonly MessageCatalog[] = Object.freeze([]);
@@ -82,11 +84,19 @@ export interface FayeUIProviderProps {
     applyToDocument?: boolean;
 }
 export function FayeUIProvider({ accessibility, interaction, children, initialPreference = 'system', serverScheme = 'light', storageKey, store: externalStore, density = 'comfortable', direction = 'ltr', locale = 'en', catalogs = emptyCatalogs, themeId = 'faye-ui', axes = emptyAxes, motion = 'system', variables = emptyVariables, profiles = emptyProfiles, settings = emptySettings, ownerDocument, portalContainer, nonce, applyToDocument = true }: FayeUIProviderProps) {
-    const parentAccessibility = useAccessibilityPreferences();
-    const accessibilityValue = useMemo(() => resolveAccessibility(parentAccessibility, accessibility), [parentAccessibility, accessibility]);
     if (ownerDocument && portalContainer && portalContainer.ownerDocument !== ownerDocument)
         throw new Error('FayeUIProvider: portalContainer belongs to a different owner document');
-    ownerDocument = ownerDocument ?? portalContainer?.ownerDocument;
+    const parentEnvironment = useEnvironment();
+    const parentProvider = useContext(PreferenceContext);
+    ownerDocument = ownerDocument ?? portalContainer?.ownerDocument ?? parentEnvironment.ownerDocument;
+    const parent = useContext(VisualContext);
+    const sameDocument = (ownerDocument ?? globalThis.document) === (parentEnvironment.ownerDocument ?? globalThis.document);
+    const nested = parentProvider !== null && sameDocument;
+    const ownsDocument = applyToDocument && !nested;
+    const hostedFocus = useHostedFocus(nested ? undefined : ownerDocument ?? globalThis.document, !applyToDocument);
+    const rootFocus = hostedFocus ?? (nested ? parent.accessibility?.focus : accessibility?.focus) ?? 'auto';
+    const accessibilityValue = useMemo(() => resolveAccessibility(parent.accessibility, accessibility,
+        { focus: rootFocus }), [parent.accessibility, accessibility, rootFocus]);
     axisAttributes(axes);
     const systemContrast = useSystemContrast(ownerDocument);
     const [ownedStore] = useState(() => createPreferenceStore(initialPreference, serverScheme, storageKey));
@@ -100,7 +110,7 @@ export function FayeUIProvider({ accessibility, interaction, children, initialPr
     }, [store, ownerDocument]);
     const documentTheme = useRef<DocumentThemeLease | null>(null);
     useEffect(() => {
-        if (!applyToDocument)
+        if (!ownsDocument)
             return;
         const lease = createDocumentTheme((ownerDocument ?? document).documentElement);
         documentTheme.current = lease;
@@ -108,12 +118,12 @@ export function FayeUIProvider({ accessibility, interaction, children, initialPr
             documentTheme.current = null;
             lease.dispose();
         };
-    }, [applyToDocument, ownerDocument, store]);
+    }, [ownsDocument, ownerDocument, store]);
     useEffect(() => {
         // connect() may have resolved browser preference since the hydration snapshot.
         documentTheme.current?.update({ themeId, scheme: store.getSnapshot().scheme,
             density, direction, axes, motion, accessibility: accessibilityValue, systemContrast, variables });
-    }, [applyToDocument, ownerDocument, store, snapshot.scheme, density, direction, themeId, variables, axes, motion, accessibilityValue, systemContrast]);
+    }, [ownsDocument, ownerDocument, store, snapshot.scheme, density, direction, themeId, variables, axes, motion, accessibilityValue, systemContrast]);
     useFocusPolicy(ownerDocument, accessibilityValue.focus);
     const visual = useMemo(() => ({ scheme: snapshot.scheme, density, direction, themeId, axes, motion, accessibility: accessibilityValue, systemContrast, variables, isolate: false }), [snapshot.scheme, density, direction, themeId, axes, motion, accessibilityValue, systemContrast, variables]);
     const environment = useMemo(() => ({ ownerDocument, portalContainer, nonce, locale, message: createMessageFormatter(locale, catalogs) }), [ownerDocument, portalContainer, nonce, locale, catalogs]);
@@ -130,10 +140,16 @@ export function useColorScheme() {
     return { ...snapshot, setPreference: store.setPreference };
 }
 export function useEnvironment() { return useContext(EnvironmentContext); }
-export function useVisualScope() { return useContext(VisualContext); }
+export function useVisualScope(): VisualScope {
+    const scope = useContext(VisualContext);
+    const document = useEnvironment().ownerDocument ?? globalThis.document;
+    const focus = useHostedFocus(scope === defaultScope ? document : undefined, true);
+    return useMemo(() => focus && focus !== scope.accessibility?.focus
+        ? { ...scope, accessibility: resolveAccessibility(scope.accessibility, { focus }) } : scope, [scope, focus]);
+}
 /** Read-only effective preferences; applications own updates and persistence. */
-export function useAccessibilityPreferences(): AccessibilityPreferences { return useContext(VisualContext).accessibility ?? defaultAccessibility; }
-/** Navigation modality is document-local and never indicates assistive-technology use. */
+export function useAccessibilityPreferences(): AccessibilityPreferences { return useVisualScope().accessibility ?? defaultAccessibility; }
+/** Reports navigation input shared with explicitly hosted same-origin documents. */
 export function useInputModality(ownerDocument?: Document): InputModality {
     const environment = useEnvironment();
     return useDocumentInputModality(ownerDocument ?? environment.ownerDocument ?? (typeof document === 'undefined' ? undefined : document));
@@ -157,11 +173,11 @@ export function ThemeScope({ accessibility, interaction, scheme, density, direct
     const interactionValue = useMemo(() => mergeInteractionOptions(mode === 'isolate' ? undefined : parentInteraction, interaction), [mode, parentInteraction, interaction]);
     const parent = useVisualScope();
     const environment = useEnvironment();
-    useFocusPolicy(environment.ownerDocument, accessibility?.focus ?? parent.accessibility?.focus ?? 'auto');
+    useFocusPolicy(environment.ownerDocument, parent.accessibility?.focus ?? 'auto');
     const systemContrast = useSystemContrast(environment.ownerDocument);
     const parentConfiguration = useContext(ConfigurationContext);
     const parentSettings = useContext(SettingsContext);
-    const visual = useMemo<VisualScope>(() => ({ scheme: scheme ?? parent.scheme, density: density ?? parent.density, direction: direction ?? parent.direction, themeId: themeId ?? parent.themeId, axes: mode === 'isolate' ? (axes ?? emptyAxes) : { ...parent.axes, ...axes }, motion: motion ?? parent.motion, accessibility: resolveAccessibility(parent.accessibility, accessibility), systemContrast, variables: mode === 'isolate' ? (variables ?? emptyVariables) : { ...parent.variables, ...variables }, isolate: mode === 'isolate' }), [scheme, density, direction, themeId, axes, motion, accessibility, systemContrast, variables, mode, parent]);
+    const visual = useMemo<VisualScope>(() => ({ scheme: scheme ?? parent.scheme, density: density ?? parent.density, direction: direction ?? parent.direction, themeId: themeId ?? parent.themeId, axes: mode === 'isolate' ? (axes ?? emptyAxes) : { ...parent.axes, ...axes }, motion: motion ?? parent.motion, accessibility: resolveAccessibility(parent.accessibility, accessibility, { focus: parent.accessibility?.focus ?? 'auto' }), systemContrast, variables: mode === 'isolate' ? (variables ?? emptyVariables) : { ...parent.variables, ...variables }, isolate: mode === 'isolate' }), [scheme, density, direction, themeId, axes, motion, accessibility, systemContrast, variables, mode, parent]);
     const configuration = useMemo(() => ({ profiles: mergeComponentProfiles(mode === 'isolate' ? {} : parentConfiguration.profiles, profiles ?? emptyProfiles) }), [profiles, parentConfiguration, mode]);
     const localSettings = useMemo(() => mergeComponentSettings(mode === 'isolate' ? {} : parentSettings, settings ?? emptySettings), [mode, parentSettings, settings]);
     return <InteractionContext.Provider value={interactionValue}><SettingsContext.Provider value={localSettings}><ConfigurationContext.Provider value={configuration}><VisualContext.Provider value={visual}><DirectionProvider direction={visual.direction}><div {...props} {...axisAttributes(visual.axes)} {...accessibilityAttributes(visual.accessibility)} data-faye-ui-system-contrast={visual.systemContrast} data-faye-ui-motion={visual.motion === 'reduced' ? 'reduced' : undefined} className={['faye-ui-root', className].filter(Boolean).join(' ')} data-faye-ui-theme={visual.themeId} data-faye-ui-scheme={visual.scheme} data-faye-ui-density={visual.density} data-faye-ui-isolate={visual.isolate || undefined} dir={visual.direction} style={{ ...visual.variables, ...style } as CSSProperties}>{children}</div></DirectionProvider></VisualContext.Provider></ConfigurationContext.Provider></SettingsContext.Provider></InteractionContext.Provider>;

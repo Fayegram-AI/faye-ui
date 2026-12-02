@@ -1,16 +1,13 @@
-@layer faye-ui.components{.faye-ui-checkbox-root{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex-shrink:0;inline-size:var(--faye-ui-control-indicator);block-size:var(--faye-ui-control-indicator);padding:0;border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-sm);background:var(--faye-ui-color-surface);color:var(--faye-ui-color-on-accent);cursor:pointer;position:relative}.faye-ui-checkbox-root::before{content:"";position:absolute;inset:-5px}.faye-ui-checkbox-root:is([data-checked],[data-indeterminate]){background:var(--faye-ui-color-accent);border-color:var(--faye-ui-color-accent-text)}.faye-ui-checkbox-root:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}.faye-ui-checkbox-root[data-disabled]{opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}.faye-ui-checkbox-indicator{display:grid;place-items:center}.faye-ui-checkbox-mixed{display:none}.faye-ui-checkbox-root[data-indeterminate] .faye-ui-checkbox-check{display:none}.faye-ui-checkbox-root[data-indeterminate] .faye-ui-checkbox-mixed{display:block}}
+@layer faye-ui.components{.faye-ui-checkbox-root{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex-shrink:0;inline-size:var(--faye-ui-control-indicator);block-size:var(--faye-ui-control-indicator);padding:0;border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-sm);background:var(--faye-ui-color-surface);color:var(--faye-ui-color-on-accent);cursor:pointer;position:relative}.faye-ui-checkbox-root::before{content:"";position:absolute;inset:-5px}.faye-ui-checkbox-root:is([data-checked],[data-indeterminate]){background:var(--faye-ui-color-accent);border-color:var(--faye-ui-color-accent-text)}.faye-ui-checkbox-root[data-disabled]{opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}.faye-ui-checkbox-indicator{display:grid;place-items:center}.faye-ui-checkbox-mixed{display:none}.faye-ui-checkbox-root[data-indeterminate] .faye-ui-checkbox-check{display:none}.faye-ui-checkbox-root[data-indeterminate] .faye-ui-checkbox-mixed{display:block}}
 
 @layer faye-ui.components {
  .faye-ui-checkbox-indicator{transition:opacity var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),transform var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
  .faye-ui-checkbox-indicator:is([data-starting-style],[data-ending-style],[data-unchecked]){opacity:0;transform:scale(.75)}
 }
 
-
 @layer faye-ui.components {
  .faye-ui-checkbox-root[data-readonly]:not([data-disabled]){cursor:default}
  .faye-ui-checkbox-root{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),border-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),box-shadow var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
- @media(hover:hover){.faye-ui-checkbox-root:not([data-disabled],[data-readonly]):hover{box-shadow:0 0 0 4px var(--faye-ui-color-hover)}}
- .faye-ui-checkbox-root:not([data-disabled],[data-readonly]):active{box-shadow:0 0 0 6px var(--faye-ui-color-pressed)}
 }
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */

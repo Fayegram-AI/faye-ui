@@ -2,19 +2,15 @@
  .faye-ui-switch-root{box-sizing:border-box;inline-size:var(--faye-ui-size-switch-width);block-size:var(--faye-ui-size-switch-height);min-block-size:calc(var(--faye-ui-size-switch-thumb) + 2 * (var(--faye-ui-space-half) + var(--faye-ui-border-width)));display:inline-flex;align-items:center;padding:var(--faye-ui-space-half);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-full);background:var(--faye-ui-color-border-strong);cursor:pointer;position:relative;flex-shrink:0}
  .faye-ui-switch-root::before{content:"";position:absolute;inset:-4px}.faye-ui-switch-root[data-checked]{background:var(--faye-ui-color-accent);border-color:var(--faye-ui-color-accent-text)}
  .faye-ui-switch-thumb{inline-size:var(--faye-ui-size-switch-thumb);block-size:var(--faye-ui-size-switch-thumb);background:var(--faye-ui-color-surface);border-radius:var(--faye-ui-radius-full);transition:transform var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}
- .faye-ui-switch-thumb[data-checked]{transform:translateX(calc(var(--faye-ui-direction-sign,1) * (var(--faye-ui-size-switch-width) - var(--faye-ui-size-switch-thumb) - 2 * (var(--faye-ui-space-half) + var(--faye-ui-border-width)))))}
- .faye-ui-switch-root:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}.faye-ui-switch-root[data-disabled]{opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}
+ .faye-ui-switch-thumb[data-checked]{transform:translateX(calc(var(--faye-ui-direction-sign,1) * (var(--faye-ui-size-switch-width) - var(--faye-ui-size-switch-thumb) - 2 * (var(--faye-ui-space-half) + var(--faye-ui-border-width)))))}.faye-ui-switch-root[data-disabled]{opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}
  @media(forced-colors:active){.faye-ui-switch-root[data-checked]{forced-color-adjust:none;background:Highlight}.faye-ui-switch-thumb{background:ButtonText}.faye-ui-switch-thumb[data-checked]{background:HighlightText}}
 }
 
 @layer faye-ui.components{.faye-ui-switch-thumb[data-checked]{background:var(--faye-ui-color-on-accent)}}
 
-
 @layer faye-ui.components {
  .faye-ui-switch-root[data-readonly]:not([data-disabled]){cursor:default}
  .faye-ui-switch-root{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),border-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),box-shadow var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
- @media(hover:hover){.faye-ui-switch-root:not([data-disabled],[data-readonly]):hover{box-shadow:0 0 0 4px var(--faye-ui-color-hover)}}
- .faye-ui-switch-root:not([data-disabled],[data-readonly]):active{box-shadow:0 0 0 6px var(--faye-ui-color-pressed)}
 }
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */

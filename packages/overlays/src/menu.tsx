@@ -11,8 +11,8 @@ function Popup(props: ComponentProps<typeof Base.Popup>) { return <Base.Popup {.
 function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
 function SubmenuTrigger({ children, ...props }: ComponentProps<typeof Base.SubmenuTrigger>) { return <Base.SubmenuTrigger {...props}>{children}<Icon icon={ChevronRight} size="sm" mirrorInRtl className="faye-ui-menu-submenu-chevron"/></Base.SubmenuTrigger>; }
 export const Menu = {
-    Root: ((props) => <Base.Root modal={false} {...props}/>) as typeof Base.Root,
-    SubmenuRoot: Base.SubmenuRoot,
+    Root: ((props) => <Base.Root modal={false} highlightItemOnHover={false} {...props}/>) as typeof Base.Root,
+    SubmenuRoot: ((props) => <Base.SubmenuRoot highlightItemOnHover={false} {...props}/>) as typeof Base.SubmenuRoot,
     RadioGroup: Base.RadioGroup,
     Trigger: styledPart(Base.Trigger, 'menu', 'trigger'),
     Positioner: styledPart(Base.Positioner, 'menu', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),

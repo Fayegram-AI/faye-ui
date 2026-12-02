@@ -27,7 +27,7 @@ function tokenTypes(property: string): readonly TokenType[] | undefined {
     return undefined;
 }
 /** Validates lexical structure without a schema; compilation additionally resolves token types. */
-export function declarations(input: unknown, schema: TokenContract | undefined, path: string): string {
+export function declarations(input: unknown, schema: TokenContract | undefined, path: string, focusCue = false): string {
     assertRecord(input, path);
     return Object.entries(input).map(([property, value]) => {
         const variable = /^--faye-ui-[a-z0-9-]+$/.test(property);
@@ -69,7 +69,11 @@ export function declarations(input: unknown, schema: TokenContract | undefined, 
         }
         else
             throw new ContractError(`${path}.${property}`, 'invalid style value');
+        // Validate legacy declarations above, even when this managed state does not render them.
+        // Sheets can supply contrast-appropriate ink; geometry and incidental fills belong to the framework.
+        if (focusCue)
+            return property === 'outlineColor' ? `--_faye-ui-cue-ink:${css}` : '';
         const key = variable ? property : property.replace(/[A-Z]/g, character => `-${character.toLowerCase()}`);
         return `${key}:${css}`;
-    }).join(';');
+    }).filter(Boolean).join(';');
 }

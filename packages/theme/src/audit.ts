@@ -1,6 +1,6 @@
-import type { ThemeDefinition, TokenContract } from '@fayegram-ai/contracts';
+import { deepFreeze, type ThemeDefinition, type TokenContract } from '@fayegram-ai/contracts';
 import { contract } from '@fayegram-ai/tokens/contract';
-import { resolveTheme, themeContexts } from './index.js';
+import { validateDefinition } from './_definition.js';
 import { colorContrast } from './color.js';
 export interface ContrastRequirement {
     readonly id: string;
@@ -55,8 +55,8 @@ export function auditThemeContrast(definition: ThemeDefinition, options: {
         ids.add(req.id);
     }
     const checks: ContrastCheck[] = [];
-    for (const context of themeContexts(definition, schema)) {
-        const values = resolveTheme(definition, context, schema).values;
+    validateDefinition(definition, schema, (context, {values}) => {
+        deepFreeze(context);
         for (const requirement of requirements) {
             try {
                 const foreground = values[requirement.foreground], background = values[requirement.background];
@@ -70,7 +70,7 @@ export function auditThemeContrast(definition: ThemeDefinition, options: {
                 checks.push({ ...requirement, context, status: 'unresolved', reason: String(error) });
             }
         }
-    }
+    });
     const failed = checks.filter(check => check.status === 'failed').length, unresolved = checks.filter(check => check.status === 'unresolved').length;
     return Object.freeze({ theme: definition.id, scope: 'Declared opaque numeric-sRGB role pairs across compiled contexts; not browser layout or WCAG certification', status: failed ? 'failed' : unresolved ? 'incomplete' : 'passed', passed: checks.length - failed - unresolved, failed, unresolved, checks: Object.freeze(checks.map(check => Object.freeze(check))) });
 }

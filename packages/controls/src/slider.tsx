@@ -57,7 +57,7 @@ function StyledRoot<Value extends number | readonly number[]>({ variants, classN
 }
 function Thumb(props: ComponentProps<typeof Base.Thumb>) {
     const model = useContext(Model);
-    return <Base.Thumb {...props} getAriaValueText={props.getAriaValueText ?? (props['aria-valuetext'] === undefined ? (formatted,value) => model.formatValue?.(model.scale(value)) ?? (model.scale(value) === value ? formatted : String(model.scale(value))) : undefined)}/>;
+    return <Base.Thumb data-faye-ui-focus-part="" {...props} getAriaValueText={props.getAriaValueText ?? (props['aria-valuetext'] === undefined ? (formatted,value) => model.formatValue?.(model.scale(value)) ?? (model.scale(value) === value ? formatted : String(model.scale(value))) : undefined)}/>;
 }
 function Value({children,...props}: ComponentProps<typeof Base.Value>) {
     const model = useContext(Model);

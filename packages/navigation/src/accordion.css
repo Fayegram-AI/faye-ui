@@ -5,7 +5,6 @@
  .faye-ui-accordion-label>.faye-ui-icon{margin-inline-end:var(--faye-ui-space-2)}
  .faye-ui-accordion-chevron{margin-block-start:max(0px,calc((1lh - var(--faye-ui-size-icon-sm))/2))}
  .faye-ui-accordion-panel{font-family:var(--faye-ui-font-body)}
- .faye-ui-accordion-trigger:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}
  .faye-ui-accordion-panel>.faye-ui-accordion-content{padding:var(--faye-ui-space-2) var(--faye-ui-space-2) var(--faye-ui-space-4);overflow-wrap:anywhere}
 }
 
@@ -13,8 +12,6 @@
  .faye-ui-accordion-trigger[data-disabled]{opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}
  .faye-ui-accordion-chevron{transition:transform var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}
  .faye-ui-accordion-trigger{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
- @media(hover:hover){.faye-ui-accordion-trigger:not([data-disabled]):hover{background:var(--faye-ui-color-hover)}}
- .faye-ui-accordion-trigger:not([data-disabled]):active{background:var(--faye-ui-color-pressed)}
 }
 
 @layer faye-ui.components{

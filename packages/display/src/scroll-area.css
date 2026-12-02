@@ -6,9 +6,7 @@
  .faye-ui-scroll-area-thumb{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
  @media(hover:hover){.faye-ui-scroll-area-root[data-faye-ui-interaction-variant=classic]>.faye-ui-scroll-area-scrollbar .faye-ui-scroll-area-thumb:hover{--faye-ui-scroll-thumb:var(--faye-ui-color-muted)}}
  .faye-ui-scroll-area-root[data-faye-ui-interaction-variant=classic]>.faye-ui-scroll-area-scrollbar .faye-ui-scroll-area-thumb:active{--faye-ui-scroll-thumb:var(--faye-ui-color-accent-text)}
- .faye-ui-scroll-area-viewport:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}
 }
-
 
 @layer faye-ui.components {
  .faye-ui-scroll-area-root{--faye-ui-scroll-area-inline-gutter:0px;--faye-ui-scroll-area-block-gutter:0px}
@@ -22,7 +20,6 @@
  .faye-ui-scroll-area-root:has(>.faye-ui-scroll-area-scrollbar[data-orientation=horizontal][data-size=lg]){--faye-ui-scroll-area-block-gutter:calc(12px * var(--_interaction-max-scale) + 2 * var(--_scrollbar-underlay,0px) + var(--faye-ui-space-2))}
 }
 
-
 @layer faye-ui.components {
  .faye-ui-scroll-area-root{--_scrollbar-underlay:0px}
  .faye-ui-scroll-area-root[data-faye-ui-track-highlight]{--_scrollbar-underlay:2px}
@@ -35,10 +32,9 @@
  .faye-ui-scroll-area-scrollbar[data-orientation=horizontal]::before,.faye-ui-scroll-area-scrollbar[data-orientation=horizontal]::after,.faye-ui-scroll-area-scrollbar[data-orientation=horizontal]>.faye-ui-scroll-area-thumb::before{inset-inline-start:0;inset-block-start:50%;inline-size:100%;block-size:calc(var(--_scrollbar-base-size) * var(--_scrollbar-growth));transform:translateY(-50%)}
  .faye-ui-scroll-area-scrollbar[data-orientation=horizontal]::after{block-size:calc(var(--_scrollbar-base-size) * var(--_scrollbar-growth) + 4px)}
  .faye-ui-scroll-area-scrollbar[data-orientation=horizontal]>.faye-ui-scroll-area-thumb::before{block-size:calc(100% * var(--_scrollbar-growth))}
- @media(hover:hover){.faye-ui-scroll-area-root:not([inert],[data-disabled],[aria-disabled=true],[data-readonly],[aria-readonly=true])>.faye-ui-scroll-area-scrollbar:is([data-orientation=vertical][data-has-overflow-y],[data-orientation=horizontal][data-has-overflow-x]):hover{--_scrollbar-growth:var(--_interaction-max-scale)}
- .faye-ui-scroll-area-root:not([inert],[data-disabled],[aria-disabled=true],[data-readonly],[aria-readonly=true])[data-faye-ui-track-highlight]>.faye-ui-scroll-area-scrollbar:is([data-orientation=vertical][data-has-overflow-y],[data-orientation=horizontal][data-has-overflow-x]):hover{--_scrollbar-highlight-opacity:1}}
- .faye-ui-scroll-area-root:not([inert],[data-disabled],[aria-disabled=true],[data-readonly],[aria-readonly=true])>.faye-ui-scroll-area-scrollbar:is([data-orientation=vertical][data-has-overflow-y],[data-orientation=horizontal][data-has-overflow-x])[data-faye-ui-scroll-dragging],.faye-ui-scroll-area-root:not([inert],[data-disabled],[aria-disabled=true],[data-readonly],[aria-readonly=true]):has(>.faye-ui-scroll-area-viewport:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)))>.faye-ui-scroll-area-scrollbar:is([data-orientation=vertical][data-has-overflow-y],[data-orientation=horizontal][data-has-overflow-x]){--_scrollbar-growth:var(--_interaction-max-scale)}
- .faye-ui-scroll-area-root:not([inert],[data-disabled],[aria-disabled=true],[data-readonly],[aria-readonly=true])[data-faye-ui-track-highlight]>.faye-ui-scroll-area-scrollbar:is([data-orientation=vertical][data-has-overflow-y],[data-orientation=horizontal][data-has-overflow-x])[data-faye-ui-scroll-dragging],.faye-ui-scroll-area-root:not([inert],[data-disabled],[aria-disabled=true],[data-readonly],[aria-readonly=true])[data-faye-ui-track-highlight]:has(>.faye-ui-scroll-area-viewport:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)))>.faye-ui-scroll-area-scrollbar:is([data-orientation=vertical][data-has-overflow-y],[data-orientation=horizontal][data-has-overflow-x]){--_scrollbar-highlight-opacity:1}
+ @media(hover:hover){.faye-ui-scroll-area-root:not([inert],[data-disabled],[aria-disabled=true],[data-readonly],[aria-readonly=true])>.faye-ui-scroll-area-scrollbar:is([data-orientation=vertical][data-has-overflow-y],[data-orientation=horizontal][data-has-overflow-x]):hover{--_scrollbar-growth:var(--_interaction-max-scale)}}
+ .faye-ui-scroll-area-root:not([inert],[data-disabled],[aria-disabled=true],[data-readonly],[aria-readonly=true])>.faye-ui-scroll-area-scrollbar:is([data-orientation=vertical][data-has-overflow-y],[data-orientation=horizontal][data-has-overflow-x])[data-faye-ui-scroll-dragging]{--_scrollbar-growth:var(--_interaction-max-scale)}
+ .faye-ui-scroll-area-root:not([inert],[data-disabled],[aria-disabled=true],[data-readonly],[aria-readonly=true])[data-faye-ui-track-highlight]>.faye-ui-scroll-area-scrollbar:is([data-orientation=vertical][data-has-overflow-y],[data-orientation=horizontal][data-has-overflow-x])[data-faye-ui-scroll-dragging]{--_scrollbar-highlight-opacity:1}
  .faye-ui-scroll-area-scrollbar[data-faye-ui-scroll-dragging]{--_scrollbar-state-color:var(--faye-ui-color-pressed)}
  .faye-ui-scroll-area-root[data-faye-ui-interaction-variant=classic][data-faye-ui-interaction-level=enhanced]>.faye-ui-scroll-area-scrollbar:hover .faye-ui-scroll-area-thumb{--faye-ui-scroll-thumb:var(--faye-ui-color-accent-text)}
  [inert] .faye-ui-scroll-area-scrollbar{--_scrollbar-growth:1;--_scrollbar-highlight-opacity:0}

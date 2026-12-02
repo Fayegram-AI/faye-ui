@@ -16,7 +16,7 @@ export interface InputGroupProps extends HTMLAttributes<HTMLDivElement> {
 /** State props expose styling hooks; native control behavior still belongs to the input. */
 export function InputGroup({ profile, className, frame = true, variant, invalid, disabled, readOnly, ...props }: InputGroupProps) {
     const root = profilePart(profile, 'input-group', 'root', { variant });
-    return <div {...root.attributes} {...props} data-frame={frame || undefined} data-invalid={invalid || undefined} data-disabled={disabled || undefined} data-readonly={readOnly || undefined} className={['faye-ui-input-group', root.className, className].filter(Boolean).join(' ')}/>;
+    return <div {...root.attributes} {...props} data-faye-ui-focus-part={frame ? '' : undefined} data-frame={frame || undefined} data-invalid={invalid || undefined} data-disabled={disabled || undefined} data-readonly={readOnly || undefined} className={['faye-ui-input-group', root.className, className].filter(Boolean).join(' ')}/>;
 }
 export function InputAdornment({ profile, position = 'start', className, ...props }: HTMLAttributes<HTMLSpanElement> & {
     position?: 'start' | 'end';

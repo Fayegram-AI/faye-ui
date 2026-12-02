@@ -27,8 +27,5 @@
  .faye-ui-card-media>:is(img,video,svg){display:block;inline-size:100%;block-size:100%;object-fit:cover}
  .faye-ui-card-primary-action{font:inherit;color:inherit;text-align:inherit;border:0;padding:0;background:transparent;cursor:pointer;text-decoration:none}
  .faye-ui-card-primary-action::after{content:"";position:absolute;inset:0;border-radius:var(--faye-ui-radius-panel);transition:box-shadow var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
- @media(hover:hover){.faye-ui-card-primary-action:not(:disabled,[aria-disabled=true]):hover::after{box-shadow:inset 0 0 0 var(--faye-ui-border-width) var(--faye-ui-color-border-strong)}}
- .faye-ui-card-primary-action:not(:disabled,[aria-disabled=true]):active::after{box-shadow:inset 0 0 0 var(--faye-ui-border-width-strong) var(--faye-ui-color-border-strong)}
- .faye-ui-card-primary-action:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:none}.faye-ui-card-primary-action:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus))::after{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}
  .faye-ui-card-primary-action:disabled{color:var(--faye-ui-color-muted);cursor:default}.faye-ui-card-primary-action:disabled::after{pointer-events:none;box-shadow:none}
 }

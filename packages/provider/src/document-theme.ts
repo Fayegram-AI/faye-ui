@@ -16,7 +16,9 @@ export interface DocumentThemeLease {
     update(snapshot: DocumentThemeSnapshot): void;
     dispose(): void;
 }
-const owners = new WeakSet<HTMLElement>();
+// The element is shared even when independent application bundles load separate module copies.
+const ownerKey = Symbol.for('faye-ui.document-theme-owner.v1');
+type ThemeTarget = HTMLElement & { [ownerKey]?: boolean };
 interface AttributeRecord {
     original: string | null;
     applied: string | null;
@@ -35,9 +37,10 @@ const equal = (a: VariableValue, b: VariableValue) => a.value === b.value && a.p
  * Host writes made after the last Faye UI update are not silently undone on disposal.
  */
 export function createDocumentTheme(target: HTMLElement): DocumentThemeLease {
-    if (owners.has(target))
+    const element: ThemeTarget = target;
+    if (element[ownerKey])
         throw new Error('A Faye UI document theme already owns this element');
-    owners.add(target);
+    element[ownerKey] = true;
     const attributes = new Map<string, AttributeRecord>();
     const variables = new Map<string, VariableRecord>();
     const readVariable = (name: string): VariableValue => ({ value: target.style.getPropertyValue(name), priority: target.style.getPropertyPriority(name), present: Array.from(target.style).includes(name) });
@@ -113,7 +116,7 @@ export function createDocumentTheme(target: HTMLElement): DocumentThemeLease {
             finally {
                 attributes.clear();
                 variables.clear();
-                owners.delete(target);
+                delete element[ownerKey];
             }
         },
     };

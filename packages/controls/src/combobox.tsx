@@ -7,7 +7,7 @@ import './combobox.css';
 import { DropdownIndicator, ClearIndicator, CheckIndicator } from './_indicators.js';
 import { useHydrationInputRef } from './_hydration-input.js';
 import { PickerReadOnlyContext } from './_picker-readonly.js';
-const Root: typeof Base.Root = props => <PickerReadOnlyContext.Provider value={props.readOnly ?? false}><Base.Root {...props}/></PickerReadOnlyContext.Provider>;
+const Root: typeof Base.Root = props => <PickerReadOnlyContext.Provider value={props.readOnly ?? false}><Base.Root highlightItemOnHover={false} {...props}/></PickerReadOnlyContext.Provider>;
 function Clear(props: ComponentProps<typeof Base.Clear>) { const readOnly = useContext(PickerReadOnlyContext); return <Base.Clear {...props} disabled={readOnly || props.disabled}/>; }
 function Input(props: ComponentProps<typeof Base.Input>) { return <Base.Input {...props} ref={useHydrationInputRef(props.ref)}/>; }
 function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
@@ -20,7 +20,7 @@ export const Combobox = {
     useFilter: Base.useFilter,
     Label: styledPart(Base.Label, 'combobox', 'label'),
     Input: styledPart(Input, 'combobox', 'input'),
-    InputGroup: styledPart(Base.InputGroup, 'combobox', 'input-group'),
+    InputGroup: styledPart(Base.InputGroup, 'combobox', 'input-group', { 'data-faye-ui-focus-part': '' }),
     Trigger: styledPart(Base.Trigger, 'combobox', 'trigger', { children: <DropdownIndicator/> }),
     Clear: styledPart(Clear, 'combobox', 'clear', { children: <ClearIndicator/> }),
     Icon: styledPart(Base.Icon, 'combobox', 'icon', { children: <DropdownIndicator/> }),

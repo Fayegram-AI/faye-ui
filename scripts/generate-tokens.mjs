@@ -28,9 +28,38 @@ for(const role of ['accent','secondary','danger','success','warning','info']){
 }
 const forcedDecl=Object.entries(forced).map(([key,value])=>`--faye-ui-color-${key}:${value}!important`).concat(Object.entries(specs).filter(([,spec])=>spec.type==='shadow').map(([key])=>`--faye-ui-${key.replaceAll('.','-')}:none!important`)).join(';');
 const moreContrast = ['border','border-strong','divider','muted','faint','placeholder'].map(name => `--faye-ui-color-${name}:var(--faye-ui-color-text)!important`).join(';');
+// Use the same focus styles with and without the provider.
+const unmanaged = ':root:not([data-faye-ui-focus-managed][data-faye-ui-focus])';
+const outline = 'outline:1px dashed var(--_faye-ui-cue-ink,var(--faye-ui-color-focus,currentColor))!important;outline-offset:-2px!important';
+const fallbackTarget = (scope, focus) => [
+    `:where(${scope}) :where(.faye-ui-root, [data-faye-ui-theme], [data-faye-ui-theme] *, .faye-ui-root *):${focus}:not(:where([data-faye-ui-focus-source], .faye-ui-rating-option input, .faye-ui-slider-thumb input))`,
+    `:where(${scope}) :where(.faye-ui-rating-option, .faye-ui-slider-thumb):has(input:${focus}:not([data-faye-ui-focus-source]))`,
+].join(',\n ');
+const focusRules=` /* After hydration the provider selects one visible target, including virtual options. */
+ [data-faye-ui-focus-source]:focus:not([data-faye-ui-focus-ring]){outline:none}
+ ${fallbackTarget(unmanaged,'focus-visible')},
+ ${fallbackTarget(unmanaged + ':is([data-faye-ui-focus=always],[data-faye-ui-early-input=keyboard])','focus')},
+ [data-faye-ui-focus-ring]{${outline}}
+ @media (prefers-contrast:more), (forced-colors:active){
+  ${fallbackTarget(unmanaged,'focus')}{${outline}}
+ }
+ /* Browsers match text inputs with :focus-visible after a pointer click before hydration. */
+ @media not (prefers-contrast:more){
+  @media not (forced-colors:active){
+   :root[data-faye-ui-early-input=pointer]:not([data-faye-ui-focus=always]) :is(.faye-ui-root *,[data-faye-ui-theme] *):focus-visible,
+   :root[data-faye-ui-early-input=pointer]:not([data-faye-ui-focus=always]) :is(.faye-ui-rating-option,.faye-ui-slider-thumb):has(input:focus-visible){outline:none!important}
+  }
+ }
+ /* A solid fill already has a contrast-paired foreground. Reuse it for the inset line. */
+ :where(.faye-ui-button-root[data-variant=solid], [role=checkbox][aria-checked=true], [role=checkbox][aria-checked=mixed], [role=radio][aria-checked=true], [role=switch][aria-checked=true]){--_faye-ui-cue-ink:currentColor}
+ @media(forced-colors:active){
+  :where(.faye-ui-button-root[data-variant=solid], [role=switch][aria-checked=true]){--_faye-ui-cue-ink:HighlightText}
+ }
+`;
+const focusAsset=`/* Generated focus presentation. */\n@layer faye-ui.local{\n${focusRules}}\n`;
 const accessibility=`/* Generated preference policy. Import independently of any brand asset. */
 @layer faye-ui.local{
- @media(prefers-reduced-motion:reduce){:root,[data-faye-ui-theme]{${reduced}}}
+${focusRules} @media(prefers-reduced-motion:reduce){:root,[data-faye-ui-theme]{${reduced}}}
  [data-faye-ui-motion="reduced"],[data-faye-ui-motion="reduced"] :where([data-faye-ui-theme]){${reduced}}
  @media(prefers-contrast:more){:root:not([data-faye-ui-system-contrast]),[data-faye-ui-theme]:not([data-faye-ui-system-contrast]){${moreContrast}}}
  [data-faye-ui-system-contrast="more"],[data-faye-ui-contrast="more"]{${moreContrast}}
@@ -43,7 +72,7 @@ const accessibility=`/* Generated preference policy. Import independently of any
 `;
 // Include accessibility preferences when loading theme.css on its own.
 css+=accessibility;
-const outputs={'packages/tokens/src/theme.css':css,'packages/tokens/src/layers.css':layers+'\n','packages/tokens/src/accessibility.css':accessibility};
+const outputs={'packages/provider/src/_focus.css':focusAsset,'packages/tokens/src/theme.css':css,'packages/tokens/src/layers.css':layers+'\n','packages/tokens/src/accessibility.css':accessibility};
 for(const [path,content] of Object.entries(outputs)){
  if(process.argv.includes('--check')){if(await fs.readFile(new URL(path,root),'utf8')!==content)throw Error(`Stale generated token asset: ${path}`);}
  else await fs.writeFile(new URL(path,root),content);

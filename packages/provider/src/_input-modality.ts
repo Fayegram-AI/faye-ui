@@ -1,37 +1,88 @@
 import { useSyncExternalStore } from 'react';
+import { focusHost } from './_focus-host.js';
 
 export type InputModality = 'unknown' | 'keyboard' | 'pointer';
-const documents = new WeakMap<Document, ReturnType<typeof createStore>>();
 const navigation = /^(Tab|ArrowUp|ArrowDown|ArrowLeft|ArrowRight|Home|End|PageUp|PageDown)$/;
 const serverSnapshot = (): InputModality => 'unknown';
 const emptySubscribe = () => () => {};
-function createStore(document: Document) {
-    let modality: InputModality = 'unknown', users = 0;
-    const listeners = new Set<() => void>();
-    const update = (next: InputModality) => { if (modality === next) return; modality = next; for (const listener of listeners) listener(); };
-    const keydown = (event: KeyboardEvent) => { if (!event.isComposing && !event.altKey && !event.ctrlKey && !event.metaKey && navigation.test(event.key)) update('keyboard'); };
-    const pointerdown = () => update('pointer');
-    const acquire = () => {
-        if (users++ === 0) {
-            document.addEventListener('keydown', keydown, true);
-            document.addEventListener('pointerdown', pointerdown, true);
-        }
-        return () => {
-            if (--users !== 0) return;
-            document.removeEventListener('keydown', keydown, true);
-            document.removeEventListener('pointerdown', pointerdown, true);
-            modality = 'unknown';
-        };
-    };
-    return { acquire, getSnapshot: () => modality, subscribe(listener: () => void) { const release = acquire(); listeners.add(listener); return () => { listeners.delete(listener); release(); }; } };
+const documents = new WeakMap<Document, ReturnType<typeof createStore>>();
+const earlyInput = Symbol.for('faye-ui.early-input.v1');
+const channelKey = Symbol.for('faye-ui.input-modality.v1');
+
+interface Channel {
+    value: InputModality;
+    users: number;
+    listeners: Set<() => void>;
 }
-function storeFor(document: Document) {
+
+/** A host and its embedded bundles can be separate JS realms. Use one transient channel. */
+function channelFor(document: Document) {
+    const host = focusHost(document) as Document & { [channelKey]?: Channel };
+    return host[channelKey] ??= { value: 'unknown', users: 0, listeners: new Set() };
+}
+
+function createStore(document: Document) {
+    const channel = channelFor(document);
+    const listeners = new Set<() => void>();
+    const notify = () => { for (const listener of listeners) listener(); };
+    let connected = false;
+    const connect = () => {
+        if (connected) return;
+        connected = true;
+        channel.users++;
+        channel.listeners.add(notify);
+        notify();
+    };
+    const disconnect = () => {
+        if (!connected) return;
+        connected = false;
+        channel.listeners.delete(notify);
+        if (--channel.users === 0) channel.value = 'unknown';
+    };
+    const update = (next: InputModality) => {
+        if (channel.value === next) return;
+        channel.value = next;
+        for (const listener of channel.listeners) listener();
+    };
+    const keydown = (event: KeyboardEvent) => {
+        if (!event.isComposing && !event.altKey && !event.ctrlKey && !event.metaKey && navigation.test(event.key)) update('keyboard');
+    };
+    const pointerdown = () => update('pointer');
+    return {
+        getSnapshot: () => channel.value,
+        subscribe(listener: () => void) {
+            if (!listeners.size) {
+                document.addEventListener('keydown', keydown, true);
+                document.addEventListener('pointerdown', pointerdown, true);
+                document.defaultView?.addEventListener('pagehide', disconnect);
+                document.defaultView?.addEventListener('pageshow', connect);
+                connect();
+                const initial = (document as Document & { [earlyInput]?: () => unknown })[earlyInput]?.();
+                if (initial === 'keyboard' || initial === 'pointer') update(initial);
+            }
+            listeners.add(listener);
+            return () => {
+                listeners.delete(listener);
+                if (listeners.size) return;
+                disconnect();
+                document.removeEventListener('keydown', keydown, true);
+                document.removeEventListener('pointerdown', pointerdown, true);
+                document.defaultView?.removeEventListener('pagehide', disconnect);
+                document.defaultView?.removeEventListener('pageshow', connect);
+            };
+        }
+    };
+}
+
+export function inputModality(document: Document) {
     let store = documents.get(document);
-    if (!store) { store = createStore(document); documents.set(document, store); }
+    if (!store) {
+        store = createStore(document);
+        documents.set(document, store);
+    }
     return store;
 }
-export function connectInputModality(document: Document) { return storeFor(document).acquire(); }
 export function useDocumentInputModality(document?: Document): InputModality {
-    const store = document ? storeFor(document) : undefined;
+    const store = document ? inputModality(document) : undefined;
     return useSyncExternalStore(store?.subscribe ?? emptySubscribe, store?.getSnapshot ?? serverSnapshot, serverSnapshot);
 }

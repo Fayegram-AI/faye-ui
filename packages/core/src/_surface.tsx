@@ -15,7 +15,7 @@ export interface CardPartProps extends HTMLAttributes<HTMLDivElement> { profile?
 /** Static cards use explicit profiles, including on their individual parts. */
 export function Card({ profile, variant, padding, className, ...props }: SurfaceProps) {
     const root = profilePart(profile, profile?.component === 'surface' ? 'surface' : 'card', 'root', { variant, padding });
-    return <div {...root.attributes} {...props} className={cx('faye-ui-surface', 'faye-ui-card', root.className, className)} data-variant={root.variants.variant ?? 'outlined'} data-padding={root.variants.padding ?? 'md'}/>;
+    return <div {...root.attributes} {...props} data-faye-ui-focus-surface="" className={cx('faye-ui-surface', 'faye-ui-card', root.className, className)} data-variant={root.variants.variant ?? 'outlined'} data-padding={root.variants.padding ?? 'md'}/>;
 }
 function part(profile: ComponentProfile | undefined, name: string, className?: string) { const config = profilePart(profile, 'card', name); return { ...config.attributes, className: cx(`faye-ui-card-${name}`, config.className, className) }; }
 export function CardHeader({ profile, avatar, action, className, children, ...props }: CardPartProps & { avatar?: ReactNode; action?: ReactNode }) {
@@ -35,6 +35,6 @@ export type CardPrimaryActionProps = ({ href: string; ref?: Ref<HTMLAnchorElemen
 /** A stretched native primary control; actions in CardActions/Header.action remain independent. */
 export function CardPrimaryAction({ profile, className, ...props }: CardPrimaryActionProps) {
     const config = part(profile, 'primary-action', className);
-    if (typeof props.href === 'string') return <a {...config} {...props as AnchorHTMLAttributes<HTMLAnchorElement>}/>;
-    return <button type="button" {...config} {...props as ButtonHTMLAttributes<HTMLButtonElement>}/>;
+    if (typeof props.href === 'string') return <a data-faye-ui-focus-surface-action="" {...config} {...props as AnchorHTMLAttributes<HTMLAnchorElement>}/>;
+    return <button type="button" data-faye-ui-focus-surface-action="" {...config} {...props as ButtonHTMLAttributes<HTMLButtonElement>}/>;
 }

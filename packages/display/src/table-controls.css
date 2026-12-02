@@ -9,9 +9,6 @@
  .faye-ui-table-pagination select{max-inline-size:100%;padding-inline:var(--faye-ui-space-2);cursor:pointer}
  .faye-ui-table-pagination button{padding:0;cursor:pointer}
  .faye-ui-table-sort{border-radius:var(--faye-ui-radius-control);padding-inline:var(--faye-ui-space-1)}
- .faye-ui-table-pagination :is(button,select):is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)),.faye-ui-table-sort:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}
- @media(hover:hover){.faye-ui-table-pagination :is(button,select):not(:disabled):hover,.faye-ui-table-sort:not(:disabled):hover{background:var(--faye-ui-color-hover)}}
- .faye-ui-table-pagination button:not(:disabled):active,.faye-ui-table-sort:not(:disabled):active{background:var(--faye-ui-color-pressed)}
  .faye-ui-table-pagination button:disabled,.faye-ui-table-sort:disabled{opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}
  @media(pointer:coarse){.faye-ui-table-pagination :is(button,select),.faye-ui-table-sort{min-block-size:44px;min-inline-size:44px}.faye-ui-table-pagination select{font-size:var(--faye-ui-font-size-touch)}}
 }

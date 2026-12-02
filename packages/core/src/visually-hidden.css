@@ -1,5 +1,5 @@
 @layer faye-ui.base {
  .faye-ui-visually-hidden{position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;clip-path:inset(50%)}
  .faye-ui-skip-link{position:fixed;inset-block-start:var(--faye-ui-space-2);inset-inline-start:var(--faye-ui-space-2);z-index:var(--faye-ui-z-modal);transform:translateY(-200%);background:var(--faye-ui-color-surface);color:var(--faye-ui-color-text);padding:var(--faye-ui-space-3);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border)}
- .faye-ui-skip-link:focus{transform:none;outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}
+ .faye-ui-skip-link:focus{transform:none}
 }

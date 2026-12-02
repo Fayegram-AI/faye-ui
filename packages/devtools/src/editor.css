@@ -28,5 +28,4 @@
  .faye-ui-sheet-editor>[aria-label="Compiled sheet preview"]{border:1px solid var(--faye-ui-color-border);border-radius:var(--faye-ui-radius-control);padding:var(--faye-ui-space-5);background:var(--faye-ui-color-surface)}
  .faye-ui-sheet-editor>.faye-ui-textarea{font-family:var(--faye-ui-font-mono);font-size:var(--faye-ui-font-size-sm);resize:vertical;max-inline-size:100%}
  .faye-ui-sheet-editor>label{font-size:var(--faye-ui-font-size-sm);font-weight:var(--faye-ui-font-weight-medium)}
- .faye-ui-theme-source textarea:focus-visible{outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:var(--faye-ui-focus-offset)}
 }

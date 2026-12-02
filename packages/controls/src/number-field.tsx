@@ -70,7 +70,7 @@ function ScrubArea({ ref, ...props }: ComponentProps<typeof StyledScrubArea>) {
 }
 export const NumberField = {
     Root,
-    Group: styledPart(Base.Group, 'number-field', 'group'),
+    Group: styledPart(Base.Group, 'number-field', 'group', { 'data-faye-ui-focus-part': '' }),
     Input: styledPart(Base.Input, 'number-field', 'input'),
     Increment: styledPart(Base.Increment, 'number-field', 'increment'),
     Decrement: styledPart(Base.Decrement, 'number-field', 'decrement'),

@@ -26,5 +26,3 @@
  .faye-ui-timeline[data-orientation=horizontal]>li>.faye-ui-timeline-opposite{grid-column:1;grid-row:3;text-align:start}
  .faye-ui-timeline[data-orientation=horizontal]>li:not(:last-child)::before{inset-inline-start:1rem;inset-inline-end:-.25rem;inset-block-start:.625rem;inset-block-end:auto;border-inline-start:0;border-block-start:var(--faye-ui-border-width) solid var(--faye-ui-color-border)}
 }
-
-@layer faye-ui.components{.faye-ui-timeline:is(:focus-visible,[data-faye-ui-focus-ring]:where(:focus)){outline:var(--faye-ui-focus-width) solid var(--faye-ui-color-focus);outline-offset:calc(-1 * var(--faye-ui-focus-width))}}

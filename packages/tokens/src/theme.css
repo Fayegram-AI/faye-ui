@@ -13,6 +13,29 @@
 }
 /* Generated preference policy. Import independently of any brand asset. */
 @layer faye-ui.local{
+ /* After hydration the provider selects one visible target, including virtual options. */
+ [data-faye-ui-focus-source]:focus:not([data-faye-ui-focus-ring]){outline:none}
+ :where(:root:not([data-faye-ui-focus-managed][data-faye-ui-focus])) :where(.faye-ui-root, [data-faye-ui-theme], [data-faye-ui-theme] *, .faye-ui-root *):focus-visible:not(:where([data-faye-ui-focus-source], .faye-ui-rating-option input, .faye-ui-slider-thumb input)),
+ :where(:root:not([data-faye-ui-focus-managed][data-faye-ui-focus])) :where(.faye-ui-rating-option, .faye-ui-slider-thumb):has(input:focus-visible:not([data-faye-ui-focus-source])),
+ :where(:root:not([data-faye-ui-focus-managed][data-faye-ui-focus]):is([data-faye-ui-focus=always],[data-faye-ui-early-input=keyboard])) :where(.faye-ui-root, [data-faye-ui-theme], [data-faye-ui-theme] *, .faye-ui-root *):focus:not(:where([data-faye-ui-focus-source], .faye-ui-rating-option input, .faye-ui-slider-thumb input)),
+ :where(:root:not([data-faye-ui-focus-managed][data-faye-ui-focus]):is([data-faye-ui-focus=always],[data-faye-ui-early-input=keyboard])) :where(.faye-ui-rating-option, .faye-ui-slider-thumb):has(input:focus:not([data-faye-ui-focus-source])),
+ [data-faye-ui-focus-ring]{outline:1px dashed var(--_faye-ui-cue-ink,var(--faye-ui-color-focus,currentColor))!important;outline-offset:-2px!important}
+ @media (prefers-contrast:more), (forced-colors:active){
+  :where(:root:not([data-faye-ui-focus-managed][data-faye-ui-focus])) :where(.faye-ui-root, [data-faye-ui-theme], [data-faye-ui-theme] *, .faye-ui-root *):focus:not(:where([data-faye-ui-focus-source], .faye-ui-rating-option input, .faye-ui-slider-thumb input)),
+ :where(:root:not([data-faye-ui-focus-managed][data-faye-ui-focus])) :where(.faye-ui-rating-option, .faye-ui-slider-thumb):has(input:focus:not([data-faye-ui-focus-source])){outline:1px dashed var(--_faye-ui-cue-ink,var(--faye-ui-color-focus,currentColor))!important;outline-offset:-2px!important}
+ }
+ /* Browsers match text inputs with :focus-visible after a pointer click before hydration. */
+ @media not (prefers-contrast:more){
+  @media not (forced-colors:active){
+   :root[data-faye-ui-early-input=pointer]:not([data-faye-ui-focus=always]) :is(.faye-ui-root *,[data-faye-ui-theme] *):focus-visible,
+   :root[data-faye-ui-early-input=pointer]:not([data-faye-ui-focus=always]) :is(.faye-ui-rating-option,.faye-ui-slider-thumb):has(input:focus-visible){outline:none!important}
+  }
+ }
+ /* A solid fill already has a contrast-paired foreground. Reuse it for the inset line. */
+ :where(.faye-ui-button-root[data-variant=solid], [role=checkbox][aria-checked=true], [role=checkbox][aria-checked=mixed], [role=radio][aria-checked=true], [role=switch][aria-checked=true]){--_faye-ui-cue-ink:currentColor}
+ @media(forced-colors:active){
+  :where(.faye-ui-button-root[data-variant=solid], [role=switch][aria-checked=true]){--_faye-ui-cue-ink:HighlightText}
+ }
  @media(prefers-reduced-motion:reduce){:root,[data-faye-ui-theme]{--faye-ui-motion-fast:0ms!important;--faye-ui-motion-normal:0ms!important;--faye-ui-motion-slow:0ms!important;--faye-ui-motion-instant:0ms!important;--faye-ui-motion-enter:0ms!important;--faye-ui-motion-exit:0ms!important;--faye-ui-motion-spin:0ms!important;--faye-ui-motion-pulse:0ms!important;--faye-ui-motion-progress:0ms!important;--faye-ui-motion-loop-count:0!important}}
  [data-faye-ui-motion="reduced"],[data-faye-ui-motion="reduced"] :where([data-faye-ui-theme]){--faye-ui-motion-fast:0ms!important;--faye-ui-motion-normal:0ms!important;--faye-ui-motion-slow:0ms!important;--faye-ui-motion-instant:0ms!important;--faye-ui-motion-enter:0ms!important;--faye-ui-motion-exit:0ms!important;--faye-ui-motion-spin:0ms!important;--faye-ui-motion-pulse:0ms!important;--faye-ui-motion-progress:0ms!important;--faye-ui-motion-loop-count:0!important}
  @media(prefers-contrast:more){:root:not([data-faye-ui-system-contrast]),[data-faye-ui-theme]:not([data-faye-ui-system-contrast]){--faye-ui-color-border:var(--faye-ui-color-text)!important;--faye-ui-color-border-strong:var(--faye-ui-color-text)!important;--faye-ui-color-divider:var(--faye-ui-color-text)!important;--faye-ui-color-muted:var(--faye-ui-color-text)!important;--faye-ui-color-faint:var(--faye-ui-color-text)!important;--faye-ui-color-placeholder:var(--faye-ui-color-text)!important}}

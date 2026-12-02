@@ -4,7 +4,7 @@ import type { VisualVariants } from '@fayegram-ai/contracts/visual-variants';
 import { useComponentStyle, useConfiguredProps, ComponentStyleScope } from './provider.js';
 const emptyVariants = Object.freeze({});
 /** Style a component part with its configured defaults and variants. Refs pass through to the wrapped component. */
-export function styledPart<C extends ElementType, N extends string>(Component: C, name: N, part: string, defaults?: Partial<ComponentPropsWithRef<C>>) {
+export function styledPart<C extends ElementType, N extends string>(Component: C, name: N, part: string, defaults?: Partial<ComponentPropsWithRef<C>> & { 'data-faye-ui-focus-part'?: string }) {
     type Props = ComponentPropsWithRef<C> & {
         variants?: VisualVariants<N>;
     };

@@ -43,7 +43,7 @@ function scrollArrow(Part: typeof Base.ScrollDownArrow, direction: -1 | 1) {
 const ScrollUpArrow = scrollArrow(Base.ScrollUpArrow, -1);
 const ScrollDownArrow = scrollArrow(Base.ScrollDownArrow, 1);
 export const Select = {
-    Root: ((props) => <Base.Root modal={false} {...props}/>) as typeof Base.Root,
+    Root: ((props) => <Base.Root modal={false} highlightItemOnHover={false} {...props}/>) as typeof Base.Root,
     List: styledPart(Base.List, 'select', 'list'),
     Trigger: styledPart(Base.Trigger, 'select', 'trigger'),
     Value: styledPart(Base.Value, 'select', 'value'),
@@ -81,6 +81,32 @@ export interface SelectFieldProps extends Pick<HTMLAttributes<HTMLElement>, 'id'
     tone?: VisualVariant<'select', 'tone'>;
     ref?: Ref<HTMLButtonElement | HTMLSelectElement>;
 }
+type SelectControl = HTMLButtonElement | HTMLSelectElement;
+
+/** Preserve logical focus when a native select replaces its themed trigger or open listbox. */
+export function useSelectFocusHandoff(ref?: Ref<SelectControl>) {
+    const previous = useRef<Document | null>(null);
+    return useCallback((node: SelectControl | null) => {
+        if (!node) return;
+        const doc = node.ownerDocument;
+        const cleanup = typeof ref === 'function' ? ref(node) : undefined;
+        if (ref && typeof ref !== 'function') ref.current = node;
+        if (previous.current === doc && doc.hasFocus() && doc.activeElement === doc.body && !node.disabled)
+            node.focus({ preventScroll: true });
+        previous.current = null;
+        return () => {
+            const root = node.getRootNode() as Document | ShadowRoot;
+            const active = root.activeElement ?? doc.activeElement;
+            const listId = node.getAttribute('aria-controls');
+            const list = listId && (root.getElementById(listId) ?? doc.getElementById(listId));
+            previous.current = doc.hasFocus() && (active === node || (list && list.contains(active))) ? doc : null;
+            if (typeof cleanup === 'function') cleanup();
+            else if (typeof ref === 'function') ref(null);
+            else if (ref) ref.current = null;
+        };
+    }, [ref]);
+}
+
 /** String-valued convenience control; compound Select remains available for richer collections. */
 export function SelectField({ items, value, defaultValue = null, onValueChange, name, form, required, disabled, invalid, placeholder, nativeOnMobile = false, native = false, size, variant, tone, ref, ...props }: SelectFieldProps) {
     const environment = useEnvironment();
@@ -90,12 +116,13 @@ export function SelectField({ items, value, defaultValue = null, onValueChange, 
     const resetState = useRef({ value, defaultValue, selected, setSelected });
     resetState.current = { value, defaultValue, selected, setSelected };
     const control = useRef<HTMLButtonElement | HTMLSelectElement | null>(null);
-    const setRef = useCallback((node: HTMLButtonElement | HTMLSelectElement | null) => {
+    const ownRef = useCallback((node: HTMLButtonElement | HTMLSelectElement | null) => {
         control.current = node;
         const cleanup = typeof ref === 'function' ? ref(node) : undefined;
         if (ref && typeof ref !== 'function') ref.current = node;
         return () => { control.current = null; if (typeof cleanup === 'function') cleanup(); else if (typeof ref === 'function') ref(null); else if (ref) ref.current = null; };
     }, [ref]);
+    const setRef = useSelectFocusHandoff(ownRef);
     useEffect(() => {
         const document = control.current?.ownerDocument, view = document?.defaultView;
         if (!document || !view) return;
