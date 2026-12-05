@@ -38,4 +38,4 @@
  .faye-ui-button-root[data-full-width]{inline-size:100%;aspect-ratio:auto}
  .faye-ui-button-group[data-orientation=vertical]{flex-direction:column}.faye-ui-button-group[data-orientation=vertical]>.faye-ui-button-root:not(:first-child){margin-block-start:calc(-1 * var(--faye-ui-border-width));border-start-start-radius:0;border-start-end-radius:0}.faye-ui-button-group[data-orientation=vertical]>.faye-ui-button-root:not(:last-child){border-end-start-radius:0;border-end-end-radius:0}
 }
-@layer faye-ui.variants{@media(pointer:coarse){.faye-ui-button-root{min-block-size:44px;min-inline-size:44px}}}
+@layer faye-ui.variants{@media(pointer:coarse){.faye-ui-button-root{min-block-size:max(44px,var(--_frame));min-inline-size:44px}.faye-ui-button-root.faye-ui-inline-control{min-block-size:max(44px,var(--_inline,24px))}}}

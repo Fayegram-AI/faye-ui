@@ -1,9 +1,8 @@
-@layer faye-ui.components{.faye-ui-scroll-area-root{position:relative;overflow:hidden;min-inline-size:0;min-block-size:0}.faye-ui-scroll-area-viewport{inline-size:100%;block-size:100%;overscroll-behavior:auto}.faye-ui-scroll-area-scrollbar{box-sizing:border-box;display:flex;inline-size:9px;padding:2px;touch-action:none;user-select:none;transition:opacity var(--faye-ui-motion-normal)}.faye-ui-scroll-area-scrollbar[data-orientation=horizontal]{block-size:9px;inline-size:auto;flex-direction:column}.faye-ui-scroll-area-thumb{background:var(--faye-ui-scroll-thumb,var(--faye-ui-color-border-strong));border-radius:var(--faye-ui-radius-full);flex:1}.faye-ui-scroll-area-corner{background:var(--faye-ui-color-subtle)}}
+@import "@fayegram-ai/tokens/direction.css";
+@layer faye-ui.components{.faye-ui-scroll-area-root{position:relative;overflow:hidden;min-inline-size:0;min-block-size:0}.faye-ui-scroll-area-viewport{overscroll-behavior:auto}.faye-ui-scroll-area-scrollbar{box-sizing:border-box;display:flex;touch-action:none;user-select:none;transition:opacity var(--faye-ui-motion-normal)}.faye-ui-scroll-area-scrollbar[data-orientation=horizontal]{flex-direction:column}.faye-ui-scroll-area-thumb{border-radius:var(--faye-ui-radius-full);flex:1}.faye-ui-scroll-area-corner{background:var(--faye-ui-color-subtle)}}
 
 @layer faye-ui.components{
- .faye-ui-scroll-area-scrollbar{background:var(--faye-ui-color-subtle)}
  .faye-ui-scroll-area-scrollbar[data-orientation=vertical]:not([data-has-overflow-y]),.faye-ui-scroll-area-scrollbar[data-orientation=horizontal]:not([data-has-overflow-x]){visibility:hidden;pointer-events:none}
- .faye-ui-scroll-area-thumb{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
  @media(hover:hover){.faye-ui-scroll-area-root[data-faye-ui-interaction-variant=classic]>.faye-ui-scroll-area-scrollbar .faye-ui-scroll-area-thumb:hover{--faye-ui-scroll-thumb:var(--faye-ui-color-muted)}}
  .faye-ui-scroll-area-root[data-faye-ui-interaction-variant=classic]>.faye-ui-scroll-area-scrollbar .faye-ui-scroll-area-thumb:active{--faye-ui-scroll-thumb:var(--faye-ui-color-accent-text)}
 }

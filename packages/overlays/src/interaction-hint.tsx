@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useId, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
-import { useAccessibilityPreferences, useEnvironment, useInputModality } from '@fayegram-ai/provider/provider';
+import { useAccessibilityPreferences, useEnvironment, useInputModality } from '@fayegram-ai/provider/context';
 import { Tooltip } from './tooltip.js';
 import './interaction-hint.css';
 

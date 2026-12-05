@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
 import { Dialog } from './dialog.js';
-import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import './modal.css';
 import { stateClass } from '@fayegram-ai/core/utils';
 export interface ModalProps {

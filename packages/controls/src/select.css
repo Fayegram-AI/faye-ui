@@ -1,3 +1,4 @@
+@import "@fayegram-ai/tokens/direction.css";
 @layer faye-ui.components{
  .faye-ui-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:var(--faye-ui-space-2);inline-size:100%;min-inline-size:0;min-block-size:var(--faye-ui-control-md);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-control);padding-inline:var(--faye-ui-space-3);background:var(--faye-ui-color-surface);color:var(--faye-ui-color-text);font:inherit;font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);padding-block:0;text-align:start;user-select:none;cursor:pointer}
  .faye-ui-select-trigger{box-sizing:border-box;font-family:var(--faye-ui-font-body);vertical-align:middle}
@@ -27,8 +28,8 @@
 }
 
 @layer faye-ui.components {
- /* When a list is present, it scrolls between the two hover arrows. */
- .faye-ui-select-popup:has(>.faye-ui-select-list){position:relative;display:flex;flex-direction:column;overflow:hidden}
+ /* The list owns scrolling; its popup must leave floating artwork unclipped. */
+ .faye-ui-select-popup:has(>.faye-ui-select-list){position:relative;display:flex;flex-direction:column;overflow:visible}
  .faye-ui-select-list{min-block-size:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:var(--faye-ui-control-xs)}
  .faye-ui-select-scroll-up-arrow,.faye-ui-select-scroll-down-arrow{box-sizing:border-box;inset-inline:var(--faye-ui-space-1);z-index:1;align-items:center;min-block-size:var(--faye-ui-control-xs);color:var(--faye-ui-color-text);transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
  .faye-ui-select-scroll-up-arrow{inset-block-start:var(--faye-ui-space-1)}
@@ -52,8 +53,19 @@
 .faye-ui-select-trigger[data-tone=danger]:not([data-variant=plain],[data-variant=filled]){border-color:var(--faye-ui-color-danger-text)}
 .faye-ui-select-trigger[data-tone=danger]:is([data-variant=plain],[data-variant=filled]){border-block-end-color:var(--faye-ui-color-danger-text)}
 .faye-ui-select-item[data-tone=danger][data-selected]{color:var(--faye-ui-color-danger-text)}
+.faye-ui-select-popup{--faye-ui-arrow-background:var(--faye-ui-color-raised)}
+.faye-ui-select-popup:has(.faye-ui-select-arrow){transform:none}
+.faye-ui-select-arrow{inline-size:12px;block-size:6px;pointer-events:none;fill:var(--faye-ui-arrow-background,var(--faye-ui-color-raised))}
+.faye-ui-select-arrow:empty{overflow:hidden}
+.faye-ui-select-arrow:empty::before{content:"";position:absolute;left:2px;top:-4px;box-sizing:border-box;width:8px;height:8px;transform:rotate(45deg);background:var(--faye-ui-arrow-background,var(--faye-ui-color-raised));border-right:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-bottom:var(--faye-ui-border-width) solid var(--faye-ui-color-border)}
+.faye-ui-select-arrow[data-side=top]{bottom:-5px}
+.faye-ui-select-arrow[data-side=bottom]{top:-5px;transform:rotate(180deg)}
+.faye-ui-select-arrow[data-side=left]{right:-8px;transform:rotate(-90deg)}
+.faye-ui-select-arrow[data-side=right]{left:-8px;transform:rotate(90deg)}
+.faye-ui-select-arrow[data-side=inline-start]{inset-inline-end:-8px;transform:rotate(calc(-90deg * var(--faye-ui-direction-sign,1)))}
+.faye-ui-select-arrow[data-side=inline-end]{inset-inline-start:-8px;transform:rotate(calc(90deg * var(--faye-ui-direction-sign,1)))}
 .faye-ui-select-trigger.faye-ui-inline-control{display:inline-flex;vertical-align:baseline;font-family:inherit;font-size:inherit;line-height:var(--faye-ui-line-normal);inline-size:auto;max-inline-size:100%;min-block-size:24px}
 .faye-ui-select-trigger.faye-ui-inline-control[data-size=lg]{min-block-size:28px}
 .faye-ui-select-trigger.faye-ui-inline-control .faye-ui-select-icon{block-size:var(--faye-ui-size-icon-sm)}
-@media(pointer:coarse){.faye-ui-select-trigger,.faye-ui-select-trigger[data-size],.faye-ui-select-trigger.faye-ui-inline-control,.faye-ui-select-trigger.faye-ui-inline-control[data-size],.faye-ui-select-item,.faye-ui-select-item[data-size]{min-block-size:44px}.faye-ui-select-trigger,.faye-ui-select-trigger[data-size],.faye-ui-select-trigger.faye-ui-inline-control,.faye-ui-select-trigger.faye-ui-inline-control[data-size]{font-size:var(--faye-ui-font-size-touch)}}
+@media(pointer:coarse){.faye-ui-select-trigger{min-block-size:max(44px,var(--faye-ui-control-md))}.faye-ui-select-trigger[data-size=sm]{min-block-size:max(44px,var(--faye-ui-control-sm))}.faye-ui-select-trigger[data-size=md]{min-block-size:max(44px,var(--faye-ui-control-md))}.faye-ui-select-trigger[data-size=lg]{min-block-size:max(44px,var(--faye-ui-control-lg))}.faye-ui-select-item{min-block-size:max(44px,var(--faye-ui-control-sm))}.faye-ui-select-item[data-size=sm]{min-block-size:max(44px,var(--faye-ui-control-sm))}.faye-ui-select-item[data-size=md]{min-block-size:max(44px,var(--faye-ui-control-sm))}.faye-ui-select-item[data-size=lg]{min-block-size:max(44px,var(--faye-ui-control-md))}.faye-ui-select-trigger.faye-ui-inline-control,.faye-ui-select-trigger.faye-ui-inline-control[data-size]{min-block-size:44px}.faye-ui-select-trigger,.faye-ui-select-trigger[data-size],.faye-ui-select-trigger.faye-ui-inline-control,.faye-ui-select-trigger.faye-ui-inline-control[data-size]{font-size:var(--faye-ui-font-size-touch)}}
 }

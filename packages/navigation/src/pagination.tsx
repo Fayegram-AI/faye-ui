@@ -2,7 +2,7 @@
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import { cx } from '@fayegram-ai/core/utils';
 import { paginationItems } from './pagination-model.js';
 import './pagination.css';

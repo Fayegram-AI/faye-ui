@@ -5,9 +5,12 @@ import { useCallback, useEffect, useRef, type ComponentProps, type HTMLAttribute
 import { useControllableState, useMediaQuery } from '@fayegram-ai/hooks';
 import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import { NativeSelect } from './native-select.js';
-import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
+import { PortalTheme } from '@fayegram-ai/provider/provider';
+import { useEnvironment } from '@fayegram-ai/provider/context';
 import './select.css';
 import { DropdownIndicator, CheckIndicator } from './_indicators.js';
+import { pickerPositioning } from './_picker-positioning.js';
+const positioning = pickerPositioning(Base.Positioner, Base.Arrow, 'select');
 function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
 function scrollArrow(Part: typeof Base.ScrollDownArrow, direction: -1 | 1) {
     return function ScrollArrow({onMouseMove, onMouseLeave, ...props}: ComponentProps<typeof Part>) {
@@ -48,7 +51,8 @@ export const Select = {
     Trigger: styledPart(Base.Trigger, 'select', 'trigger'),
     Value: styledPart(Base.Value, 'select', 'value'),
     Icon: styledPart(Base.Icon, 'select', 'icon', { children: <DropdownIndicator/> }),
-    Positioner: styledPart(Base.Positioner, 'select', 'positioner', { positionMethod: 'fixed', sideOffset: 4, align: 'start', alignItemWithTrigger: false }),
+    Positioner: styledPart(positioning.Positioner, 'select', 'positioner', { positionMethod: 'fixed', align: 'start', alignItemWithTrigger: false }),
+    Arrow: styledPart(positioning.Arrow, 'select', 'arrow'),
     Popup: styledPart(Base.Popup, 'select', 'popup'),
     Item: styledPart(Base.Item, 'select', 'item'),
     ItemText: styledPart(Base.ItemText, 'select', 'item-text'),

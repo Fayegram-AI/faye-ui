@@ -1,3 +1,4 @@
+@import "@fayegram-ai/tokens/direction.css";
 @layer faye-ui.components {
  .faye-ui-presence{--_presence-enter:initial;--_presence-exit:initial;--_presence-width:initial;opacity:1;min-inline-size:0;transition-property:opacity,transform,grid-template-rows,inline-size;transition-duration:var(--_presence-enter,var(--faye-ui-motion-enter));transition-timing-function:var(--faye-ui-motion-ease-enter)}
  .faye-ui-presence[data-starting]{transition:none}
@@ -17,7 +18,7 @@
  .faye-ui-presence[data-effect=collapse][data-orientation=horizontal]>.faye-ui-presence-content{inline-size:max-content;min-inline-size:0}
  .faye-ui-presence[data-effect=collapse][data-orientation=horizontal]:is([data-state=entering],[data-state=exiting],[data-state=exited]){inline-size:0}
  .faye-ui-presence[data-effect=scale]:is([data-state=entering],[data-state=exiting],[data-state=exited]){transform:scale(.97)}
- .faye-ui-presence[hidden]{display:none}
+ .faye-ui-presence[hidden]{display:none!important}
  @media(prefers-reduced-motion:reduce){.faye-ui-presence{transition:none!important;transform:none!important}}
  [data-faye-ui-motion=reduced] .faye-ui-presence{transition:none!important;transform:none!important}
  .faye-ui-transition-group{display:grid;gap:0;min-inline-size:0}

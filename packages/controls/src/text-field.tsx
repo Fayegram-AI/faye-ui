@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Input, type InputProps } from './input.js';
 import { FieldLayout } from './field-layout.js';
 import { InputGroup, InputAdornment } from './input-group.js';
-import { useConfiguredProps } from '@fayegram-ai/provider/provider';
+import { useConfiguredProps } from '@fayegram-ai/provider/context';
 import './text-field.css';
 export interface TextFieldProps extends InputProps {
     label: ReactNode;

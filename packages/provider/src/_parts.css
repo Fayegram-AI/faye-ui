@@ -1,0 +1,4 @@
+@layer faye-ui.base {
+ /* Terminal hidden state takes precedence over a part's display/layout variants. */
+ :where([data-faye-ui-part][hidden]):not([hidden="until-found"]){display:none!important}
+}

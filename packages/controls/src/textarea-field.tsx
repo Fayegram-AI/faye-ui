@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Textarea, type TextareaProps } from './input.js';
 import { AutosizeTextarea, type AutosizeTextareaProps } from './autosize-textarea.js';
 import { FieldLayout } from './field-layout.js';
-import { useConfiguredProps } from '@fayegram-ai/provider/provider';
+import { useConfiguredProps } from '@fayegram-ai/provider/context';
 export interface TextareaFieldProps extends TextareaProps {
     label: ReactNode;
     description?: ReactNode;

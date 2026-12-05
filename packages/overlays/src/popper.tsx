@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useMemo, useRef, useState, type ComponentProps, type HTMLAttributes } from 'react';
 import { Tooltip as Base } from '@base-ui/react/tooltip';
-import { PortalTheme, useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { PortalTheme } from '@fayegram-ai/provider/provider';
+import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import { popperGeometry } from './_popper-geometry.js';
 import './popper.css';
 type Side = 'top' | 'right' | 'bottom' | 'left';

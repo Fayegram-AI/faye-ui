@@ -2,7 +2,7 @@
 import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import { Input as BaseInput } from '@base-ui/react/input';
 import { useId, type ComponentProps, type TextareaHTMLAttributes, type Ref } from 'react';
-import { useComponentStyle, useConfiguredProps } from '@fayegram-ai/provider/provider';
+import { useComponentStyle, useConfiguredProps } from '@fayegram-ai/provider/context';
 import { cx, stateClass } from '@fayegram-ai/core/utils';
 import './input.css';
 import { useHydrationInputRef } from './_hydration-input.js';

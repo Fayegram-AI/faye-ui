@@ -96,7 +96,8 @@
     "@fayegram-ai/provider": "0.1.0",
     "@fayegram-ai/hooks": "0.1.0",
     "@fayegram-ai/contracts": "0.1.0",
-    "@fayegram-ai/icons": "0.1.0"
+    "@fayegram-ai/icons": "0.1.0",
+    "@fayegram-ai/tokens": "0.1.0"
   },
   "peerDependencies": {
     "react": "^19.3.0",

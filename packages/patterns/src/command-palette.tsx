@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import { Dialog } from '@fayegram-ai/overlays/dialog';
 import { X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
@@ -46,5 +46,5 @@ export function CommandPalette(input: CommandPaletteProps) {
                 onOpenChange(false);
                 setQuery('');
             }
-        }} itemToStringLabel={item => item.label}><Combobox.Input ref={search} aria-label={title} placeholder={placeholder} className="faye-ui-command-input"/><Combobox.List className="faye-ui-command-list">{(command: Command) => <Combobox.Item key={command.id} value={command} disabled={command.disabled}><div>{command.label}{command.description && <small>{command.description}</small>}</div></Combobox.Item>}</Combobox.List><Combobox.Empty>{emptyMessage}</Combobox.Empty></Combobox.Root></div></Dialog.Popup></Dialog.Portal></Dialog.Root>;
+        }} itemToStringLabel={item => item.label}><Combobox.Input ref={search} aria-label={title} placeholder={placeholder} className="faye-ui-command-input"/><Combobox.List className="faye-ui-command-list">{(command: Command) => <Combobox.Item key={command.id} value={command} disabled={command.disabled}><div>{command.label}{command.description && <small className="faye-ui-command-description">{command.description}</small>}</div></Combobox.Item>}</Combobox.List><Combobox.Empty>{emptyMessage}</Combobox.Empty></Combobox.Root></div></Dialog.Popup></Dialog.Portal></Dialog.Root>;
 }

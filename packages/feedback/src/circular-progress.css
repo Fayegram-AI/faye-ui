@@ -2,7 +2,7 @@
 .faye-ui-circular-progress{display:inline-flex;vertical-align:middle;flex:none;inline-size:var(--faye-ui-control-md);aspect-ratio:1;color:var(--faye-ui-color-accent-text)}
 .faye-ui-circular-progress[data-size=sm]{inline-size:var(--faye-ui-control-icon)}.faye-ui-circular-progress[data-size=lg]{inline-size:var(--faye-ui-control-lg)}
 .faye-ui-circular-progress>svg{inline-size:100%;block-size:100%;transform:rotate(-90deg);overflow:visible}
-.faye-ui-circular-progress circle{fill:none;stroke-width:2;stroke:currentColor}
+.faye-ui-circular-progress>svg>circle{fill:none;stroke-width:2;stroke:currentColor}
 .faye-ui-circular-progress-track{color:var(--faye-ui-color-border)}
 .faye-ui-circular-progress-indicator{stroke-linecap:round;transition:stroke-dashoffset var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}
 .faye-ui-circular-progress[data-indeterminate]>svg{animation:faye-ui-circular-spin var(--faye-ui-motion-spin) linear var(--faye-ui-motion-loop-count)}

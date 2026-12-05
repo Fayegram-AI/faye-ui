@@ -2,11 +2,15 @@
 import { Combobox as Base } from '@base-ui/react/combobox';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import { useContext, type ComponentProps } from 'react';
-import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
+import { PortalTheme } from '@fayegram-ai/provider/provider';
+import { useEnvironment } from '@fayegram-ai/provider/context';
 import './combobox.css';
 import { DropdownIndicator, ClearIndicator, CheckIndicator } from './_indicators.js';
 import { useHydrationInputRef } from './_hydration-input.js';
 import { PickerReadOnlyContext } from './_picker-readonly.js';
+import { pickerPositioning } from './_picker-positioning.js';
+import { PickerItem } from './_picker-item.js';
+const positioning = pickerPositioning(Base.Positioner, Base.Arrow, 'combobox');
 const Root: typeof Base.Root = props => <PickerReadOnlyContext.Provider value={props.readOnly ?? false}><Base.Root highlightItemOnHover={false} {...props}/></PickerReadOnlyContext.Provider>;
 function Clear(props: ComponentProps<typeof Base.Clear>) { const readOnly = useContext(PickerReadOnlyContext); return <Base.Clear {...props} disabled={readOnly || props.disabled}/>; }
 function Input(props: ComponentProps<typeof Base.Input>) { return <Base.Input {...props} ref={useHydrationInputRef(props.ref)}/>; }
@@ -24,9 +28,10 @@ export const Combobox = {
     Trigger: styledPart(Base.Trigger, 'combobox', 'trigger', { children: <DropdownIndicator/> }),
     Clear: styledPart(Clear, 'combobox', 'clear', { children: <ClearIndicator/> }),
     Icon: styledPart(Base.Icon, 'combobox', 'icon', { children: <DropdownIndicator/> }),
-    Positioner: styledPart(Base.Positioner, 'combobox', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),
+    Positioner: styledPart(positioning.Positioner, 'combobox', 'positioner', { positionMethod: 'fixed' }),
+    Arrow: styledPart(positioning.Arrow, 'combobox', 'arrow'),
     Popup: styledPart(Base.Popup, 'combobox', 'popup'),
-    Item: styledPart(Base.Item, 'combobox', 'item'),
+    Item: styledPart(PickerItem, 'combobox', 'item'),
     ItemIndicator: styledPart(Base.ItemIndicator, 'combobox', 'item-indicator', { children: <CheckIndicator/> }),
     Group: styledPart(Base.Group, 'combobox', 'group'),
     GroupLabel: styledPart(Base.GroupLabel, 'combobox', 'group-label'),

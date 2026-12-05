@@ -3,7 +3,7 @@ import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { createContext, useContext, type ComponentProps, type HTMLAttributes, type ReactNode, type Ref } from 'react';
 import { mergeConfiguredProps } from '@fayegram-ai/provider/configuration';
-import { useComponentStyle, useConfiguredProps } from '@fayegram-ai/provider/provider';
+import { useComponentStyle, useConfiguredProps } from '@fayegram-ai/provider/context';
 import { cx, stateClass } from '@fayegram-ai/core/utils';
 import './button.css';
 /** Augment this interface in your application to type custom visual variants. */

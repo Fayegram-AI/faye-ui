@@ -8,9 +8,11 @@ const text=tone=>token(tone==='neutral'?'color.text':`color.${tone}-text`);
 const fill=tone=>token(tone==='neutral'?'color.neutral':`color.${tone}`);
 const on=tone=>token(tone==='neutral'?'color.on-neutral':`color.on-${tone}`);
 const soft=tone=>token(tone==='neutral'?'color.subtle':`color.${tone}-soft`);
-const add=(file,selector,declarations)=>{const rules=outputs.get(file)??[];rules.push(`${selector}{${Object.entries(declarations).map(([k,v])=>`${k}:${v}`).join(';')}}`);outputs.set(file,rules);};
+const rule=(selector,declarations)=>`${selector}{${Object.entries(declarations).map(([k,v])=>`${k}:${v}`).join(';')}}`;
+const add=(file,selector,declarations)=>{const rules=outputs.get(file)??[];rules.push(rule(selector,declarations));outputs.set(file,rules);};
 const selector=(name,part,axis,value)=>`.faye-ui-${name}-${part}[data-${axis}=${value}]`;
 const font=size=>token(`font.size-${size==='sm'?'xs':size==='lg'?'md':'sm'}`);
+const navigationParts={'accordion':['trigger'],'collapsible':['trigger'],'tabs':['tab'],'toolbar':['button','link','input'],'navigation-menu':['trigger','link']};
 for(const size of ['sm','md','lg']){
  const height=token(`control.${size}`),spacing=token(`space.${size==='sm'?'2':size==='lg'?'4':'3'}`);
  for(const [name,parts] of Object.entries({'select':['trigger','item'],'combobox':['input-group','input','item'],'autocomplete':['input-group','input','item'],'number-field':['input','increment','decrement']}))for(const part of parts)add(`controls/${name}`,selector(name,part,'size',size),{[part==='input'&&name!=='number-field'?'--faye-ui-field-height':name==='number-field'?'block-size':'min-block-size']:part==='item'?token(`control.${size==='lg'?'md':'sm'}`):name==='number-field'?`calc(${height} - 2 * var(--faye-ui-border-width))`:height,...(part==='input-group'?{'--faye-ui-field-height':height}:{}),'font-size':token(`font.size-${size==='sm'?'sm':'md'}`)});
@@ -19,7 +21,7 @@ for(const size of ['sm','md','lg']){
  add('controls/slider',selector('slider','control','size',size),{'block-size':height});
  add('controls/slider',`.faye-ui-slider-root[data-orientation=vertical] ${selector('slider','control','size',size)}`,{'block-size':'auto'});
  for(const name of ['progress','meter'])add(`feedback/${name}`,selector(name,'track','size',size),{'block-size':size==='sm'?`calc(${token('size.progress')} / 2)`:size==='lg'?`calc(${token('size.progress')} * 2)`:token('size.progress')});
- for(const [name,parts] of Object.entries({'accordion':['trigger'],'collapsible':['trigger'],'tabs':['tab'],'toolbar':['button','link','input'],'navigation-menu':['trigger','link']}))for(const part of parts)add(`navigation/${name}`,selector(name,part,'size',size),{'min-block-size':name==='toolbar'?`calc(${height} - 2 * var(--faye-ui-border-width))`:height,'font-size':token(`font.size-${size==='sm'?'sm':'md'}`),'padding-inline':token(`space.${size==='lg'?'3':'2'}`),'gap':size==='sm'?token('space.1'):size==='lg'?token('space.2'):`calc(${token('space.1')} + ${token('space.half')})`});
+ for(const [name,parts] of Object.entries(navigationParts))for(const part of parts)add(`navigation/${name}`,selector(name,part,'size',size),{'min-block-size':name==='toolbar'?`calc(${height} - 2 * var(--faye-ui-border-width))`:height,'font-size':token(`font.size-${size==='sm'?'sm':'md'}`),'padding-inline':token(`space.${size==='lg'?'3':'2'}`),'gap':size==='sm'?token('space.1'):size==='lg'?token('space.2'):`calc(${token('space.1')} + ${token('space.half')})`});
  add('navigation/accordion',selector('accordion','trigger','size',size),{'padding-block':`max(${token('space.1')},calc((${height} - 1lh)/2))`});
  add('navigation/accordion',selector('accordion','panel','size',size)+'>.faye-ui-accordion-content',{'padding-inline':token(`space.${size==='lg'?'3':'2'}`)});
  add('navigation/toolbar',selector('toolbar','root','size',size),{'--faye-ui-toolbar-size':height,'min-block-size':height});
@@ -70,8 +72,8 @@ for(const [size,scale] of [['sm','.875'],['md','1'],['lg','1.25']]) {
 // Empty Arrow parts have usable default artwork; children/render remain available for custom artwork.
 // A transformed scroll container clips its absolutely positioned arrow. Arrow compositions fade
 // without a transform, retaining the Positioner as containing block and the popup's native scrolling.
-for(const name of ['popover','preview-card','tooltip','menu','autocomplete']) {
- const file=`${name==='autocomplete'?'controls':'overlays'}/${name}`,arrow=`.faye-ui-${name}-arrow`;
+for(const name of ['popover','preview-card','tooltip','menu','autocomplete','combobox','select','navigation-menu']) {
+ const file=`${name==='navigation-menu'?'navigation':['autocomplete','combobox','select'].includes(name)?'controls':'overlays'}/${name}`,arrow=`.faye-ui-${name}-arrow`;
  add(file,`.faye-ui-${name}-popup`,{'--faye-ui-arrow-background':token('color.raised')});
  add(file,`.faye-ui-${name}-popup:has(${arrow})`,{transform:'none'});
  add(file,arrow,{'inline-size':'12px','block-size':'6px','pointer-events':'none',fill:`var(--faye-ui-arrow-background,${token('color.raised')})`});
@@ -85,6 +87,9 @@ for(const name of ['popover','preview-card','tooltip','menu','autocomplete']) {
  add(file,`${arrow}[data-side=inline-start]`,{'inset-inline-end':'-8px',transform:'rotate(calc(-90deg * var(--faye-ui-direction-sign,1)))'});
  add(file,`${arrow}[data-side=inline-end]`,{'inset-inline-start':'-8px',transform:'rotate(calc(90deg * var(--faye-ui-direction-sign,1)))'});
 }
+// Floating selection separators share the same internal divider recipe.
+for(const [file,name] of [['overlays/menu','menu'],['controls/autocomplete','autocomplete']])
+ add(file,`.faye-ui-${name}-separator`,{'block-size':'1px',background:token('color.border'),margin:token('space.1'),'flex-shrink':'0'});
 // Apply the class directly or through a component profile.
 for(const name of ['select','combobox','autocomplete']) {
  const part=name==='select'?'trigger':'input-group',base=`.faye-ui-${name}-${part}.faye-ui-inline-control`;
@@ -96,20 +101,49 @@ for(const name of ['select','combobox','autocomplete']) {
   add(`controls/${name}`,`${base} :is(.faye-ui-${name}-trigger,.faye-ui-${name}-clear)`,{'margin-block':`calc(-1 * ${token('border.width')})`});
  }
 }
+// Pointer sizing is a floor, not a replacement for a larger theme size.
+// Generate the same policy for default and explicit sizes, at the recipe's specificity.
+function touchHeightRules(name,parts,height,properties=['min-block-size']) {
+ return [undefined,'sm','md','lg'].flatMap(size=>parts.map(part=>rule(
+  `.faye-ui-${name}-${part}${size?`[data-size=${size}]`:''}`,
+  Object.fromEntries(properties.map(property=>[property,`max(44px,${height(part,size)})`]))
+ ))).join('');
+}
+const controlHeight=(_part,size)=>token(`control.${size??'md'}`);
+const itemHeight=(_part,size)=>token(`control.${size==='lg'?'md':'sm'}`);
+const innerHeight=(_part,size)=>`calc(${controlHeight(_part,size)} - 2 * ${token('border.width')})`;
 function pickerCoarseRules(name) {
  const root=`.faye-ui-${name}-${name==='select'?'trigger':'input-group'}`;
  const roots=[root,`${root}[data-size]`,`${root}.faye-ui-inline-control`,`${root}.faye-ui-inline-control[data-size]`].join(',');
- const items=`.faye-ui-${name}-item,.faye-ui-${name}-item[data-size]`;
- let rules=`${roots},${items}{min-block-size:44px}${roots}{font-size:${token('font.size-touch')}}`;
+ const inlineRoots=[`${root}.faye-ui-inline-control`,`${root}.faye-ui-inline-control[data-size]`].join(',');
+ let rules=touchHeightRules(name,[name==='select'?'trigger':'input-group'],controlHeight,name==='select'?['min-block-size']:['min-block-size','--faye-ui-field-height']);
+ rules+=touchHeightRules(name,['item'],itemHeight);
+ // Inline presentation deliberately has its own compact frame; theme control sizes do not replace it.
+ rules+=`${inlineRoots}{min-block-size:44px${name==='select'?'':';--faye-ui-field-height:44px'}}${roots}{font-size:${token('font.size-touch')}}`;
  if(name==='select')return rules;
  const inputs=`.faye-ui-${name}-input,.faye-ui-${name}-input[data-size]`;
  const actions=`:is(.faye-ui-${name}-trigger,.faye-ui-${name}-clear)`;
- rules+=`${roots},${inputs}{--faye-ui-field-height:44px}${inputs}{font-size:${token('font.size-touch')}}`;
- // The hit boxes straddle the one-pixel border; their margins keep the field at 44px.
+ rules+=touchHeightRules(name,['input'],controlHeight,['--faye-ui-field-height']);
+ rules+=`${inputs}{font-size:${token('font.size-touch')}}`;
+ // Hit boxes straddle the border and stretch with the field, retaining a 44px minimum.
  rules+=`${root} ${actions},${root}.faye-ui-inline-control ${actions}{flex-basis:44px;min-inline-size:44px;min-block-size:44px;margin-block:calc(-1 * ${token('border.width')})}`;
  // Moving the final hit box to the outer edge preserves the 13px chevron inset.
  rules+=`${root}>${actions}:last-child{margin-inline-end:calc(-1 * (${token('space.2')} + 2 * ${token('border.width')}))}`;
  return rules;
+}
+function coarseRules(file) {
+ const [family,name]=file.split('/');
+ if(family==='navigation'&&navigationParts[name]) {
+  const parts=navigationParts[name];
+  const height=name==='toolbar'?(_part,size)=>size?innerHeight(_part,size):`calc(var(--faye-ui-toolbar-size,${token('control.md')}) - 2 * ${token('border.width')})`:controlHeight;
+  return touchHeightRules(name,parts,height)+rule(parts.map(part=>`.faye-ui-${name}-${part}`).join(','),{'min-inline-size':'44px'});
+ }
+ if(['select','combobox','autocomplete'].includes(name))return pickerCoarseRules(name);
+ if(file==='controls/number-field')return touchHeightRules(name,['input','increment','decrement'],innerHeight,['block-size'])+'.faye-ui-number-field-input[data-size],.faye-ui-number-field-input,.faye-ui-number-field-increment[data-size],.faye-ui-number-field-increment,.faye-ui-number-field-decrement[data-size],.faye-ui-number-field-decrement{font-size:var(--faye-ui-font-size-touch)}.faye-ui-number-field-increment,.faye-ui-number-field-decrement{min-inline-size:44px}';
+ if(file==='overlays/menu')return touchHeightRules(name,['item','checkbox-item','radio-item','submenu-trigger'],itemHeight);
+ if(file==='feedback/toast')return '.faye-ui-toast-root,.faye-ui-toast-root[data-size]{--faye-ui-toast-padding-block:var(--faye-ui-space-half);--faye-ui-toast-min:52px}'+touchHeightRules(name,['root'],(_part,size)=>token(`control.${size==='sm'?'xs':size==='lg'?'md':'sm'}`),['--faye-ui-toast-control']);
+ if(file==='controls/slider')return '.faye-ui-slider-root:not([data-orientation=vertical]) .faye-ui-slider-control{min-block-size:44px}.faye-ui-slider-root[data-orientation=vertical]{min-inline-size:44px}.faye-ui-slider-root[data-orientation=vertical]:has(.faye-ui-slider-mark-label){min-inline-size:calc(44px + var(--faye-ui-space-8))}';
+ return '';
 }
 // Reserve one shared indicator column after size recipes so checked/radio labels cannot overlap artwork.
 add('overlays/menu','.faye-ui-menu-popup:has(.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item) :is(.faye-ui-menu-item,.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item,.faye-ui-menu-submenu-trigger,.faye-ui-menu-group-label)',{'padding-inline-start':`calc(${token('space.2')} + 1rem + ${token('space.2')})`});
@@ -117,8 +151,7 @@ const marker='/* Generated size/tone recipes. Edit scripts/generate-component-va
 let rules=0;
 for(const [file,items] of outputs){const target=path.join(root,'packages',file.split('/')[0],'src',file.split('/')[1]+'.css');let text;try{text=await fs.readFile(target,'utf8');}catch(error){if(error.code!=='ENOENT')throw error;text='';}
  const prefix=text.split(marker)[0].trimEnd();
- const navigationParts={'navigation/toolbar':['button','link','input'],'navigation/tabs':['tab'],'navigation/accordion':['trigger'],'navigation/collapsible':['trigger'],'navigation/navigation-menu':['trigger','link']};
- const coarse = file==='controls/slider' ? '.faye-ui-slider-root:not([data-orientation=vertical]) .faye-ui-slider-control{min-block-size:44px}.faye-ui-slider-root[data-orientation=vertical]{min-inline-size:44px}.faye-ui-slider-root[data-orientation=vertical]:has(.faye-ui-slider-mark-label){min-inline-size:calc(44px + var(--faye-ui-space-8))}' : file==='feedback/toast' ? '.faye-ui-toast-root,.faye-ui-toast-root[data-size]{--faye-ui-toast-control:44px;--faye-ui-toast-padding-block:var(--faye-ui-space-half);--faye-ui-toast-min:52px}' : navigationParts[file] ? navigationParts[file].flatMap(part=>[`.faye-ui-${file.split('/')[1]}-${part}[data-size]`,`.faye-ui-${file.split('/')[1]}-${part}`]).join(',')+'{min-block-size:44px;min-inline-size:44px}' : file==='controls/number-field' ? '.faye-ui-number-field-input[data-size],.faye-ui-number-field-input,.faye-ui-number-field-increment[data-size],.faye-ui-number-field-increment,.faye-ui-number-field-decrement[data-size],.faye-ui-number-field-decrement{block-size:44px;font-size:var(--faye-ui-font-size-touch)}.faye-ui-number-field-increment,.faye-ui-number-field-decrement{min-inline-size:44px}' : file==='overlays/menu' ? '.faye-ui-menu-popup :is(.faye-ui-menu-item,.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item,.faye-ui-menu-submenu-trigger){min-block-size:44px}' : ['controls/select','controls/combobox','controls/autocomplete'].includes(file) ? pickerCoarseRules(file.split('/')[1]) : '';
+ const coarse = coarseRules(file);
  const result=(prefix?prefix+'\n\n':'')+marker+'\n@layer faye-ui.variants{\n'+items.join('\n')+(coarse?'\n@media(pointer:coarse){'+coarse+'}':'')+'\n}\n';
  if(process.argv.includes('--check')){if(text!==result)throw Error(`Stale component variant CSS: ${file}`);}else await fs.writeFile(target,result);rules+=items.length;
 }

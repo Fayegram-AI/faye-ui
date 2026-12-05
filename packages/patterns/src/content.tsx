@@ -16,9 +16,9 @@ export function EmptyState({ title, description, icon, action, className, ...pro
     description?: ReactNode;
     icon?: ReactNode;
     action?: ReactNode;
-}) { return <div {...props} className={cx('faye-ui-empty-state', className)}>{icon && <div className="faye-ui-empty-icon" aria-hidden="true">{icon}</div>}<Heading level={3} size="sm">{title}</Heading>{description && <Text as="p" tone="muted">{description}</Text>}{action && <div>{action}</div>}</div>; }
+}) { return <div {...props} className={cx('faye-ui-empty-state', className)}>{icon && <div className="faye-ui-empty-icon" aria-hidden="true">{icon}</div>}<Heading level={3} size="sm">{title}</Heading>{description && <Text as="p" tone="muted" className="faye-ui-empty-description">{description}</Text>}{action && <div>{action}</div>}</div>; }
 export function FormSection({ title, description, children, ...props }: Omit<HTMLAttributes<HTMLFieldSetElement>, 'title'> & {
     title: ReactNode;
     description?: ReactNode;
-}) { return <fieldset {...props} className={cx('faye-ui-form-section', props.className)}><legend>{title}</legend>{description && <Text as="p" tone="muted" size="sm">{description}</Text>}<div className="faye-ui-form-section-body">{children}</div></fieldset>; }
+}) { return <fieldset {...props} className={cx('faye-ui-form-section', props.className)}><legend>{title}</legend>{description && <Text as="p" tone="muted" size="sm" className="faye-ui-form-section-description">{description}</Text>}<div className="faye-ui-form-section-body">{children}</div></fieldset>; }
 export function FilterBar({ children, className, ...props }: HTMLAttributes<HTMLDivElement>) { return <div {...props} className={cx('faye-ui-filter-bar', className)}>{children}</div>; }

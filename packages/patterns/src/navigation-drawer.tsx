@@ -5,7 +5,7 @@ import { Button, IconButton, type ButtonProps, type IconButtonProps } from '@fay
 import { Menu as MenuIcon, X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { useMediaQuery } from '@fayegram-ai/hooks';
-import { useEnvironment } from '@fayegram-ai/provider/provider';
+import { useEnvironment } from '@fayegram-ai/provider/context';
 import { cx } from '@fayegram-ai/core/utils';
 import './navigation-drawer.css';
 export interface NavigationDrawerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {

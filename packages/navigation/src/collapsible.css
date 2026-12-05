@@ -13,5 +13,5 @@
 .faye-ui-collapsible-trigger[data-tone=neutral]{color:var(--faye-ui-color-text)}
 .faye-ui-collapsible-trigger[data-tone=accent]{color:var(--faye-ui-color-accent-text)}
 .faye-ui-collapsible-trigger[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
-@media(pointer:coarse){.faye-ui-collapsible-trigger[data-size],.faye-ui-collapsible-trigger{min-block-size:44px;min-inline-size:44px}}
+@media(pointer:coarse){.faye-ui-collapsible-trigger{min-block-size:max(44px,var(--faye-ui-control-md))}.faye-ui-collapsible-trigger[data-size=sm]{min-block-size:max(44px,var(--faye-ui-control-sm))}.faye-ui-collapsible-trigger[data-size=md]{min-block-size:max(44px,var(--faye-ui-control-md))}.faye-ui-collapsible-trigger[data-size=lg]{min-block-size:max(44px,var(--faye-ui-control-lg))}.faye-ui-collapsible-trigger{min-inline-size:44px}}
 }

@@ -2,7 +2,7 @@
 import { ChevronLeft, ChevronRight, ArrowUp, ArrowDown, ArrowUpDown } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { useId, type ButtonHTMLAttributes } from 'react';
-import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import { tablePageRange } from './table-pagination-model.js';
 import './table-controls.css';
 export interface TablePaginationProps {
@@ -38,5 +38,5 @@ export interface TableSortLabelProps extends ButtonHTMLAttributes<HTMLButtonElem
 export function TableSortLabel(input: TableSortLabelProps) {
     const { direction = 'ascending', active = false, children, className, ...props } = useConfiguredProps('table-sort-label', 'root', input);
     const root = useComponentStyle('table-sort-label', 'root'), icon = useComponentStyle('table-sort-label', 'icon');
-    return <button {...root.attributes} {...props} type={props.type ?? 'button'} className={['faye-ui-table-sort', root.className, className].filter(Boolean).join(' ')} data-active={active || undefined}>{children}<span {...icon.attributes} className={icon.className} aria-hidden="true"><Icon icon={active ? direction === 'ascending' ? ArrowUp : ArrowDown : ArrowUpDown} size="sm"/></span></button>;
+    return <button {...root.attributes} {...props} type={props.type ?? 'button'} className={['faye-ui-table-sort', root.className, className].filter(Boolean).join(' ')} data-active={active || undefined}>{children}<span {...icon.attributes} className={['faye-ui-table-sort-icon',icon.className].filter(Boolean).join(' ')} aria-hidden="true"><Icon icon={active ? direction === 'ascending' ? ArrowUp : ArrowDown : ArrowUpDown} size="sm"/></span></button>;
 }

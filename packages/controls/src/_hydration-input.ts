@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useLayoutEffect, useRef, useState, type Ref, type RefCallback } from 'react';
-import { useEnvironment } from '@fayegram-ai/provider/provider';
+import { useEnvironment } from '@fayegram-ai/provider/context';
 type EarlyEdit = { node: HTMLInputElement | HTMLTextAreaElement; value: string; start: number | null; end: number | null; direction: 'forward' | 'backward' | 'none' | null };
 
 /** Replay a real pre-hydration edit through the control's existing change handler.

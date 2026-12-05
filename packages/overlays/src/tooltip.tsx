@@ -2,7 +2,8 @@
 import { Tooltip as Base } from '@base-ui/react/tooltip';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import { createContext, forwardRef, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
-import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
+import { PortalTheme } from '@fayegram-ai/provider/provider';
+import { useEnvironment } from '@fayegram-ai/provider/context';
 import './tooltip.css';
 import { usePopupScrollRef } from './_popup-scroll.js';
 const DescriptionContext = createContext<{

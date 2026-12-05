@@ -9,12 +9,12 @@
 .faye-ui-chip-content,.faye-ui-chip-action{display:inline-flex;align-items:center;justify-content:center;gap:var(--faye-ui-space-1);min-inline-size:0;min-block-size:calc(var(--_chip-frame) - 2 * var(--faye-ui-border-width));padding:0 var(--faye-ui-space-2)}
 .faye-ui-chip-label{display:inline-flex;align-items:center;gap:var(--faye-ui-space-1);min-inline-size:0;overflow-wrap:anywhere}.faye-ui-chip[data-overflow=nowrap] .faye-ui-chip-label{white-space:nowrap}
 .faye-ui-chip-content>svg,.faye-ui-chip-action>svg{flex:none}
-.faye-ui-chip :is(button,a){user-select:none;box-sizing:border-box;border:0;border-radius:inherit;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.faye-ui-chip>:is(.faye-ui-chip-action,.faye-ui-chip-remove){user-select:none;box-sizing:border-box;border:0;border-radius:inherit;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
 .faye-ui-chip-remove{display:inline-grid;place-items:center;align-self:center;flex:none;min-inline-size:1.5rem;min-block-size:1.5rem;padding:0}
-.faye-ui-chip :is(button,a):is(:disabled,[aria-disabled=true]){cursor:not-allowed}
+.faye-ui-chip>:is(.faye-ui-chip-action,.faye-ui-chip-remove):is(:disabled,[aria-disabled=true]){cursor:not-allowed}
 }
 @layer faye-ui.variants{
-@media(pointer:coarse){.faye-ui-chip :is(button,a){min-inline-size:44px;min-block-size:44px}}
+@media(pointer:coarse){.faye-ui-chip>:is(.faye-ui-chip-action,.faye-ui-chip-remove){min-inline-size:44px;min-block-size:44px}}
 @media(forced-colors:active){.faye-ui-chip{border-color:CanvasText}}
 }
 
@@ -22,5 +22,5 @@
 
 @layer faye-ui.components {
  .faye-ui-chip{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),border-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
- .faye-ui-chip :is(button,a){transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
+ .faye-ui-chip>:is(.faye-ui-chip-action,.faye-ui-chip-remove){transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
 }

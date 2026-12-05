@@ -1,4 +1,5 @@
 import type { ComponentDescriptor } from '@fayegram-ai/contracts';
+import { pickerAttachment } from './_picker-attachment.js';
 export const selectDescriptor = {
     "schemaVersion": 1,
     "name": "select",
@@ -8,6 +9,7 @@ export const selectDescriptor = {
         "icon",
         "positioner",
         "popup",
+        "arrow",
         "item",
         "item-text",
         "item-indicator",
@@ -17,6 +19,7 @@ export const selectDescriptor = {
         "scroll-down-arrow"
     ],
     "variants": {
+        "attachment": pickerAttachment,
         "size": [
             "sm",
             "md",
@@ -34,6 +37,7 @@ export const selectDescriptor = {
         ]
     },
     "defaults": {
+        "attachment": "attached",
         "size": "md",
         "tone": "neutral",
         "variant": "outline"

@@ -3,7 +3,7 @@
  .faye-ui-tabs-list{position:relative;display:flex;align-items:center;gap:0;max-inline-size:100%;overflow-x:auto;border-block-end:var(--faye-ui-border-width) solid var(--faye-ui-color-border)}
  /* Keep tabs and their underline inside the scrollport. A negative block margin
     makes the row one border-width shorter than its contents and creates a scrollbar. */
- .faye-ui-tabs-tab{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;gap:calc(var(--faye-ui-space-1) + var(--faye-ui-space-half));font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);font-weight:var(--faye-ui-font-weight-medium);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);min-block-size:var(--faye-ui-control-md);padding:0 var(--faye-ui-space-2);white-space:nowrap;border:0;margin-block-end:0;background:transparent;color:var(--faye-ui-color-muted);cursor:pointer;user-select:none}
+ .faye-ui-tabs-tab{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;gap:calc(var(--faye-ui-space-1) + var(--faye-ui-space-half));font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);font-weight:var(--faye-ui-font-weight-medium);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);min-block-size:var(--faye-ui-control-md);padding:0 var(--faye-ui-space-2);white-space:nowrap;border:0;margin-block-end:0;background:transparent;color:var(--faye-ui-color-muted);cursor:pointer}
  .faye-ui-tabs-tab[data-active]{color:var(--faye-ui-color-text);border-block-end-color:var(--faye-ui-color-text)}
  .faye-ui-tabs-tab::after{content:"";position:absolute;inset-inline:0;inset-block-end:0;block-size:0;border-block-end:var(--faye-ui-border-width-strong) solid transparent;pointer-events:none}
  .faye-ui-tabs-list:has(>.faye-ui-tabs-indicator)>.faye-ui-tabs-tab::after{content:none}
@@ -47,5 +47,5 @@
 .faye-ui-tabs-indicator[data-tone=accent]{background:var(--faye-ui-color-accent-text)}
 .faye-ui-tabs-tab[data-tone=danger][data-active]{color:var(--faye-ui-color-danger-text);--faye-ui-tab-color:var(--faye-ui-color-danger-text);border-block-end-color:var(--faye-ui-color-danger-text)}
 .faye-ui-tabs-indicator[data-tone=danger]{background:var(--faye-ui-color-danger-text)}
-@media(pointer:coarse){.faye-ui-tabs-tab[data-size],.faye-ui-tabs-tab{min-block-size:44px;min-inline-size:44px}}
+@media(pointer:coarse){.faye-ui-tabs-tab{min-block-size:max(44px,var(--faye-ui-control-md))}.faye-ui-tabs-tab[data-size=sm]{min-block-size:max(44px,var(--faye-ui-control-sm))}.faye-ui-tabs-tab[data-size=md]{min-block-size:max(44px,var(--faye-ui-control-md))}.faye-ui-tabs-tab[data-size=lg]{min-block-size:max(44px,var(--faye-ui-control-lg))}.faye-ui-tabs-tab{min-inline-size:44px}}
 }

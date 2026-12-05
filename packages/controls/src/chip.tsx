@@ -4,7 +4,7 @@ import { Icon } from '@fayegram-ai/core/icon';
 import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import type { ReactNode, HTMLAttributes, ButtonHTMLAttributes, AnchorHTMLAttributes, MouseEventHandler, Ref } from 'react';
 import { cx } from '@fayegram-ai/core/utils';
-import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import './chip.css';
 export interface ChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'onClick'> {
     children: ReactNode;

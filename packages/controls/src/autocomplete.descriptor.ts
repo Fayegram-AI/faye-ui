@@ -1,4 +1,5 @@
 import { validateDescriptor } from '@fayegram-ai/contracts';
+import { pickerAttachment } from './_picker-attachment.js';
 export const autocompleteDescriptor = validateDescriptor({
     "schemaVersion": 1,
     "name": "autocomplete",
@@ -21,6 +22,7 @@ export const autocompleteDescriptor = validateDescriptor({
         "separator"
     ],
     "variants": {
+        "attachment": pickerAttachment,
         "variant": [
             "outline",
             "filled",
@@ -33,6 +35,7 @@ export const autocompleteDescriptor = validateDescriptor({
         ]
     },
     "defaults": {
+        "attachment": "attached",
         "variant": "outline"
     }
 });

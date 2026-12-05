@@ -2,7 +2,8 @@
 import { Popover as Base } from '@base-ui/react/popover';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import type { ComponentProps } from 'react';
-import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
+import { PortalTheme } from '@fayegram-ai/provider/provider';
+import { useEnvironment } from '@fayegram-ai/provider/context';
 import { usePopupScrollRef } from './_popup-scroll.js';
 import './popover.css';
 import { dismissPart } from './_dismiss.js';

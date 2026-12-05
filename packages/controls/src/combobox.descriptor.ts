@@ -1,4 +1,5 @@
 import type { ComponentDescriptor } from '@fayegram-ai/contracts';
+import { pickerAttachment } from './_picker-attachment.js';
 export const comboboxDescriptor = {
     "schemaVersion": 1,
     "name": "combobox",
@@ -11,6 +12,7 @@ export const comboboxDescriptor = {
         "icon",
         "positioner",
         "popup",
+        "arrow",
         "item",
         "item-indicator",
         "group",
@@ -23,6 +25,7 @@ export const comboboxDescriptor = {
         "row"
     ],
     "variants": {
+        "attachment": pickerAttachment,
         "size": [
             "sm",
             "md",
@@ -40,6 +43,7 @@ export const comboboxDescriptor = {
         ]
     },
     "defaults": {
+        "attachment": "attached",
         "size": "md",
         "tone": "neutral",
         "variant": "outline"

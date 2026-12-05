@@ -25,6 +25,7 @@
       "faye-ui-ssr": "./dist/server/default-theme.js",
       "default": "./dist/default-theme.js"
     },
+    "./direction.css": "./dist/direction.css",
     "./document.css": "./dist/document.css",
     ".": {
       "types": "./dist/index.d.ts",

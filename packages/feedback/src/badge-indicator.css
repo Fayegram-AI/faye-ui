@@ -1,3 +1,4 @@
+@import "@fayegram-ai/tokens/direction.css";
 @layer faye-ui.components{
 .faye-ui-badge-indicator-wrap{position:relative;display:inline-flex;vertical-align:middle}
 .faye-ui-badge-indicator{box-sizing:border-box;font-family:var(--faye-ui-font-body);position:absolute;inset-block-start:-.35rem;inset-inline-end:-.5rem;display:inline-flex;align-items:center;justify-content:center;pointer-events:none;min-inline-size:1.1rem;block-size:1.1rem;padding-inline:.2rem;border-radius:var(--faye-ui-radius-control);font-size:.625rem;line-height:var(--faye-ui-line-single);background:var(--faye-ui-color-accent);color:var(--faye-ui-color-on-accent);outline:2px solid var(--faye-ui-color-surface)}

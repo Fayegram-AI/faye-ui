@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useLayoutEffect, useRef, useImperativeHandle, type ChangeEvent } from 'react';
 import { Textarea, type TextareaProps } from './input.js';
-import { useComponentStyle, useConfiguredProps, useVisualScope } from '@fayegram-ai/provider/provider';
+import { useComponentStyle, useConfiguredProps, useVisualScope } from '@fayegram-ai/provider/context';
 export interface AutosizeTextareaProps extends TextareaProps {
     minRows?: number;
     maxRows?: number;

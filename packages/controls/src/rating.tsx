@@ -2,7 +2,7 @@
 import { Star, X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { useId, useRef, useEffect, useLayoutEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import { useControllableState } from '@fayegram-ai/hooks';
 import { ratingValues, validRating } from './rating-model.js';
 import './rating.css';

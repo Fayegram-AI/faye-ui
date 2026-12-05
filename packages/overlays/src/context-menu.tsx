@@ -3,7 +3,7 @@ import './context-menu.css';
 import { ContextMenu as Base } from '@base-ui/react/context-menu';
 import { createContext, useCallback, useContext, useState, type ComponentProps } from 'react';
 import { styledPart } from '@fayegram-ai/provider/parts';
-import { useEnvironment } from '@fayegram-ai/provider/provider';
+import { useEnvironment } from '@fayegram-ai/provider/context';
 import { Menu } from './menu.js';
 import { useModalScrollLock } from './_scroll-lock.js';
 const OpenContext = createContext(false);

@@ -5,7 +5,7 @@ import type { InteractionOptions } from '@fayegram-ai/contracts/interaction';
 import type { VisualVariants } from '@fayegram-ai/contracts/visual-variants';
 import { cx } from '@fayegram-ai/core/utils';
 import { styledPart } from '@fayegram-ai/provider/parts';
-import { ComponentStyleScope, useComponentStyle, useConfiguredProps, useInteractionVisuals } from '@fayegram-ai/provider/provider';
+import { ComponentStyleScope, useComponentStyle, useConfiguredProps, useInteractionVisuals } from '@fayegram-ai/provider/context';
 import './slider.css';
 import { useFieldsetDisabled } from './_fieldset-disabled.js';
 export type SliderRootProps<Value extends number | readonly number[] = number | readonly number[]> = BaseSliderRootProps<Value> & {

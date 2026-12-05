@@ -3,7 +3,7 @@ import { createElement, isValidElement, type ComponentPropsWithRef, type Element
 import { X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { styledPart } from '@fayegram-ai/provider/parts';
-import { useEnvironment } from '@fayegram-ai/provider/provider';
+import { useEnvironment } from '@fayegram-ai/provider/context';
 import './_dismiss.css';
 
 /** Defaults are applied after provider settings; explicit children/render content stay caller-owned. */

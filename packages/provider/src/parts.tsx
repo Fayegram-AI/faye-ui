@@ -1,7 +1,9 @@
 'use client';
 import { createElement, type ElementType, type ComponentPropsWithRef, type ReactElement } from 'react';
 import type { VisualVariants } from '@fayegram-ai/contracts/visual-variants';
-import { useComponentStyle, useConfiguredProps, ComponentStyleScope } from './provider.js';
+import { useComponentStyle, useConfiguredProps, ComponentStyleScope } from './_component-context.js';
+import './_parts.css';
+export { useComponentStyle, useConfiguredProps } from './_component-context.js';
 const emptyVariants = Object.freeze({});
 /** Style a component part with its configured defaults and variants. Refs pass through to the wrapped component. */
 export function styledPart<C extends ElementType, N extends string>(Component: C, name: N, part: string, defaults?: Partial<ComponentPropsWithRef<C>> & { 'data-faye-ui-focus-part'?: string }) {

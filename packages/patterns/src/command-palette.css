@@ -4,7 +4,7 @@
  .faye-ui-command-input{flex:none}
  .faye-ui-command-list{min-block-size:0;max-block-size:min(22rem,50dvh);overflow:auto;overscroll-behavior:contain}
  .faye-ui-command-list:empty{display:none}
- .faye-ui-command-list small{display:block;color:var(--faye-ui-color-muted);margin-block-start:var(--faye-ui-space-1)}
+ .faye-ui-command-description{display:block;color:var(--faye-ui-color-muted);margin-block-start:var(--faye-ui-space-1)}
  .faye-ui-command-close{flex:none}
  .faye-ui-command-palette .faye-ui-dialog-header{--_header-action-size:var(--faye-ui-control-sm)}
  @media(pointer:coarse){.faye-ui-command-palette .faye-ui-dialog-header{--_header-action-size:44px}}

@@ -1,7 +1,7 @@
 'use client';
 import { Tabs as Base } from '@base-ui/react/tabs';
 import { styledPart } from '@fayegram-ai/provider/parts';
-import { useConfiguredProps, useComponentStyle, useEnvironment, useVisualScope } from '@fayegram-ai/provider/provider';
+import { useConfiguredProps, useComponentStyle, useEnvironment, useVisualScope } from '@fayegram-ai/provider/context';
 import { useCallback, useEffect, useId, useLayoutEffect, useReducer, useState, type ComponentProps } from 'react';
 import { ChevronLeft, ChevronRight } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';

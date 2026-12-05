@@ -1,64 +1,35 @@
 'use client';
 import './_focus.css';
 import { createContext, useContext, useMemo, useState, useEffect, useRef, useSyncExternalStore, type ReactNode, type CSSProperties, type HTMLAttributes } from 'react';
-import { createMessageFormatter, type MessageCatalog, type MessageFormatter } from './messages.js';
+import { createMessageFormatter, type MessageCatalog } from './messages.js';
 import { CSPProvider } from '@base-ui/react/csp-provider';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
-import type { VisualVariants } from '@fayegram-ai/contracts/visual-variants';
 import { axisAttributes, type AxisSelection } from '@fayegram-ai/contracts/scope';
 import type { ColorPreference, Scheme, Density, Direction, ComponentProfile } from '@fayegram-ai/contracts';
-import { mergeConfiguredProps, mergeComponentSettings, type ComponentSettings } from './configuration.js';
-import { mergeComponentProfiles, mergeVariantValues } from './profiles.js';
+import { mergeComponentSettings, type ComponentSettings } from './configuration.js';
+import { mergeComponentProfiles } from './profiles.js';
+import { SettingsContext, ConfigurationContext } from './_component-context.js';
+import { InteractionContext, VisualContext, EnvironmentContext, emptyAxes, emptyVariables, useEnvironment, useVisualScope, type VisualScope, type TokenVariables } from './_environment-context.js';
+export { useEnvironment, useVisualScope, useAccessibilityPreferences, useInputModality, useInteractionVisuals } from './_environment-context.js';
+export type { Environment, VisualScope, TokenVariables, InputModality } from './_environment-context.js';
+export { ComponentStyleScope, useComponentStyle, useConfiguredProps } from './_component-context.js';
+export type { ComponentConfiguration } from './_component-context.js';
 import { createPreferenceStore, type PreferenceStore } from './preferences.js';
 import { createDocumentTheme, type DocumentThemeLease } from './document-theme.js';
-import { mergeInteractionOptions, resolveInteractionOptions, type InteractionOptions } from '@fayegram-ai/contracts/interaction';
-import { resolveAccessibility, accessibilityAttributes, defaultAccessibility, type AccessibilityOptions, type AccessibilityPreferences } from '@fayegram-ai/contracts/accessibility';
+import { mergeInteractionOptions, type InteractionOptions } from '@fayegram-ai/contracts/interaction';
+import { resolveAccessibility, accessibilityAttributes, type AccessibilityOptions, type AccessibilityPreferences } from '@fayegram-ai/contracts/accessibility';
 import { useHostedFocus } from './_focus-host.js';
 import { connectFocusPolicy, refreshFocusPolicy } from './_focus-policy.js';
-import { useDocumentInputModality, type InputModality } from './_input-modality.js';
-export type { InputModality } from './_input-modality.js';
-import { useSystemContrast, type SystemContrast } from './_system-contrast.js';
-const InteractionContext = createContext<InteractionOptions>({});
-export type TokenVariables = Readonly<Record<`--faye-ui-${string}`, string>>;
-export interface VisualScope {
-    scheme: Scheme;
-    density: Density;
-    direction: Direction;
-    themeId: string;
-    axes: AxisSelection;
-    motion: 'system' | 'reduced';
-    accessibility?: AccessibilityPreferences;
-    systemContrast?: SystemContrast;
-    variables: TokenVariables;
-    isolate: boolean;
-}
-export interface Environment {
-    ownerDocument?: Document;
-    portalContainer?: HTMLElement | ShadowRoot;
-    nonce?: string;
-    locale: string;
-    message?: MessageFormatter;
-}
-export interface ComponentConfiguration {
-    profiles: Readonly<Record<string, ComponentProfile>>;
-}
+import { useSystemContrast } from './_system-contrast.js';
 function useFocusPolicy(ownerDocument: Document | undefined, focus: AccessibilityPreferences['focus']) {
     useEffect(() => connectFocusPolicy(ownerDocument ?? document), [ownerDocument]);
     useEffect(() => { refreshFocusPolicy(ownerDocument ?? document); }, [ownerDocument, focus]);
 }
 const emptyCatalogs: readonly MessageCatalog[] = Object.freeze([]);
-const emptyAxes: AxisSelection = Object.freeze({});
 const emptySettings: readonly ComponentSettings[] = Object.freeze([]);
-const SettingsContext = createContext<Readonly<Record<string, ComponentSettings>>>({});
 const emptyProfiles: readonly ComponentProfile[] = Object.freeze([]);
 const OverlayDepthContext = createContext(0);
-const emptyVariables: TokenVariables = Object.freeze({});
-const defaultScope: VisualScope = { scheme: 'light', density: 'comfortable', direction: 'ltr', themeId: 'faye-ui', axes: emptyAxes, motion: 'system', accessibility: defaultAccessibility, variables: emptyVariables, isolate: false };
-const VisualContext = createContext<VisualScope>(defaultScope);
-const EnvironmentContext = /* @__PURE__ */ createContext<Environment & { message: MessageFormatter }>({ locale: 'en', message: /* @__PURE__ */ createMessageFormatter() });
-const ConfigurationContext = createContext<ComponentConfiguration>({ profiles: {} });
 const PreferenceContext = createContext<PreferenceStore | null>(null);
-const localVariantsContext = createContext<Readonly<Record<string, Readonly<Record<string, string>>>>>({});
 export interface FayeUIProviderProps {
     accessibility?: AccessibilityOptions;
     interaction?: InteractionOptions;
@@ -139,21 +110,6 @@ export function useColorScheme() {
     const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
     return { ...snapshot, setPreference: store.setPreference };
 }
-export function useEnvironment() { return useContext(EnvironmentContext); }
-export function useVisualScope(): VisualScope {
-    const scope = useContext(VisualContext);
-    const document = useEnvironment().ownerDocument ?? globalThis.document;
-    const focus = useHostedFocus(scope === defaultScope ? document : undefined, true);
-    return useMemo(() => focus && focus !== scope.accessibility?.focus
-        ? { ...scope, accessibility: resolveAccessibility(scope.accessibility, { focus }) } : scope, [scope, focus]);
-}
-/** Read-only effective preferences; applications own updates and persistence. */
-export function useAccessibilityPreferences(): AccessibilityPreferences { return useVisualScope().accessibility ?? defaultAccessibility; }
-/** Reports navigation input shared with explicitly hosted same-origin documents. */
-export function useInputModality(ownerDocument?: Document): InputModality {
-    const environment = useEnvironment();
-    return useDocumentInputModality(ownerDocument ?? environment.ownerDocument ?? (typeof document === 'undefined' ? undefined : document));
-}
 export interface ThemeScopeProps extends HTMLAttributes<HTMLDivElement> {
     accessibility?: AccessibilityOptions;
     interaction?: InteractionOptions;
@@ -191,39 +147,4 @@ export function PortalTheme({ children }: {
     useFocusPolicy(environment.ownerDocument, scope.accessibility?.focus ?? 'auto');
     const depth = useContext(OverlayDepthContext) + 1;
     return <OverlayDepthContext.Provider value={depth}><div {...axisAttributes(scope.axes)} {...accessibilityAttributes(scope.accessibility)} data-faye-ui-system-contrast={scope.systemContrast} data-faye-ui-motion={scope.motion === 'reduced' ? 'reduced' : undefined} className="faye-ui-root faye-ui-portal-theme" data-faye-ui-theme={scope.themeId} data-faye-ui-scheme={scope.scheme} data-faye-ui-density={scope.density} data-faye-ui-isolate="true" dir={scope.direction} style={{ display: 'contents', ...scope.variables, '--faye-ui-layer-offset': `calc(${depth} * var(--faye-ui-z-layer-step))` } as CSSProperties}>{children}</div></OverlayDepthContext.Provider>;
-}
-export function ComponentStyleScope<N extends string>({ name, variants, children }: {
-    name: N;
-    variants: VisualVariants<N>;
-    children: ReactNode;
-}) { const parent = useContext(localVariantsContext); const value = useMemo(() => ({ ...parent, [name]: mergeVariantValues(parent[name], variants as Readonly<Record<string, string | undefined>>) }), [parent, name, variants]); return <localVariantsContext.Provider value={value}>{children}</localVariantsContext.Provider>; }
-export function useComponentStyle(name: string, part = 'root', instance: Readonly<Record<string, string | undefined>> = {}) {
-    const profile = useContext(ConfigurationContext).profiles[name];
-    const locals = useContext(localVariantsContext)[name];
-    const defaults = Object.fromEntries(Object.entries(profile?.defaults ?? {}).map(([key, value]) => [key, String(value)]));
-    const variants = mergeVariantValues(defaults, locals, instance);
-    return { className: profile?.classes[part], variants, attributes: Object.fromEntries(Object.entries(variants).map(([key, value]) => [`data-${key}`, value])) };
-}
-export function useConfiguredProps<T extends object>(name: string, part: string, props: T, libraryDefaults?: Partial<T>): T {
-    const settings = useContext(SettingsContext)[name]?.parts[part];
-    return mergeConfiguredProps(mergeConfiguredProps(libraryDefaults as Readonly<Record<string, unknown>> | undefined, settings ?? {}), props);
-}
-
-/** Read the data attributes and styles for a control's track effects. */
-export function useInteractionVisuals(options?: InteractionOptions) {
-    const inherited = useContext(InteractionContext);
-    const resolved = resolveInteractionOptions(mergeInteractionOptions(inherited, options));
-    const presetScale = { standard: 'var(--faye-ui-interaction-track-scale-standard)', enhanced: 'var(--faye-ui-interaction-track-scale-enhanced)' }[resolved.level];
-    return {
-        attributes: {
-            'data-faye-ui-interaction-variant': resolved.variant,
-            'data-faye-ui-interaction-level': resolved.level,
-            'data-faye-ui-track-effect': resolved.track,
-            'data-faye-ui-track-highlight': resolved.highlight || undefined,
-        },
-        style: {
-            '--_interaction-max-scale': resolved.track === 'expand' ? `clamp(1,${resolved.scale ?? presetScale},2)` : '1',
-            '--_interaction-duration': resolved.duration === undefined ? 'var(--faye-ui-motion-fast)' : `${resolved.duration}ms`,
-        } as CSSProperties,
-    };
 }

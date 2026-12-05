@@ -29,6 +29,11 @@
       "faye-ui-ssr": "./dist/server/configuration.js",
       "default": "./dist/configuration.js"
     },
+    "./context": {
+      "types": "./dist/context.d.ts",
+      "faye-ui-ssr": "./dist/server/context.js",
+      "default": "./dist/context.js"
+    },
     "./document-theme": {
       "types": "./dist/document-theme.d.ts",
       "faye-ui-ssr": "./dist/server/document-theme.js",

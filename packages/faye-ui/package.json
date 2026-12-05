@@ -1,6 +1,6 @@
 {
   "name": "@fayegram-ai/faye-ui",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "React UI components, layouts, themes and motion for building interactive applications.",
   "keywords": [
     "react",
@@ -64,6 +64,7 @@
       "faye-ui-ssr": "./dist/tokens/server/default-theme.js",
       "default": "./dist/tokens/default-theme.js"
     },
+    "./tokens/direction.css": "./dist/tokens/direction.css",
     "./tokens/document.css": "./dist/tokens/document.css",
     "./tokens": {
       "types": "./dist/tokens/index.d.ts",
@@ -335,6 +336,11 @@
       "types": "./dist/provider/configuration.d.ts",
       "faye-ui-ssr": "./dist/provider/server/configuration.js",
       "default": "./dist/provider/configuration.js"
+    },
+    "./provider/context": {
+      "types": "./dist/provider/context.d.ts",
+      "faye-ui-ssr": "./dist/provider/server/context.js",
+      "default": "./dist/provider/context.js"
     },
     "./provider/document-theme": {
       "types": "./dist/provider/document-theme.d.ts",

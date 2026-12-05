@@ -1,6 +1,6 @@
 @layer faye-ui.components{.faye-ui-toggle-root{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--faye-ui-space-1) + var(--faye-ui-space-half));border:var(--faye-ui-border-width) solid transparent;border-radius:var(--faye-ui-radius-control);background:transparent;color:var(--faye-ui-color-muted);min-block-size:var(--faye-ui-control-sm);padding:0 var(--faye-ui-space-2);font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-sm);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);cursor:pointer}.faye-ui-toggle-root[data-pressed]{color:var(--faye-ui-color-text)}.faye-ui-toggle-root[data-disabled]{opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}}
 
-@layer faye-ui.variants{@media(pointer:coarse){.faye-ui-toggle-root{min-block-size:44px;min-inline-size:44px}}}
+@layer faye-ui.variants{@media(pointer:coarse){.faye-ui-toggle-root{min-block-size:max(44px,var(--faye-ui-control-sm));min-inline-size:44px}}}
 
 @layer faye-ui.components {
  .faye-ui-toggle-root{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),border-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}

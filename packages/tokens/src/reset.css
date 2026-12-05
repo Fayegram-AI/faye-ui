@@ -1,7 +1,4 @@
 @layer faye-ui.reset {
- /* Explicit scope direction survives compilers that approximate :dir() with language. */
- :where([dir="ltr"]){--faye-ui-direction-sign:1}
- :where([dir="rtl"]){--faye-ui-direction-sign:-1}
  :where(.faye-ui-root){font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:var(--faye-ui-line-normal);color:var(--faye-ui-color-text);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
  :where(.faye-ui-root,.faye-ui-root *,.faye-ui-root *::before,.faye-ui-root *::after){box-sizing:border-box}
  :where(.faye-ui-root) :where(button,input,textarea,select){font:inherit;letter-spacing:inherit}

@@ -1,7 +1,8 @@
 'use client';
 import { createPortal } from 'react-dom';
 import { useEffect, useState, type ReactNode } from 'react';
-import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
+import { PortalTheme } from '@fayegram-ai/provider/provider';
+import { useEnvironment } from '@fayegram-ai/provider/context';
 export interface PortalProps {
     children: ReactNode;
     container?: HTMLElement | ShadowRoot | null;

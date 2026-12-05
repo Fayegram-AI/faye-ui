@@ -4,7 +4,8 @@ import { Icon } from '@fayegram-ai/core/icon';
 import { Menu as Base } from '@base-ui/react/menu';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import type { ComponentProps } from 'react';
-import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
+import { PortalTheme } from '@fayegram-ai/provider/provider';
+import { useEnvironment } from '@fayegram-ai/provider/context';
 import { usePopupScrollRef } from './_popup-scroll.js';
 import './menu.css';
 function Popup(props: ComponentProps<typeof Base.Popup>) { return <Base.Popup {...props} ref={usePopupScrollRef(props.ref)}/>; }

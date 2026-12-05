@@ -1,6 +1,6 @@
 'use client';
 import { NumberField as Base } from '@base-ui/react/number-field';
-import { useConfiguredProps, useComponentStyle, useEnvironment } from '@fayegram-ai/provider/provider';
+import { useConfiguredProps, useComponentStyle, useEnvironment } from '@fayegram-ai/provider/context';
 import { cx, stateClass } from '@fayegram-ai/core/utils';
 import { useCallback, useLayoutEffect, useRef, useState, type ComponentProps } from 'react';
 import { styledPart } from '@fayegram-ai/provider/parts';

@@ -5,7 +5,7 @@ export interface BuiltinVisualVariants {
   'accordion': {'variant':"divided"|"plain"|"outlined";'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
   'alert': {'tone':"neutral"|"info"|"success"|"warning"|"danger"};
   'alert-dialog': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
-  'autocomplete': {'variant':"outline"|"filled"|"plain";'size':"sm"|"md"|"lg"};
+  'autocomplete': {'attachment':"attached"|"detached";'variant':"outline"|"filled"|"plain";'size':"sm"|"md"|"lg"};
   'avatar': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
   'avatar-group': {};
   'badge': {'tone':"neutral"|"accent"|"success"|"warning"|"danger";'overflow':"nowrap"|"wrap"};
@@ -18,7 +18,7 @@ export interface BuiltinVisualVariants {
   'chip': {'tone':"neutral"|"accent"|"danger";'size':"sm"|"md";'variant':"soft"|"outline";'overflow':"nowrap"|"wrap"};
   'circular-progress': {'size':"sm"|"md"|"lg"};
   'collapsible': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
-  'combobox': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger";'variant':"outline"|"filled"|"plain"};
+  'combobox': {'attachment':"attached"|"detached";'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger";'variant':"outline"|"filled"|"plain"};
   'context-menu': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
   'dialog': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
   'field': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
@@ -48,7 +48,7 @@ export interface BuiltinVisualVariants {
   'rating': {};
   'scoped-baseline': {};
   'scroll-area': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
-  'select': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger";'variant':"outline"|"filled"|"plain"};
+  'select': {'attachment':"attached"|"detached";'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger";'variant':"outline"|"filled"|"plain"};
   'skeleton': {'shape':"text"|"rectangle"|"circle";'animation':"pulse"|"wave"|"none"};
   'slider': {'size':"sm"|"md"|"lg";'tone':"neutral"|"accent"|"danger"};
   'spinner': {'size':"sm"|"md"|"lg"};

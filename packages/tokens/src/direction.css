@@ -1,0 +1,5 @@
+/* Required by directional component styles, independently of the optional reset. */
+@layer faye-ui.base {
+ :where([dir="ltr"]){--faye-ui-direction-sign:1}
+ :where([dir="rtl"]){--faye-ui-direction-sign:-1}
+}

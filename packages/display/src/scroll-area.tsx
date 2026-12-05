@@ -3,7 +3,7 @@ import { ScrollArea as Base } from '@base-ui/react/scroll-area';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import { useEffect, useState, type ComponentProps } from 'react';
 import type { InteractionOptions } from '@fayegram-ai/contracts/interaction';
-import { useInteractionVisuals } from '@fayegram-ai/provider/provider';
+import { useInteractionVisuals } from '@fayegram-ai/provider/context';
 import './scroll-area.css';
 import { useScrollHandoffRef } from './_scroll-handoff.js';
 export interface ScrollAreaRootProps extends ComponentProps<typeof Base.Root> {

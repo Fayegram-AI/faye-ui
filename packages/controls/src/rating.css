@@ -1,7 +1,7 @@
 @layer faye-ui.components {
 .faye-ui-rating{--faye-ui-rating-cell:2rem;min-inline-size:0;border:0;padding:0;margin:0;color:var(--faye-ui-color-border-strong);user-select:none;font-family:var(--faye-ui-font-body)}
 .faye-ui-rating[role=img]{display:inline-block;max-inline-size:100%;overflow:auto;padding-block:2px;vertical-align:middle}
-.faye-ui-rating legend{font-size:var(--faye-ui-font-size-sm);color:var(--faye-ui-color-text);margin-block-end:var(--faye-ui-space-2)}
+.faye-ui-rating>legend{font-size:var(--faye-ui-font-size-sm);color:var(--faye-ui-color-text);margin-block-end:var(--faye-ui-space-2)}
 .faye-ui-rating-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--faye-ui-space-2)}
 .faye-ui-rating-options{position:relative;display:inline-flex;max-inline-size:100%;overflow:auto;padding-block:2px}
 .faye-ui-rating-stars{display:inline-flex;line-height:var(--faye-ui-line-normal)}
@@ -9,10 +9,10 @@
 .faye-ui-rating-fill{position:absolute;inset-block:0;inset-inline-start:calc((var(--faye-ui-rating-cell) - var(--faye-ui-size-icon-lg)) / 2);overflow:hidden;display:flex;align-items:center;color:var(--faye-ui-color-accent-text);pointer-events:none}
 .faye-ui-rating-star>svg,.faye-ui-rating-fill>svg{inline-size:var(--faye-ui-size-icon-lg);block-size:var(--faye-ui-size-icon-lg);flex:none}
 .faye-ui-rating-option{position:absolute;inset-block:0;cursor:pointer}
-.faye-ui-rating-option input{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+.faye-ui-rating-option>input{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
 
 .faye-ui-rating-clear{display:inline-grid;flex:none;place-items:center;appearance:none;border:0;background:transparent;color:inherit;font:inherit;padding:0;inline-size:var(--faye-ui-rating-cell);block-size:var(--faye-ui-rating-cell);cursor:pointer;border-radius:var(--faye-ui-radius-control);transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
-.faye-ui-rating:is(:disabled,[data-disabled]){opacity:var(--faye-ui-opacity-disabled)}.faye-ui-rating:disabled label{cursor:not-allowed}
+.faye-ui-rating:is(:disabled,[data-disabled]){opacity:var(--faye-ui-opacity-disabled)}.faye-ui-rating:disabled .faye-ui-rating-option{cursor:not-allowed}
 .faye-ui-rating-clear:disabled{cursor:default;opacity:var(--faye-ui-opacity-disabled)}
 @media(pointer:coarse){.faye-ui-rating{--faye-ui-rating-cell:44px}}
 }

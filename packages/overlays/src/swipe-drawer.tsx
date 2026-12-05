@@ -2,7 +2,8 @@
 import { Drawer as Base } from '@base-ui/react/drawer';
 import { createContext, useCallback, useContext, useState, type ComponentProps } from 'react';
 import { styledPart } from '@fayegram-ai/provider/parts';
-import { PortalTheme, useEnvironment } from '@fayegram-ai/provider/provider';
+import { PortalTheme } from '@fayegram-ai/provider/provider';
+import { useEnvironment } from '@fayegram-ai/provider/context';
 import './swipe-drawer.css';
 import { dismissPart } from './_dismiss.js';
 import { useModalScrollLock } from './_scroll-lock.js';

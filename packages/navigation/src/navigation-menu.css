@@ -1,3 +1,4 @@
+@import "@fayegram-ai/tokens/direction.css";
 @layer faye-ui.components{.faye-ui-navigation-menu-list{display:flex;align-items:center;gap:var(--faye-ui-space-1);list-style:none;padding:0;margin:0}.faye-ui-navigation-menu-trigger,.faye-ui-navigation-menu-link{box-sizing:border-box;display:inline-flex;align-items:center;gap:calc(var(--faye-ui-space-1) + var(--faye-ui-space-half));border:0;background:transparent;color:var(--faye-ui-color-text);font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);text-decoration:none;min-block-size:var(--faye-ui-control-md);padding:0 var(--faye-ui-space-2);border-radius:var(--faye-ui-radius-control)}.faye-ui-navigation-menu-positioner{z-index:calc(var(--faye-ui-z-dropdown) + var(--faye-ui-layer-offset,0))}.faye-ui-navigation-menu-popup{background:var(--faye-ui-color-raised);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-radius:var(--faye-ui-radius-panel);box-shadow:var(--faye-ui-shadow-overlay);overflow:hidden;transition:width var(--faye-ui-motion-normal),height var(--faye-ui-motion-normal),opacity var(--faye-ui-motion-normal)}.faye-ui-navigation-menu-content{padding:var(--faye-ui-space-4)}.faye-ui-navigation-menu-popup:is([data-starting-style],[data-ending-style]){opacity:0}}
 
 @layer faye-ui.components {
@@ -18,5 +19,16 @@
 .faye-ui-navigation-menu-link[data-tone=accent]{color:var(--faye-ui-color-accent-text)}
 .faye-ui-navigation-menu-trigger[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
 .faye-ui-navigation-menu-link[data-tone=danger]{color:var(--faye-ui-color-danger-text)}
-@media(pointer:coarse){.faye-ui-navigation-menu-trigger[data-size],.faye-ui-navigation-menu-trigger,.faye-ui-navigation-menu-link[data-size],.faye-ui-navigation-menu-link{min-block-size:44px;min-inline-size:44px}}
+.faye-ui-navigation-menu-popup{--faye-ui-arrow-background:var(--faye-ui-color-raised)}
+.faye-ui-navigation-menu-popup:has(.faye-ui-navigation-menu-arrow){transform:none}
+.faye-ui-navigation-menu-arrow{inline-size:12px;block-size:6px;pointer-events:none;fill:var(--faye-ui-arrow-background,var(--faye-ui-color-raised))}
+.faye-ui-navigation-menu-arrow:empty{overflow:hidden}
+.faye-ui-navigation-menu-arrow:empty::before{content:"";position:absolute;left:2px;top:-4px;box-sizing:border-box;width:8px;height:8px;transform:rotate(45deg);background:var(--faye-ui-arrow-background,var(--faye-ui-color-raised));border-right:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-bottom:var(--faye-ui-border-width) solid var(--faye-ui-color-border)}
+.faye-ui-navigation-menu-arrow[data-side=top]{bottom:-5px}
+.faye-ui-navigation-menu-arrow[data-side=bottom]{top:-5px;transform:rotate(180deg)}
+.faye-ui-navigation-menu-arrow[data-side=left]{right:-8px;transform:rotate(-90deg)}
+.faye-ui-navigation-menu-arrow[data-side=right]{left:-8px;transform:rotate(90deg)}
+.faye-ui-navigation-menu-arrow[data-side=inline-start]{inset-inline-end:-8px;transform:rotate(calc(-90deg * var(--faye-ui-direction-sign,1)))}
+.faye-ui-navigation-menu-arrow[data-side=inline-end]{inset-inline-start:-8px;transform:rotate(calc(90deg * var(--faye-ui-direction-sign,1)))}
+@media(pointer:coarse){.faye-ui-navigation-menu-trigger{min-block-size:max(44px,var(--faye-ui-control-md))}.faye-ui-navigation-menu-link{min-block-size:max(44px,var(--faye-ui-control-md))}.faye-ui-navigation-menu-trigger[data-size=sm]{min-block-size:max(44px,var(--faye-ui-control-sm))}.faye-ui-navigation-menu-link[data-size=sm]{min-block-size:max(44px,var(--faye-ui-control-sm))}.faye-ui-navigation-menu-trigger[data-size=md]{min-block-size:max(44px,var(--faye-ui-control-md))}.faye-ui-navigation-menu-link[data-size=md]{min-block-size:max(44px,var(--faye-ui-control-md))}.faye-ui-navigation-menu-trigger[data-size=lg]{min-block-size:max(44px,var(--faye-ui-control-lg))}.faye-ui-navigation-menu-link[data-size=lg]{min-block-size:max(44px,var(--faye-ui-control-lg))}.faye-ui-navigation-menu-trigger,.faye-ui-navigation-menu-link{min-inline-size:44px}}
 }

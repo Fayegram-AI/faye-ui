@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import { Toast } from '@fayegram-ai/feedback/toast';
 import { Spinner } from '@fayegram-ai/feedback/loading';
 export type ToastPlacement = 'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end';

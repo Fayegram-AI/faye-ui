@@ -1,7 +1,7 @@
 'use client';
 import { useId, type FieldsetHTMLAttributes } from 'react';
 import { defaultAccessibility, resolveAccessibility, type AccessibilityPreferences as AccessibilityValues } from '@fayegram-ai/contracts/accessibility';
-import { useEnvironment } from '@fayegram-ai/provider/provider';
+import { useEnvironment } from '@fayegram-ai/provider/context';
 import type { MessageKey } from '@fayegram-ai/provider/messages';
 import { NativeSelect } from '@fayegram-ai/controls/native-select';
 import { Button } from '@fayegram-ai/controls/button';

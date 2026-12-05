@@ -1,3 +1,4 @@
+@import "@fayegram-ai/tokens/direction.css";
 @layer faye-ui.components {
  .faye-ui-switch-root{box-sizing:border-box;inline-size:var(--faye-ui-size-switch-width);block-size:var(--faye-ui-size-switch-height);min-block-size:calc(var(--faye-ui-size-switch-thumb) + 2 * (var(--faye-ui-space-half) + var(--faye-ui-border-width)));display:inline-flex;align-items:center;padding:var(--faye-ui-space-half);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-full);background:var(--faye-ui-color-border-strong);cursor:pointer;position:relative;flex-shrink:0}
  .faye-ui-switch-root::before{content:"";position:absolute;inset:-4px}.faye-ui-switch-root[data-checked]{background:var(--faye-ui-color-accent);border-color:var(--faye-ui-color-accent-text)}

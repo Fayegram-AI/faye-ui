@@ -2,7 +2,7 @@
 import { ArrowLeft, ArrowRight } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/provider';
+import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import { Checkbox } from '@fayegram-ai/controls/checkbox';
 import { ControlLabel } from '@fayegram-ai/controls/field-layout';
 import { Button } from '@fayegram-ai/controls/button';
@@ -86,7 +86,7 @@ export function TransferList(input: TransferListProps) {
     const list = (entries: readonly TransferItem[], label: string, side: 'available' | 'chosen') => {
         const enabled = entries.filter(item => !item.disabled), selectedCount = enabled.filter(item => checked.has(item.id)).length;
         const labelId = `${id}-${side}-select-all`;
-        return <fieldset disabled={disabled}><legend>{label} <span>({entries.length})</span></legend>
+        return <fieldset className="faye-ui-transfer-panel" disabled={disabled}><legend>{label} <span>({entries.length})</span></legend>
             {showSelectAll && <ControlLabel className="faye-ui-transfer-select-all" controlId={labelId} disabled={disabled || !enabled.length} label={<span className="faye-ui-transfer-selection-summary"><span>{getSelectAllLabel(label)}</span><span className="faye-ui-transfer-count" aria-hidden="true">{selectedCount}/{enabled.length}</span></span>}>{attrs => <Checkbox.Root {...attrs} checked={enabled.length > 0 && selectedCount === enabled.length} indeterminate={selectedCount > 0 && selectedCount < enabled.length} onCheckedChange={active => { pending.current = undefined; setChecked(previous => {
                 const next = new Set(previous); for (const item of enabled) active ? next.add(item.id) : next.delete(item.id); return next;
             }); }}><Checkbox.Indicator/></Checkbox.Root>}</ControlLabel>}
