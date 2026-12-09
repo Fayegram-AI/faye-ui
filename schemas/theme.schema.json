@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FayeUITheme",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "tokens"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+      "maxLength": 100,
+      "not": {
+        "enum": [
+          "constructor",
+          "prototype"
+        ]
+      }
+    },
+    "tokens": {
+      "$ref": "#/$defs/tokenSet"
+    },
+    "schemes": {
+      "type": "object",
+      "properties": {
+        "light": {
+          "$ref": "#/$defs/tokenSet"
+        },
+        "dark": {
+          "$ref": "#/$defs/tokenSet"
+        }
+      },
+      "additionalProperties": false
+    },
+    "densities": {
+      "type": "object",
+      "properties": {
+        "comfortable": {
+          "$ref": "#/$defs/tokenSet"
+        },
+        "compact": {
+          "$ref": "#/$defs/tokenSet"
+        }
+      },
+      "additionalProperties": false
+    },
+    "axes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+        "maxLength": 100,
+        "not": {
+          "enum": [
+            "constructor",
+            "prototype",
+            "scheme",
+            "density",
+            "direction",
+            "theme"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "default",
+          "values"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "default": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 100,
+            "not": {
+              "enum": [
+                "constructor",
+                "prototype"
+              ]
+            }
+          },
+          "values": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+              "maxLength": 100,
+              "not": {
+                "enum": [
+                  "constructor",
+                  "prototype"
+                ]
+              }
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/tokenSet"
+            }
+          }
+        }
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "when",
+          "tokens"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+            "maxLength": 100,
+            "not": {
+              "enum": [
+                "constructor",
+                "prototype"
+              ]
+            }
+          },
+          "when": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "scheme": {
+                "enum": [
+                  "light",
+                  "dark"
+                ]
+              },
+              "density": {
+                "enum": [
+                  "comfortable",
+                  "compact"
+                ]
+              },
+              "axes": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                  "maxLength": 100,
+                  "not": {
+                    "enum": [
+                      "constructor",
+                      "prototype",
+                      "scheme",
+                      "density",
+                      "direction",
+                      "theme"
+                    ]
+                  }
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                  "maxLength": 100,
+                  "not": {
+                    "enum": [
+                      "constructor",
+                      "prototype"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "tokens": {
+            "$ref": "#/$defs/tokenSet"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "tokenSet": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "$type",
+          "$value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "$type": {
+            "enum": [
+              "color",
+              "length",
+              "duration",
+              "number",
+              "fontFamily",
+              "fontWeight",
+              "shadow",
+              "easing",
+              "string"
+            ]
+          },
+          "$value": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "$ref"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "$ref": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+                    "maxLength": 100,
+                    "not": {
+                      "enum": [
+                        "constructor",
+                        "prototype"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+        "maxLength": 100,
+        "not": {
+          "enum": [
+            "constructor",
+            "prototype"
+          ]
+        }
+      }
+    }
+  }
+}

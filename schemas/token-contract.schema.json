@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Faye UI token-contract",
+  "type": "object",
+  "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+    "maxLength": 100,
+    "not": {
+      "enum": [
+        "constructor",
+        "prototype"
+      ]
+    }
+  },
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "enum": [
+          "color",
+          "length",
+          "duration",
+          "number",
+          "fontFamily",
+          "fontWeight",
+          "shadow",
+          "easing",
+          "string"
+        ]
+      },
+      "description": {
+        "type": "string"
+      },
+      "runtime": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "type",
+      "description"
+    ],
+    "additionalProperties": false
+  }
+}

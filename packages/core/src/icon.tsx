@@ -5,7 +5,7 @@ import './icon.css';
 export interface IconBaseProps extends Omit<SVGProps<SVGSVGElement>, 'children'> {
     size?: 'xs' | 'sm' | 'md' | 'lg';
     label?: string;
-    /** Mirrors artwork in RTL without changing the outer SVG positioning transform. */
+    /** Flip directional artwork horizontally in right-to-left layouts. */
     mirrorInRtl?: boolean;
 }
 export type IconProps = IconBaseProps & (

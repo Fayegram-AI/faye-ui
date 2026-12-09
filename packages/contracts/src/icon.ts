@@ -1,4 +1,4 @@
-/** Portable icon data. Structurally accepts upstream Lucide data without React. */
+/** A string, number, or boolean used in a portable icon definition. */
 export type IconAttribute = string | number | boolean;
 export type IconAttributes = Readonly<Record<string, IconAttribute>>;
 export type IconNode = readonly [tag: string, attributes: IconAttributes, children?: readonly IconNode[]];

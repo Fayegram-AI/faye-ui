@@ -33,4 +33,4 @@ UI components support themes, density, direction, keyboard navigation, focus beh
 
 ## License
 
-MIT. The included `LICENSE` retains applicable third-party icon notices.
+MIT. See the included `LICENSE` for terms and notices.

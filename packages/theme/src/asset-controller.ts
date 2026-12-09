@@ -30,8 +30,8 @@ function normalizeIntegrity(value: unknown): string | undefined {
     return [...new Set(tokens)].join(' ');
 }
 const cancelled = () => new DOMException('Theme request was superseded or disposed', 'AbortError');
-/** Latest-request-wins, including preparers that ignore AbortSignal. Late resources
- * are disposed, never activated. Callbacks cannot reenter a synchronous ownership transition.
+/** Load themes on demand. The newest request cancels any earlier pending request and releases its resources.
+ * Schedule further controller calls after activation, cancellation, or cleanup callbacks return.
  */
 export function createThemeAssetController(options: {
     initialId: string;

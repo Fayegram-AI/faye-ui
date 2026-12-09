@@ -1,5 +1,5 @@
 import { createStyleCollector, type StyleEntry } from './registry.js';
-/** Precollect before first flush. Suspended dynamic rules need a framework-specific flush adapter. */
+/** Render collected styles in server HTML. Collect the entries before streaming the response. */
 export function CollectedStyles({ entries, nonce }: {
     entries: readonly StyleEntry[];
     nonce?: string;

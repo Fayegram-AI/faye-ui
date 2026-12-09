@@ -11,7 +11,11 @@ const DescriptionContext = createContext<{
     descriptionId?: string;
     register: (id: string | undefined) => void;
 } | undefined>(undefined);
-const AccessibleRoot: typeof Base.Root = props => {
+interface TooltipRootProps<Payload> extends Base.Root.Props<Payload> {
+    /** Close a hover-opened tooltip when the pointer leaves its trigger for the popup. */
+    disableHoverablePopup?: boolean | undefined;
+}
+const AccessibleRoot = <Payload,>(props: TooltipRootProps<Payload>) => {
     const generatedId = useId(), [descriptionId, register] = useState<string | undefined>(undefined);
     const value = useMemo(() => ({ generatedId, descriptionId, register }), [generatedId, descriptionId]);
     return <DescriptionContext.Provider value={value}><Base.Root {...props}/></DescriptionContext.Provider>;

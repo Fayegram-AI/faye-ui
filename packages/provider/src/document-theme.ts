@@ -33,8 +33,8 @@ interface VariableRecord {
     applied: VariableValue;
 }
 const equal = (a: VariableValue, b: VariableValue) => a.value === b.value && a.priority === b.priority && a.present === b.present;
-/** One document/scope owner, with diffed writes and compare-before-restore cleanup.
- * Host writes made after the last Faye UI update are not silently undone on disposal.
+/** Apply a theme to a document element. Create one lease for each target element.
+ * Dispose the lease to restore previous values while preserving changes made by your application after the last theme update.
  */
 export function createDocumentTheme(target: HTMLElement): DocumentThemeLease {
     const element: ThemeTarget = target;

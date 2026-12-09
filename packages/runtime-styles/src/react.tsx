@@ -8,7 +8,7 @@ interface RuntimeContext {
     };
 }
 const RegistryContext = createContext<RuntimeContext | null>(null);
-/** Explicit ownership. A server collector is request-local and only used during server rendering. */
+/** Supply a collector for each server render and a registry for browser styles. */
 export function RuntimeStyleProvider({ registry, collector, children }: RuntimeContext & {
     children: ReactNode;
 }) {

@@ -12,7 +12,7 @@ export function resolveTheme(definition: ThemeDefinition, options: ThemeContextO
     const context = selectContext(checked, options);
     return deepFreeze({ schemaVersion: 1, id: checked.id, ...context, ...resolveSet(contextualTokens(checked, context)) });
 }
-/** Resolve the complete, bounded context matrix in one validation pass. */
+/** Resolve token values for every scheme, density, and named axis combination. */
 export function resolveThemeContexts(definition: ThemeDefinition, schema: TokenContract = defaultContract): readonly ResolvedTheme[] {
     const contexts: ResolvedTheme[] = [];
     validateDefinition(definition, schema, (context, resolved) => {

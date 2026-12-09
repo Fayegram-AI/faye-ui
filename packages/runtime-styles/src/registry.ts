@@ -1,5 +1,5 @@
 import { assertIdentifier, type CompiledSheet } from '@fayegram-ai/contracts';
-/** Style identities include the component as well as the independently authored sheet. */
+/** Create a style entry for a compiled sheet. Sheet IDs are scoped to their component. */
 export function styleEntryForSheet(sheet: CompiledSheet, order = 0): StyleEntry {
     assertIdentifier(sheet.profile.id, 'sheet.profile.id');
     assertIdentifier(sheet.profile.component, 'sheet.profile.component');
@@ -18,7 +18,7 @@ export interface StyleEntry {
     readonly css: string;
     readonly order: number;
 }
-/** Construct one collector per request. It never reads the document or shares mutable global state. */
+/** Create one collector per request to collect styles during server rendering. */
 export function createStyleCollector() {
     const entries = new Map<string, StyleEntry>();
     return {
@@ -121,7 +121,7 @@ export function createStyleRegistry(container: HTMLElement, nonce?: string): Sty
         },
     };
 }
-/** Streaming cannot retroactively reorder prior HTML. Reject late precedence regressions. */
+/** Collect styles in order while streaming. Adding a new style before an already flushed style throws. */
 export function createStreamingStyleCollector() {
     const collector = createStyleCollector(), flushed = new Set<string>();
     let last: StyleEntry | undefined;

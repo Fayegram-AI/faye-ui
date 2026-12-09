@@ -138,7 +138,7 @@ export function ThemeScope({ accessibility, interaction, scheme, density, direct
     const localSettings = useMemo(() => mergeComponentSettings(mode === 'isolate' ? {} : parentSettings, settings ?? emptySettings), [mode, parentSettings, settings]);
     return <InteractionContext.Provider value={interactionValue}><SettingsContext.Provider value={localSettings}><ConfigurationContext.Provider value={configuration}><VisualContext.Provider value={visual}><DirectionProvider direction={visual.direction}><div {...props} {...axisAttributes(visual.axes)} {...accessibilityAttributes(visual.accessibility)} data-faye-ui-system-contrast={visual.systemContrast} data-faye-ui-motion={visual.motion === 'reduced' ? 'reduced' : undefined} className={['faye-ui-root', className].filter(Boolean).join(' ')} data-faye-ui-theme={visual.themeId} data-faye-ui-scheme={visual.scheme} data-faye-ui-density={visual.density} data-faye-ui-isolate={visual.isolate || undefined} dir={visual.direction} style={{ ...visual.variables, ...style } as CSSProperties}>{children}</div></DirectionProvider></VisualContext.Provider></ConfigurationContext.Provider></SettingsContext.Provider></InteractionContext.Provider>;
 }
-/** Preserve the active theme in a portal. */
+/** Preserve the active theme and accessibility preferences in a portal. */
 export function PortalTheme({ children }: {
     children: ReactNode;
 }) {

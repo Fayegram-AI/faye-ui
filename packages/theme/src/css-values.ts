@@ -139,7 +139,7 @@ export function isCSSEasing(value: string): boolean {
     return !!steps && Number.isSafeInteger(Number(steps[1])) && Number(steps[1]) >= (steps[2] === 'jump-none' ? 2 : 1);
 }
 const systemColors = /^(?:transparent|currentColor|black|white|Canvas|CanvasText|Highlight|HighlightText|ButtonText|ButtonFace|ButtonBorder|GrayText|LinkText|VisitedText|ActiveText|SelectedItem|SelectedItemText)$/i;
-/** Closed, numeric CSS Color 4 subset. Unresolved expressions belong in trusted sheets, not portable token files. */
+/** Validate color values for theme token files. Use component sheets for CSS expressions such as `var()`. */
 export function isCSSColor(value: string): boolean {
     if (typeof value !== 'string' || value.length > 2048)
         return false;

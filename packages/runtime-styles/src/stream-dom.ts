@@ -1,5 +1,5 @@
 import { createStyleCollector, createStyleRegistry, type StyleRegistry, type StyleEntry } from './registry.js';
-/** Hoist only explicitly owned streamed tags. Never move unrelated nested theme registries. */
+/** Collect an owner's streamed styles in the specified container. */
 export function createStreamingDOMRegistry(container: HTMLElement, owner: string, nonce?: string): StyleRegistry {
     if (typeof owner !== 'string' || !owner || owner.length > 256)
         throw new TypeError('Invalid streaming registry owner');

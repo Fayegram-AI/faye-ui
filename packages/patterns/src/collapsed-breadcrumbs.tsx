@@ -10,7 +10,7 @@ export interface CollapsedBreadcrumbsProps extends BreadcrumbsProps {
     afterCollapse?: number;
     expandLabel?: string;
 }
-/** Hidden ancestors remain navigable; Menu restores focus to the expansion control. */
+/** Show hidden breadcrumbs in a menu that returns focus to the expansion control when it closes. */
 export function CollapsedBreadcrumbs({ items, maxItems = 4, beforeCollapse = 1, afterCollapse = 1, expandLabel = 'Show hidden path', ...props }: CollapsedBreadcrumbsProps) {
     if (![maxItems,beforeCollapse,afterCollapse].every(Number.isSafeInteger) || beforeCollapse < 1 || afterCollapse < 1 || maxItems < beforeCollapse + afterCollapse + 1) throw new RangeError('Invalid breadcrumb collapse counts');
     if (items.length <= maxItems) return <Breadcrumbs {...props} items={items}/>;

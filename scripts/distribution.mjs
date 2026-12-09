@@ -1,9 +1,33 @@
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 export const distributionName = '@fayegram-ai/faye-ui';
 export const distributionDirectory = 'packages/faye-ui';
 export const moduleEntry = (name, key = '.') => `${distributionName}/${name}${key === '.' ? '' : key.slice(1)}`;
+
+/** Remove workspace flags and scripts from the installable package. */
+export function distributionManifest(manifest) {
+    const { private: workspaceOnly, scripts, ...publicManifest } = manifest;
+    return publicManifest;
+}
+
+/** Pack the compiled modules and consumer documentation in a temporary directory. */
+export async function packDistribution(root, destination) {
+    const source = path.join(root, distributionDirectory);
+    const staging = await fs.mkdtemp(path.join(os.tmpdir(), 'faye-ui-package-'));
+    try {
+        const manifest = distributionManifest(JSON.parse(await fs.readFile(path.join(source, 'package.json'), 'utf8')));
+        await fs.writeFile(path.join(staging, 'package.json'), JSON.stringify(manifest, null, 2) + '\n');
+        for (const entry of ['dist', 'README.md', 'LICENSE'])
+            await fs.cp(path.join(source, entry), path.join(staging, entry), { recursive: true });
+        return JSON.parse(execFileSync('npm', ['pack', staging, '--ignore-scripts', '--pack-destination', destination, '--json'],
+            { cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }));
+    } finally {
+        await fs.rm(staging, { recursive: true, force: true });
+    }
+}
 
 /** Rewrite workspace references into self-references of the shipped package. */
 export function distributionImports(source, modules) {
@@ -44,9 +68,13 @@ export async function buildDistribution(root, modules) {
         }
         for (const entry of module.sideEffects || []) if (entry.startsWith('./dist/')) sideEffects.add(`./dist/${name}/${entry.slice(7)}`);
         for (const file of await walk(path.join(source,'dist'))) {
+            if (file.endsWith('.map')) continue;
             const target = path.join(directory,'dist',name,path.relative(path.join(source,'dist'),file));
             await fs.mkdir(path.dirname(target),{recursive:true});
-            if (/\.(?:js|ts|css)$/.test(file)) await fs.writeFile(target,distributionImports(await fs.readFile(file,'utf8'),modules));
+            if (/\.(?:js|ts|css)$/.test(file)) {
+                const text = (await fs.readFile(file, 'utf8')).replace(/\r?\n\/\/# sourceMappingURL=[^\r\n]*(?=\r?\n?$)/, '');
+                await fs.writeFile(target, distributionImports(text, modules));
+            }
             else await fs.copyFile(file,target);
         }
     }

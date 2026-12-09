@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FayeUIMessageCatalog",
+  "description": "Structural versioned catalog. Runtime validation also checks canonical tags and exact source placeholder names.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "locale",
+    "revision",
+    "messages"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100,
+      "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "messages": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "accessibilityPreferences",
+          "add",
+          "allRows",
+          "automatic",
+          "available",
+          "chosen",
+          "clearRating",
+          "close",
+          "closeDialog",
+          "commands",
+          "contrast",
+          "dismissNotification",
+          "everyFocus",
+          "firstPage",
+          "focusIndicators",
+          "higherContrast",
+          "interactionHints",
+          "keyboardFocus",
+          "lastPage",
+          "motion",
+          "moveSelected",
+          "moved",
+          "nextPage",
+          "noCommands",
+          "noItems",
+          "page",
+          "pagination",
+          "previousPage",
+          "range",
+          "ratingValue",
+          "reducedMotion",
+          "remove",
+          "removeItem",
+          "resetAccessibility",
+          "rowsPerPage",
+          "searchCommands",
+          "selectAll",
+          "systemPreference",
+          "tablePagination",
+          "unknown"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "pattern": "^[^<>]+$"
+      }
+    }
+  }
+}

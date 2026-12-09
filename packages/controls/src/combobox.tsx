@@ -16,6 +16,15 @@ function Clear(props: ComponentProps<typeof Base.Clear>) { const readOnly = useC
 function Input(props: ComponentProps<typeof Base.Input>) { return <Base.Input {...props} ref={useHydrationInputRef(props.ref)}/>; }
 function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
 function ChipRemove({ children, ...props }: ComponentProps<typeof Base.ChipRemove>) { const { message } = useEnvironment(); return <Base.ChipRemove aria-label={children === undefined ? message('removeItem') : undefined} {...props}>{children === undefined ? <ClearIndicator/> : children}</Base.ChipRemove>; }
+/**
+ * Filter a list and select one or more values.
+ * @property Root.filter Match each item against the input query. Pass `null` when your application supplies already filtered items.
+ * @property Root.filteredItems Override the list with filtered results. Keep the same flat or grouped structure as `items` and omit nullish entries. Use `Combobox.useFilter()` for locale-aware filtering.
+ * @property Root.items Provide a flat list or groups containing items. Omit nullish entries.
+ * @property Root.isItemEqualToValue Compare an item with the selected value. The default uses `Object.is`. Supply this function when equivalent objects can have different references.
+ * @property Root.itemToStringLabel Convert an object value to the label shown in the input. Objects with `value` and `label` use `label` by default.
+ * @property Root.itemToStringValue Convert an object value to the string submitted with the form. Objects with `value` and `label` use `value` by default.
+ */
 export const Combobox = {
     Root,
     List: Base.List,

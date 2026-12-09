@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Faye UI sheet-patch",
+  "type": "object",
+  "properties": {
+    "defaults": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      },
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+        "maxLength": 100,
+        "not": {
+          "enum": [
+            "constructor",
+            "prototype"
+          ]
+        }
+      }
+    },
+    "removeDefaults": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+        "maxLength": 100,
+        "not": {
+          "enum": [
+            "constructor",
+            "prototype"
+          ]
+        }
+      },
+      "uniqueItems": true
+    },
+    "removeRules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+        "maxLength": 100,
+        "not": {
+          "enum": [
+            "constructor",
+            "prototype"
+          ]
+        }
+      },
+      "uniqueItems": true
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+            "maxLength": 100,
+            "not": {
+              "enum": [
+                "constructor",
+                "prototype"
+              ]
+            }
+          },
+          "part": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 100,
+            "not": {
+              "enum": [
+                "constructor",
+                "prototype"
+              ]
+            }
+          },
+          "when": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+              "maxLength": 100,
+              "not": {
+                "enum": [
+                  "constructor",
+                  "prototype"
+                ]
+              }
+            }
+          },
+          "state": {
+            "enum": [
+              "hover",
+              "active",
+              "focus-visible",
+              "disabled",
+              "checked",
+              "selected",
+              "open",
+              "invalid"
+            ]
+          },
+          "breakpoint": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 100,
+            "not": {
+              "enum": [
+                "constructor",
+                "prototype"
+              ]
+            }
+          },
+          "container": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "not": {
+                  "enum": [
+                    "none",
+                    "normal"
+                  ]
+                }
+              },
+              "minWidth": {
+                "type": "string",
+                "pattern": "^(?:0|[0-9]+(?:\\.[0-9]+)?(?:px|rem|em))$"
+              },
+              "maxWidth": {
+                "type": "string",
+                "pattern": "^(?:0|[0-9]+(?:\\.[0-9]+)?(?:px|rem|em))$"
+              }
+            },
+            "required": [],
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "minWidth"
+                ]
+              },
+              {
+                "required": [
+                  "maxWidth"
+                ]
+              }
+            ]
+          },
+          "declarations": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+                      "maxLength": 100,
+                      "not": {
+                        "enum": [
+                          "constructor",
+                          "prototype"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "token"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "media": {
+            "enum": [
+              "print",
+              "screen"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "part",
+          "declarations"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}
