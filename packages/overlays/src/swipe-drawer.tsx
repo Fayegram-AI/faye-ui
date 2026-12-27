@@ -1,9 +1,8 @@
 'use client';
 import { Drawer as Base } from '@base-ui/react/drawer';
-import { createContext, useCallback, useContext, useState, type ComponentProps } from 'react';
+import { createContext, useContext, useState, type ComponentProps } from 'react';
 import { styledPart } from '@fayegram-ai/provider/parts';
-import { PortalTheme } from '@fayegram-ai/provider/provider';
-import { useEnvironment } from '@fayegram-ai/provider/context';
+import { useThemedPortalProps } from '@fayegram-ai/provider/provider';
 import './swipe-drawer.css';
 import { dismissPart } from './_dismiss.js';
 import { useModalScrollLock } from './_scroll-lock.js';
@@ -15,15 +14,14 @@ const Root: typeof Base.Root = ({ modal = true, open, defaultOpen = false, onOpe
         if (!details.isCanceled) setUncontrolled(next);
     }}/></ModalContext.Provider>;
 };
-function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) {
-    const environment = useEnvironment(), modal = useContext(ModalContext);
-    const target = container ?? environment.portalContainer ?? environment.ownerDocument?.body;
-    const owner = useCallback(() => {
-        const node = target && 'current' in target ? target.current : target;
-        return node?.ownerDocument ?? environment.ownerDocument;
-    }, [target, environment.ownerDocument]);
-    useModalScrollLock(modal, owner);
-    return <Base.Portal {...props} container={target}><PortalTheme>{modal && <div className="faye-ui-swipe-drawer-shield" aria-hidden="true"/>}{children}</PortalTheme></Base.Portal>;
+function Portal(props: ComponentProps<typeof Base.Portal>) {
+    const modal = useContext(ModalContext);
+    const portal = useThemedPortalProps({
+        ...props,
+        children: <>{modal && <div className="faye-ui-swipe-drawer-shield" aria-hidden="true"/>}{props.children}</>,
+    });
+    useModalScrollLock(modal && portal.container !== null, portal.container?.ownerDocument);
+    return <Base.Portal {...portal}/>;
 }
 /** A drawer with swipe dismissal and snap points. Its position follows the swipe direction. */
 export const SwipeDrawer = {

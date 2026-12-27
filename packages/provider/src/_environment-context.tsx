@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, useMemo, type CSSProperties } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, type CSSProperties, type RefObject } from 'react';
 import { createMessageFormatter, type MessageFormatter } from './messages.js';
 import type { AxisSelection } from '@fayegram-ai/contracts/scope';
 import type { Scheme, Density, Direction } from '@fayegram-ai/contracts';
@@ -40,6 +40,26 @@ export const EnvironmentContext = /* @__PURE__ */ createContext<Environment & {
     message: MessageFormatter;
 }>({ locale: 'en', message: /* @__PURE__ */ createMessageFormatter() });
 export function useEnvironment() { return useContext(EnvironmentContext); }
+
+type PortalTarget = HTMLElement | ShadowRoot;
+type PortalRef = RefObject<PortalTarget | null>;
+/** A portal host, a ref to its host, or null while the host is unavailable. */
+export type PortalContainer = PortalTarget | PortalRef | null;
+
+/** Resolve the portal host after React attaches ancestor refs. Passing null
+ * waits for a host, while an omitted container uses the current environment. */
+export function usePortalContainer(container?: PortalContainer) {
+    const environment = useEnvironment();
+    const ref = container && 'current' in container ? container : null;
+    const [resolved, setResolved] = useState<{ ref: PortalRef; node: PortalTarget | null }>();
+    useEffect(() => {
+        // A parent may replace the element while retaining the same ref.
+        if (ref && (ref !== resolved?.ref || ref.current !== resolved.node)) setResolved({ ref, node: ref.current });
+    });
+    if (container === undefined) return environment.portalContainer ?? environment.ownerDocument?.body;
+    if (!container || !('current' in container)) return container;
+    return resolved?.ref === container ? resolved.node : null;
+}
 export function useVisualScope(): VisualScope {
     const scope = useContext(VisualContext);
     const document = useEnvironment().ownerDocument ?? globalThis.document;

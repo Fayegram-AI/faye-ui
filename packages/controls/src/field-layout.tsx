@@ -63,6 +63,6 @@ export function ControlLabel({ label, description, controlId, describedBy, disab
     const hasDescription = description != null && typeof description !== 'boolean';
     return <label {...props} htmlFor={id} className={['faye-ui-control-label', className].filter(Boolean).join(' ')} data-disabled={disabled || undefined}>
         <span className="faye-ui-control-label-control">{children({ id, 'aria-labelledby': `${id}-label`, 'aria-describedby': [describedBy, hasDescription ? `${id}-description` : ''].filter(Boolean).join(' ') || undefined, disabled })}</span>
-        <span className="faye-ui-control-label-copy"><span id={`${id}-label`}>{label}</span>{hasDescription && <span className="faye-ui-control-label-description" id={`${id}-description`}>{description}</span>}</span>
+        <span className="faye-ui-control-label-copy"><span data-faye-ui-text id={`${id}-label`}>{label}</span>{hasDescription && <span data-faye-ui-text className="faye-ui-control-label-description" id={`${id}-description`}>{description}</span>}</span>
     </label>;
 }

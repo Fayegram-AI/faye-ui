@@ -11,6 +11,20 @@
  @media(prefers-reduced-motion:reduce){:where(.faye-ui-root) *{scroll-behavior:auto!important}}
 }
 
+/* Determine reading order per paragraph, without splitting sentences at
+   inline formatting. A standalone label can mark its text boundary even if
+   it uses a span for layout. Editors, code and explicit directions own theirs. */
+@layer faye-ui.reset {
+    @scope (.faye-ui-auto-text) to ([dir]:not([data-faye-ui-theme]), [contenteditable], pre, code, kbd, samp, bdi, bdo) {
+        :where(h1, h2, h3, h4, h5, h6, p, label, legend, li, dt, dd, [role=tooltip], .faye-ui-text, [data-faye-ui-text],
+            :is(div, aside, [role=status], [role=alert]):not(:empty, :has(> *))) {
+            unicode-bidi: plaintext;
+            text-align: -webkit-match-parent;
+            text-align: match-parent;
+        }
+    }
+}
+
 @layer faye-ui.reset {
  @supports not (scrollbar-color: auto) {
   :where(html[data-faye-ui-scheme],.faye-ui-root,.faye-ui-root *)::-webkit-scrollbar{width:12px;height:12px}

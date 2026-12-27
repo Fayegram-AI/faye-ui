@@ -60,7 +60,9 @@ export function Presence({ present, keepMounted = false, appear = false, effect 
     const latestPresent = useRef(present); latestPresent.current = present;
     const callback = useRef(onExitComplete);
     useEffect(() => { callback.current = onExitComplete; }, [onExitComplete]);
-    useEffect(() => {
+    // Make a new entry available to the next keyboard event before paint.
+    // Waiting for a passive effect can send Tab past a still-hidden subtree.
+    useLayoutEffect(() => {
         // StrictMode replays effects; already-entered content must not replay an enter.
         if (present && rendered && phase === 'entered')
             return;

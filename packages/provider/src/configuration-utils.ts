@@ -4,10 +4,20 @@ export interface ComponentSettings {
     readonly component: string;
     readonly parts: Readonly<Record<string, Readonly<Record<string, unknown>>>>;
 }
-const instanceKeys = new Set(['id', 'name', 'ref', 'children', 'value', 'defaultValue', 'checked', 'defaultChecked', 'open', 'defaultOpen']);
+const instanceKeys = [
+    'id', 'name', 'ref', 'inputRef', 'actionsRef', 'children', 'value', 'defaultValue',
+    'inputValue', 'defaultInputValue', 'checked', 'defaultChecked', 'open', 'defaultOpen',
+] as const;
+const instanceKeySet: ReadonlySet<string> = new Set(instanceKeys);
+
+/** Shared settings can configure behavior, but each instance owns its identity, state and refs. */
+export type ComponentDefaults<Props> = {
+    [Key in keyof Props]?: Key extends typeof instanceKeys[number] ? never : Props[Key];
+};
+
 export function assertSettingsDefaults(defaults: Readonly<Record<string, unknown>>): void {
     for (const key of Object.keys(defaults))
-        if (instanceKeys.has(key))
+        if (instanceKeySet.has(key))
             throw new Error(`${key} is instance-owned and cannot be a global default`);
 }
 /** Undefined instance props inherit; null is an explicit override. Consumer events run first. */
@@ -59,9 +69,7 @@ export function mergeComponentSettings(base: Readonly<Record<string, ComponentSe
         const parts = { ...output[entry.component]?.parts };
         for (const [part, defaults] of Object.entries(entry.parts)) {
             assertIdentifier(part, 'settings.part');
-            for (const key of Object.keys(defaults))
-                if (instanceKeys.has(key))
-                    throw new Error(`${key} is instance-owned and cannot be a global default`);
+            assertSettingsDefaults(defaults);
             parts[part] = mergeConfiguredProps(parts[part], defaults);
         }
         output[entry.component] = { component: entry.component, parts };

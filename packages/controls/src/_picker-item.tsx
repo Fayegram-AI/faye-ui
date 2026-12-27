@@ -2,6 +2,27 @@
 import { useCallback, useEffect, useRef, type ComponentProps } from 'react';
 import { Combobox as Base } from '@base-ui/react/combobox';
 
+// Use native event identity to distinguish the opening release from later
+// gestures without retaining the event or subscribing every item to the root.
+const stationaryReleases = new WeakSet<MouseEvent>();
+
+/** An opening popup can place a highlighted option under a stationary pointer.
+ * A release there is part of the trigger press, not a drag onto the option. */
+export function observeOpeningPress({ button, clientX, clientY, view }: MouseEvent) {
+    if (button !== 0 || !view) return null;
+    const controller = new (view.document.defaultView?.AbortController ?? AbortController)();
+    const { signal } = controller;
+    const stop = () => controller.abort();
+    view.addEventListener('mouseup', release => {
+        if (release.button !== button) return;
+        if (release.clientX === clientX && release.clientY === clientY) stationaryReleases.add(release);
+        stop();
+    }, { capture: true, signal });
+    view.addEventListener('mousedown', stop, { capture: true, signal });
+    view.addEventListener('blur', stop, { signal });
+    return stop;
+}
+
 /** A touch tap commits through click; mouse dragging retains Base UI's mouseup path. */
 export function PickerItem({ onPointerDownCapture, onPointerCancel, onMouseUp, onClick, ...props }: ComponentProps<typeof Base.Item>) {
     const touch = useRef<{ id: number; dispose: () => void } | null>(null);
@@ -38,7 +59,7 @@ export function PickerItem({ onPointerDownCapture, onPointerCancel, onMouseUp, o
         onMouseUp?.(event);
         // Without the upstream pointerdown bookkeeping, a compatibility mouseup
         // could be mistaken for drag selection and commit again before click.
-        if (touch.current !== null) event.preventBaseUIHandler();
+        if (touch.current !== null || stationaryReleases.has(event.nativeEvent)) event.preventBaseUIHandler();
     }} onClick={event => {
         // Virtual activation is independent of an outstanding physical touch.
         if (event.detail > 0) release();

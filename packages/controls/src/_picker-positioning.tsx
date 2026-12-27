@@ -1,30 +1,18 @@
 'use client';
-import { createContext, createElement, useCallback, useContext, useLayoutEffect, useState, type ComponentType, type Ref } from 'react';
+import { createContext, createElement, useContext, useLayoutEffect, useState, type ComponentType, type Ref } from 'react';
 import type { Combobox } from '@base-ui/react/combobox';
 import { useComponentStyle } from '@fayegram-ai/provider/context';
+import { scopePositioner } from '@fayegram-ai/provider/parts';
+import { useNodeRef } from './_node-ref.js';
 import { pickerDetachedGap } from './_picker-attachment.js';
 
 type Offset = Combobox.Positioner.Props['sideOffset'];
-type PositionerProps = { sideOffset?: Offset; ref?: Ref<HTMLDivElement> };
+type PositionerProps = { sideOffset?: Offset; ref?: Ref<HTMLDivElement>; positionMethod?: 'absolute' | 'fixed' };
 type ArrowProps = { ref?: Ref<HTMLDivElement> };
-
-/** Preserve both object refs and React 19 callback-ref cleanup. */
-function useNodeRef(ref: Ref<HTMLDivElement> | undefined, register: (node: HTMLDivElement | null) => void) {
-    return useCallback((node: HTMLDivElement | null) => {
-        register(node);
-        const cleanup = typeof ref === 'function' ? ref(node) : undefined;
-        if (ref && typeof ref !== 'function') ref.current = node;
-        return () => {
-            register(null);
-            if (typeof cleanup === 'function') cleanup();
-            else if (typeof ref === 'function') ref(null);
-            else if (ref) ref.current = null;
-        };
-    }, [ref, register]);
-}
 
 /** Resolve the distance between the anchor and the popup. */
 export function pickerPositioning<P extends PositionerProps, A extends ArrowProps>(BasePositioner: ComponentType<P>, BaseArrow: ComponentType<A>, name: string) {
+    const Anchored = scopePositioner(BasePositioner);
     const ArrowContext = createContext<((node: HTMLDivElement | null) => void) | null>(null);
 
     function Positioner({ sideOffset = 'auto', ref, ...props }: Omit<P, 'sideOffset'> & {
@@ -74,7 +62,7 @@ export function pickerPositioning<P extends PositionerProps, A extends ArrowProp
         const offset = automatic ? (attachment === 'detached' ? pickerDetachedGap : 0) + (arrow ? clearance : 0) : sideOffset;
         // Restore the upstream prop shape after resolving our additional 'auto' value.
         const baseProps = { ...props, ref: positionerRef, sideOffset: offset, 'data-attachment': attachment } as unknown as P;
-        return <ArrowContext value={setArrow}>{createElement(BasePositioner, baseProps)}</ArrowContext>;
+        return <ArrowContext value={setArrow}>{createElement(Anchored, baseProps)}</ArrowContext>;
     }
 
     function Arrow({ ref, ...props }: A) {

@@ -1,4 +1,6 @@
-@layer faye-ui.components{.faye-ui-collapsible-panel{height:var(--collapsible-panel-height);overflow:hidden;transition:height var(--faye-ui-motion-normal) var(--faye-ui-motion-ease),opacity var(--faye-ui-motion-normal)}.faye-ui-collapsible-panel:is([data-starting-style],[data-ending-style]){height:0;opacity:0}.faye-ui-collapsible-trigger{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--faye-ui-space-1) + var(--faye-ui-space-half));padding:0 var(--faye-ui-space-2);font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);border:0;background:transparent;color:var(--faye-ui-color-text);cursor:pointer;min-block-size:var(--faye-ui-control-md)}}
+@import "./_disclosure-panel.css";
+
+@layer faye-ui.components{.faye-ui-collapsible-trigger{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--faye-ui-space-1) + var(--faye-ui-space-half));padding:0 var(--faye-ui-space-2);font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);border:0;background:transparent;color:var(--faye-ui-color-text);cursor:pointer;min-block-size:var(--faye-ui-control-md)}}
 
 @layer faye-ui.components {
  .faye-ui-collapsible-trigger[data-disabled]{opacity:var(--faye-ui-opacity-disabled);cursor:not-allowed}

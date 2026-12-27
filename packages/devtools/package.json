@@ -63,6 +63,7 @@
     "@fayegram-ai/core": "0.1.0",
     "@fayegram-ai/layout": "0.1.0",
     "@fayegram-ai/controls": "0.1.0",
+    "@fayegram-ai/hooks": "0.1.0",
     "@fayegram-ai/provider": "0.1.0"
   },
   "peerDependencies": {

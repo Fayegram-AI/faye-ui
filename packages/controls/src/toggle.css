@@ -6,11 +6,11 @@
  .faye-ui-toggle-root{transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),border-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease)}
 }
 
-/* A selected value remains identifiable after focus leaves, including on icon-only toggles. */
 @layer faye-ui.components {
     .faye-ui-toggle-root { position:relative }
-    .faye-ui-toggle-root[data-pressed]::after {
-        content:"";position:absolute;inset-inline:22%;inset-block-end:2px;
-        border-block-end:2px solid currentColor;pointer-events:none;
-    }
+}
+
+/* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
+@layer faye-ui.variants{
+.faye-ui-toggle-root[data-pressed]::after{content:"";position:absolute;inset-inline:22%;inset-block-end:clamp(0px,50% - 12px,2px);border-block-end:2px solid currentColor;pointer-events:none}
 }

@@ -7,6 +7,7 @@ export const selectDescriptor = {
         "trigger",
         "value",
         "icon",
+        "backdrop",
         "positioner",
         "popup",
         "arrow",

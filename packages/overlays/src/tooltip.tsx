@@ -1,9 +1,8 @@
 'use client';
 import { Tooltip as Base } from '@base-ui/react/tooltip';
-import { styledPart } from '@fayegram-ai/provider/parts';
+import { scopePositioner, styledPart } from '@fayegram-ai/provider/parts';
 import { createContext, forwardRef, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
-import { PortalTheme } from '@fayegram-ai/provider/provider';
-import { useEnvironment } from '@fayegram-ai/provider/context';
+import { useThemedPortalProps } from '@fayegram-ai/provider/provider';
 import './tooltip.css';
 import { usePopupScrollRef } from './_popup-scroll.js';
 const DescriptionContext = createContext<{
@@ -32,12 +31,14 @@ const AccessiblePopup: typeof Base.Popup = forwardRef<HTMLDivElement, ComponentP
     useEffect(() => { register?.(id); return () => register?.(undefined); }, [register, id]);
     return <Base.Popup {...props} ref={usePopupScrollRef(ref)} id={id} role={props.role ?? 'tooltip'}/>;
 });
-function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
+function Portal(props: ComponentProps<typeof Base.Portal>) {
+    return <Base.Portal {...useThemedPortalProps(props)}/>;
+}
 export const Tooltip = {
     Provider: Base.Provider,
     Root: AccessibleRoot,
     Trigger: styledPart(AccessibleTrigger, 'tooltip', 'trigger'),
-    Positioner: styledPart(Base.Positioner, 'tooltip', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),
+    Positioner: styledPart(scopePositioner(Base.Positioner), 'tooltip', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),
     Popup: styledPart(AccessiblePopup, 'tooltip', 'popup'),
     Arrow: styledPart(Base.Arrow, 'tooltip', 'arrow'),
     Portal,

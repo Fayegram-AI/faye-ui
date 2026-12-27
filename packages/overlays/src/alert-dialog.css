@@ -1,27 +1,4 @@
-@layer faye-ui.components{
- .faye-ui-alert-dialog-backdrop{position:fixed;inset:0;background:var(--faye-ui-color-backdrop);z-index:calc(var(--faye-ui-z-modal) + var(--faye-ui-layer-offset,0));transition:opacity var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}
- .faye-ui-alert-dialog-backdrop:is([data-starting-style],[data-ending-style]){opacity:0}
- .faye-ui-alert-dialog-popup{position:fixed;inset-block-start:50%;left:50%;transform:translate(-50%,-50%);box-sizing:border-box;inline-size:min(var(--faye-ui-overlay-width-md),calc(100vw - 2 * var(--faye-ui-overlay-gutter)));max-block-size:calc(100dvh - 2 * var(--faye-ui-overlay-gutter));overflow:auto;overscroll-behavior:contain;padding:var(--faye-ui-space-6);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border);border-radius:var(--faye-ui-radius-overlay);background:var(--faye-ui-color-raised);color:var(--faye-ui-color-text);box-shadow:var(--faye-ui-shadow-overlay);z-index:calc(var(--faye-ui-z-modal) + var(--faye-ui-layer-offset,0));outline:none;transition:opacity var(--faye-ui-motion-normal),transform var(--faye-ui-motion-normal) var(--faye-ui-motion-ease)}
- .faye-ui-alert-dialog-popup:is([data-starting-style],[data-ending-style]){opacity:0;transform:translate(-50%,-48%) scale(.985)}
- .faye-ui-alert-dialog-popup[data-size=sm]{inline-size:min(var(--faye-ui-overlay-width-sm),calc(100vw - 2 * var(--faye-ui-overlay-gutter)))}.faye-ui-alert-dialog-popup[data-size=lg]{inline-size:min(var(--faye-ui-overlay-width-lg),calc(100vw - 2 * var(--faye-ui-overlay-gutter)))}
- .faye-ui-alert-dialog-title{font-size:var(--faye-ui-font-size-lg);font-weight:var(--faye-ui-font-weight-semibold);letter-spacing:var(--faye-ui-font-tracking-compact);line-height:var(--faye-ui-line-tight);margin:0}
- .faye-ui-alert-dialog-description{font-size:var(--faye-ui-font-size-sm);line-height:var(--faye-ui-line-normal);color:var(--faye-ui-color-muted);margin:0}
- .faye-ui-alert-dialog-viewport{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;z-index:calc(var(--faye-ui-z-modal) + var(--faye-ui-layer-offset,0));overflow:auto;padding:var(--faye-ui-space-4)}
- .faye-ui-alert-dialog-viewport>.faye-ui-alert-dialog-popup{position:relative;inset:auto;transform:none;max-block-size:calc(100dvh - 2 * var(--faye-ui-overlay-gutter));flex:none;margin:auto}.faye-ui-alert-dialog-viewport>.faye-ui-alert-dialog-popup:is([data-starting-style],[data-ending-style]){transform:translateY(.25rem) scale(.985)}
- }
-
-@layer faye-ui.components{.faye-ui-alert-dialog-popup{transition-duration:var(--faye-ui-motion-enter);transition-timing-function:var(--faye-ui-motion-ease-enter)}.faye-ui-alert-dialog-popup[data-ending-style]{transition-duration:var(--faye-ui-motion-exit);transition-timing-function:var(--faye-ui-motion-ease-exit)}}
-
-@layer faye-ui.components {
- .faye-ui-alert-dialog-popup{display:flex;flex-direction:column;gap:var(--faye-ui-space-5);font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:var(--faye-ui-line-normal);overflow-wrap:anywhere}
- .faye-ui-alert-dialog-header{display:grid;gap:var(--faye-ui-space-2);flex:none;min-inline-size:0}
- .faye-ui-alert-dialog-body{min-inline-size:0;min-block-size:0;overflow-wrap:anywhere}
- .faye-ui-alert-dialog-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--faye-ui-space-2);flex:none;min-inline-size:0}
- .faye-ui-alert-dialog-popup:has(>.faye-ui-alert-dialog-body){overflow:hidden}
- .faye-ui-alert-dialog-popup>.faye-ui-alert-dialog-body{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;flex:1 1 auto;padding:var(--faye-ui-focus-offset)}
- .faye-ui-alert-dialog-viewport>.faye-ui-alert-dialog-popup:has(>.faye-ui-alert-dialog-body){max-block-size:calc(100dvh - 2 * var(--faye-ui-overlay-gutter))}
- @media(max-width:30rem){.faye-ui-alert-dialog-popup{padding:var(--faye-ui-space-4);gap:var(--faye-ui-space-4)}}
-}
+@import "./_dialog-surface.css";
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye-ui.variants{

@@ -11,7 +11,9 @@
     "LICENSE"
   ],
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./dist/index.js",
+    "./src/index.tsx"
   ],
   "exports": {
     "./package.json": "./package.json",

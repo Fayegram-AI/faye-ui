@@ -1,4 +1,5 @@
 @import "@fayegram-ai/tokens/direction.css";
+@import "@fayegram-ai/provider/dropdown-backdrop.css";
 /* Round native input line metrics up to whole pixels; explicit dimensions still override. */
 @layer faye-ui.components{
  .faye-ui-autocomplete-input::placeholder{color:var(--faye-ui-color-placeholder);opacity:1}
@@ -13,12 +14,15 @@
  .faye-ui-autocomplete-group-label{font-size:var(--faye-ui-font-size-xs);font-weight:var(--faye-ui-font-weight-medium);color:var(--faye-ui-color-muted);padding:var(--faye-ui-space-2) var(--faye-ui-space-3)}
  .faye-ui-autocomplete-icon{display:inline-flex;color:var(--faye-ui-color-muted)}
  }
-@layer faye-ui.components{.faye-ui-autocomplete-input{border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-control);background:var(--faye-ui-color-surface);color:inherit;min-inline-size:0;inline-size:100%;block-size:max(var(--faye-ui-field-height,var(--faye-ui-control-md)),calc(round(up,1lh,1px) + 2 * var(--faye-ui-border-width)));font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);padding:0 var(--faye-ui-space-3)}.faye-ui-autocomplete-trigger,.faye-ui-autocomplete-clear,.faye-ui-autocomplete-chip-remove{display:inline-grid;place-items:center;background:transparent;border:0;color:var(--faye-ui-color-muted);min-inline-size:1.5rem;min-block-size:1.5rem;padding:0;cursor:pointer;border-radius:var(--faye-ui-radius-sm)}.faye-ui-autocomplete-empty,.faye-ui-autocomplete-status{padding:var(--faye-ui-space-3);font-size:var(--faye-ui-font-size-sm);color:var(--faye-ui-color-muted)}.faye-ui-autocomplete-chips{display:flex;flex-wrap:wrap;gap:var(--faye-ui-space-1);align-items:center}.faye-ui-autocomplete-chip{display:inline-flex;align-items:center;gap:var(--faye-ui-space-1);background:var(--faye-ui-color-subtle);padding-inline-start:var(--faye-ui-space-2);border-radius:var(--faye-ui-radius-sm);font-size:var(--faye-ui-font-size-xs)}.faye-ui-autocomplete-row{display:flex}.faye-ui-autocomplete-label{font-weight:var(--faye-ui-font-weight-medium)}}
+@layer faye-ui.components{.faye-ui-autocomplete-input{border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-control);background:var(--faye-ui-color-surface);color:inherit;min-inline-size:0;inline-size:100%;block-size:max(var(--faye-ui-field-height,var(--faye-ui-control-md)),calc(round(up,1lh,1px) + 2 * var(--faye-ui-border-width)));font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);padding:0 var(--faye-ui-space-3)}
+/* Low-specificity icon defaults let a composed button own its frame in either import order. */
+:where(.faye-ui-autocomplete-trigger,.faye-ui-autocomplete-clear){display:inline-grid;place-items:center;background:transparent;border:0;color:var(--faye-ui-color-muted);min-inline-size:1.5rem;min-block-size:1.5rem;padding:0;cursor:pointer;border-radius:var(--faye-ui-radius-sm)}
+.faye-ui-autocomplete-empty,.faye-ui-autocomplete-status{padding:var(--faye-ui-space-3);font-size:var(--faye-ui-font-size-sm);color:var(--faye-ui-color-muted)}.faye-ui-autocomplete-chips{display:flex;flex-wrap:wrap;gap:var(--faye-ui-space-1);align-items:center}.faye-ui-autocomplete-chip{display:inline-flex;align-items:center;gap:var(--faye-ui-space-1);background:var(--faye-ui-color-subtle);padding-inline-start:var(--faye-ui-space-2);border-radius:var(--faye-ui-radius-sm);font-size:var(--faye-ui-font-size-xs)}.faye-ui-autocomplete-row{display:flex}.faye-ui-autocomplete-label{font-weight:var(--faye-ui-font-weight-medium)}}
 
 @layer faye-ui.components{
 .faye-ui-autocomplete-input-group{--faye-ui-field-height:var(--faye-ui-control-md)}
 .faye-ui-autocomplete-input-group{padding-inline-end:var(--faye-ui-space-2);gap:var(--faye-ui-space-1)}
-.faye-ui-autocomplete-trigger,.faye-ui-autocomplete-clear{flex:0 0 calc(var(--faye-ui-size-icon-sm) + 2 * var(--faye-ui-space-1))}
+.faye-ui-autocomplete-input-group :is(.faye-ui-autocomplete-trigger,.faye-ui-autocomplete-clear){flex:0 0 calc(var(--faye-ui-size-icon-sm) + 2 * var(--faye-ui-space-1))}
 .faye-ui-autocomplete-trigger>svg,.faye-ui-autocomplete-clear>svg{display:block}
 .faye-ui-autocomplete-input-group .faye-ui-autocomplete-input{border:0;border-radius:0;background:transparent;padding:0;block-size:auto;min-block-size:calc(var(--faye-ui-group-height) - 2 * var(--faye-ui-border-width));outline:none}
 .faye-ui-autocomplete-input[aria-invalid=true],.faye-ui-autocomplete-input-group:has([aria-invalid=true]){border-color:var(--faye-ui-color-danger-text)}
@@ -34,7 +38,7 @@
 
 @layer faye-ui.components {
  .faye-ui-autocomplete-empty:empty,.faye-ui-autocomplete-status:empty{padding:0;min-block-size:0}
- :is(.faye-ui-autocomplete-trigger,.faye-ui-autocomplete-clear,.faye-ui-autocomplete-chip-remove){transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease);user-select:none}
+ :where(.faye-ui-autocomplete-trigger,.faye-ui-autocomplete-clear){transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease);user-select:none}
 }
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */

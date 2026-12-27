@@ -1,4 +1,4 @@
-/** Compile the shared size/tone recipes into the component's own CSS file.
+/** Compile shared variants and state indicators into each component's own CSS file.
  * Parts without a recipe can inherit styles or be customized through their descriptors.
  */
 import fs from 'node:fs/promises';import path from 'node:path';
@@ -144,6 +144,24 @@ function coarseRules(file) {
  if(file==='feedback/toast')return '.faye-ui-toast-root,.faye-ui-toast-root[data-size]{--faye-ui-toast-padding-block:var(--faye-ui-space-half);--faye-ui-toast-min:52px}'+touchHeightRules(name,['root'],(_part,size)=>token(`control.${size==='sm'?'xs':size==='lg'?'md':'sm'}`),['--faye-ui-toast-control']);
  if(file==='controls/slider')return '.faye-ui-slider-root:not([data-orientation=vertical]) .faye-ui-slider-control{min-block-size:44px}.faye-ui-slider-root[data-orientation=vertical]{min-inline-size:44px}.faye-ui-slider-root[data-orientation=vertical]:has(.faye-ui-slider-mark-label){min-inline-size:calc(44px + var(--faye-ui-space-8))}';
  return '';
+}
+// Persistent state is independent of hover, focus and the transient active press.
+// Use the same ink as the label, including in forced colors. Keep the mark
+// inside the frame and outside the flex layout so it cannot move the content.
+for (const [file, part] of [
+    ['controls/button', 'button-root'],
+    ['controls/toggle', 'toggle-root'],
+    ['navigation/toolbar', 'toolbar-button'],
+]) {
+    const base = `.faye-ui-${part}`;
+    const toggle = part === 'toggle-root';
+    const state = toggle ? '[data-pressed]' : ':is([aria-pressed=true],[aria-pressed=mixed])';
+    add(file, `${base}${state}::after`, {
+        content: '""', position: 'absolute', 'inset-inline': '22%',
+        'inset-block-end': 'clamp(0px,50% - 12px,2px)',
+        'border-block-end': '2px solid currentColor', 'pointer-events': 'none',
+    });
+    if (!toggle) add(file, `${base}[aria-pressed=mixed]::after`, {'border-block-end-style': 'dashed'});
 }
 // Reserve one shared indicator column after size recipes so checked/radio labels cannot overlap artwork.
 add('overlays/menu','.faye-ui-menu-popup:has(.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item) :is(.faye-ui-menu-item,.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item,.faye-ui-menu-submenu-trigger,.faye-ui-menu-group-label)',{'padding-inline-start':`calc(${token('space.2')} + 1rem + ${token('space.2')})`});

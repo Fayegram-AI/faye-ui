@@ -10,7 +10,7 @@ export interface AccordionTriggerProps extends ComponentProps<typeof Base.Trigge
     indicator?: ReactNode;
     hideIndicator?: boolean;
 }
-function Trigger({ children, indicatorPosition = 'end', indicator, hideIndicator, ...props }: AccordionTriggerProps) { return <Base.Trigger {...props} data-indicator-position={indicatorPosition}><span className="faye-ui-accordion-label">{children}</span>{!hideIndicator && <span className="faye-ui-accordion-chevron" aria-hidden="true">{indicator ?? <Icon icon={ChevronDown} size="sm"/>}</span>}</Base.Trigger>; }
+function Trigger({ children, indicatorPosition = 'end', indicator, hideIndicator, ...props }: AccordionTriggerProps) { return <Base.Trigger {...props} data-indicator-position={indicatorPosition}><span className="faye-ui-accordion-label" data-faye-ui-text>{children}</span>{!hideIndicator && <span className="faye-ui-accordion-chevron" aria-hidden="true">{indicator ?? <Icon icon={ChevronDown} size="sm"/>}</span>}</Base.Trigger>; }
 const Panel: typeof Base.Panel = forwardRef<HTMLDivElement, Omit<ComponentProps<typeof Base.Panel>, 'ref'>>(function Panel({ children, ...props }, ref) {
     return <Base.Panel {...props} ref={ref}><div className="faye-ui-accordion-content">{children}</div></Base.Panel>;
 });

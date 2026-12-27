@@ -3,6 +3,8 @@ import { focusHost } from './_focus-host.js';
 
 export type InputModality = 'unknown' | 'keyboard' | 'pointer';
 const navigation = /^(Tab|ArrowUp|ArrowDown|ArrowLeft|ArrowRight|Home|End|PageUp|PageDown)$/;
+const activation = /^(Enter|Escape| )$/;
+const modifier = /^(Alt|AltGraph|Control|Meta|Shift)$/;
 const serverSnapshot = (): InputModality => 'unknown';
 const emptySubscribe = () => () => {};
 const documents = new WeakMap<Document, ReturnType<typeof createStore>>();
@@ -23,9 +25,20 @@ function channelFor(document: Document) {
 
 function createStore(document: Document) {
     const channel = channelFor(document);
+    const view = document.defaultView;
     const listeners = new Set<() => void>();
     const notify = () => { for (const listener of listeners) listener(); };
     let connected = false;
+    let commandOrigin: EventTarget | undefined;
+    const commandRoots: EventTarget[] = [];
+    let expiry: number | undefined;
+    const clearCommand = () => {
+        for (const root of commandRoots) root.removeEventListener('focusin', focusin, true);
+        commandRoots.length = 0;
+        commandOrigin = undefined;
+        if (expiry !== undefined) view?.cancelAnimationFrame(expiry);
+        expiry = undefined;
+    };
     const connect = () => {
         if (connected) return;
         connected = true;
@@ -34,6 +47,7 @@ function createStore(document: Document) {
         notify();
     };
     const disconnect = () => {
+        clearCommand();
         if (!connected) return;
         connected = false;
         channel.listeners.delete(notify);
@@ -44,18 +58,48 @@ function createStore(document: Document) {
         channel.value = next;
         for (const listener of channel.listeners) listener();
     };
-    const keydown = (event: KeyboardEvent) => {
-        if (!event.isComposing && !event.altKey && !event.ctrlKey && !event.metaKey && navigation.test(event.key)) update('keyboard');
+    const focusin = (event: Event) => {
+        if (!commandOrigin || commandOrigin === event.composedPath()[0]) return;
+        clearCommand();
+        update('keyboard');
     };
-    const pointerdown = () => update('pointer');
+    const keydown = (event: KeyboardEvent) => {
+        clearCommand();
+        if (channel.value === 'keyboard' || event.isComposing || modifier.test(event.key)) return;
+        const modified = event.altKey || event.ctrlKey || event.metaKey;
+        if (!modified && navigation.test(event.key)) return update('keyboard');
+        // Unlike navigation keys, activation and shortcuts count only when focus moves.
+        if (!modified && !activation.test(event.key)) return;
+        const path = event.composedPath();
+        commandOrigin = path[0];
+        // A transfer inside a shadow tree is invisible outside it. Watch only the roots
+        // on this command's path, including transfers back to an enclosing tree.
+        for (const root of path) {
+            if (root !== document && !(view && root instanceof view.ShadowRoot)) continue;
+            commandRoots.push(root);
+            root.addEventListener('focusin', focusin, true);
+        }
+    };
+    const keyup = () => {
+        if (!commandOrigin || expiry !== undefined) return;
+        // A shortcut can reveal its target and focus it in the next animation frame.
+        if (!view?.requestAnimationFrame) return clearCommand();
+        expiry = view.requestAnimationFrame(clearCommand);
+    };
+    const pointerdown = () => {
+        clearCommand();
+        update('pointer');
+    };
     return {
         getSnapshot: () => channel.value,
         subscribe(listener: () => void) {
             if (!listeners.size) {
                 document.addEventListener('keydown', keydown, true);
+                document.addEventListener('keyup', keyup, true);
                 document.addEventListener('pointerdown', pointerdown, true);
-                document.defaultView?.addEventListener('pagehide', disconnect);
-                document.defaultView?.addEventListener('pageshow', connect);
+                view?.addEventListener('blur', clearCommand);
+                view?.addEventListener('pagehide', disconnect);
+                view?.addEventListener('pageshow', connect);
                 connect();
                 const initial = (document as Document & { [earlyInput]?: () => unknown })[earlyInput]?.();
                 if (initial === 'keyboard' || initial === 'pointer') update(initial);
@@ -66,9 +110,11 @@ function createStore(document: Document) {
                 if (listeners.size) return;
                 disconnect();
                 document.removeEventListener('keydown', keydown, true);
+                document.removeEventListener('keyup', keyup, true);
                 document.removeEventListener('pointerdown', pointerdown, true);
-                document.defaultView?.removeEventListener('pagehide', disconnect);
-                document.defaultView?.removeEventListener('pageshow', connect);
+                view?.removeEventListener('blur', clearCommand);
+                view?.removeEventListener('pagehide', disconnect);
+                view?.removeEventListener('pageshow', connect);
             };
         }
     };

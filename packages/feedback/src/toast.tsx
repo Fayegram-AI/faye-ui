@@ -4,11 +4,13 @@ import { styledPart } from '@fayegram-ai/provider/parts';
 import { isValidElement, useRef, type ComponentProps, type ComponentPropsWithRef } from 'react';
 import { X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
-import { PortalTheme } from '@fayegram-ai/provider/provider';
+import { useThemedPortalProps } from '@fayegram-ai/provider/provider';
 import { useEnvironment, useComponentStyle } from '@fayegram-ai/provider/context';
 import { StatusGlyph } from './_status-icon.js';
 import './toast.css';
-function Portal({ children, container, ...props }: ComponentProps<typeof Base.Portal>) { const environment = useEnvironment(); return <Base.Portal {...props} container={container ?? environment.portalContainer ?? environment.ownerDocument?.body}><PortalTheme>{children}</PortalTheme></Base.Portal>; }
+function Portal(props: ComponentProps<typeof Base.Portal>) {
+    return <Base.Portal {...useThemedPortalProps(props)}/>;
+}
 function Close(props: ComponentProps<typeof Base.Close>) {
     const { message } = useEnvironment();
     const rendered = isValidElement<{children?: unknown; 'aria-label'?: string; 'aria-hidden'?: ComponentProps<typeof Base.Close>['aria-hidden']}>(props.render) ? props.render : undefined;

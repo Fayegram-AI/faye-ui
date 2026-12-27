@@ -1,8 +1,9 @@
 'use client';
 import { useEffect, useMemo, useRef, useState, type ComponentProps, type HTMLAttributes } from 'react';
 import { Tooltip as Base } from '@base-ui/react/tooltip';
-import { PortalTheme } from '@fayegram-ai/provider/provider';
-import { useComponentStyle, useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
+import { useThemedPortalProps, type PortalContainer } from '@fayegram-ai/provider/provider';
+import { useComponentStyle, useConfiguredProps } from '@fayegram-ai/provider/context';
+import { scopePositioner } from '@fayegram-ai/provider/parts';
 import { popperGeometry } from './_popper-geometry.js';
 import './popper.css';
 type Side = 'top' | 'right' | 'bottom' | 'left';
@@ -18,14 +19,19 @@ export interface PopperProps extends HTMLAttributes<HTMLDivElement> {
     distance?: number;
     collisionPadding?: number;
     portalled?: boolean;
-    container?: HTMLElement | ShadowRoot;
+    /** Omit to inherit the default destination. Pass null to wait for a host. */
+    container?: PortalContainer;
     onPositionError?: (error: unknown) => void;
 }
+const Positioner = /* @__PURE__ */ scopePositioner(Base.Positioner);
+function PositionerPortal(props: ComponentProps<typeof Base.Portal>) {
+    return <Base.Portal {...useThemedPortalProps(props)} render={<span style={{ display: 'contents' }}/>}/>;
+}
+
 /** Positioning only: no implicit role, focus trap, dismissal, or modal semantics. */
 export function Popper(input: PopperProps) {
     const { open, anchor, placement = 'bottom-start', strategy = 'fixed', distance = 6, collisionPadding = 8, portalled = true, container, onPositionError, style, className, children, ...props } = useConfiguredProps('popper', 'root', input);
     const root = useComponentStyle('popper', 'root');
-    const environment = useEnvironment();
     const [inlineContainer, setInlineContainer] = useState<HTMLSpanElement | null>(null);
     const [failureKey, setFailureKey] = useState<object | null>(null);
     const errorHandler = useRef(onPositionError);
@@ -68,14 +74,14 @@ export function Popper(input: PopperProps) {
     // No Trigger/Popup is rendered: semantics and focus remain caller-owned.
     return <Base.Root open onOpenChange={(_next, details) => { details.cancel(); details.allowPropagation(); }}>
         {!portalled && <span ref={setInlineContainer} style={{ display: 'contents' }}/>}
-        {(portalled || inlineContainer) && <Base.Portal container={portalled ? container ?? environment.portalContainer ?? environment.ownerDocument?.body : inlineContainer} render={<span style={{ display: 'contents' }}/> }><PortalTheme>
-            <Base.Positioner anchor={guarded.reference} side={side} align={align} positionMethod={strategy} sideOffset={distance} collisionPadding={collisionPadding} collisionAvoidance={{ side: 'flip', align: 'flip', fallbackAxisSide: 'none' }} render={(positionerProps, state) => {
+        <PositionerPortal container={portalled ? container : inlineContainer}>
+            <Positioner anchor={guarded.reference} side={side} align={align} positionMethod={strategy} sideOffset={distance} collisionPadding={collisionPadding} collisionAvoidance={{ side: 'flip', align: 'flip', fallbackAxisSide: 'none' }} render={(positionerProps, state) => {
                 // Normalize the engine's translation to coordinates. A single
                 // positioned surface preserves percentage widths, CSS/inline
                 // z-index and caller transforms without a second stacking box.
                 const { role: _role, style: geometry, ...positioner } = positionerProps;
                 return <div {...positioner} {...root.attributes} {...props} className={['faye-ui-popper', 'faye-ui-popper-positioner', root.className, className].filter(Boolean).join(' ')} data-placement={state.align === 'center' ? state.side : `${state.side}-${state.align}`} style={{ ...style, ...popperGeometry(geometry ?? {}), visibility: failureKey === guarded.key ? 'hidden' : style?.visibility }}>{children}</div>;
             }}/>
-        </PortalTheme></Base.Portal>}
+        </PositionerPortal>
     </Base.Root>;
 }

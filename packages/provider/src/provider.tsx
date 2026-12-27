@@ -9,9 +9,9 @@ import type { ColorPreference, Scheme, Density, Direction, ComponentProfile } fr
 import { mergeComponentSettings, type ComponentSettings } from './configuration.js';
 import { mergeComponentProfiles } from './profiles.js';
 import { SettingsContext, ConfigurationContext } from './_component-context.js';
-import { InteractionContext, VisualContext, EnvironmentContext, emptyAxes, emptyVariables, useEnvironment, useVisualScope, type VisualScope, type TokenVariables } from './_environment-context.js';
+import { InteractionContext, VisualContext, EnvironmentContext, emptyAxes, emptyVariables, useEnvironment, useVisualScope, usePortalContainer, type PortalContainer, type VisualScope, type TokenVariables } from './_environment-context.js';
 export { useEnvironment, useVisualScope, useAccessibilityPreferences, useInputModality, useInteractionVisuals } from './_environment-context.js';
-export type { Environment, VisualScope, TokenVariables, InputModality } from './_environment-context.js';
+export type { Environment, VisualScope, TokenVariables, InputModality, PortalContainer } from './_environment-context.js';
 export { ComponentStyleScope, useComponentStyle, useConfiguredProps } from './_component-context.js';
 export type { ComponentConfiguration } from './_component-context.js';
 import { createPreferenceStore, type PreferenceStore } from './preferences.js';
@@ -138,6 +138,16 @@ export function ThemeScope({ accessibility, interaction, scheme, density, direct
     const localSettings = useMemo(() => mergeComponentSettings(mode === 'isolate' ? {} : parentSettings, settings ?? emptySettings), [mode, parentSettings, settings]);
     return <InteractionContext.Provider value={interactionValue}><SettingsContext.Provider value={localSettings}><ConfigurationContext.Provider value={configuration}><VisualContext.Provider value={visual}><DirectionProvider direction={visual.direction}><div {...props} {...axisAttributes(visual.axes)} {...accessibilityAttributes(visual.accessibility)} data-faye-ui-system-contrast={visual.systemContrast} data-faye-ui-motion={visual.motion === 'reduced' ? 'reduced' : undefined} className={['faye-ui-root', className].filter(Boolean).join(' ')} data-faye-ui-theme={visual.themeId} data-faye-ui-scheme={visual.scheme} data-faye-ui-density={visual.density} data-faye-ui-isolate={visual.isolate || undefined} dir={visual.direction} style={{ ...visual.variables, ...style } as CSSProperties}>{children}</div></DirectionProvider></VisualContext.Provider></ConfigurationContext.Provider></SettingsContext.Provider></InteractionContext.Provider>;
 }
+/** Resolve a portal destination and carry the current theme to its children.
+ * An omitted container inherits the provider's destination. A null container
+ * waits for a host, including when a parent ref is still being attached. */
+export function useThemedPortalProps<Props extends {
+    container?: PortalContainer;
+    children?: ReactNode;
+}>({ container, children, ...props }: Props) {
+    return { ...props, container: usePortalContainer(container), children: <PortalTheme>{children}</PortalTheme> };
+}
+
 /** Preserve the active theme and accessibility preferences in a portal. */
 export function PortalTheme({ children }: {
     children: ReactNode;

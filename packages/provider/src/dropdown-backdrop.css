@@ -1,0 +1,14 @@
+/* Only dropdown styles import this visual layer. The root owns outside
+   interaction, so a backdrop must leave the anchor available for hit testing. */
+@layer faye-ui.components {
+    :where([data-faye-ui-backdrop-coverage]) {
+        pointer-events: none;
+        z-index: calc(var(--faye-ui-z-dropdown) + var(--faye-ui-layer-offset, 0) - 1);
+        background: var(--faye-ui-color-backdrop);
+    }
+
+    :where([data-faye-ui-backdrop-coverage="viewport"]) {
+        position: fixed;
+        inset: 0;
+    }
+}

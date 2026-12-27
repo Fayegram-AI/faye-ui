@@ -23,28 +23,69 @@ export interface CommandPaletteProps {
     placeholder?: string;
     emptyMessage?: string;
     closeLabel?: string;
+    /** Close on Escape by default. Choose clear-query-first to dismiss a nonempty search before closing. */
+    escapeBehavior?: 'close' | 'clear-query-first';
     /** Optional dismissal artwork; the built-in close icon is used by default. */
     closeIcon?: ReactNode;
 }
 /** Search the commands supplied by your application. Use onSelect to run a command. */
 export function CommandPalette(input: CommandPaletteProps) {
     const { locale, message } = useEnvironment();
-    const { open, onOpenChange, commands, onSelect, title = message('commands'), placeholder = message('searchCommands'), emptyMessage = message('noCommands'), closeLabel = message('close'), closeIcon } = useConfiguredProps('command-palette', 'root', input);
+    const {
+        open, onOpenChange, commands, onSelect, closeIcon, escapeBehavior = 'close',
+        title = message('commands'), placeholder = message('searchCommands'),
+        emptyMessage = message('noCommands'), closeLabel = message('close'),
+    } = useConfiguredProps('command-palette', 'root', input);
     const [query, setQuery] = useState('');
     const search = useRef<HTMLInputElement>(null);
-    // Controlled parents can close the palette without invoking onOpenChange.
+    // The parent can close externally or decline a dismissal request.
     useEffect(() => { if (!open) setQuery(''); }, [open]);
     const normalized = query.trim().toLocaleLowerCase(locale);
-    const filtered = commands.filter(c => [c.label, ...c.keywords ?? []].join(' ').toLocaleLowerCase(locale).includes(normalized));
-    return <Dialog.Root open={open} onOpenChange={(next) => {
-            onOpenChange(next);
-            if (!next)
-                setQuery('');
-        }}><Dialog.Portal><Dialog.Backdrop /><Dialog.Popup className="faye-ui-command-palette" initialFocus={search}><Dialog.Header><Dialog.Title>{title}</Dialog.Title><Dialog.Close className="faye-ui-command-close" aria-label={closeLabel} render={<IconButton size="sm" variant="ghost" aria-label={closeLabel}>{closeIcon === undefined ? <Icon icon={X} size="sm"/> : closeIcon}</IconButton>}>{closeIcon}</Dialog.Close></Dialog.Header><div className="faye-ui-command-search"><Combobox.Root<Command> inline open filter={null} items={filtered} value={null} inputValue={query} onInputValueChange={setQuery} onValueChange={value => {
-            if (value) {
-                onSelect(value);
-                onOpenChange(false);
-                setQuery('');
+    const filtered = commands.filter(command => [command.label, ...command.keywords ?? []]
+        .some(term => term.toLocaleLowerCase(locale).includes(normalized)));
+
+    return <Dialog.Root open={open} onOpenChange={(next, details) => {
+        if (!next && details.reason === 'escape-key') {
+            if (details.event.repeat || details.event.isComposing) {
+                details.cancel();
+                return;
             }
-        }} itemToStringLabel={item => item.label}><Combobox.Input ref={search} aria-label={title} placeholder={placeholder} className="faye-ui-command-input"/><Combobox.List className="faye-ui-command-list">{(command: Command) => <Combobox.Item key={command.id} value={command} disabled={command.disabled}><div>{command.label}{command.description && <small className="faye-ui-command-description">{command.description}</small>}</div></Combobox.Item>}</Combobox.List><Combobox.Empty>{emptyMessage}</Combobox.Empty></Combobox.Root></div></Dialog.Popup></Dialog.Portal></Dialog.Root>;
+            if (escapeBehavior === 'clear-query-first' && query !== '') {
+                details.cancel();
+                setQuery('');
+                return;
+            }
+        }
+        onOpenChange(next);
+    }}>
+        <Dialog.Portal>
+            <Dialog.Backdrop/>
+            <Dialog.Popup className="faye-ui-command-palette" initialFocus={search}>
+                <Dialog.Header>
+                    <Dialog.Title>{title}</Dialog.Title>
+                    <Dialog.Close className="faye-ui-command-close" aria-label={closeLabel} render={
+                        <IconButton size="sm" variant="ghost" aria-label={closeLabel}>
+                            {closeIcon === undefined ? <Icon icon={X} size="sm"/> : closeIcon}
+                        </IconButton>
+                    }>{closeIcon}</Dialog.Close>
+                </Dialog.Header>
+                <div className="faye-ui-command-search">
+                    <Combobox.Root<Command> inline open filter={null} items={filtered} value={null} inputValue={query}
+                        onInputValueChange={setQuery} itemToStringLabel={command => command.label} onValueChange={command => {
+                            if (!command) return;
+                            onSelect(command);
+                            onOpenChange(false);
+                        }}>
+                        <Combobox.Input ref={search} aria-label={title} placeholder={placeholder} className="faye-ui-command-input"/>
+                        <Combobox.List className="faye-ui-command-list">
+                            {(command: Command) => <Combobox.Item key={command.id} value={command} disabled={command.disabled}>
+                                <div>{command.label}{command.description && <small className="faye-ui-command-description">{command.description}</small>}</div>
+                            </Combobox.Item>}
+                        </Combobox.List>
+                        <Combobox.Empty>{emptyMessage}</Combobox.Empty>
+                    </Combobox.Root>
+                </div>
+            </Dialog.Popup>
+        </Dialog.Portal>
+    </Dialog.Root>;
 }

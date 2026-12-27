@@ -1,25 +1,24 @@
 'use client';
 import './context-menu.css';
 import { ContextMenu as Base } from '@base-ui/react/context-menu';
-import { createContext, useCallback, useContext, useState, type ComponentProps } from 'react';
+import { useContext, useState, type ComponentProps } from 'react';
 import { styledPart } from '@fayegram-ai/provider/parts';
-import { useEnvironment } from '@fayegram-ai/provider/context';
+import { useThemedPortalProps } from '@fayegram-ai/provider/provider';
 import { Menu } from './menu.js';
 import { useModalScrollLock } from './_scroll-lock.js';
-const OpenContext = createContext(false);
+import { ContextMenuOpen } from './_menu-context.js';
 const Root: typeof Base.Root = ({open, defaultOpen = false, onOpenChange, ...props}) => {
     const [uncontrolled,setUncontrolled] = useState(defaultOpen);
-    return <OpenContext.Provider value={open ?? uncontrolled}><Base.Root highlightItemOnHover={false} {...props} open={open} defaultOpen={defaultOpen} onOpenChange={(next,details)=>{
+    return <ContextMenuOpen value={open ?? uncontrolled}><Base.Root highlightItemOnHover={false} {...props} open={open} defaultOpen={defaultOpen} onOpenChange={(next,details)=>{
         onOpenChange?.(next,details);
         if (!details.isCanceled) setUncontrolled(next);
-    }}/></OpenContext.Provider>;
+    }}/></ContextMenuOpen>;
 };
-function Portal({container,...props}: ComponentProps<typeof Menu.Portal>) {
-    const environment=useEnvironment(),open=useContext(OpenContext);
-    const target=container ?? environment.portalContainer ?? environment.ownerDocument?.body;
-    const owner=useCallback(()=>{const node=target && 'current' in target ? target.current : target;return node?.ownerDocument ?? environment.ownerDocument;},[target,environment.ownerDocument]);
-    useModalScrollLock(open,owner,true);
-    return <Menu.Portal {...props} container={target}/>;
+function Portal(props: ComponentProps<typeof Base.Portal>) {
+    const open = useContext(ContextMenuOpen);
+    const portal = useThemedPortalProps(props);
+    useModalScrollLock(open === true && portal.container !== null, portal.container?.ownerDocument, true);
+    return <Base.Portal {...portal}/>;
 }
 /** Context menu that supports keyboard, pointer and long-press activation. */
 const Trigger = styledPart(Base.Trigger, 'context-menu', 'trigger');

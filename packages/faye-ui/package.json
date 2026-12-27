@@ -347,6 +347,7 @@
       "faye-ui-ssr": "./dist/provider/server/document-theme.js",
       "default": "./dist/provider/document-theme.js"
     },
+    "./provider/dropdown-backdrop.css": "./dist/provider/dropdown-backdrop.css",
     "./provider": {
       "types": "./dist/provider/index.d.ts",
       "faye-ui-ssr": "./dist/provider/server/index.js",
@@ -1357,7 +1358,8 @@
   "sideEffects": [
     "**/*.css",
     "./dist/core/text.js",
-    "./dist/core/surface.js"
+    "./dist/core/surface.js",
+    "./dist/example-extension/index.js"
   ],
   "homepage": "https://faye-ui.fayegram.com/",
   "author": {

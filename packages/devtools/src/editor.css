@@ -14,7 +14,8 @@
     border-radius:var(--faye-ui-radius-control); font-family:var(--faye-ui-font-mono);
     font-size:var(--faye-ui-font-size-xs); margin-block-end:var(--faye-ui-space-3); resize:vertical;
   }
-  .faye-ui-editor-error { color:var(--faye-ui-color-danger-text); }
+  /* Imported keys can exceed a grid track's width in either writing direction. */
+  .faye-ui-editor-error { color:var(--faye-ui-color-danger-text); overflow-wrap:anywhere; }
 }
 
 @layer faye-ui.components {

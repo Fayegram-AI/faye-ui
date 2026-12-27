@@ -1,4 +1,5 @@
 @import "@fayegram-ai/tokens/direction.css";
+@import "@fayegram-ai/provider/dropdown-backdrop.css";
 @layer faye-ui.components{
  .faye-ui-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:var(--faye-ui-space-2);inline-size:100%;min-inline-size:0;min-block-size:var(--faye-ui-control-md);border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-control);padding-inline:var(--faye-ui-space-3);background:var(--faye-ui-color-surface);color:var(--faye-ui-color-text);font:inherit;font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);padding-block:0;text-align:start;user-select:none;cursor:pointer}
  .faye-ui-select-trigger{box-sizing:border-box;font-family:var(--faye-ui-font-body);vertical-align:middle}

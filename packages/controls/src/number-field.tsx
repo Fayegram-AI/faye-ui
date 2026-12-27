@@ -6,6 +6,7 @@ import { useCallback, useLayoutEffect, useRef, useState, type ComponentProps } f
 import { styledPart } from '@fayegram-ai/provider/parts';
 import './number-field.css';
 import { useFieldsetDisabled } from './_fieldset-disabled.js';
+import { useHydrationInputRef } from './_hydration-input.js';
 /** Explicit environment locale keeps server and browser formatting consistent. */
 function Root(input: ComponentProps<typeof Base.Root>) {
     const props = useConfiguredProps('number-field', 'root', input);
@@ -19,6 +20,13 @@ function Root(input: ComponentProps<typeof Base.Root>) {
         {props.children}<input type="hidden" ref={probe}/>
     </Base.Root>;
 }
+
+/** Let the number field parse early edits with the same locale, constraints
+ * and change handlers it uses for subsequent input. */
+function Input({ ref, ...props }: ComponentProps<typeof Base.Input>) {
+    return <Base.Input {...props} ref={useHydrationInputRef(ref)}/>;
+}
+
 const StyledScrubArea = styledPart(Base.ScrubArea, 'number-field', 'scrub-area');
 /** Interrupting availability must also release the gesture owner's pointer lock.
  * Remount only the scrub surface; the field value and input identity stay intact. */
@@ -71,7 +79,7 @@ function ScrubArea({ ref, ...props }: ComponentProps<typeof StyledScrubArea>) {
 export const NumberField = {
     Root,
     Group: styledPart(Base.Group, 'number-field', 'group', { 'data-faye-ui-focus-part': '' }),
-    Input: styledPart(Base.Input, 'number-field', 'input'),
+    Input: styledPart(Input, 'number-field', 'input'),
     Increment: styledPart(Base.Increment, 'number-field', 'increment'),
     Decrement: styledPart(Base.Decrement, 'number-field', 'decrement'),
     ScrubArea,

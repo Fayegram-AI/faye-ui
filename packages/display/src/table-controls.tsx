@@ -28,7 +28,31 @@ export function TablePagination(input: TablePaginationProps) {
     const choices = [...new Set([...pageSizes, pageSize])];
     if (choices.some(n => !Number.isSafeInteger(n) || (n < 1 && n !== -1)))
         throw new RangeError('Invalid page size option');
-    return <nav {...root.attributes} className={['faye-ui-table-pagination', root.className].filter(Boolean).join(' ')} aria-label={label}><div className="faye-ui-table-page-size"><label htmlFor={id}>{pageSizeLabel}</label><select {...select.attributes} className={select.className} id={id} value={pageSize} onChange={event => { onPageSizeChange(Number(event.target.value)); onPageChange(0); }}>{choices.filter(n => n !== -1 || count >= 0).map(size => <option key={size} value={size}>{size === -1 ? allLabel : size}</option>)}</select></div><output {...output.attributes} className={output.className} aria-live="polite">{formatRange(range.from, range.to, count)}</output><div className="faye-ui-table-page-actions"><button {...action.attributes} className={action.className} type="button" disabled={!range.canPrevious} aria-label={previousLabel} onClick={() => onPageChange(page - 1)}><Icon icon={ChevronLeft} size="sm" mirrorInRtl/></button><button {...action.attributes} className={action.className} type="button" disabled={!range.canNext} aria-label={nextLabel} onClick={() => onPageChange(page + 1)}><Icon icon={ChevronRight} size="sm" mirrorInRtl/></button></div></nav>;
+    return <nav {...root.attributes} className={['faye-ui-table-pagination', root.className].filter(Boolean).join(' ')} aria-label={label}>
+        <div className="faye-ui-table-page-size">
+            <label htmlFor={id}>{pageSizeLabel}</label>
+            <select {...select.attributes} className={select.className} id={id} value={pageSize} onChange={event => {
+                onPageSizeChange(Number(event.target.value));
+                onPageChange(0);
+            }}>
+                {choices.filter(n => n !== -1 || count >= 0).map(size =>
+                    <option key={size} value={size}>{size === -1 ? allLabel : size}</option>)}
+            </select>
+        </div>
+        <output {...output.attributes} className={output.className} aria-live="polite" dir="auto">
+            {formatRange(range.from, range.to, count)}
+        </output>
+        <div className="faye-ui-table-page-actions">
+            <button {...action.attributes} className={action.className} type="button" disabled={!range.canPrevious}
+                aria-label={previousLabel} onClick={() => onPageChange(page - 1)}>
+                <Icon icon={ChevronLeft} size="sm" mirrorInRtl/>
+            </button>
+            <button {...action.attributes} className={action.className} type="button" disabled={!range.canNext}
+                aria-label={nextLabel} onClick={() => onPageChange(page + 1)}>
+                <Icon icon={ChevronRight} size="sm" mirrorInRtl/>
+            </button>
+        </div>
+    </nav>;
 }
 export interface TableSortLabelProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     direction?: 'ascending' | 'descending';

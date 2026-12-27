@@ -1,4 +1,5 @@
 @import "@fayegram-ai/tokens/direction.css";
+@import "@fayegram-ai/provider/dropdown-backdrop.css";
 /* Round native input line metrics up to whole pixels; explicit dimensions still override. */
 @layer faye-ui.components{
  .faye-ui-combobox-input::placeholder{color:var(--faye-ui-color-placeholder);opacity:1}
@@ -13,12 +14,15 @@
  .faye-ui-combobox-group-label{font-size:var(--faye-ui-font-size-xs);font-weight:var(--faye-ui-font-weight-medium);color:var(--faye-ui-color-muted);padding:var(--faye-ui-space-2) var(--faye-ui-space-3)}
  .faye-ui-combobox-icon{display:inline-flex;color:var(--faye-ui-color-muted)}
  }
-@layer faye-ui.components{.faye-ui-combobox-input{border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-control);background:var(--faye-ui-color-surface);color:inherit;min-inline-size:0;inline-size:100%;block-size:max(var(--faye-ui-field-height,var(--faye-ui-control-md)),calc(round(up,1lh,1px) + 2 * var(--faye-ui-border-width)));font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);padding:0 var(--faye-ui-space-3)}.faye-ui-combobox-trigger,.faye-ui-combobox-clear,.faye-ui-combobox-chip-remove{box-sizing:border-box;flex-shrink:0;display:inline-grid;place-items:center;background:transparent;border:0;color:var(--faye-ui-color-muted);min-inline-size:1.5rem;min-block-size:1.5rem;padding:0;cursor:pointer;border-radius:var(--faye-ui-radius-sm)}.faye-ui-combobox-empty,.faye-ui-combobox-status{padding:var(--faye-ui-space-3);font-size:var(--faye-ui-font-size-sm);color:var(--faye-ui-color-muted)}.faye-ui-combobox-chips{min-inline-size:0;display:flex;flex-wrap:wrap;gap:var(--faye-ui-space-1);align-items:center}.faye-ui-combobox-chip{box-sizing:border-box;font-family:var(--faye-ui-font-body);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;display:inline-flex;align-items:center;gap:var(--faye-ui-space-1);background:var(--faye-ui-color-subtle);padding-inline-start:var(--faye-ui-space-2);border-radius:var(--faye-ui-radius-sm);font-size:var(--faye-ui-font-size-xs)}.faye-ui-combobox-row{display:flex}.faye-ui-combobox-label{font-weight:var(--faye-ui-font-weight-medium)}}
+@layer faye-ui.components{.faye-ui-combobox-input{border:var(--faye-ui-border-width) solid var(--faye-ui-color-border-strong);border-radius:var(--faye-ui-radius-control);background:var(--faye-ui-color-surface);color:inherit;min-inline-size:0;inline-size:100%;block-size:max(var(--faye-ui-field-height,var(--faye-ui-control-md)),calc(round(up,1lh,1px) + 2 * var(--faye-ui-border-width)));font:inherit;font-family:var(--faye-ui-font-body);font-size:var(--faye-ui-font-size-md);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);padding:0 var(--faye-ui-space-3)}
+/* Low-specificity icon defaults let a composed button own its frame in either import order. */
+:where(.faye-ui-combobox-trigger,.faye-ui-combobox-clear,.faye-ui-combobox-chip-remove){box-sizing:border-box;flex-shrink:0;display:inline-grid;place-items:center;background:transparent;border:0;color:var(--faye-ui-color-muted);min-inline-size:1.5rem;min-block-size:1.5rem;padding:0;cursor:pointer;border-radius:var(--faye-ui-radius-sm)}
+.faye-ui-combobox-empty,.faye-ui-combobox-status{padding:var(--faye-ui-space-3);font-size:var(--faye-ui-font-size-sm);color:var(--faye-ui-color-muted)}.faye-ui-combobox-chips{min-inline-size:0;display:flex;flex-wrap:wrap;gap:var(--faye-ui-space-1);align-items:center}.faye-ui-combobox-chip{box-sizing:border-box;font-family:var(--faye-ui-font-body);line-height:round(up,calc(1em * var(--faye-ui-line-normal)),1px);min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;display:inline-flex;align-items:center;gap:var(--faye-ui-space-1);background:var(--faye-ui-color-subtle);padding-inline-start:var(--faye-ui-space-2);border-radius:var(--faye-ui-radius-sm);font-size:var(--faye-ui-font-size-xs)}.faye-ui-combobox-row{display:flex}.faye-ui-combobox-label{font-weight:var(--faye-ui-font-weight-medium)}}
 
 @layer faye-ui.components{
 .faye-ui-combobox-input-group{--faye-ui-field-height:var(--faye-ui-control-md)}
 .faye-ui-combobox-input-group{padding-inline-end:var(--faye-ui-space-2);gap:var(--faye-ui-space-1)}
-.faye-ui-combobox-trigger,.faye-ui-combobox-clear{flex:0 0 calc(var(--faye-ui-size-icon-sm) + 2 * var(--faye-ui-space-1))}
+.faye-ui-combobox-input-group :is(.faye-ui-combobox-trigger,.faye-ui-combobox-clear){flex:0 0 calc(var(--faye-ui-size-icon-sm) + 2 * var(--faye-ui-space-1))}
 .faye-ui-combobox-trigger>svg,.faye-ui-combobox-clear>svg{display:block}
 .faye-ui-combobox-item-indicator{display:inline-flex;align-items:center;justify-content:center}
 .faye-ui-combobox-input-group .faye-ui-combobox-input{border:0;border-radius:0;background:transparent;padding:0;block-size:auto;min-block-size:calc(var(--faye-ui-group-height) - 2 * var(--faye-ui-border-width));outline:none}
@@ -39,7 +43,7 @@
 
 @layer faye-ui.components {
  .faye-ui-combobox-empty:empty,.faye-ui-combobox-status:empty{padding:0;min-block-size:0}
- :is(.faye-ui-combobox-trigger,.faye-ui-combobox-clear,.faye-ui-combobox-chip-remove){transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease);user-select:none}
+ :where(.faye-ui-combobox-trigger,.faye-ui-combobox-clear,.faye-ui-combobox-chip-remove){transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease);user-select:none}
 }
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */

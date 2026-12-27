@@ -1,0 +1,29 @@
+/* A reveal clips its contents without creating a scrolling surface. Keep
+   margins inside the panel while leaving native hidden states in control. */
+@layer faye-ui.components {
+    .faye-ui-accordion-panel {
+        height: var(--accordion-panel-height);
+    }
+    .faye-ui-collapsible-panel {
+        height: var(--collapsible-panel-height);
+    }
+    .faye-ui-accordion-panel,
+    .faye-ui-collapsible-panel {
+        overflow: clip;
+        transition: height var(--faye-ui-motion-normal) var(--faye-ui-motion-ease), opacity var(--faye-ui-motion-normal);
+    }
+    :is(.faye-ui-accordion-panel, .faye-ui-collapsible-panel):where(:not([hidden])) {
+        display: flow-root;
+    }
+    :is(.faye-ui-accordion-panel, .faye-ui-collapsible-panel):is([data-starting-style], [data-ending-style]) {
+        height: 0;
+        opacity: 0;
+    }
+    /* The browser scrolls the focused control into view once, using the
+       geometry at focus time. Give it the full open panel on that frame. */
+    :is(.faye-ui-accordion-panel, .faye-ui-collapsible-panel)[data-open]:focus-within {
+        height: auto;
+        opacity: 1;
+        transition: none;
+    }
+}

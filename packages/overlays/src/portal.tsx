@@ -1,20 +1,20 @@
 'use client';
 import { createPortal } from 'react-dom';
 import { useEffect, useState, type ReactNode } from 'react';
-import { PortalTheme } from '@fayegram-ai/provider/provider';
-import { useEnvironment } from '@fayegram-ai/provider/context';
+import { useThemedPortalProps, type PortalContainer } from '@fayegram-ai/provider/provider';
 export interface PortalProps {
     children: ReactNode;
-    container?: HTMLElement | ShadowRoot | null;
+    /** Omit to inherit the default destination. Pass null to wait for a host. */
+    container?: PortalContainer;
     disabled?: boolean;
 }
 export function Portal({ children, container, disabled = false }: PortalProps) {
     const [mounted, setMounted] = useState(false);
-    const environment = useEnvironment();
+    const portal = useThemedPortalProps({ children, container });
     useEffect(() => { setMounted(true); }, []);
     if (disabled)
         return <>{children}</>;
-    if (!mounted)
+    if (!mounted || portal.container === null)
         return null;
-    return createPortal(<PortalTheme>{children}</PortalTheme>, container ?? environment.portalContainer ?? environment.ownerDocument?.body ?? document.body);
+    return createPortal(portal.children, portal.container ?? document.body);
 }

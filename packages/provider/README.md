@@ -14,6 +14,8 @@
 
 `@fayegram-ai/faye-ui/provider/document-theme`
 
+`@fayegram-ai/faye-ui/provider/dropdown-backdrop.css`
+
 `@fayegram-ai/faye-ui/provider`
 
 `@fayegram-ai/faye-ui/provider/locale-en`

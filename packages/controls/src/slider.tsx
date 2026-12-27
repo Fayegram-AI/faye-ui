@@ -59,15 +59,36 @@ function Thumb(props: ComponentProps<typeof Base.Thumb>) {
     const model = useContext(Model);
     return <Base.Thumb data-faye-ui-focus-part="" {...props} getAriaValueText={props.getAriaValueText ?? (props['aria-valuetext'] === undefined ? (formatted,value) => model.formatValue?.(model.scale(value)) ?? (model.scale(value) === value ? formatted : String(model.scale(value))) : undefined)}/>;
 }
-function Value({children,...props}: ComponentProps<typeof Base.Value>) {
+function Value({ children, dir, ...props }: ComponentProps<typeof Base.Value>) {
     const model = useContext(Model);
-    return <Base.Value {...props}>{children === undefined ? (formatted,values) => values.map((value,index) => model.formatValue?.(model.scale(value)) ?? (model.scale(value) === value ? formatted[index] : String(model.scale(value)))).join(' – ') : children}</Base.Value>;
+    // A formatted range can use a different language from the track. Keep
+    // custom content and an explicit direction under the caller's control.
+    if (children !== undefined) return <Base.Value {...props} dir={dir}>{children}</Base.Value>;
+    return <Base.Value {...props} dir={dir ?? 'auto'}>
+        {(formatted, values) => values.map((value, index) => {
+            const scaled = model.scale(value);
+            return model.formatValue?.(scaled) ?? (scaled === value ? formatted[index] : String(scaled));
+        }).join(' – ')}
+    </Base.Value>;
 }
-export interface SliderMark { value:number; label?:ReactNode }
-function SliderMarks({marks,className,...props}: HTMLAttributes<HTMLDivElement> & {marks:readonly SliderMark[]}) {
+export interface SliderMark { value: number; label?: ReactNode }
+function SliderMarks({ marks, className, ...props }: HTMLAttributes<HTMLDivElement> & { marks: readonly SliderMark[] }) {
     const model = useContext(Model);
-    if (marks.some(mark => !Number.isFinite(mark.value) || mark.value < model.min || mark.value > model.max)) throw new RangeError('Slider marks must be inside its domain');
-    return <div {...props} className={cx('faye-ui-slider-marks',className)} data-orientation={model.orientation} aria-hidden="true">{marks.map((mark,index) => <span key={index} className="faye-ui-slider-mark" data-edge={mark.value === model.min ? 'start' : mark.value === model.max ? 'end' : undefined} style={{'--_mark-position':`${100*(mark.value-model.min)/(model.max-model.min)}%`} as React.CSSProperties}><span className="faye-ui-slider-mark-dot"/>{mark.label != null && <span className="faye-ui-slider-mark-label">{mark.label}</span>}</span>)}</div>;
+    if (marks.some(mark => !Number.isFinite(mark.value) || mark.value < model.min || mark.value > model.max)) {
+        throw new RangeError('Slider marks must be inside its domain');
+    }
+    // The track owns positioning. Only the label participates in automatic text direction.
+    return <div {...props} className={cx('faye-ui-slider-marks', className)} data-orientation={model.orientation} aria-hidden="true">
+        {marks.map((mark, index) => <span
+            key={index}
+            className="faye-ui-slider-mark"
+            data-edge={mark.value === model.min ? 'start' : mark.value === model.max ? 'end' : undefined}
+            style={{ '--_mark-position': `${100 * (mark.value - model.min) / (model.max - model.min)}%` } as React.CSSProperties}
+        >
+            <span className="faye-ui-slider-mark-dot"/>
+            {mark.label != null && <span className="faye-ui-slider-mark-label" data-faye-ui-text>{mark.label}</span>}
+        </span>)}
+    </div>;
 }
 export type DiscreteSliderProps<Value extends number | readonly number[]> = Omit<SliderRootProps<Value>, 'min' | 'max' | 'step' | 'thumbCollisionBehavior'> & {allowedValues:readonly number[]};
 /** Nonuniform values retain their numeric positions; keyboard advances through allowed values without getting stuck. */

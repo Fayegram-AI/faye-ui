@@ -10,6 +10,7 @@ export const comboboxDescriptor = {
         "trigger",
         "clear",
         "icon",
+        "backdrop",
         "positioner",
         "popup",
         "arrow",

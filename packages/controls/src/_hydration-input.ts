@@ -7,7 +7,11 @@ type EarlyEdit = { node: HTMLInputElement | HTMLTextAreaElement; value: string; 
  * React preserves the DOM value initially, but a composite's first store render can
  * otherwise replace it before the user's next keystroke. No selected value is inferred.
  */
-export function useHydrationInputRef<T extends HTMLElement>(forwardedRef?: Ref<T>, textareaId?: string): RefCallback<T> {
+export function useHydrationInputRef<T extends HTMLElement>(
+    forwardedRef?: Ref<T>,
+    textareaId?: string,
+    onRecovered?: (node: HTMLInputElement | HTMLTextAreaElement, event: Event) => void,
+): RefCallback<T> {
     const environment = useEnvironment();
     // React initializes textarea.value before attaching its ref (unlike inputs).
     // Read the uniquely identified server node before host reconciliation. This
@@ -19,6 +23,8 @@ export function useHydrationInputRef<T extends HTMLElement>(forwardedRef?: Ref<T
         return view && node instanceof view.HTMLTextAreaElement && node.hasAttribute('data-faye-ui-textarea') && !node.disabled && !node.readOnly && node.value !== node.defaultValue
             ? { node, value: node.value, start: node.selectionStart, end: node.selectionEnd, direction: node.selectionDirection } : null;
     });
+    const recovered = useRef(onRecovered);
+    useLayoutEffect(() => { recovered.current = onRecovered; }, [onRecovered]);
     const first = useRef(true);
     const pending = useRef<EarlyEdit | null>(earlyEdit);
     const ref = useCallback((node: T | null) => {
@@ -45,12 +51,15 @@ export function useHydrationInputRef<T extends HTMLElement>(forwardedRef?: Ref<T
         // tracking. The normal bubbling event updates the root/caller, including forms.
         node.value = node.defaultValue;
         setter.call(node, value);
-        node.dispatchEvent(new view.Event('input', { bubbles: true }));
+        const event = new view.Event('input', { bubbles: true });
+        node.dispatchEvent(event);
         // The composite's layout updates and React's controlled-value restoration
         // finish in this commit. Restore the captured range after those writes;
         // a caller that rejects the edit retains authority over the DOM value.
         view.queueMicrotask(() => {
-            if (node.isConnected && node.value === value && start !== null && end !== null) node.setSelectionRange(start, end, direction ?? 'none');
+            if (!node.isConnected || node.value !== value) return;
+            if (start !== null && end !== null) node.setSelectionRange(start, end, direction ?? 'none');
+            recovered.current?.(node, event);
         });
     }, []);
     return ref;
