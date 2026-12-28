@@ -1,5 +1,7 @@
 # Faye UI schemas
 
-These JSON Schema Draft 2020-12 files describe themes, token contracts, component descriptions, customization sheets, profiles, extensions and message catalogs.
+Use these JSON Schema Draft 2020-12 files to check the structure of themes, component sheets and message catalogs. Use the [interoperability guide](https://faye-ui.fayegram.com/docs/interoperability/) for supported design token formats.
 
-Use the [theme](https://faye-ui.fayegram.com/docs/theming/) and [customization](https://faye-ui.fayegram.com/docs/customization/) validators to check token references, component parts, variants and CSS values after checking the structure. For [message catalogs](https://faye-ui.fayegram.com/docs/localization/), also validate the locale and placeholder names against the source messages.
+Before applying imported data, run the Faye UI validators. They check required tokens, types, references, complexity limits, component parts, variants, CSS values, asset names and namespaces. For a message catalog, also check language tags and placeholder names against the source messages.
+
+Keep React components, event handlers and custom CSS in application code. See [customization sheets](https://faye-ui.fayegram.com/docs/customization/) and [localization](https://faye-ui.fayegram.com/docs/localization/) for examples.

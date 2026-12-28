@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {createPreferenceStore} from '@fayegram-ai/faye-ui/provider/preferences';
+import {mergeConfiguredProps} from '@fayegram-ai/faye-ui/provider/configuration';
+import {paginationItems} from '@fayegram-ai/faye-ui/navigation/pagination-model';
+import {themeBootstrap,stylesheetLinks} from '@fayegram-ai/faye-ui/integrations/bootstrap';
+import {defineExtension,extendContract} from '@fayegram-ai/faye-ui/extensions';
+import {createStyleCollector} from '@fayegram-ai/faye-ui/runtime-styles/registry';
+import {profilePart} from '@fayegram-ai/faye-ui/core/profile';
+function browser(stored=null,dark=false,blocked=false){const listeners=new Map(),mediaListeners=new Set();const media={matches:dark,addEventListener:(_,f)=>mediaListeners.add(f),removeEventListener:(_,f)=>mediaListeners.delete(f)};const localStorage={getItem:()=>{if(blocked)throw Error('blocked');return stored},setItem:(_,v)=>{if(blocked)throw Error('blocked');stored=v}};return {localStorage,matchMedia:()=>media,addEventListener:(n,f)=>listeners.set(n,f),removeEventListener:n=>listeners.delete(n),emit:()=>[...mediaListeners].forEach(f=>f()),media,listeners,mediaListeners};}
+test('server preference snapshot is immutable and stable',()=>{const s=createPreferenceStore('system','dark');assert.strictEqual(s.getSnapshot(),s.getServerSnapshot());assert.ok(Object.isFrozen(s.getSnapshot()));s.setPreference('light');assert.equal(s.getServerSnapshot().scheme,'dark')});
+test('persisted preference wins after connect',()=>{const s=createPreferenceStore();const w=browser('dark');const cleanup=s.connect(w);assert.equal(s.getSnapshot().scheme,'dark');cleanup();assert.equal(w.listeners.size,0)});
+test('system preference remains live',()=>{const s=createPreferenceStore();const w=browser('system');const cleanup=s.connect(w);w.media.matches=true;w.emit();assert.equal(s.getSnapshot().scheme,'dark');s.setPreference('light');w.media.matches=false;w.emit();assert.equal(s.getSnapshot().scheme,'light');cleanup()});
+test('blocked storage does not block updates',()=>{const s=createPreferenceStore();const cleanup=s.connect(browser(null,true,true));s.setPreference('light');assert.equal(s.getSnapshot().scheme,'light');cleanup()});
+test('explicit preference before connect retained',()=>{const s=createPreferenceStore();s.setPreference('dark');const c=s.connect(browser('light'));assert.equal(s.getSnapshot().scheme,'dark');c()});
+test('connections are reference counted and cleanup idempotent',()=>{const s=createPreferenceStore(),w=browser();const a=s.connect(w),b=s.connect(w);a();a();assert.equal(w.mediaListeners.size,1);b();assert.equal(w.mediaListeners.size,0)});
+test('different Window sharing rejected',()=>{const s=createPreferenceStore();const c=s.connect(browser());assert.throws(()=>s.connect(browser()));c()});
+test('subscriber removal and no-op commits',()=>{const s=createPreferenceStore();let n=0;const c=s.subscribe(()=>n++);s.setPreference('dark');s.setPreference('dark');c();s.setPreference('light');assert.equal(n,1)});
+test('instance defaults do not shadow undefined',()=>assert.deepEqual(mergeConfiguredProps({size:'sm',disabled:true},{size:undefined,disabled:false}),{size:'sm',disabled:false}));
+test('consumer cancellation prevents default handler',()=>{let count=0;const props=mergeConfiguredProps({onClick:()=>count++},{onClick:e=>e.defaultPrevented=true});props.onClick({defaultPrevented:false});assert.equal(count,0)});
+test('style and state class functions merge',()=>{const p=mergeConfiguredProps({className:s=>s.open?'open':'closed',style:{color:'red'}},{className:'local',style:{padding:2}});assert.equal(p.className({open:true}),'open local');assert.deepEqual(p.style,{color:'red',padding:2})});
+test('pagination invariant over 5,050 page/count combinations',()=>{for(let count=1;count<=100;count++)for(let page=1;page<=count;page++){const items=paginationItems(page,count);const numbers=items.filter(x=>typeof x==='number');assert.ok(numbers.includes(page));assert.equal(new Set(items).size,items.length);assert.ok(numbers.every(n=>n>=1&&n<=count));assert.deepEqual(numbers,[...numbers].sort((a,b)=>a-b))}});
+for(const args of [[0,3],[4,3],[1.1,3],[1,3,-1]])test(`pagination invalid ${args}`,()=>assert.throws(()=>paginationItems(...args)));
+function bootstrap(options,stored,system=false,blocked=false){const attrs={};vm.runInNewContext(themeBootstrap(options),{document:{documentElement:{setAttribute:(k,v)=>attrs[k]=v}},localStorage:{getItem:()=>{if(blocked)throw Error();return stored}},matchMedia:()=>({matches:system})});return attrs;}
+test('bootstrap persisted choice before paint',()=>assert.equal(bootstrap({},'dark')['data-faye-ui-scheme'],'dark'));
+test('bootstrap system mode',()=>assert.equal(bootstrap({},'system',true)['data-faye-ui-scheme'],'dark'));
+test('bootstrap storage exception fallback',()=>assert.equal(bootstrap({defaultPreference:'dark'},null,false,true)['data-faye-ui-scheme'],'dark'));
+test('bootstrap does not contain unescaped closing script',()=>assert.equal(themeBootstrap({storageKey:'</script>\u2028'}).includes('</script>'),false));
+test('stylesheet resources deduplicate',()=>assert.equal((stylesheetLinks(['/a.css','/a.css']).match(/<link/g)??[]).length,1));
+for(const href of ['https://evil/a.css','//evil/a.css','/\\evil/a.css','/a.css\n','/a.js'])test(`stylesheet rejects ${JSON.stringify(href)}`,()=>assert.throws(()=>stylesheetLinks([href])));
+const extension={schemaVersion:1,name:'sample',version:'1.0.0',contractVersion:1,components:[{schemaVersion:1,name:'sample.widget',parts:['root']}],tokens:{'sample.color':{type:'color',description:'test'}},styles:['@fayegram-ai/sample/widget.css']};
+test('extension namespace retained',()=>assert.equal(defineExtension(extension).components[0].name,'sample.widget'));
+test('extension cannot claim core component',()=>assert.throws(()=>defineExtension({...extension,components:[{schemaVersion:1,name:'button',parts:['root']}]})));
+test('extension assets cannot escape package',()=>assert.throws(()=>defineExtension({...extension,styles:['@fayegram-ai/sample/../core.css']})));
+test('extension contracts cannot collide',()=>assert.throws(()=>extendContract({'sample.color':{type:'color'}},extension)));
+test('duplicate extension rejected',()=>assert.throws(()=>extendContract({},extension,extension)));
+test('style collector deterministic and deduplicated',()=>{const c=createStyleCollector();c.add({id:'b',css:'b{}',order:2});c.add({id:'a',css:'a{}',order:1});c.add({id:'b',css:'b{}',order:2});assert.deepEqual(c.entries().map(s=>s.id),['a','b'])});
+test('style collector conflicts rejected',()=>{const c=createStyleCollector();c.add({id:'a',css:'a{}',order:0});assert.throws(()=>c.add({id:'a',css:'b{}',order:0}))});
+test('style collectors are request isolated',()=>{const a=createStyleCollector(),b=createStyleCollector();a.add({id:'a',css:'a{}',order:0});assert.equal(b.entries().length,0)});
+test('style collector closing tag rejected',()=>assert.throws(()=>createStyleCollector().add({id:'x',css:'</style>',order:0})));
+test('server profile selects defaults without a provider',()=>{const p={component:'text',classes:{root:'demo'},defaults:{size:'sm'}};const result=profilePart(p,'text','root',{size:undefined});assert.equal(result.attributes['data-size'],'sm');assert.equal(result.className,'demo')});
+test('wrong server profile rejected',()=>assert.throws(()=>profilePart({component:'button'},'text')));
+
+test('pagination supports an empty result set without inventing a selectable page',()=>assert.deepEqual(paginationItems(1,0),[]));

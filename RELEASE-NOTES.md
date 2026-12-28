@@ -1,24 +1,47 @@
-# Faye UI 0.1.2
+# Faye UI 0.2.0
 
-Release notes for `@fayegram-ai/faye-ui@0.1.2`.
+## Keep selections when dismissing a search
 
-## Component improvements
+Press Escape to close a suggestion list without selecting the highlighted item. A single Combobox restores the selected label. A multiple Combobox clears the filter and keeps the selected items. Autocomplete keeps the text you typed.
 
-- Accordion titles remain vertically centered in touch-sized and custom-height triggers. Indicators stay aligned with the first line of wrapped text.
-- Standalone touch controls preserve larger theme sizes while retaining a 44 px minimum. Inline controls keep their compact sizing.
-- Autocomplete, Combobox and Select support attached and detached popups with automatic spacing. Attached popups meet the control. Detached popups add 6 px of separation.
-- `Combobox.Arrow` and `Select.Arrow` provide optional popup arrows with automatic clearance. Picker positioning supports transformed containers.
-- Picker touch cancellation and subsequent pointer interactions behave consistently.
-- JSON, CSS and token syntax in the theme editor remain readable in right-to-left layouts. Long inspector output stays within a named region that supports keyboard scrolling.
+For example, if a city field displays **Oslo** and submits `OSL`, pressing Escape after searching for **Ber** restores **Oslo** and keeps `OSL` in the form. Inside a dialog, that first press dismisses the suggestions and leaves the dialog open.
 
-## Upgrade guidance
+To clear a closed field instead, set `escapeBehavior="clear-when-closed"` on `Combobox.Root` or `Autocomplete.Root`. In a multiple Combobox, this clears every selection.
 
-Use `variants={{ attachment: 'detached' }}` on a picker Positioner when the design calls for a gap. The default attached mode meets the input, input group or trigger boundary. Automatic spacing accounts for an optional arrow. A numeric `sideOffset` continues to specify the exact control-to-popup distance.
+[Explore picker behavior](https://faye-ui.fayegram.com/docs/pickers/)
 
-Review application-specific spacing overrides around accordion triggers and picker popups when upgrading.
+## Choose how the command palette closes
 
-## Requirements
+By default, Escape closes `CommandPalette`. With `escapeBehavior="clear-query-first"`, Escape clears a nonempty query and keeps focus in the search field. Press it again to close the palette.
 
-- Node.js: `>=22.12`
-- React and React DOM: `^19.3.0`
-- Next.js, when used: `^16.4.2` (optional peer dependency)
+## Add a backdrop to a dropdown
+
+Place `Combobox.Backdrop` or `Select.Backdrop` inside the corresponding portal before the positioner. These parts and the backdrops for Autocomplete, Menu and ContextMenu cover the viewport by default. Set `coverage="custom"` to size and position the backdrop yourself.
+
+The backdrop controls dimming. Use the root’s `modal` setting to control outside interaction where supported. In a menu bar, set `modal` on `Menubar` to apply it to every menu.
+
+## Handle edits during page load
+
+`NumberField.Input` preserves edits made before hydration. Set `openOnHydratedEdit` on Combobox or Autocomplete to request suggestions for a focused field when the application accepts a nonblank edit.
+
+Use [`useHydrated`](https://faye-ui.fayegram.com/docs/utilities/) to keep an action disabled until React can handle it.
+
+## Share defaults across controls
+
+Use `componentSettings` to give controls a shared starting value, open state or label. For example, set `defaultInputValue` on `Combobox.Root` to start each field with the same search while letting people edit them independently. Changing one label or part prop keeps the other settings in scope.
+
+[Customize component settings](https://faye-ui.fayegram.com/docs/customization/)
+
+## Keyboard navigation and layout
+
+- Tab and Shift+Tab move through picker actions and continue through the form in order.
+- Keyboard shortcuts that move focus also reveal the focus indicator.
+- Buttons and links inside expanding panels stay within reach while the panel opens.
+- Pressed and mixed buttons retain distinct marks after focus moves away.
+- Slider values, pagination ranges and counts keep their reading order in mixed-direction layouts.
+
+## Theme and component sheet editors
+
+Exported accent styles pair the background with its matching text color. Invalid imports preserve the current draft and show the error beside the field. If clipboard access fails, the JSON stays available for manual copying.
+
+See the [changelog](CHANGELOG.md) for the full list of changes and [upgrade guidance](https://faye-ui.fayegram.com/docs/installation/#upgrading-from-0-1-2).

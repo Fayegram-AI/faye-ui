@@ -1,0 +1,19 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "paths": {},
+        "noEmit": true,
+        "types": ["node", "vite/client"]
+    },
+    "include": [
+        "tests/types/**/*",
+        "tests/react/**/*",
+        "tests/fixtures/**/*",
+        "tests/browser/**/*",
+        "tests/helpers/**/*",
+        "tests/rsc/**/*",
+        "tests/ssr/src/**/*",
+        "*.config.ts"
+    ],
+    "exclude": ["**/dist", "node_modules"]
+}

@@ -1,0 +1,24 @@
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--faye-ui-color-canvas);
+    color: var(--faye-ui-color-text);
+}
+
+nav[aria-label="Fixture settings"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-end: 20px;
+}
+
+nav[aria-label="Fixture settings"] label {
+    display: grid;
+    gap: 4px;
+}
+
+main[data-layout-ready] {
+    font-family: var(--faye-ui-font-body);
+    font-size: var(--faye-ui-font-size-md);
+    line-height: var(--faye-ui-line-normal);
+}

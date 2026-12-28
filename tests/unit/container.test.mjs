@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {compileSheet} from '../../packages/styles/dist/index.js';
+import {defineExtension} from '../../packages/extensions/dist/index.js';
+const descriptor={schemaVersion:1,name:'sample',parts:['root']};
+const sheet=container=>({schemaVersion:1,id:'query.sample',component:'sample',rules:[{id:'small',part:'root',container,declarations:{padding:12}}]});
+test('container query emits a named fixed threshold',()=>assert.match(compileSheet(sheet({name:'panel',minWidth:'30rem'}),descriptor).css,/@container panel \(min-width:30rem\)/));
+test('container conditions reject code-like strings',()=>assert.throws(()=>compileSheet(sheet({minWidth:'2px){body{color:red}}'}),descriptor)));
+test('container conditions reject empty queries',()=>assert.throws(()=>compileSheet(sheet({}),descriptor)));
+test('container conditions reject reserved names',()=>assert.throws(()=>compileSheet(sheet({name:'none',minWidth:'1rem'}),descriptor)));
+test('third-party extensions can own CSS in a separate npm scope',()=>assert.equal(defineExtension({schemaVersion:1,name:'partner',version:'1.0.0',contractVersion:1,components:[{schemaVersion:1,name:'partner.editor',parts:['root']}],styles:['@partner/editor/theme.css']}).name,'partner'));

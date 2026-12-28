@@ -1,13 +1,13 @@
 {
   "name": "faye-ui-workspace",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "workspaces": [
     "packages/*"
   ],
   "engines": {
-    "node": ">=22.12"
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
     "build": "node scripts/build.mjs --declarations",
@@ -16,19 +16,36 @@
     "tokens:build": "node scripts/generate-token-source.mjs && npm run build:source && node scripts/generate-tokens.mjs",
     "generate": "npm run tokens:build && node scripts/generate-layout.mjs && node scripts/generate-component-variants.mjs && node scripts/generate-variant-types.mjs && node scripts/generate-control-icons.mjs && npm run build && node scripts/generate-package-readmes.mjs",
     "check:generated": "node scripts/generate-token-source.mjs --check && node scripts/generate-tokens.mjs --check && node scripts/generate-layout.mjs --check && node scripts/generate-component-variants.mjs --check && node scripts/generate-variant-types.mjs --check && node scripts/generate-control-icons.mjs --check && node scripts/generate-package-readmes.mjs --check",
-    "archive": "npm run build && node scripts/archive.mjs"
+    "archive": "npm run build && node scripts/archive.mjs",
+    "typecheck:tests": "tsc --noEmit -p tsconfig.tests.json",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:react": "vitest run",
+    "test": "npm run build && npm run test:unit && npm run test:react",
+    "check": "npm run build && npm run check:generated && npm run typecheck:tests && npm run test:unit && npm run test:react",
+    "test:browser": "npm run build && playwright test",
+    "test:rsc": "npm run build && next build tests/next --webpack && playwright test --config playwright.rsc.config.ts"
   },
   "devDependencies": {
     "@base-ui/react": "1.8.0",
     "@figma/plugin-typings": "1.140.0",
     "@lucide/icons": "1.52.0",
+    "@playwright/test": "1.63.0",
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/user-event": "14.6.1",
     "@types/node": "22.20.5",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@typescript/lib-dom": "npm:@types/web@0.0.357",
+    "@vitejs/plugin-react": "6.1.1",
+    "esbuild": "0.28.2",
+    "jsdom": "29.1.1",
     "next": "16.4.6",
+    "postcss": "8.5.28",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "typescript": "5.8.3"
+    "typescript": "5.8.3",
+    "vite": "8.3.8",
+    "vitest": "5.0.3"
   }
 }
