@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
 import { Dialog } from './dialog.js';
-import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
+import { useConfiguredProps } from '@fayegram-ai/provider/context';
 import './modal.css';
 import { stateClass } from '@fayegram-ai/core/utils';
 export interface ModalProps {
@@ -19,4 +19,4 @@ export interface ModalProps {
     closeProps?: ComponentProps<typeof Dialog.Close>;
     size?: 'sm' | 'md' | 'lg';
 }
-export function Modal(input: ModalProps) { const { message } = useEnvironment(); const { open, onOpenChange, title, trigger, description, children, footer, size = 'md', closeLabel = message('closeDialog'), closeProps } = useConfiguredProps('modal', 'root', input); return <Dialog.Root open={open} onOpenChange={onOpenChange}>{trigger && <Dialog.Trigger render={trigger}/>}<Dialog.Portal><Dialog.Backdrop /><Dialog.Popup data-size={size}><Dialog.Header className="faye-ui-modal-header"><Dialog.Title>{title}</Dialog.Title><Dialog.Close aria-label={closeLabel} {...closeProps} className={stateClass('faye-ui-modal-close',closeProps?.className)}/>{description != null && typeof description !== 'boolean' && <Dialog.Description>{description}</Dialog.Description>}</Dialog.Header><Dialog.Body className="faye-ui-modal-body">{children}</Dialog.Body>{footer != null && typeof footer !== 'boolean' && <Dialog.Actions className="faye-ui-modal-footer">{footer}</Dialog.Actions>}</Dialog.Popup></Dialog.Portal></Dialog.Root>; }
+export function Modal(input: ModalProps) { const { open, onOpenChange, title, trigger, description, children, footer, size = 'md', closeLabel, closeProps } = useConfiguredProps('modal', 'root', input); return <Dialog.Root open={open} onOpenChange={onOpenChange}>{trigger && <Dialog.Trigger render={trigger}/>}<Dialog.Portal><Dialog.Backdrop /><Dialog.Popup data-size={size}><Dialog.Header className="faye-ui-modal-header"><Dialog.Title>{title}</Dialog.Title><Dialog.Close aria-label={closeLabel} {...closeProps} className={stateClass('faye-ui-modal-close',closeProps?.className)}/>{description != null && typeof description !== 'boolean' && <Dialog.Description>{description}</Dialog.Description>}</Dialog.Header><Dialog.Body className="faye-ui-modal-body">{children}</Dialog.Body>{footer != null && typeof footer !== 'boolean' && <Dialog.Actions className="faye-ui-modal-footer">{footer}</Dialog.Actions>}</Dialog.Popup></Dialog.Portal></Dialog.Root>; }

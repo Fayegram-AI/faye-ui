@@ -10,7 +10,7 @@ export interface StyledOptions {
     shouldForwardProp?: (prop: string) => boolean;
 }
 export type StyledProps<E extends ElementType> = ComponentPropsWithRef<E> & {
-    $variants?: Readonly<Record<string, string | number | boolean>>;
+    $variants?: Readonly<Record<string, string | number | boolean | undefined>>;
     className?: string;
 };
 /** Compile sheets once, outside render. Native props/ref are forwarded; $variants is consumed. */
@@ -21,7 +21,8 @@ export function styled<E extends ElementType>(element: E, { sheet, part = 'root'
     const entry = styleEntryForSheet(sheet, order);
     function StyledComponent(input: StyledProps<E>) {
         const { $variants, className: localClass, ...rest } = input;
-        const attributes = Object.fromEntries(Object.entries({ ...sheet.profile.defaults, ...$variants }).map(([key, value]) => {
+        const overrides = Object.fromEntries(Object.entries($variants ?? {}).filter(([, value]) => value !== undefined));
+        const attributes = Object.fromEntries(Object.entries({ ...sheet.profile.defaults, ...overrides }).map(([key, value]) => {
             if (!/^[a-z][a-z0-9-]*$/.test(key))
                 throw new Error('Styled variant names must be lowercase attribute-safe keys');
             return [`data-${key}`, String(value)];

@@ -34,7 +34,7 @@ export function CommandPalette(input: CommandPaletteProps) {
     const {
         open, onOpenChange, commands, onSelect, closeIcon, escapeBehavior = 'close',
         title = message('commands'), placeholder = message('searchCommands'),
-        emptyMessage = message('noCommands'), closeLabel = message('close'),
+        emptyMessage = message('noCommands'), closeLabel,
     } = useConfiguredProps('command-palette', 'root', input);
     const [query, setQuery] = useState('');
     const search = useRef<HTMLInputElement>(null);
@@ -63,11 +63,11 @@ export function CommandPalette(input: CommandPaletteProps) {
             <Dialog.Popup className="faye-ui-command-palette" initialFocus={search}>
                 <Dialog.Header>
                     <Dialog.Title>{title}</Dialog.Title>
-                    <Dialog.Close className="faye-ui-command-close" aria-label={closeLabel} render={
-                        <IconButton size="sm" variant="ghost" aria-label={closeLabel}>
-                            {closeIcon === undefined ? <Icon icon={X} size="sm"/> : closeIcon}
+                    <Dialog.Close className="faye-ui-command-close" aria-label={closeLabel} render={props =>
+                        <IconButton {...props} size="sm" variant="ghost" aria-label={props['aria-label'] ?? message('close')}>
+                            {props.children}
                         </IconButton>
-                    }>{closeIcon}</Dialog.Close>
+                    }>{closeIcon === undefined ? <Icon icon={X} size="sm"/> : closeIcon}</Dialog.Close>
                 </Dialog.Header>
                 <div className="faye-ui-command-search">
                     <Combobox.Root<Command> inline open filter={null} items={filtered} value={null} inputValue={query}

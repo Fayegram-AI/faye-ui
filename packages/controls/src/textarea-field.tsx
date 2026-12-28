@@ -14,8 +14,12 @@ export interface TextareaFieldProps extends TextareaProps {
     maxRows?: AutosizeTextareaProps['maxRows'];
 }
 /** Multiline counterpart to TextField; the ref and native form props reach the textarea. */
-export function TextareaField({ label, description, error, containerClassName, autosize = false, minRows, maxRows, id, ...props }: TextareaFieldProps) {
-    const configured = useConfiguredProps('textarea', 'root', props);
+export function TextareaField(input: TextareaFieldProps) {
+    const { label, description, error, containerClassName, autosize = false, minRows, maxRows, id, ...props } = useConfiguredProps('textarea-field', 'root', input);
+    // Derive label and description metadata from the same layers as the active
+    // control. Forward only the field props so the control composes events once.
+    const autosizeProps = useConfiguredProps('autosize-textarea', 'root', props);
+    const configured = useConfiguredProps('textarea', 'root', autosize ? autosizeProps : props);
     return <FieldLayout controlId={id} label={label} description={description} error={error} required={configured.required}
         invalid={configured.invalid} describedBy={configured['aria-describedby']} className={containerClassName}>
         {attributes => autosize

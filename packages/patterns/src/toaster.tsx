@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
+import { useConfiguredProps } from '@fayegram-ai/provider/context';
 import { Toast } from '@fayegram-ai/feedback/toast';
 import { Spinner } from '@fayegram-ai/feedback/loading';
 export type ToastPlacement = 'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end';
@@ -27,8 +27,7 @@ function notificationTone(type: string | undefined, fallback: ToastTone): ToastT
     return type && ['neutral', 'accent', 'secondary', 'info', 'success', 'warning', 'danger'].includes(type) ? type as ToastTone : fallback;
 }
 export function Toaster(input: ToasterProps = {}) {
-    const { message } = useEnvironment();
-    const { icon, dismissible = true, dismissLabel = message('dismissNotification'), placement = 'bottom-end', tone = 'neutral', dismissOnEscape = true, dismissOnClickAway = false, swipeDirection, viewportProps } = useConfiguredProps('toaster', 'root', input);
+    const { icon, dismissible = true, dismissLabel, placement = 'bottom-end', tone = 'neutral', dismissOnEscape = true, dismissOnClickAway = false, swipeDirection, viewportProps } = useConfiguredProps('toaster', 'root', input);
     const { toasts, close } = Toast.useToastManager();
     const viewport = useRef<HTMLDivElement>(null);
     useEffect(() => {

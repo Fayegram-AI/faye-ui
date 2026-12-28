@@ -3,6 +3,7 @@ export const accordionDescriptor = {
     "schemaVersion": 1,
     "name": "accordion",
     "parts": [
+        "root",
         "item",
         "header",
         "trigger",

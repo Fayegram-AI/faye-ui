@@ -30,7 +30,7 @@ export interface StepperProps extends HTMLAttributes<HTMLOListElement> {
 export function Stepper({ steps, label = 'Progress', activeStep, orientation, nonLinear = false, onStepChange, optionalLabel = 'Optional', errorLabel = 'Error', profile, className, ...props }: StepperProps) {
     const current=activeStep===undefined?steps.findIndex(step=>step.status==='current'):steps.findIndex(step=>step.key===activeStep);
     const root=profilePart(profile,'stepper','root',{orientation});
-    const part=(name:string,status?:string)=>profilePart(profile,'stepper',name,{status});
+    const part = (name: string, status: string) => profilePart(profile, 'stepper', name, { ...root.variants, status });
     return <ol {...root.attributes} {...props} className={cx('faye-ui-stepper',root.className,className)} aria-label={label} data-orientation={root.variants.orientation??'horizontal'}>{steps.map((step,index)=>{
         const active=index===current, status=step.status??(active?'current':'upcoming');
         const disabled=step.disabled||(!nonLinear&&index>current&&status!=='complete');

@@ -1,4 +1,5 @@
 'use client';
+import { useConfiguredProps } from '@fayegram-ai/provider/context';
 import { Children, Component, createRef, isValidElement, useRef, useState, type ReactElement, type HTMLAttributes } from 'react';
 import { Presence, type PresenceProps } from './presence.js';
 import { cx } from '@fayegram-ai/core/utils';
@@ -58,7 +59,8 @@ function entries(children: TransitionGroupProps['children']): Entry[] {
     return result;
 }
 /** Retains removed keys for their exit; re-entry cancels removal and preserves child state. */
-export function TransitionGroup({ children, mode = 'stack', effect = mode === 'stack' ? 'collapse' : 'fade', appear = false, direction, enterDuration, exitDuration, onExitComplete, layout = false, className, ...props }: TransitionGroupProps) {
+export function TransitionGroup(input: TransitionGroupProps) {
+    const { children, mode = 'stack', effect = mode === 'stack' ? 'collapse' : 'fade', appear = false, direction, enterDuration, exitDuration, onExitComplete, layout = false, className, ...props } = useConfiguredProps('transition-group', 'root', input);
     const [previous,setPrevious]=useState(children),[items,setItems]=useState(()=>entries(children));
     if(previous!==children){
         const next=entries(children), keys=new Set(next.map(item=>item.key));

@@ -2,7 +2,7 @@
 import { Check, ChevronRight } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { Menu as Base } from '@base-ui/react/menu';
-import { scopeMenuRoot, scopePositioner, styledBackdrop, styledPart } from '@fayegram-ai/provider/parts';
+import { configuredPart, scopeMenuRoot, scopePositioner, styledBackdrop, styledPart } from '@fayegram-ai/provider/parts';
 import { useContext, type ComponentProps } from 'react';
 import { ContextMenuOpen } from './_menu-context.js';
 import { useThemedPortalProps } from '@fayegram-ai/provider/provider';
@@ -23,16 +23,16 @@ function Portal(props: ComponentProps<typeof Base.Portal>) {
 }
 function SubmenuTrigger({ children, ...props }: ComponentProps<typeof Base.SubmenuTrigger>) { return <Base.SubmenuTrigger {...props}>{children}<Icon icon={ChevronRight} size="sm" mirrorInRtl className="faye-ui-menu-submenu-chevron"/></Base.SubmenuTrigger>; }
 export const Menu = {
-    Root: ((props) => <Root highlightItemOnHover={false} {...props}/>) as typeof Base.Root,
-    SubmenuRoot: ((props) => <Base.SubmenuRoot highlightItemOnHover={false} {...props}/>) as typeof Base.SubmenuRoot,
-    RadioGroup: Base.RadioGroup,
+    Root: configuredPart(Root, 'menu', 'root', { highlightItemOnHover: false }),
+    SubmenuRoot: configuredPart(Base.SubmenuRoot, 'menu', 'submenu-root', { highlightItemOnHover: false }),
+    RadioGroup: styledPart(Base.RadioGroup, 'menu', 'radio-group'),
     Trigger: styledPart(Base.Trigger, 'menu', 'trigger'),
     Positioner: styledPart(Positioner, 'menu', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),
     Popup: styledPart(Popup, 'menu', 'popup'),
     Item: styledPart(Base.Item, 'menu', 'item'),
-    LinkItem: styledPart(Base.LinkItem, 'menu', 'item'),
-    CheckboxItemIndicator: styledPart(Base.CheckboxItemIndicator, 'menu', 'checkbox-item-indicator', { children: <Icon icon={Check} size="sm"/> }),
-    RadioItemIndicator: styledPart(Base.RadioItemIndicator, 'menu', 'radio-item-indicator', { children: <Icon icon={Check} size="sm"/> }),
+    LinkItem: configuredPart(styledPart(Base.LinkItem, 'menu', 'item'), 'menu', 'link-item'),
+    CheckboxItemIndicator: styledPart(Base.CheckboxItemIndicator, 'menu', 'checkbox-item-indicator', { children: <Icon icon={Check} size="sm"/> }, 'item-indicator'),
+    RadioItemIndicator: styledPart(Base.RadioItemIndicator, 'menu', 'radio-item-indicator', { children: <Icon icon={Check} size="sm"/> }, 'item-indicator'),
     Backdrop: styledBackdrop(Base.Backdrop, 'menu'),
     Arrow: styledPart(Base.Arrow, 'menu', 'arrow'),
     Viewport: styledPart(Base.Viewport, 'menu', 'viewport'),
@@ -43,5 +43,5 @@ export const Menu = {
     GroupLabel: styledPart(Base.GroupLabel, 'menu', 'group-label'),
     Separator: styledPart(Base.Separator, 'menu', 'separator'),
     SubmenuTrigger: styledPart(SubmenuTrigger, 'menu', 'submenu-trigger'),
-    Portal,
+    Portal: configuredPart(Portal, 'menu', 'portal'),
 } as const;

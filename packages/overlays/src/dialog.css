@@ -1,14 +1,5 @@
 @import "./_dialog-surface.css";
 
-@layer faye-ui.components {
-    /* The interaction shield remains independent of the optional visual backdrop. */
-    .faye-ui-dialog-shield {
-        position: fixed;
-        inset: 0;
-        z-index: calc(var(--faye-ui-z-modal) + var(--faye-ui-layer-offset, 0));
-    }
-}
-
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye-ui.variants{
 .faye-ui-dialog-title[data-tone=neutral]{color:var(--faye-ui-color-text)}

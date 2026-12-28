@@ -1,7 +1,7 @@
 'use client';
 import { Drawer as Base } from '@base-ui/react/drawer';
 import { createContext, useContext, useState, type ComponentProps } from 'react';
-import { styledPart } from '@fayegram-ai/provider/parts';
+import { configuredPart, styledPart } from '@fayegram-ai/provider/parts';
 import { useThemedPortalProps } from '@fayegram-ai/provider/provider';
 import './swipe-drawer.css';
 import { dismissPart } from './_dismiss.js';
@@ -25,7 +25,11 @@ function Portal(props: ComponentProps<typeof Base.Portal>) {
 }
 /** A drawer with swipe dismissal and snap points. Its position follows the swipe direction. */
 export const SwipeDrawer = {
-    Root, Provider: Base.Provider, VirtualKeyboardProvider: Base.VirtualKeyboardProvider, createHandle: Base.createHandle, Portal,
+    Root: configuredPart(Root, 'swipe-drawer'),
+    Provider: configuredPart(Base.Provider, 'swipe-drawer', 'provider'),
+    VirtualKeyboardProvider: configuredPart(Base.VirtualKeyboardProvider, 'swipe-drawer', 'virtual-keyboard-provider'),
+    createHandle: Base.createHandle,
+    Portal: configuredPart(Portal, 'swipe-drawer', 'portal'),
     Trigger: styledPart(Base.Trigger, 'swipe-drawer', 'trigger'),
     SwipeArea: styledPart(Base.SwipeArea, 'swipe-drawer', 'swipe-area'),
     Backdrop: styledPart(Base.Backdrop, 'swipe-drawer', 'backdrop'),

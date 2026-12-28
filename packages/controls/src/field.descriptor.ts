@@ -5,6 +5,7 @@ export const fieldDescriptor = {
     "parts": [
         "root",
         "label",
+        "control",
         "description",
         "error"
     ],

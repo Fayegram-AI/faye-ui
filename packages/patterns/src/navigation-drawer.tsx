@@ -5,7 +5,7 @@ import { Button, IconButton, type ButtonProps, type IconButtonProps } from '@fay
 import { Menu as MenuIcon, X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { useMediaQuery } from '@fayegram-ai/hooks';
-import { useEnvironment } from '@fayegram-ai/provider/context';
+import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import { cx } from '@fayegram-ai/core/utils';
 import './navigation-drawer.css';
 export interface NavigationDrawerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
@@ -25,7 +25,8 @@ export interface NavigationDrawerProps extends Omit<HTMLAttributes<HTMLDivElemen
     desktopCloseProps?: Partial<IconButtonProps>;
 }
 /** Desktop navigation pushes content; below 48rem the same navigation uses a modal drawer. */
-export function NavigationDrawer({ open, onOpenChange, title, navigation, miniNavigation, mode = 'persistent', edge = 'start', toggleLabel = 'Toggle navigation', closeLabel, triggerProps, closeProps, desktopTriggerProps, desktopCloseProps, className, children, ...props }: NavigationDrawerProps) {
+export function NavigationDrawer(input: NavigationDrawerProps) {
+    const { open, onOpenChange, title, navigation, miniNavigation, mode = 'persistent', edge = 'start', toggleLabel = 'Toggle navigation', closeLabel, triggerProps, closeProps, desktopTriggerProps, desktopCloseProps, className, children, ...props } = useConfiguredProps('navigation-drawer', 'root', input);
     const id = useId(), desktop = useRef<HTMLElement>(null), toggle = useRef<HTMLElement>(null);
     const userToggleRef = desktopTriggerProps?.ref;
     const setToggle = useCallback((node: HTMLElement | null) => {

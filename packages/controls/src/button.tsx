@@ -35,12 +35,16 @@ export function Button(input: ButtonProps) {
     const group = useContext(GroupContext);
     const { variant, size, tone, pending, pendingPosition = 'center', pendingIndicator, startIcon, endIcon, disabled, fullWidth, children, className, ...props } = useConfiguredProps('button', 'root', mergeConfiguredProps(group, input));
     const config = useComponentStyle('button', 'root', { variant, size, tone });
-    const label = useComponentStyle('button', 'label', { variant: config.variants.variant ?? 'outline', size: config.variants.size ?? 'md', tone: config.variants.tone ?? 'neutral' });
-    const indicator = useComponentStyle('button', 'indicator', config.variants);
-    const start = useComponentStyle('button', 'start-icon', config.variants), end = useComponentStyle('button', 'end-icon', config.variants);
-    const startProps = useConfiguredProps<HTMLAttributes<HTMLSpanElement>>('button', 'start-icon', { className: cx('faye-ui-button-start-icon', start.className), 'aria-hidden': true });
-    const endProps = useConfiguredProps<HTMLAttributes<HTMLSpanElement>>('button', 'end-icon', { className: cx('faye-ui-button-end-icon', end.className), 'aria-hidden': true });
-    const labelProps = useConfiguredProps<HTMLAttributes<HTMLSpanElement>>('button', 'label', { className: cx('faye-ui-button-label', label.className) });
+    const resolved = { variant: 'outline', size: 'md', tone: 'neutral', ...config.variants };
+    const label = useComponentStyle('button', 'label', resolved);
+    const indicator = useComponentStyle('button', 'indicator', resolved);
+    const start = useComponentStyle('button', 'start-icon', resolved), end = useComponentStyle('button', 'end-icon', resolved);
+    const startProps = useConfiguredProps<HTMLAttributes<HTMLSpanElement>>('button', 'start-icon', { children: startIcon, className: cx('faye-ui-button-start-icon', start.className), 'aria-hidden': true });
+    const endProps = useConfiguredProps<HTMLAttributes<HTMLSpanElement>>('button', 'end-icon', { children: endIcon, className: cx('faye-ui-button-end-icon', end.className), 'aria-hidden': true });
+    const indicatorProps = useConfiguredProps<HTMLAttributes<HTMLSpanElement>>('button', 'indicator', {
+        children: pendingIndicator, className: cx('faye-ui-button-indicator', indicator.className), 'aria-hidden': true,
+    }, { children: <span className="faye-ui-button-spinner"/> });
+    const labelProps = useConfiguredProps<HTMLAttributes<HTMLSpanElement>>('button', 'label', { children, className: cx('faye-ui-button-label', label.className) });
     return <BaseButton
         {...config.attributes}
         {...props}
@@ -48,9 +52,9 @@ export function Button(input: ButtonProps) {
         aria-busy={pending || undefined}
         data-unavailable={disabled || undefined}
         data-pending-position={pendingPosition}
-        data-variant={config.variants.variant ?? 'outline'}
-        data-size={config.variants.size ?? 'md'}
-        data-tone={config.variants.tone ?? 'neutral'}
+        data-variant={resolved.variant}
+        data-size={resolved.size}
+        data-tone={resolved.tone}
         data-full-width={fullWidth || undefined}
         data-faye-ui-component="button"
         data-faye-ui-part="root"
@@ -59,17 +63,16 @@ export function Button(input: ButtonProps) {
         {/* Reserve the slot while idle without running hidden progress animations. */}
         {pending !== undefined && <span
             {...indicator.attributes}
+            {...indicatorProps}
             data-faye-ui-part="indicator"
-            className={cx('faye-ui-button-indicator', indicator.className)}
-            aria-hidden="true"
             data-visible={pending || undefined}
         >
-            {pending && (pendingIndicator ?? <span className="faye-ui-button-spinner"/>)}
+            {pending && indicatorProps.children}
         </span>}
         <span {...label.attributes} {...labelProps} data-faye-ui-part="label">
-            {startIcon != null && typeof startIcon !== 'boolean' && <span {...start.attributes} {...startProps} data-faye-ui-part="start-icon">{startIcon}</span>}
-            {children}
-            {endIcon != null && typeof endIcon !== 'boolean' && <span {...end.attributes} {...endProps} data-faye-ui-part="end-icon">{endIcon}</span>}
+            {startProps.children != null && typeof startProps.children !== 'boolean' && <span {...start.attributes} {...startProps} data-faye-ui-part="start-icon"/>}
+            {labelProps.children}
+            {endProps.children != null && typeof endProps.children !== 'boolean' && <span {...end.attributes} {...endProps} data-faye-ui-part="end-icon"/>}
         </span>
     </BaseButton>;
 }
@@ -78,7 +81,10 @@ export interface IconButtonProps extends Omit<ButtonProps, 'children'> {
     'aria-label': string;
     children: React.ReactNode;
 }
-export function IconButton({ className, pendingPosition = 'center', ...props }: IconButtonProps) { return <Button {...props} pendingPosition={pendingPosition} className={stateClass('faye-ui-icon-button', className)}/>; }
+export function IconButton(input: IconButtonProps) {
+    const { className, ...props } = useConfiguredProps('icon-button', 'root', input);
+    return <Button {...props} className={stateClass('faye-ui-icon-button', className)}/>;
+}
 export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement>, GroupDefaults {
     orientation?: 'horizontal' | 'vertical';
     ref?: Ref<HTMLDivElement>;

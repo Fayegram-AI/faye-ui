@@ -11,6 +11,7 @@ export const selectDescriptor = {
         "positioner",
         "popup",
         "arrow",
+        "list",
         "item",
         "item-text",
         "item-indicator",

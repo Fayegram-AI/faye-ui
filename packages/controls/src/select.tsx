@@ -1,12 +1,12 @@
 'use client';
 import { Select as Base } from '@base-ui/react/select';
-import { styledBackdrop, styledPart } from '@fayegram-ai/provider/parts';
+import { configuredPart, styledBackdrop, styledPart } from '@fayegram-ai/provider/parts';
 import { useCallback, useEffect, useRef, type ComponentProps, type HTMLAttributes, type Ref } from 'react';
 import { useControllableState, useMediaQuery } from '@fayegram-ai/hooks';
 import type { VisualVariant } from '@fayegram-ai/contracts/visual-variants';
 import { NativeSelect } from './native-select.js';
 import { useThemedPortalProps } from '@fayegram-ai/provider/provider';
-import { useEnvironment } from '@fayegram-ai/provider/context';
+import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import './select.css';
 import { DropdownIndicator, CheckIndicator } from './_indicators.js';
 import { pickerPositioning } from './_picker-positioning.js';
@@ -48,7 +48,7 @@ function scrollArrow(Part: typeof Base.ScrollDownArrow, direction: -1 | 1) {
 const ScrollUpArrow = scrollArrow(Base.ScrollUpArrow, -1);
 const ScrollDownArrow = scrollArrow(Base.ScrollDownArrow, 1);
 export const Select = {
-    Root: ((props) => <Base.Root modal={false} highlightItemOnHover={false} {...props}/>) as typeof Base.Root,
+    Root: configuredPart(Base.Root, 'select', 'root', { modal: false, highlightItemOnHover: false }),
     List: styledPart(Base.List, 'select', 'list'),
     Trigger: styledPart(Base.Trigger, 'select', 'trigger'),
     Value: styledPart(Base.Value, 'select', 'value'),
@@ -64,7 +64,7 @@ export const Select = {
     GroupLabel: styledPart(Base.GroupLabel, 'select', 'group-label'),
     ScrollUpArrow: styledPart(ScrollUpArrow, 'select', 'scroll-up-arrow', { children: <DropdownIndicator style={{transform:'rotate(180deg)'}}/> }),
     ScrollDownArrow: styledPart(ScrollDownArrow, 'select', 'scroll-down-arrow', { children: <DropdownIndicator/> }),
-    Portal,
+    Portal: configuredPart(Portal, 'select', 'portal'),
 } as const;
 
 export interface SelectFieldItem { value: string; label: string; disabled?: boolean; }
@@ -115,7 +115,8 @@ export function useSelectFocusHandoff(ref?: Ref<SelectControl>) {
 }
 
 /** String-valued convenience control; compound Select remains available for richer collections. */
-export function SelectField({ items, value, defaultValue = null, onValueChange, name, form, required, disabled, invalid, placeholder, nativeOnMobile = false, native = false, size, variant, tone, ref, ...props }: SelectFieldProps) {
+export function SelectField(input: SelectFieldProps) {
+    const { items, value, defaultValue = null, onValueChange, name, form, required, disabled, invalid, placeholder, nativeOnMobile = false, native = false, size, variant, tone, ref, ...props } = useConfiguredProps('select-field', 'root', input);
     const environment = useEnvironment();
     const coarse = useMediaQuery('(pointer: coarse)', false, environment.ownerDocument?.defaultView ?? undefined);
     const usingNative = native || (nativeOnMobile && coarse);

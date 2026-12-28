@@ -1,10 +1,10 @@
 'use client';
 import { Field as Base } from '@base-ui/react/field';
-import { styledPart } from '@fayegram-ai/provider/parts';
+import { configuredPart, styledPart } from '@fayegram-ai/provider/parts';
 import './field.css';
 export const Field = {
-    Control: Base.Control,
-    Validity: Base.Validity,
+    Control: styledPart(Base.Control, 'field', 'control'),
+    Validity: configuredPart(Base.Validity, 'field', 'validity'),
     Root: styledPart(Base.Root, 'field', 'root'),
     Label: styledPart(Base.Label, 'field', 'label'),
     Description: styledPart(Base.Description, 'field', 'description'),

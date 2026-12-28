@@ -1,6 +1,6 @@
 'use client';
 import { NavigationMenu as Base } from '@base-ui/react/navigation-menu';
-import { scopePositioner, styledPart } from '@fayegram-ai/provider/parts';
+import { configuredPart, scopePositioner, styledPart } from '@fayegram-ai/provider/parts';
 import type { ComponentProps } from 'react';
 import { useThemedPortalProps } from '@fayegram-ai/provider/provider';
 import './navigation-menu.css';
@@ -18,5 +18,5 @@ export const NavigationMenu = {
     Popup: styledPart(Base.Popup, 'navigation-menu', 'popup'),
     Viewport: styledPart(Base.Viewport, 'navigation-menu', 'viewport'),
     Arrow: styledPart(Base.Arrow, 'navigation-menu', 'arrow'),
-    Portal,
+    Portal: configuredPart(Portal, 'navigation-menu', 'portal'),
 } as const;

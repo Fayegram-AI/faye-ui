@@ -1,11 +1,12 @@
 'use client';
 import { AlertDialog as Base } from '@base-ui/react/alert-dialog';
-import { styledPart } from '@fayegram-ai/provider/parts';
-import { Dialog } from './dialog.js';
+import { configuredPart, styledPart } from '@fayegram-ai/provider/parts';
+import { Root, Portal } from './_dialog.js';
 import './alert-dialog.css';
 import { dismissPart } from './_dismiss.js';
+const AlertRoot: typeof Base.Root = props => <Root {...props} modal disablePointerDismissal/>;
 export const AlertDialog = {
-    Root: ((props) => <Dialog.Root {...props} modal disablePointerDismissal/>) as typeof Base.Root,
+    Root: configuredPart(AlertRoot, 'alert-dialog'),
     createHandle: Base.createHandle,
     Trigger: styledPart(Base.Trigger, 'alert-dialog', 'trigger'),
     Backdrop: styledPart(Base.Backdrop, 'alert-dialog', 'backdrop'),
@@ -17,5 +18,5 @@ export const AlertDialog = {
     Header: styledPart('div', 'alert-dialog', 'header'),
     Body: styledPart('div', 'alert-dialog', 'body'),
     Actions: styledPart('div', 'alert-dialog', 'actions'),
-    Portal: Dialog.Portal,
+    Portal: configuredPart(Portal, 'alert-dialog', 'portal'),
 } as const;

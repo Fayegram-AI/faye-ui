@@ -1,4 +1,5 @@
 'use client';
+import { useConfiguredProps } from '@fayegram-ai/provider/context';
 import { useId, type ReactNode, type ComponentProps, type LabelHTMLAttributes } from 'react';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import './field.css';
@@ -25,7 +26,8 @@ export interface FieldLayoutProps extends Omit<ComponentProps<typeof Root>, 'chi
     children: ReactNode | ((attributes: FieldControlAttributes) => ReactNode);
 }
 /** Native field anatomy for any labelable control; children receive stable ARIA relationships. */
-export function FieldLayout({ label, controlId, description, error, required, invalid, describedBy, children, ...props }: FieldLayoutProps) {
+export function FieldLayout(input: FieldLayoutProps) {
+    const { label, controlId, description, error, required, invalid, describedBy, children, ...props } = useConfiguredProps('field-layout', 'root', input);
     const generated = useId();
     const id = controlId ?? `faye-ui-field-${generated}`;
     const hasDescription = description !== undefined && description !== null && typeof description !== 'boolean';
@@ -58,7 +60,8 @@ export interface ControlLabelProps extends Omit<LabelHTMLAttributes<HTMLLabelEle
     children: (attributes: ControlLabelAttributes) => ReactNode;
 }
 /** A native label for a checkbox, radio or switch, aligned with the first line of its copy. */
-export function ControlLabel({ label, description, controlId, describedBy, disabled, children, className, ...props }: ControlLabelProps) {
+export function ControlLabel(input: ControlLabelProps) {
+    const { label, description, controlId, describedBy, disabled, children, className, ...props } = useConfiguredProps('control-label', 'root', input);
     const generated = useId(), id = controlId ?? `faye-ui-choice-${generated}`;
     const hasDescription = description != null && typeof description !== 'boolean';
     return <label {...props} htmlFor={id} className={['faye-ui-control-label', className].filter(Boolean).join(' ')} data-disabled={disabled || undefined}>

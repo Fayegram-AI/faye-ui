@@ -93,7 +93,7 @@ function SliderMarks({ marks, className, ...props }: HTMLAttributes<HTMLDivEleme
 export type DiscreteSliderProps<Value extends number | readonly number[]> = Omit<SliderRootProps<Value>, 'min' | 'max' | 'step' | 'thumbCollisionBehavior'> & {allowedValues:readonly number[]};
 /** Nonuniform values retain their numeric positions; keyboard advances through allowed values without getting stuck. */
 function DiscreteRoot<Value extends number | readonly number[]>(input: DiscreteSliderProps<Value>) {
-    const {allowedValues,value,defaultValue,onValueChange,onValueCommitted,minStepsBetweenValues = 0,children,...props} = useConfiguredProps('slider', 'root', input);
+    const {allowedValues,value,defaultValue,onValueChange,onValueCommitted,minStepsBetweenValues = 0,children,...props} = useConfiguredProps('slider', 'discrete-root', input, undefined, 'root');
     const controlled = useRef(value !== undefined);
     if (controlled.current !== (value !== undefined)) throw new Error('A discrete slider changed controlledness');
     if (allowedValues.length < 2 || allowedValues.some((n,index) => !Number.isFinite(n) || index > 0 && n <= allowedValues[index-1]!)) throw new RangeError('Allowed slider values must be finite and strictly increasing');

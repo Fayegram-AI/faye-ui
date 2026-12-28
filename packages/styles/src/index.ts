@@ -108,7 +108,12 @@ export function compileSheet(sheet: ComponentSheet, descriptor: ComponentDescrip
         for (const [key, value] of Object.entries(rule.when ?? {})) {
             if (!descriptor.variants || !Object.hasOwn(descriptor.variants, key) || !descriptor.variants[key]?.includes(value))
                 throw new ContractError(`sheet.rules.${rule.id}.when`, 'undeclared variant');
-            selector += `[data-${key}="${value}"]`;
+            // An omitted attribute renders the component's built-in choice. Keep
+            // this fallback in the selector so a later profile with no defaults
+            // cannot overwrite an explicit choice from another sheet.
+            const exact = `[data-${key}="${value}"]`;
+            selector += descriptor.defaults && Object.hasOwn(descriptor.defaults, key) && String(descriptor.defaults[key]) === value
+                ? `:is(${exact},:not([data-${key}]))` : exact;
         }
         if (rule.state) {
             if (!states[rule.state])

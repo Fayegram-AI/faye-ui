@@ -297,31 +297,6 @@
       "faye-ui-ssr": "./dist/layout/server/responsive.js",
       "default": "./dist/layout/responsive.js"
     },
-    "./hooks/click-away": {
-      "types": "./dist/hooks/click-away.d.ts",
-      "faye-ui-ssr": "./dist/hooks/server/click-away.js",
-      "default": "./dist/hooks/click-away.js"
-    },
-    "./hooks/client-only": {
-      "types": "./dist/hooks/client-only.d.ts",
-      "faye-ui-ssr": "./dist/hooks/server/client-only.js",
-      "default": "./dist/hooks/client-only.js"
-    },
-    "./hooks": {
-      "types": "./dist/hooks/index.d.ts",
-      "faye-ui-ssr": "./dist/hooks/server/index.js",
-      "default": "./dist/hooks/index.js"
-    },
-    "./hooks/outside-press": {
-      "types": "./dist/hooks/outside-press.d.ts",
-      "faye-ui-ssr": "./dist/hooks/server/outside-press.js",
-      "default": "./dist/hooks/outside-press.js"
-    },
-    "./hooks/scroll-trigger": {
-      "types": "./dist/hooks/scroll-trigger.d.ts",
-      "faye-ui-ssr": "./dist/hooks/server/scroll-trigger.js",
-      "default": "./dist/hooks/scroll-trigger.js"
-    },
     "./provider/computed-tokens": {
       "types": "./dist/provider/computed-tokens.d.ts",
       "faye-ui-ssr": "./dist/provider/server/computed-tokens.js",
@@ -402,6 +377,31 @@
       "types": "./dist/provider/provider.d.ts",
       "faye-ui-ssr": "./dist/provider/server/provider.js",
       "default": "./dist/provider/provider.js"
+    },
+    "./hooks/click-away": {
+      "types": "./dist/hooks/click-away.d.ts",
+      "faye-ui-ssr": "./dist/hooks/server/click-away.js",
+      "default": "./dist/hooks/click-away.js"
+    },
+    "./hooks/client-only": {
+      "types": "./dist/hooks/client-only.d.ts",
+      "faye-ui-ssr": "./dist/hooks/server/client-only.js",
+      "default": "./dist/hooks/client-only.js"
+    },
+    "./hooks": {
+      "types": "./dist/hooks/index.d.ts",
+      "faye-ui-ssr": "./dist/hooks/server/index.js",
+      "default": "./dist/hooks/index.js"
+    },
+    "./hooks/outside-press": {
+      "types": "./dist/hooks/outside-press.d.ts",
+      "faye-ui-ssr": "./dist/hooks/server/outside-press.js",
+      "default": "./dist/hooks/outside-press.js"
+    },
+    "./hooks/scroll-trigger": {
+      "types": "./dist/hooks/scroll-trigger.d.ts",
+      "faye-ui-ssr": "./dist/hooks/server/scroll-trigger.js",
+      "default": "./dist/hooks/scroll-trigger.js"
     },
     "./controls/autocomplete.css": "./dist/controls/autocomplete.css",
     "./controls/autocomplete.descriptor": {

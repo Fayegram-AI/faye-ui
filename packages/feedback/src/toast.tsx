@@ -1,6 +1,6 @@
 'use client';
 import { Toast as Base } from '@base-ui/react/toast';
-import { styledPart } from '@fayegram-ai/provider/parts';
+import { configuredPart, styledPart } from '@fayegram-ai/provider/parts';
 import { isValidElement, useRef, type ComponentProps, type ComponentPropsWithRef } from 'react';
 import { X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
@@ -42,7 +42,7 @@ function Viewport({ onMouseEnter, onMouseLeave, onBlur, ...props }: ComponentPro
     }}/>;
 }
 export const Toast = {
-    Provider: Base.Provider,
+    Provider: configuredPart(Base.Provider, 'toast', 'provider'),
     useToastManager: Base.useToastManager,
     createToastManager: Base.createToastManager,
     Viewport: styledPart(Viewport, 'toast', 'viewport'),
@@ -57,5 +57,5 @@ export const Toast = {
     Description: styledPart(Base.Description, 'toast', 'description'),
     Close: styledPart(Close, 'toast', 'close'),
     Action: styledPart(Base.Action, 'toast', 'action'),
-    Portal,
+    Portal: configuredPart(Portal, 'toast', 'portal'),
 } as const;

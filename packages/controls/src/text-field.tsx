@@ -14,7 +14,8 @@ export interface TextFieldProps extends InputProps {
     endAdornment?: ReactNode;
 }
 /** Convenience composition with native label/description semantics; Field remains available for advanced validation. */
-export function TextField({ label, description, error, id, containerClassName, startAdornment, endAdornment, ...props }: TextFieldProps) {
+export function TextField(input: TextFieldProps) {
+    const { label, description, error, id, containerClassName, startAdornment, endAdornment, ...props } = useConfiguredProps('text-field', 'root', input);
     // Read defaults for the field anatomy; Input still owns applying them to the
     // actual control, so configured callbacks and styles are not merged twice.
     const configured = useConfiguredProps('input', 'root', props);
@@ -24,12 +25,12 @@ export function TextField({ label, description, error, id, containerClassName, s
         required={configured.required} invalid={configured.invalid} describedBy={configured['aria-describedby']}
         className={['faye-ui-text-field', containerClassName].filter(Boolean).join(' ')}>
         {attributes => {
-            const input = <Input {...props} {...attributes} aria-invalid={attributes['aria-invalid'] || props['aria-invalid']}/>;
+            const control = <Input {...props} {...attributes} aria-invalid={attributes['aria-invalid'] || props['aria-invalid']}/>;
             // Keep the control's parent stable when optional decoration changes,
             // preserving uncontrolled drafts, selection, focus and native refs.
-            return <InputGroup frame={hasStart || hasEnd} variant={props.variant} disabled={props.disabled} readOnly={props.readOnly} invalid={attributes['aria-invalid'] || props.invalid}>
+            return <InputGroup frame={hasStart || hasEnd} variant={configured.variant} disabled={configured.disabled} readOnly={configured.readOnly} invalid={attributes['aria-invalid'] || configured.invalid}>
                 {hasStart && <InputAdornment>{startAdornment}</InputAdornment>}
-                {input}
+                {control}
                 {hasEnd && <InputAdornment position="end">{endAdornment}</InputAdornment>}
             </InputGroup>;
         }}

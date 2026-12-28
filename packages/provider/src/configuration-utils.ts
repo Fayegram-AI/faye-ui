@@ -1,35 +1,67 @@
 import { assertIdentifier } from '@fayegram-ai/contracts';
 import { mergeInteractionOptions, type InteractionOptions } from '@fayegram-ai/contracts/interaction';
+import { mergeVariantValues } from './profiles.js';
+
 export interface ComponentSettings {
     readonly component: string;
     readonly parts: Readonly<Record<string, Readonly<Record<string, unknown>>>>;
 }
-const instanceKeys = [
-    'id', 'name', 'ref', 'inputRef', 'actionsRef', 'children', 'value', 'defaultValue',
-    'inputValue', 'defaultInputValue', 'checked', 'defaultChecked', 'open', 'defaultOpen',
-] as const;
+const instanceKeys = ['id', 'controlId', 'actionsRef'] as const;
 const instanceKeySet: ReadonlySet<string> = new Set(instanceKeys);
+// A callback can register each node and return its own cleanup. Sharing one
+// mutable ref object would replace the previous control's current target.
+type CallbackRefKey = 'ref' | 'inputRef';
+type SharedRef<Value> = Extract<Value, ((...args: never[]) => unknown) | null | undefined>;
 
-/** Shared settings can configure behavior, but each instance owns its identity, state and refs. */
+// The nearest layer chooses how a piece of state is owned. A default from a
+// closer scope must be able to opt out of a controlled value inherited above it.
+const statePairs = [
+    ['value', 'defaultValue'], ['inputValue', 'defaultInputValue'],
+    ['checked', 'defaultChecked'], ['open', 'defaultOpen'], ['pressed', 'defaultPressed'],
+    ['snapPoint', 'defaultSnapPoint'], ['triggerId', 'defaultTriggerId'],
+] as const;
+
+/** Share props, including initial or controlled state and fallback content.
+ * Keep each control's identity and imperative handles local. */
 export type ComponentDefaults<Props> = {
-    [Key in keyof Props]?: Key extends typeof instanceKeys[number] ? never : Props[Key];
+    [Key in keyof Props]?: Key extends typeof instanceKeys[number] ? undefined
+        : Key extends CallbackRefKey ? SharedRef<Props[Key]> : Props[Key];
 };
 
 export function assertSettingsDefaults(defaults: Readonly<Record<string, unknown>>): void {
-    for (const key of Object.keys(defaults))
-        if (instanceKeySet.has(key))
-            throw new Error(`${key} is instance-owned and cannot be a global default`);
+    for (const key of Object.keys(defaults)) {
+        if (key === 'ref' || key === 'inputRef') {
+            const ref = defaults[key];
+            if (ref == null || typeof ref === 'function') continue;
+        } else if (!instanceKeySet.has(key) || defaults[key] === undefined) {
+            continue;
+        }
+        throw new Error(`${key} is instance-owned and cannot be a global default`);
+    }
 }
 /** Undefined instance props inherit; null is an explicit override. Consumer events run first. */
 export function mergeConfiguredProps<T extends object>(defaults: Readonly<Record<string, unknown>> | undefined, instance: T): T {
     if (!defaults)
         return instance;
     const result: Record<string, unknown> = { ...defaults };
+    const incoming = instance as Record<string, unknown>;
+    for (const [controlled, initial] of statePairs) {
+        if (incoming[controlled] !== undefined) delete result[initial];
+        if (incoming[initial] !== undefined) delete result[controlled];
+    }
     for (const [key, value] of Object.entries(instance)) {
         if (value === undefined)
             continue;
         const previous = result[key];
-        if (key === 'interaction')
+        // Nested part props follow the same precedence as their standalone parts.
+        // Keep application data such as selected objects and item arrays atomic.
+        if (key === 'variants' || key === 'labels')
+            result[key] = value && previous
+                ? mergeVariantValues(previous as Record<string, string>, value as Record<string, string>)
+                : value;
+        else if (key.endsWith('Props') && previous && value && typeof value === 'object' && !Array.isArray(value))
+            result[key] = mergeConfiguredProps(previous as Record<string, unknown>, value);
+        else if (key === 'interaction')
             result[key] = mergeInteractionOptions(previous as InteractionOptions | undefined, value as InteractionOptions);
         else if (/^on[A-Z]/.test(key) && typeof previous === 'function' && typeof value === 'function')
             result[key] = (...args: unknown[]) => {

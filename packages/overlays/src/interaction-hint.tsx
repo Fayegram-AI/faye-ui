@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useId, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
-import { useAccessibilityPreferences, useEnvironment, useInputModality } from '@fayegram-ai/provider/context';
+import { useConfiguredProps, useAccessibilityPreferences, useEnvironment, useInputModality } from '@fayegram-ai/provider/context';
 import { Tooltip } from './tooltip.js';
 import './interaction-hint.css';
 
@@ -17,7 +17,8 @@ export interface InteractionHintProps {
 const containsTarget = (element: HTMLElement, target: EventTarget | null) => !!target && typeof (target as Node).nodeType === 'number' && element.contains(target as Node);
 
 /** Compact guidance on keyboard focus, or any focus when hints="always". */
-export function InteractionHint({ children, content, disabled = false, id, side = 'top', align = 'center' }: InteractionHintProps) {
+export function InteractionHint(input: InteractionHintProps) {
+    const { children, content, disabled = false, id, side = 'top', align = 'center' } = useConfiguredProps('interaction-hint', 'root', input);
     const preferences = useAccessibilityPreferences(), environment = useEnvironment();
     const generatedId = useId(), hintId = id ?? generatedId;
     const triggerId = (children.props as { id?: string }).id ?? `${generatedId}-trigger`;

@@ -6,7 +6,8 @@ export interface AutosizeTextareaProps extends TextareaProps {
     minRows?: number;
     maxRows?: number;
 }
-export function AutosizeTextarea({ minRows = 3, maxRows = 12, ref, value, defaultValue, onChange, style, ...props }: AutosizeTextareaProps) {
+export function AutosizeTextarea(input: AutosizeTextareaProps) {
+    const { minRows = 3, maxRows = 12, ref, value, defaultValue, onChange, style, ...props } = useConfiguredProps('autosize-textarea', 'root', input);
     // The control can update from context while this wrapper's children/props
     // stay stable. Remeasure in the same commit as settings, profiles or tokens.
     // Textarea still owns applying configuration, so callbacks merge only once.

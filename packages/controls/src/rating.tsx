@@ -1,4 +1,5 @@
 'use client';
+import { styledPart } from '@fayegram-ai/provider/parts';
 import { Star, X } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { useId, useRef, useEffect, useLayoutEffect, useState, type CSSProperties, type ReactNode } from 'react';
@@ -26,10 +27,11 @@ export interface RatingProps {
     readOnly?: boolean;
     getValueLabel?: (value: number, max: number) => string;
 }
+const RatingOption = styledPart('label', 'rating', 'item');
 export function Rating(input: RatingProps) {
     const { message } = useEnvironment();
     const { label, icon = <Icon icon={Star} size="lg" fill="currentColor" stroke="currentColor"/>, emptyIcon = <Icon icon={Star} size="lg"/>, name, form: formId, value, defaultValue = 0, onValueChange, onPreviewChange, max = 5, precision = 1, clearable = true, clearLabel = message('clearRating'), disabled, readOnly, getValueLabel = (value: number, max: number) => message('ratingValue', { value, max }) } = useConfiguredProps('rating', 'root', input);
-    const root = useComponentStyle('rating', 'root'), item = useComponentStyle('rating', 'item');
+    const root = useComponentStyle('rating', 'root');
     const readOnlyInput = useRef<HTMLInputElement>(null), field = useRef<HTMLFieldSetElement>(null), id = useId();
     const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
     const [preview, setPreview] = useState<number | null>(null);
@@ -109,5 +111,5 @@ export function Rating(input: RatingProps) {
     };
     if (readOnly)
         return <><input ref={readOnlyInput} form={formId} type="hidden" name={name} value={current} disabled={disabled}/><span {...root.attributes} role="img" data-disabled={unavailable || undefined} aria-label={`${label}: ${getValueLabel(current, max)}`} className={['faye-ui-rating', root.className].filter(Boolean).join(' ')}>{visual}</span></>;
-    return <fieldset {...root.attributes} ref={field} form={formId} className={['faye-ui-rating', root.className].filter(Boolean).join(' ')} disabled={disabled} onKeyDown={event => { if (/^(Arrow|Home$|End$| )/.test(event.key)) previewValue(null); }}><legend>{label}</legend><div className="faye-ui-rating-row"><div className="faye-ui-rating-options" onPointerLeave={() => previewValue(null)}>{visual}{values.map((step, i) => { const previous = values[i - 1] ?? 0; return <label {...item.attributes} className={['faye-ui-rating-option', item.className].filter(Boolean).join(' ')} key={step} onPointerEnter={event => { if (!unavailable && !field.current?.matches(':disabled') && event.pointerType !== 'touch') previewValue(step); }} data-selected={Math.abs(current - step) < 1e-9 || undefined} style={{ insetInlineStart: boundary(previous), inlineSize: `calc(${boundary(step)} - ${boundary(previous)})` } as CSSProperties}><input type="radio" data-faye-ui-focus-target={`${id}-star-${Math.ceil(step)}`} name={name ?? id} form={formId} value={step} checked={Math.abs(current - step) < 1e-9} aria-label={getValueLabel(step, max)} onFocus={event => focusStar(event.currentTarget, step)} onBlur={() => setFocusedStar(null)} onChange={() => { setCurrent(step); previewValue(null); }}/></label>; })}</div>{clearable && <button type="button" className="faye-ui-rating-clear" aria-label={clearLabel} disabled={disabled || current === 0} onClick={() => setCurrent(0)}><Icon icon={X} size="sm"/></button>}</div></fieldset>;
+    return <fieldset {...root.attributes} ref={field} form={formId} className={['faye-ui-rating', root.className].filter(Boolean).join(' ')} disabled={disabled} onKeyDown={event => { if (/^(Arrow|Home$|End$| )/.test(event.key)) previewValue(null); }}><legend>{label}</legend><div className="faye-ui-rating-row"><div className="faye-ui-rating-options" onPointerLeave={() => previewValue(null)}>{visual}{values.map((step, i) => { const previous = values[i - 1] ?? 0; return <RatingOption className="faye-ui-rating-option" key={step} onPointerEnter={event => { if (!unavailable && !field.current?.matches(':disabled') && event.pointerType !== 'touch') previewValue(step); }} data-selected={Math.abs(current - step) < 1e-9 || undefined} style={{ insetInlineStart: boundary(previous), inlineSize: `calc(${boundary(step)} - ${boundary(previous)})` } as CSSProperties}><input type="radio" data-faye-ui-focus-target={`${id}-star-${Math.ceil(step)}`} name={name ?? id} form={formId} value={step} checked={Math.abs(current - step) < 1e-9} aria-label={getValueLabel(step, max)} onFocus={event => focusStar(event.currentTarget, step)} onBlur={() => setFocusedStar(null)} onChange={() => { setCurrent(step); previewValue(null); }}/></RatingOption>; })}</div>{clearable && <button type="button" className="faye-ui-rating-clear" aria-label={clearLabel} disabled={disabled || current === 0} onClick={() => setCurrent(0)}><Icon icon={X} size="sm"/></button>}</div></fieldset>;
 }

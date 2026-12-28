@@ -125,8 +125,15 @@ export interface ExtensionDescriptor {
 export class ContractError extends Error {
     constructor(readonly path: string, message: string) { super(`${path}: ${message}`); this.name = 'ContractError'; }
 }
+// Variant choices are quoted attribute values. A size such as 2xl is
+// valid there, while names used for keys and selectors start with a letter.
+function isVariantChoice(value: unknown): value is string {
+    return typeof value === 'string' && value.length <= 100 &&
+        /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(value) && value !== 'constructor' && value !== 'prototype';
+}
+
 export function assertIdentifier(value: unknown, path: string): asserts value is string {
-    if (typeof value !== 'string' || !/^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/.test(value) || value.length > 100 || ['constructor', 'prototype'].includes(value))
+    if (!isVariantChoice(value) || !/^[a-z]/.test(value))
         throw new ContractError(path, 'expected a lowercase, namespaced identifier of at most 100 characters');
 }
 export function isRecord(value: unknown): value is Record<string, unknown> {
@@ -274,7 +281,8 @@ export function validateDescriptor(value: ComponentDescriptor): ComponentDescrip
             throw new ContractError('component.variants', 'variant keys are flat identifiers');
         if (!Array.isArray(choices) || !choices.length || new Set(choices).size !== choices.length)
             throw new ContractError(`component.variants.${key}`, 'expected unique choices');
-        choices.forEach(c => assertIdentifier(c, `component.variants.${key}`));
+        if (!choices.every(isVariantChoice))
+            throw new ContractError(`component.variants.${key}`, 'expected lowercase alphanumeric choices of at most 100 characters');
     }
     for (const [key, entry] of Object.entries(value.defaults ?? {}))
         if (!value.variants || !Object.hasOwn(value.variants, key) || !value.variants[key]?.includes(String(entry)))

@@ -42,6 +42,7 @@
   },
   "dependencies": {
     "@fayegram-ai/hooks": "0.1.0",
+    "@fayegram-ai/provider": "0.1.0",
     "@fayegram-ai/core": "0.1.0",
     "@fayegram-ai/tokens": "0.1.0"
   },

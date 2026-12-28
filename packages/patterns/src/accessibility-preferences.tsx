@@ -1,7 +1,7 @@
 'use client';
 import { useId, type FieldsetHTMLAttributes } from 'react';
 import { defaultAccessibility, resolveAccessibility, type AccessibilityPreferences as AccessibilityValues } from '@fayegram-ai/contracts/accessibility';
-import { useEnvironment } from '@fayegram-ai/provider/context';
+import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import type { MessageKey } from '@fayegram-ai/provider/messages';
 import { NativeSelect } from '@fayegram-ai/controls/native-select';
 import { Button } from '@fayegram-ai/controls/button';
@@ -18,7 +18,8 @@ export interface AccessibilityPreferencesProps extends Omit<FieldsetHTMLAttribut
 const messageKeys = { title: 'accessibilityPreferences', focus: 'focusIndicators', hints: 'interactionHints', contrast: 'contrast', motion: 'motion', automatic: 'automatic', keyboardFocus: 'keyboardFocus', everyFocus: 'everyFocus', system: 'systemPreference', more: 'higherContrast', reduced: 'reducedMotion', reset: 'resetAccessibility' } as const satisfies Record<string, MessageKey>;
 
 /** Controlled, optional UI. The application owns persistence and provider updates. */
-export function AccessibilityPreferences({ value, onValueChange, focusReadOnly, labels, disabled, className, ...props }: AccessibilityPreferencesProps) {
+export function AccessibilityPreferences(input: AccessibilityPreferencesProps) {
+    const { value, onValueChange, focusReadOnly, labels, disabled, className, ...props } = useConfiguredProps('accessibility-preferences', 'root', input);
     const id = useId(), { message } = useEnvironment();
     const label = (key: keyof typeof messageKeys) => labels?.[key] ?? message(messageKeys[key]);
     const configured = resolveAccessibility(value && { focus: value.focus, hints: value.hints, contrast: value.contrast });

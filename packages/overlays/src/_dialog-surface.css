@@ -1,6 +1,12 @@
 /* Both dialog types use the same surface. Keep their public classes and
    direct child relationships separate so nested dialogs remain independent. */
 @layer faye-ui.components {
+    /* The interaction shield remains independent of the optional visual backdrop. */
+    .faye-ui-dialog-shield {
+        position: fixed;
+        inset: 0;
+        z-index: calc(var(--faye-ui-z-modal) + var(--faye-ui-layer-offset, 0));
+    }
     .faye-ui-dialog-backdrop,
     .faye-ui-alert-dialog-backdrop {
         position: fixed;

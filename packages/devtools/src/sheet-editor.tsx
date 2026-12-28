@@ -5,7 +5,7 @@ import { parsePortable, type ComponentSheet, type ComponentDescriptor, type Toke
 import { contract } from '@fayegram-ai/tokens/contract';
 import { compileSheet, defineSheet, extendSheet } from '@fayegram-ai/styles';
 import { ThemeScope } from '@fayegram-ai/provider/provider';
-import { useEnvironment } from '@fayegram-ai/provider/context';
+import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
 import { NativeSelect } from '@fayegram-ai/controls/native-select';
 import { Textarea } from '@fayegram-ai/controls/input';
 import { Heading, Text } from '@fayegram-ai/core/text';
@@ -29,7 +29,8 @@ export interface ComponentSheetEditorProps {
     children?: ReactNode;
 }
 /** Edit a component’s visual defaults and part rules, and preview the result. */
-export function ComponentSheetEditor({ sheet, descriptor, onChange, schema = contract, children }: ComponentSheetEditorProps) {
+export function ComponentSheetEditor(input: ComponentSheetEditorProps) {
+    const { sheet, descriptor, onChange, schema = contract, children } = useConfiguredProps('component-sheet-editor', 'root', input);
     const ready = useHydrated();
     const id = useId(), { nonce } = useEnvironment();
     const compiled = useMemo(() => compileSheet(sheet, descriptor, schema), [sheet, descriptor, schema]);

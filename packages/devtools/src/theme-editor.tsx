@@ -1,4 +1,5 @@
 'use client';
+import { useConfiguredProps } from '@fayegram-ai/provider/context';
 import { useHydrated } from '@fayegram-ai/hooks/client-only';
 import { useId, useMemo, useRef, useState } from 'react';
 import type { ThemeDefinition, Scheme, Density, TokenContract, TokenSet } from '@fayegram-ai/contracts';
@@ -26,7 +27,8 @@ export interface ThemeEditorProps {
     schema?: TokenContract;
 }
 
-export function ThemeEditor({ theme, onChange, schema = defaultContract }: ThemeEditorProps) {
+export function ThemeEditor(input: ThemeEditorProps) {
+    const { theme, onChange, schema = defaultContract } = useConfiguredProps('theme-editor', 'root', input);
     const ready = useHydrated();
     const id = useId();
     const [scheme, setScheme] = useState<Scheme>('light');

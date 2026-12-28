@@ -1,6 +1,7 @@
 'use client';
+import { useConfiguredProps } from '@fayegram-ai/provider/context';
 import { Tooltip as Base } from '@base-ui/react/tooltip';
-import { scopePositioner, styledPart } from '@fayegram-ai/provider/parts';
+import { configuredPart, scopePositioner, styledPart } from '@fayegram-ai/provider/parts';
 import { createContext, forwardRef, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import { useThemedPortalProps } from '@fayegram-ai/provider/provider';
 import './tooltip.css';
@@ -35,13 +36,13 @@ function Portal(props: ComponentProps<typeof Base.Portal>) {
     return <Base.Portal {...useThemedPortalProps(props)}/>;
 }
 export const Tooltip = {
-    Provider: Base.Provider,
-    Root: AccessibleRoot,
+    Provider: configuredPart(Base.Provider, 'tooltip', 'provider'),
+    Root: configuredPart(AccessibleRoot, 'tooltip'),
     Trigger: styledPart(AccessibleTrigger, 'tooltip', 'trigger'),
     Positioner: styledPart(scopePositioner(Base.Positioner), 'tooltip', 'positioner', { positionMethod: 'fixed', sideOffset: 6 }),
     Popup: styledPart(AccessiblePopup, 'tooltip', 'popup'),
     Arrow: styledPart(Base.Arrow, 'tooltip', 'arrow'),
-    Portal,
+    Portal: configuredPart(Portal, 'tooltip', 'portal'),
 } as const;
 
 export interface TouchTooltipProps {
@@ -59,7 +60,8 @@ export interface TouchTooltipProps {
     popupProps?: ComponentProps<typeof Tooltip.Popup>;
 }
 /** Show a tooltip on hover, focus, or touch hold. A quick tap activates the control. */
-export function TouchTooltip({ children, content, open, defaultOpen = false, onOpenChange, disabled = false, longPressDelay = 600, touchCloseDelay = 1500, moveTolerance = 10, triggerProps, positionerProps, popupProps }: TouchTooltipProps) {
+export function TouchTooltip(input: TouchTooltipProps) {
+    const { children, content, open, defaultOpen = false, onOpenChange, disabled = false, longPressDelay = 600, touchCloseDelay = 1500, moveTolerance = 10, triggerProps, positionerProps, popupProps } = useConfiguredProps('touch-tooltip', 'root', input);
     const controlled = useRef(open !== undefined);
     if (controlled.current !== (open !== undefined)) throw new Error('A touch tooltip changed controlledness');
     if (![longPressDelay,touchCloseDelay,moveTolerance].every(value => Number.isFinite(value) && value >= 0)) throw new RangeError('Invalid touch tooltip timing');

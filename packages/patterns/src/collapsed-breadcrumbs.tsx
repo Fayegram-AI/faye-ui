@@ -1,4 +1,5 @@
 'use client';
+import { useConfiguredProps } from '@fayegram-ai/provider/context';
 import { MoreHorizontal } from '@fayegram-ai/icons/lucide';
 import { Icon } from '@fayegram-ai/core/icon';
 import { IconButton } from '@fayegram-ai/controls/button';
@@ -11,7 +12,8 @@ export interface CollapsedBreadcrumbsProps extends BreadcrumbsProps {
     expandLabel?: string;
 }
 /** Show hidden breadcrumbs in a menu that returns focus to the expansion control when it closes. */
-export function CollapsedBreadcrumbs({ items, maxItems = 4, beforeCollapse = 1, afterCollapse = 1, expandLabel = 'Show hidden path', ...props }: CollapsedBreadcrumbsProps) {
+export function CollapsedBreadcrumbs(input: CollapsedBreadcrumbsProps) {
+    const { items, maxItems = 4, beforeCollapse = 1, afterCollapse = 1, expandLabel = 'Show hidden path', ...props } = useConfiguredProps('collapsed-breadcrumbs', 'root', input);
     if (![maxItems,beforeCollapse,afterCollapse].every(Number.isSafeInteger) || beforeCollapse < 1 || afterCollapse < 1 || maxItems < beforeCollapse + afterCollapse + 1) throw new RangeError('Invalid breadcrumb collapse counts');
     if (items.length <= maxItems) return <Breadcrumbs {...props} items={items}/>;
     const hidden = items.slice(beforeCollapse, -afterCollapse);

@@ -16,6 +16,7 @@ export const autocompleteDescriptor = validateDescriptor({
         "status",
         "empty",
         "row",
+        "list",
         "item",
         "group",
         "group-label",

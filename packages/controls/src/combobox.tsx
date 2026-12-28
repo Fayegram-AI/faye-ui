@@ -1,6 +1,6 @@
 'use client';
 import { Combobox as Base } from '@base-ui/react/combobox';
-import { styledBackdrop, styledPart } from '@fayegram-ai/provider/parts';
+import { configuredPart, styledBackdrop, styledPart } from '@fayegram-ai/provider/parts';
 import type { ComponentProps } from 'react';
 import { useThemedPortalProps } from '@fayegram-ai/provider/provider';
 import { useConfiguredProps, useEnvironment } from '@fayegram-ai/provider/context';
@@ -45,9 +45,9 @@ function ChipRemove({ children, ...props }: ComponentProps<typeof Base.ChipRemov
  */
 export const Combobox = {
     Root,
-    List: Base.List,
-    Collection: Base.Collection,
-    Value: Base.Value,
+    List: styledPart(Base.List, 'combobox', 'list'),
+    Collection: configuredPart(Base.Collection, 'combobox', 'collection'),
+    Value: configuredPart(Base.Value, 'combobox', 'value'),
     useFilter: Base.useFilter,
     Label: styledPart(Base.Label, 'combobox', 'label'),
     Input: styledPart(PickerInput, 'combobox', 'input'),
@@ -69,5 +69,5 @@ export const Combobox = {
     Empty: styledPart(Base.Empty, 'combobox', 'empty'),
     Status: styledPart(Base.Status, 'combobox', 'status'),
     Row: styledPart(Base.Row, 'combobox', 'row'),
-    Portal,
+    Portal: configuredPart(Portal, 'combobox', 'portal'),
 } as const;

@@ -40,15 +40,27 @@ export function scopePositioner<Props extends { positionMethod?: 'absolute' | 'f
     };
 }
 
+/**
+ * Apply settings before a nonvisual part processes its props. Preserve the
+ * wrapped component's generic call signature, including render-function payloads.
+ */
+export function configuredPart<C extends Exclude<ElementType, string>>(Component: C, name: string, part = 'root', defaults?: Partial<ComponentPropsWithRef<C>>): C {
+    function Part(input: ComponentPropsWithRef<C>) {
+        return createElement(Component, useConfiguredProps(name, part, input, defaults));
+    }
+    Part.displayName = `FayeUI.${name}.${part}`;
+    return Part as unknown as C;
+}
+
 /** Style a component part with its configured defaults and variants. Refs pass through to the wrapped component. */
-export function styledPart<C extends ElementType, N extends string>(Component: C, name: N, part: string, defaults?: Partial<ComponentPropsWithRef<C>> & { 'data-faye-ui-focus-part'?: string }) {
+export function styledPart<C extends ElementType, N extends string>(Component: C, name: N, part: string, defaults?: Partial<ComponentPropsWithRef<C>> & { 'data-faye-ui-focus-part'?: string }, sharedPart?: string) {
     type Props = ComponentPropsWithRef<C> & {
         variants?: VisualVariants<N>;
     };
     function Part(input: Props): ReactElement {
-        const configured = useConfiguredProps(name, part, input, defaults);
+        const configured = useConfiguredProps(name, part, input, defaults, sharedPart);
         const { variants, ...props } = configured as Props;
-        const style = useComponentStyle(name, part, variants as Readonly<Record<string, string | undefined>> | undefined);
+        const style = useComponentStyle(name, part, variants as Readonly<Record<string, string | undefined>> | undefined, sharedPart);
         const incoming = (props as Record<string, unknown>).className;
         const base = [`faye-ui-${name}-${part}`, style.className].filter(Boolean).join(' ');
         const className = typeof incoming === 'function' ? (state: unknown) => [base, (incoming as (state: unknown) => string | undefined)(state)].filter(Boolean).join(' ') : [base, typeof incoming === 'string' ? incoming : undefined].filter(Boolean).join(' ');

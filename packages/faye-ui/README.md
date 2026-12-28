@@ -1,36 +1,47 @@
 # Faye UI
 
-React UI components, layouts, themes and motion for building interactive applications.
+React components, layouts, themes and motion for interactive applications.
+
+[Documentation](https://faye-ui.fayegram.com/) · [Component reference](https://faye-ui.fayegram.com/docs/component-reference/) · [Examples](https://faye-ui.fayegram.com/examples/)
 
 ## Installation
+
+Use Node.js 22.12 or later with `react` and `react-dom` at `^19.3.0`. The optional Next.js integration supports `^16.4.2`.
 
 ```bash
 npm install @fayegram-ai/faye-ui
 ```
 
-Read the [documentation](https://faye-ui.fayegram.com/) for component examples, theming and integration guides.
+## Your first component
 
-Published by [Fayegram](https://fayegram.com/).
-
-Use Node.js 22.12 or later and React and React DOM `^19.3.0`. The optional Next.js integration supports `^16.4.2`.
+Load the layer and theme styles once at the root of your application. The button below opens the browser’s print dialog.
 
 ```tsx
 'use client';
+
 import '@fayegram-ai/faye-ui/tokens/layers.css';
-import '@fayegram-ai/faye-ui/tokens/reset.css';
 import '@fayegram-ai/faye-ui/tokens/theme.css';
 import { FayeUIProvider } from '@fayegram-ai/faye-ui/provider/provider';
 import { Button } from '@fayegram-ai/faye-ui/controls/button';
 
-export function Application() {
-  return <FayeUIProvider><Button tone="accent" variant="solid">Continue</Button></FayeUIProvider>;
+export function App() {
+    return (
+        <FayeUIProvider>
+            <Button tone="accent" onClick={() => window.print()}>Print</Button>
+        </FayeUIProvider>
+    );
 }
 ```
 
-Component imports include their styles. Import the theme and layer prelude once at your application boundary. The global reset is optional. Interactive components require client rendering where the framework uses server/client boundaries.
+Component imports include their own styles. For a global reset, import `@fayegram-ai/faye-ui/tokens/reset.css` between the layer and theme imports.
 
-UI components support themes, density, direction, keyboard navigation, focus behavior and reduced motion. Applications own data fetching, business validation and backend services. Specialized data-grid, chart, advanced date/time, virtualization and rich-text engines are separate integrations.
+## Customize your application
+
+- Choose [colors, typography and spacing](https://faye-ui.fayegram.com/docs/theming/) or edit a theme in the [theme studio](https://faye-ui.fayegram.com/docs/studio/).
+- Configure [keyboard focus, contrast and reduced motion](https://faye-ui.fayegram.com/docs/accessibility/).
+- Set [language and text direction](https://faye-ui.fayegram.com/docs/localization/) for your interface.
+- Follow the [server rendering guide](https://faye-ui.fayegram.com/docs/server-rendering/) to load styles with the initial page and add interactivity.
 
 ## License
 
-MIT. See the included `LICENSE` for terms and notices.
+Published by [Fayegram](https://fayegram.com/) under the MIT license. See the included `LICENSE` for terms and artwork notices.

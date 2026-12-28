@@ -1,4 +1,5 @@
 'use client';
+import { useConfiguredProps } from '@fayegram-ai/provider/context';
 import { useEffect, useLayoutEffect, useImperativeHandle, useRef, useState, type HTMLAttributes, type Ref, type RefObject, type CSSProperties } from 'react';
 import { cx } from '@fayegram-ai/core/utils';
 import { maxTransitionTime } from './timing.js';
@@ -20,7 +21,8 @@ export interface PresenceProps extends HTMLAttributes<HTMLDivElement> {
     ref?: Ref<HTMLDivElement>;
 }
 /** Show and hide ordinary content. Dialogs, menus and drawers include their own transitions. */
-export function Presence({ present, keepMounted = false, appear = false, effect = 'fade', onExitComplete, direction = 'down', container, orientation = 'vertical', scaleOrigin, enterDuration, exitDuration, ref, style, children, className, ...props }: PresenceProps) {
+export function Presence(input: PresenceProps) {
+    const { present, keepMounted = false, appear = false, effect = 'fade', onExitComplete, direction = 'down', container, orientation = 'vertical', scaleOrigin, enterDuration, exitDuration, ref, style, children, className, ...props } = useConfiguredProps('presence', 'root', input);
     for (const duration of [enterDuration, exitDuration]) if (duration !== undefined && (!Number.isFinite(duration) || duration < 0)) throw new RangeError('Motion durations must be finite and nonnegative');
     const [rendered, setRendered] = useState(present);
     const [phase, setPhase] = useState<'entering' | 'entered' | 'exiting' | 'exited'>(present ? (appear ? 'entering' : 'entered') : 'exited');
@@ -89,7 +91,19 @@ export function Presence({ present, keepMounted = false, appear = false, effect 
         return null;
     return <div {...props} ref={node} className={cx('faye-ui-presence', className)} data-effect={effect} data-state={phase} data-starting={starting || undefined} data-direction={direction} data-orientation={orientation} style={{ '--_presence-enter': enterDuration === undefined ? undefined : `${enterDuration}ms`, '--_presence-exit': exitDuration === undefined ? undefined : `${exitDuration}ms`, transformOrigin: scaleOrigin, ...style } as CSSProperties} aria-hidden={present ? undefined : true} inert={!present} hidden={!rendered}><div className="faye-ui-presence-content">{children}</div></div>;
 }
-export function Fade(props: Omit<PresenceProps, 'effect'>) { return <Presence {...props} effect="fade"/>; }
-export function Collapse(props: Omit<PresenceProps, 'effect'>) { return <Presence {...props} effect="collapse"/>; }
-export function Slide(props: Omit<PresenceProps, 'effect'>) { return <Presence {...props} effect="slide"/>; }
-export function Scale(props: Omit<PresenceProps, 'effect'>) { return <Presence {...props} effect="scale"/>; }
+export function Fade(props: Omit<PresenceProps, 'effect'>) {
+    const configured = useConfiguredProps('fade', 'root', props);
+    return <Presence {...configured} effect="fade"/>;
+}
+export function Collapse(props: Omit<PresenceProps, 'effect'>) {
+    const configured = useConfiguredProps('collapse', 'root', props);
+    return <Presence {...configured} effect="collapse"/>;
+}
+export function Slide(props: Omit<PresenceProps, 'effect'>) {
+    const configured = useConfiguredProps('slide', 'root', props);
+    return <Presence {...configured} effect="slide"/>;
+}
+export function Scale(props: Omit<PresenceProps, 'effect'>) {
+    const configured = useConfiguredProps('scale', 'root', props);
+    return <Presence {...configured} effect="scale"/>;
+}

@@ -1,6 +1,6 @@
 'use client';
 import { Autocomplete as Base } from '@base-ui/react/autocomplete';
-import { styledBackdrop, styledPart } from '@fayegram-ai/provider/parts';
+import { configuredPart, styledBackdrop, styledPart } from '@fayegram-ai/provider/parts';
 import { useThemedPortalProps } from '@fayegram-ai/provider/provider';
 import { useConfiguredProps } from '@fayegram-ai/provider/context';
 import { useState, type ComponentProps } from 'react';
@@ -63,12 +63,12 @@ function Portal(props: ComponentProps<typeof Base.Portal>) {
  */
 export const Autocomplete = {
     Root,
-    List: Base.List,
-    Collection: Base.Collection,
-    Value: Base.Value,
+    List: styledPart(Base.List, 'autocomplete', 'list'),
+    Collection: configuredPart(Base.Collection, 'autocomplete', 'collection'),
+    Value: configuredPart(Base.Value, 'autocomplete', 'value'),
     useFilter: Base.useFilter,
     useFilteredItems: Base.useFilteredItems,
-    Portal,
+    Portal: configuredPart(Portal, 'autocomplete', 'portal'),
     Input: styledPart(PickerInput, 'autocomplete', 'input'),
     InputGroup: styledPart(Base.InputGroup, 'autocomplete', 'input-group', { 'data-faye-ui-focus-part': '' }),
     Trigger: styledPart(Base.Trigger, 'autocomplete', 'trigger', { children: <DropdownIndicator/> }),

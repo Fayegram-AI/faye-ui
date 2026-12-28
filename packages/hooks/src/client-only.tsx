@@ -1,4 +1,5 @@
 'use client';
+import { useConfiguredProps } from '@fayegram-ai/provider/context';
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 
 const subscribe = () => () => {};
@@ -10,7 +11,12 @@ export function useHydrated() {
 }
 
 /** Show the fallback until the content is ready to render in the browser. */
-export function ClientOnly({ children, fallback = null }: {
+export function ClientOnly(input: {
     children: ReactNode | (() => ReactNode);
     fallback?: ReactNode;
-}) { const [mounted, setMounted] = useState(false); useEffect(() => setMounted(true), []); return mounted ? (typeof children === 'function' ? children() : children) : fallback; }
+}) {
+    const { children, fallback = null } = useConfiguredProps('client-only', 'root', input);
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
+    return mounted ? (typeof children === 'function' ? children() : children) : fallback;
+}

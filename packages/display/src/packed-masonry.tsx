@@ -1,4 +1,6 @@
 'use client';
+import { styledPart } from '@fayegram-ai/provider/parts';
+import { useConfiguredProps, useComponentStyle } from '@fayegram-ai/provider/context';
 import { Children, useLayoutEffect, useRef, useImperativeHandle, type HTMLAttributes, type CSSProperties, type Ref } from 'react';
 import type { ComponentProfile } from '@fayegram-ai/contracts';
 import type { Space } from '@fayegram-ai/tokens';
@@ -11,12 +13,15 @@ export interface PackedMasonryProps extends HTMLAttributes<HTMLDivElement> {
     gap?: Space;
     ref?: Ref<HTMLDivElement>;
 }
+const Item = styledPart('div', 'packed-masonry', 'item');
 /** Shortest-column packing with stable DOM/tab order. SSR renders a usable grid until measured. */
-export function PackedMasonry({ profile, columns = 3, gap = '4', className, style, children, ref, ...props }: PackedMasonryProps) {
+export function PackedMasonry(input: PackedMasonryProps) {
+    const { profile, columns = 3, gap = '4', className, style, children, ref, ...props } = useConfiguredProps('packed-masonry', 'root', input);
     const root = useRef<HTMLDivElement>(null);
     const measureRef = useRef<(() => void) | null>(null);
     useImperativeHandle(ref, () => root.current!, []);
-    const config = profilePart(profile,'packed-masonry','root');
+    const inherited = useComponentStyle('packed-masonry', 'root');
+    const config = profilePart(profile, 'packed-masonry', 'root');
     const responsive = typeof columns === 'number' ? { base: columns } : columns;
     const variables = Object.fromEntries(Object.entries(responsive).map(([key,value]) => [`--faye-ui-packed-${key}`,value]));
     useLayoutEffect(() => {
@@ -60,5 +65,11 @@ export function PackedMasonry({ profile, columns = 3, gap = '4', className, styl
     // or replacing its children. Remeasure each commit without resubscribing.
     useLayoutEffect(() => { measureRef.current?.(); });
     const item = profilePart(profile,'packed-masonry','item');
-    return <div {...config.attributes} {...props} ref={root} className={['faye-ui-packed-masonry',config.className,className].filter(Boolean).join(' ')} style={{...variables,'--faye-ui-packed-gap':`var(--faye-ui-space-${gap})`,...style} as CSSProperties}>{Children.toArray(children).map((child,index) => <div key={typeof child === 'object' && child !== null && 'key' in child ? child.key : index} {...item.attributes} className={['faye-ui-packed-masonry-item',item.className].filter(Boolean).join(' ')}>{child}</div>)}</div>;
+    return <div {...inherited.attributes} {...config.attributes} {...props} ref={root}
+        className={['faye-ui-packed-masonry', inherited.className, config.className, className].filter(Boolean).join(' ')}
+        style={{ ...variables, '--faye-ui-packed-gap': `var(--faye-ui-space-${gap})`, ...style } as CSSProperties}>
+        {Children.toArray(children).map((child, index) => <Item
+            key={typeof child === 'object' && child !== null && 'key' in child ? child.key : index}
+            {...item.attributes} className={item.className}>{child}</Item>)}
+    </div>;
 }

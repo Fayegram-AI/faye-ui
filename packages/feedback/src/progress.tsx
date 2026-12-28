@@ -1,4 +1,5 @@
 'use client';
+import { useConfiguredProps } from '@fayegram-ai/provider/context';
 import { Progress as Base } from '@base-ui/react/progress';
 import { styledPart } from '@fayegram-ai/provider/parts';
 import type { ComponentProps, ReactNode } from 'react';
@@ -25,7 +26,8 @@ export interface LinearProgressProps extends Omit<ComponentProps<typeof Progress
     showValue?: boolean;
 }
 /** A buffer is a visual loaded amount; the accessible value remains completed work. */
-export function LinearProgress({ value = null, bufferValue, mode = value === null ? 'indeterminate' : 'determinate', min = 0, max = 100, label, showValue, ...props }: LinearProgressProps) {
+export function LinearProgress(input: LinearProgressProps) {
+    const { value = null, bufferValue, mode = value === null ? 'indeterminate' : 'determinate', min = 0, max = 100, label, showValue, ...props } = useConfiguredProps('linear-progress', 'root', input);
     const progress = progressValue(mode === 'indeterminate' || mode === 'query' ? null : value, min, max);
     const buffer = progressValue(bufferValue ?? progress.value ?? min, min, max);
     return <Progress.Root {...props} value={progress.value} min={min} max={max} data-mode={mode}>

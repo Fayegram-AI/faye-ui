@@ -14,6 +14,7 @@ export const comboboxDescriptor = {
         "positioner",
         "popup",
         "arrow",
+        "list",
         "item",
         "item-indicator",
         "group",
