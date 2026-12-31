@@ -71,6 +71,20 @@ export function styledPart<C extends ElementType, N extends string>(Component: C
     return Part;
 }
 
+export interface PressedIndicatorProps {
+    /** Show a selected background by default. Choose underline or supply your own feedback. */
+    pressedIndicator?: 'background' | 'underline' | 'none';
+}
+
+/** Resolve scoped settings through styledPart before translating the visual
+ * option. The primitive still owns its state, keyboard handling and ref. */
+export function styledPressable<C extends ElementType, N extends string>(Component: C, name: N, part: string) {
+    function Pressable({ pressedIndicator, ...props }: ComponentPropsWithRef<C> & PressedIndicatorProps) {
+        return createElement(Component, { ...props, ...(pressedIndicator && { 'data-pressed-indicator': pressedIndicator }) });
+    }
+    return styledPart(Pressable, name, part);
+}
+
 export interface DropdownBackdropProps {
     /** Cover the viewport by default. Use custom to supply your own size and position. */
     coverage?: 'viewport' | 'custom';

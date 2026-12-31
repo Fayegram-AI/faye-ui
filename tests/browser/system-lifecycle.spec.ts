@@ -85,20 +85,30 @@ for (const direction of ['ltr', 'rtl']) test(`scrollable tabs reconnect refs, ed
     expect(tab.x).toBeGreaterThanOrEqual(viewport.x - 1); expect(tab.x + tab.width).toBeLessThanOrEqual(viewport.x + viewport.width + 1);
     await page.getByRole('button', { name: 'Replace tab list element' }).click(); await page.getByRole('button', { name: 'Inspect tab list ref' }).click();
     await expect(page.locator('[data-tab-ref]')).toContainText('DIV:true;');
+    // Leave enough room for the tabs, but not for tabs plus both arrow controls.
+    await previous.focus();
+    await list.evaluate(node => {
+        node.parentElement!.style.maxInlineSize = 'none';
+        node.parentElement!.style.inlineSize = (node.scrollWidth + 4) + 'px';
+    });
+    await expect(previous).toHaveCount(0);
+    await expect(list.getByRole('tab', { selected: true })).toBeFocused();
 });
 
 for (const direction of ['ltr', 'rtl']) test(`scrollable tabs track independently changing child collections in ${direction}`, async ({ page }) => {
     await page.getByLabel('Fixture direction', { exact: true }).selectOption(direction);
     const card = page.locator('[data-nested-tab-list]'), list = card.getByRole('tablist');
     const next = card.getByRole('button', { name: 'Scroll to next tabs' }), previous = card.getByRole('button', { name: 'Scroll to previous tabs' });
-    await expect(next).toBeDisabled(); await expect(previous).toBeDisabled();
+    await expect(next).toHaveCount(0); await expect(previous).toHaveCount(0);
+    await expect.poll(() => list.evaluate(node => node.parentElement!.clientWidth - node.clientWidth)).toBe(0);
     await card.getByRole('button', { name: 'Change tab collection' }).click();
     await expect(card.getByRole('tab')).toHaveCount(9); await expect(next).toBeEnabled();
     await next.click(); await expect(previous).toBeEnabled();
     expect(Math.abs(await list.evaluate(node => node.scrollLeft))).toBeGreaterThan(10);
     await card.getByRole('button', { name: 'Change tab collection' }).click();
     await expect(card.getByRole('tab')).toHaveCount(2);
-    await expect(next).toBeDisabled(); await expect(previous).toBeDisabled();
+    await expect(next).toHaveCount(0); await expect(previous).toHaveCount(0);
+    await expect.poll(() => list.evaluate(node => node.parentElement!.clientWidth - node.clientWidth)).toBe(0);
 });
 
 for (const availability of ['fieldset', 'disabled', 'readonly', 'field']) test(`number scrubbing cancels safely when ${availability} becomes unavailable mid-gesture`, async ({ page, browserName }) => {

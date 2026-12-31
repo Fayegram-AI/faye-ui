@@ -11,11 +11,13 @@ import { DisclosureFixture } from './disclosure';
 import { SliderFixture } from './slider';
 import { SystemLifecycleFixture } from './system-lifecycle';
 import { TransferOwnershipFixture } from './transfer-ownership';
+import { SelectionFixture } from './selection';
 import './controls.css';
 
 const query = new URLSearchParams(location.search);
 const examples = {
     behavior: BehaviorFixture,
+    selection: SelectionFixture,
     composition: CompositionFixture,
     disclosure: DisclosureFixture,
     sliders: SliderFixture,

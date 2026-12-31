@@ -1,47 +1,27 @@
-# Faye UI 0.2.0
+# Faye UI 0.2.1
 
-## Keep selections when dismissing a search
+## Choose how pressed controls look
 
-Press Escape to close a suggestion list without selecting the highlighted item. A single Combobox restores the selected label. A multiple Combobox clears the filter and keeps the selected items. Autocomplete keeps the text you typed.
+Pressed buttons and toggles now use a background by default. To keep a line under a pressed control, set `pressedIndicator="underline"` on `Button`, `IconButton`, `Toggle` or `Toolbar.Button`. The line is solid when pressed and dashed for a mixed state. It takes no extra space.
 
-For example, if a city field displays **Oslo** and submits `OSL`, pressing Escape after searching for **Ber** restores **Oslo** and keeps `OSL` in the form. Inside a dialog, that first press dismisses the suggestions and leaves the dialog open.
+```tsx
+<Button
+    aria-pressed={muted}
+    pressedIndicator="underline"
+    onClick={() => setMuted(value => !value)}
+>
+    Mute
+</Button>
+```
 
-To clear a closed field instead, set `escapeBehavior="clear-when-closed"` on `Combobox.Root` or `Autocomplete.Root`. In a multiple Combobox, this clears every selection.
+If your own icon or label already shows the state, use `pressedIndicator="none"`. Keep `aria-pressed` on toggle buttons so screen readers can announce the state. See [button settings](https://faye-ui.fayegram.com/docs/buttons/) to apply a style across your application.
 
-[Explore picker behavior](https://faye-ui.fayegram.com/docs/pickers/)
+## Show the active tab
 
-## Choose how the command palette closes
+The active tab has a background by default. For a moving line, place `<Tabs.Indicator />` inside `Tabs.List`. [Scrollable tabs](https://faye-ui.fayegram.com/docs/interaction-compositions/) use the full width when all tabs fit. If a scroll button has focus when it disappears, focus returns to the selected tab.
 
-By default, Escape closes `CommandPalette`. With `escapeBehavior="clear-query-first"`, Escape clears a nonempty query and keeps focus in the search field. Press it again to close the palette.
+## See which items are selected
 
-## Add a backdrop to a dropdown
+Selected chips use a solid fill. Selected list buttons use a tinted background so you can see the selection after focus moves away.
 
-Place `Combobox.Backdrop` or `Select.Backdrop` inside the corresponding portal before the positioner. These parts and the backdrops for Autocomplete, Menu and ContextMenu cover the viewport by default. Set `coverage="custom"` to size and position the backdrop yourself.
-
-The backdrop controls dimming. Use the root’s `modal` setting to control outside interaction where supported. In a menu bar, set `modal` on `Menubar` to apply it to every menu.
-
-## Handle edits during page load
-
-`NumberField.Input` preserves edits made before hydration. Set `openOnHydratedEdit` on Combobox or Autocomplete to request suggestions for a focused field when the application accepts a nonblank edit.
-
-Use [`useHydrated`](https://faye-ui.fayegram.com/docs/utilities/) to keep an action disabled until React can handle it.
-
-## Share defaults across controls
-
-Use `componentSettings` to give controls a shared starting value, open state or label. For example, set `defaultInputValue` on `Combobox.Root` to start each field with the same search while letting people edit them independently. Changing one label or part prop keeps the other settings in scope.
-
-[Customize component settings](https://faye-ui.fayegram.com/docs/customization/)
-
-## Keyboard navigation and layout
-
-- Tab and Shift+Tab move through picker actions and continue through the form in order.
-- Keyboard shortcuts that move focus also reveal the focus indicator.
-- Buttons and links inside expanding panels stay within reach while the panel opens.
-- Pressed and mixed buttons retain distinct marks after focus moves away.
-- Slider values, pagination ranges and counts keep their reading order in mixed-direction layouts.
-
-## Theme and component sheet editors
-
-Exported accent styles pair the background with its matching text color. Invalid imports preserve the current draft and show the error beside the field. If clipboard access fails, the JSON stays available for manual copying.
-
-See the [changelog](CHANGELOG.md) for the full list of changes and [upgrade guidance](https://faye-ui.fayegram.com/docs/installation/#upgrading-from-0-1-2).
+See the [changelog](CHANGELOG.md) for all changes.

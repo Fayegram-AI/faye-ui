@@ -56,7 +56,7 @@ for(const tone of ['neutral','accent','danger']){
  add('display/avatar',selector('avatar','root','tone',tone),{background:soft(tone),color:text(tone)});
  add('display/scroll-area',selector('scroll-area','thumb','tone',tone),{'--faye-ui-scroll-thumb':tone==='neutral'?token('color.border-strong'):text(tone)});
  for(const [name,parts] of Object.entries({'accordion':['trigger'],'collapsible':['trigger'],'toolbar':['button','link'],'navigation-menu':['trigger','link']}))for(const part of parts)add(`navigation/${name}`,selector(name,part,'tone',tone),{color:text(tone)});
- add('navigation/tabs',selector('tabs','tab','tone',tone)+'[data-active]',{color:text(tone),'--faye-ui-tab-color':text(tone),'border-block-end-color':text(tone)});add('navigation/tabs',selector('tabs','indicator','tone',tone),{background:text(tone)});
+ add('navigation/tabs',selector('tabs','tab','tone',tone)+'[data-active]',{color:text(tone),'--faye-ui-tab-surface':soft(tone)});add('navigation/tabs',selector('tabs','indicator','tone',tone),{background:text(tone)});
  for(const name of ['dialog','alert-dialog','popover'])add(`overlays/${name}`,selector(name,'title','tone',tone),{color:text(tone)});
  for(const name of ['preview-card','tooltip'])add(`overlays/${name}`,selector(name,'popup','tone',tone),{color:text(tone),background:tone==='neutral'?token('color.raised'):soft(tone),'--faye-ui-arrow-background':tone==='neutral'?token('color.raised'):soft(tone)});
  for(const part of ['item','checkbox-item','radio-item','submenu-trigger'])add('overlays/menu',selector('menu',part,'tone',tone),{color:text(tone)});
@@ -145,9 +145,8 @@ function coarseRules(file) {
  if(file==='controls/slider')return '.faye-ui-slider-root:not([data-orientation=vertical]) .faye-ui-slider-control{min-block-size:44px}.faye-ui-slider-root[data-orientation=vertical]{min-inline-size:44px}.faye-ui-slider-root[data-orientation=vertical]:has(.faye-ui-slider-mark-label){min-inline-size:calc(44px + var(--faye-ui-space-8))}';
  return '';
 }
-// Persistent state is independent of hover, focus and the transient active press.
-// Use the same ink as the label, including in forced colors. Keep the mark
-// inside the frame and outside the flex layout so it cannot move the content.
+// Persistent selection is independent of hover, focus and momentary activation.
+// Only explicit underline mode creates a mark. No mode changes the box model.
 for (const [file, part] of [
     ['controls/button', 'button-root'],
     ['controls/toggle', 'toggle-root'],
@@ -156,12 +155,30 @@ for (const [file, part] of [
     const base = `.faye-ui-${part}`;
     const toggle = part === 'toggle-root';
     const state = toggle ? '[data-pressed]' : ':is([aria-pressed=true],[aria-pressed=mixed])';
-    add(file, `${base}${state}::after`, {
-        content: '""', position: 'absolute', 'inset-inline': '22%',
-        'inset-block-end': 'clamp(0px,50% - 12px,2px)',
-        'border-block-end': '2px solid currentColor', 'pointer-events': 'none',
+    const button = part === 'button-root';
+    const selected = `${base}${state}:not([data-pressed-indicator=underline],[data-pressed-indicator=none])`;
+    // Toggle groups sit on a subtle surface. Use the paired accent colors so
+    // the active choice remains distinguishable on both group and page surfaces.
+    const surface = toggle ? fill('accent') : soft('accent');
+    const foreground = toggle ? on('accent') : text('accent');
+    add(file, selected, {
+        'background-color': button ? 'var(--_s)' : surface,
+        color: button ? 'var(--_t)' : foreground,
     });
-    if (!toggle) add(file, `${base}[aria-pressed=mixed]::after`, {'border-block-end-style': 'dashed'});
+    // A soft button already uses the soft surface while idle.
+    if (button) add(file, selected + '[data-variant=soft]', { 'background-color': 'var(--_bg)', color: 'var(--_fg)' });
+    if (!toggle) add(file, selected + '[aria-pressed=mixed]', {
+        'background-image': 'repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,currentColor 12%,transparent) 4px 6px)',
+    });
+    outputs.get(file).push(`@media(forced-colors:active){${selected}{forced-color-adjust:none;background:Highlight;color:HighlightText}}`);
+    // Use the theme's stroke scale for the optional line and its clearance
+    // from the edge. It remains outside normal flow at every control size.
+    add(file, `${base}[data-pressed-indicator=underline]${state}::after`, {
+        content: '""', position: 'absolute', 'inset-inline': '22%',
+        'inset-block-end': token('border.width'),
+        'border-block-end': `${token('border.width-strong')} solid`, 'pointer-events': 'none',
+    });
+    if (!toggle) add(file, `${base}[data-pressed-indicator=underline][aria-pressed=mixed]::after`, {'border-block-end-style': 'dashed'});
 }
 // Reserve one shared indicator column after size recipes so checked/radio labels cannot overlap artwork.
 add('overlays/menu','.faye-ui-menu-popup:has(.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item) :is(.faye-ui-menu-item,.faye-ui-menu-checkbox-item,.faye-ui-menu-radio-item,.faye-ui-menu-submenu-trigger,.faye-ui-menu-group-label)',{'padding-inline-start':`calc(${token('space.2')} + 1rem + ${token('space.2')})`});

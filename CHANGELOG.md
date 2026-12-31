@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.1
+
+### Added
+
+- Choose how `Button`, `IconButton`, `Toggle` and `Toolbar.Button` show a pressed state with `pressedIndicator="background"`, `"underline"` or `"none"`. Set a default for each control with `componentSettings`.
+
+### Changed
+
+- Pressed controls and active tabs use a background by default. To show a moving line in place of the active tab background, add `<Tabs.Indicator />` inside `Tabs.List`.
+
+### Fixed
+
+- Selected chips and list buttons show a distinct background, including in forced colors mode.
+- `Tabs.ScrollableList` gives tabs the full row when they fit. If a focused scroll button disappears, focus moves to the selected tab.
+
 ## 0.2.0
 
 ### Changed

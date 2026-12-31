@@ -39,6 +39,7 @@ Component imports include their own styles. For a global reset, import `@fayegra
 
 - Choose [colors, typography and spacing](https://faye-ui.fayegram.com/docs/theming/) or edit a theme in the [theme studio](https://faye-ui.fayegram.com/docs/studio/).
 - [Share component settings](https://faye-ui.fayegram.com/docs/customization/) across your application or override them for a single control.
+- Choose a background or underline for [pressed buttons and toggles](https://faye-ui.fayegram.com/docs/buttons/) with `pressedIndicator`.
 - Configure [keyboard focus, contrast and reduced motion](https://faye-ui.fayegram.com/docs/accessibility/).
 - Set [language and text direction](https://faye-ui.fayegram.com/docs/localization/) for your interface.
 - Follow the [server rendering guide](https://faye-ui.fayegram.com/docs/server-rendering/) to load styles with the initial page and add interactivity.

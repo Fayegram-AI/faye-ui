@@ -2,7 +2,7 @@
 @layer faye-ui.components {
  .faye-ui-button-root{--_frame:var(--faye-ui-control-md);--faye-ui-action-gap:calc(var(--faye-ui-space-1) + var(--faye-ui-space-half));--_bg:var(--faye-ui-color-neutral);--_fg:var(--faye-ui-color-on-neutral);--_s:var(--faye-ui-color-subtle);--_t:var(--faye-ui-color-text);display:inline-flex;box-sizing:border-box;vertical-align:middle;position:relative;align-items:center;justify-content:center;gap:var(--faye-ui-action-gap);min-block-size:var(--_frame);padding:var(--faye-ui-space-half) var(--faye-ui-space-2);border:var(--faye-ui-border-width) solid transparent;border-radius:var(--faye-ui-radius-control);font:var(--faye-ui-font-weight-medium) var(--faye-ui-font-size-md)/round(up,calc(1em * var(--faye-ui-line-normal)),1px) var(--faye-ui-font-body);max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;text-decoration:none;cursor:pointer;user-select:none;transition:background-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),border-color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease),color var(--faye-ui-motion-fast) var(--faye-ui-motion-ease);background:transparent;color:var(--_t)}
  .faye-ui-button-label{display:inline-flex;align-items:center;gap:var(--faye-ui-action-gap);min-inline-size:0}
- .faye-ui-button-start-icon,.faye-ui-button-end-icon{display:inline-grid;place-items:center;flex:none;line-height:0}
+ .faye-ui-button-start-icon,.faye-ui-button-end-icon,.faye-ui-button-indicator{display:inline-grid;place-items:center;flex:none;line-height:0}
  .faye-ui-button-label>:is(svg,img){flex-shrink:0}
  .faye-ui-button-root[data-variant=outline]{border-color:var(--faye-ui-color-border);background:var(--faye-ui-color-surface)}
  .faye-ui-button-root[data-variant=soft]{background:var(--_s)}
@@ -19,7 +19,7 @@
  .faye-ui-button-spinner{box-sizing:border-box;inline-size:var(--faye-ui-control-icon);block-size:var(--faye-ui-control-icon);border:var(--faye-ui-border-width-strong) solid currentColor;border-inline-end-color:transparent;border-radius:var(--faye-ui-radius-full);animation:faye-ui-button-spin var(--faye-ui-motion-spin) linear var(--faye-ui-motion-loop-count)}
  @keyframes faye-ui-button-spin{to{transform:rotate(360deg)}}
  @media(prefers-reduced-motion:reduce){.faye-ui-button-spinner{animation:none;border-style:dotted}}
- @media(forced-colors:active){.faye-ui-button-root{border-color:ButtonText}.faye-ui-button-root[data-variant=solid]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+ @media(forced-colors:active){.faye-ui-button-root{border-color:ButtonText}.faye-ui-button-root[data-variant=solid]:not([aria-pressed]){forced-color-adjust:none;background:Highlight;color:HighlightText}}
 
  .faye-ui-button-root[data-tone=accent]{--_bg:var(--faye-ui-color-accent);--_fg:var(--faye-ui-color-on-accent);--_s:var(--faye-ui-color-accent-soft);--_t:var(--faye-ui-color-accent-text)}
  .faye-ui-button-root[data-tone=danger]{--_bg:var(--faye-ui-color-danger);--_fg:var(--faye-ui-color-on-danger);--_s:var(--faye-ui-color-danger-soft);--_t:var(--faye-ui-color-danger-text)}
@@ -28,7 +28,7 @@
  .faye-ui-button-root[data-tone=success]{--_bg:var(--faye-ui-color-success);--_fg:var(--faye-ui-color-on-success);--_s:var(--faye-ui-color-success-soft);--_t:var(--faye-ui-color-success-text)}
  .faye-ui-button-root[data-tone=warning]{--_bg:var(--faye-ui-color-warning);--_fg:var(--faye-ui-color-on-warning);--_s:var(--faye-ui-color-warning-soft);--_t:var(--faye-ui-color-warning-text)}
 .faye-ui-button-root[aria-busy=true]{cursor:progress}
- .faye-ui-button-indicator{flex:none;visibility:hidden;display:inline-grid;place-items:center;inline-size:var(--faye-ui-control-icon);block-size:var(--faye-ui-control-icon)}.faye-ui-button-indicator[data-visible]{visibility:visible}
+ .faye-ui-button-indicator{visibility:hidden;inline-size:var(--faye-ui-control-icon);block-size:var(--faye-ui-control-icon)}.faye-ui-button-indicator[data-visible]{visibility:visible}
  .faye-ui-button-root[data-pending-position=end]>.faye-ui-button-indicator{order:1}
  .faye-ui-button-root[data-pending-position=center]>.faye-ui-button-indicator{position:absolute}
  .faye-ui-button-root[aria-busy=true][data-pending-position=center]>.faye-ui-button-label{opacity:0}
@@ -42,6 +42,10 @@
 
 /* Generated size/tone recipes. Edit scripts/generate-component-variants.mjs. */
 @layer faye-ui.variants{
-.faye-ui-button-root:is([aria-pressed=true],[aria-pressed=mixed])::after{content:"";position:absolute;inset-inline:22%;inset-block-end:clamp(0px,50% - 12px,2px);border-block-end:2px solid currentColor;pointer-events:none}
-.faye-ui-button-root[aria-pressed=mixed]::after{border-block-end-style:dashed}
+.faye-ui-button-root:is([aria-pressed=true],[aria-pressed=mixed]):not([data-pressed-indicator=underline],[data-pressed-indicator=none]){background-color:var(--_s);color:var(--_t)}
+.faye-ui-button-root:is([aria-pressed=true],[aria-pressed=mixed]):not([data-pressed-indicator=underline],[data-pressed-indicator=none])[data-variant=soft]{background-color:var(--_bg);color:var(--_fg)}
+.faye-ui-button-root:is([aria-pressed=true],[aria-pressed=mixed]):not([data-pressed-indicator=underline],[data-pressed-indicator=none])[aria-pressed=mixed]{background-image:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,currentColor 12%,transparent) 4px 6px)}
+@media(forced-colors:active){.faye-ui-button-root:is([aria-pressed=true],[aria-pressed=mixed]):not([data-pressed-indicator=underline],[data-pressed-indicator=none]){forced-color-adjust:none;background:Highlight;color:HighlightText}}
+.faye-ui-button-root[data-pressed-indicator=underline]:is([aria-pressed=true],[aria-pressed=mixed])::after{content:"";position:absolute;inset-inline:22%;inset-block-end:var(--faye-ui-border-width);border-block-end:var(--faye-ui-border-width-strong) solid;pointer-events:none}
+.faye-ui-button-root[data-pressed-indicator=underline][aria-pressed=mixed]::after{border-block-end-style:dashed}
 }

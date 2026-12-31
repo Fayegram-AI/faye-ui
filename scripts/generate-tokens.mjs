@@ -4,19 +4,52 @@ const root=new URL('../',import.meta.url);
 const definition=JSON.parse(await fs.readFile(new URL('packages/tokens/src/tokens.json',root),'utf8'));
 const specs=JSON.parse(await fs.readFile(new URL('packages/tokens/src/token-specs.json',root),'utf8'));
 const layers='@layer faye-ui.reset,faye-ui.tokens,faye-ui.base,faye-ui.components,faye-ui.variants,faye-ui.brand,faye-ui.product,faye-ui.local;';
-const decl=set=>Object.entries(set).map(([key,value])=>`${key}:${value}`).join(';');
 const resolved=(scheme='light',density='comfortable')=>themeBindings(definition,{scheme,density});
 const densitySelector=density=>density==='comfortable'?':is([data-faye-ui-density="comfortable"],:not([data-faye-ui-density]))':'[data-faye-ui-density="compact"]';
-let css=`/* Generated from tokens.json and token-specs.json; do not edit. */\n${layers}\n@layer faye-ui.tokens{\n:root{color-scheme:light;${decl(resolved())}}\n`;
-// Each explicit scope defines the full set of theme tokens.
-for(const scheme of ['light','dark'])for(const density of ['comfortable','compact']){
- const schemeSelector=scheme==='light'?':is([data-faye-ui-scheme="light"],[data-faye-ui-scheme="system"],:not([data-faye-ui-scheme]))':'[data-faye-ui-scheme="dark"]';
- css+=`[data-faye-ui-theme="faye-ui"]${schemeSelector}${densitySelector(density)}{color-scheme:${scheme};${decl(resolved(scheme,density))}}\n`;
+// Group equal bindings by the original selectors within each media context.
+// Every scope still resets every token, including when nested under a custom brand.
+function themeRules(scopes) {
+    const bindings = new Map();
+    for (const { selector, scheme, density } of scopes) {
+        const values = { 'color-scheme': scheme, ...resolved(scheme, density) };
+        for (const [name, value] of Object.entries(values)) {
+            const declaration = `${name}:${value}`;
+            if (!bindings.has(declaration)) bindings.set(declaration, []);
+            bindings.get(declaration).push(selector);
+        }
+    }
+    const rules = new Map();
+    for (const [declaration, selectors] of bindings) {
+        const selector = selectors.join(',');
+        if (!rules.has(selector)) rules.set(selector, []);
+        rules.get(selector).push(declaration);
+    }
+    return Array.from(rules, ([selector, declarations]) => `${selector}{${declarations.join(';')}}\n`).join('');
 }
-// The no-provider document fallback is restricted to the default theme, not custom brands.
-css+='@media(prefers-color-scheme:dark){\n';
-for(const density of ['comfortable','compact'])css+=`:root:not([data-faye-ui-theme]):not([data-faye-ui-scheme])${densitySelector(density)},[data-faye-ui-theme="faye-ui"]:is(:not([data-faye-ui-scheme]),[data-faye-ui-scheme="system"])${densitySelector(density)}{color-scheme:dark;${decl(resolved('dark',density))}}\n`;
-css+='}\n}\n';
+
+const scopes = [{ selector: ':root', scheme: 'light', density: 'comfortable' }];
+const systemDark = [];
+for (const density of ['comfortable', 'compact']) {
+    const match = densitySelector(density);
+    const theme = '[data-faye-ui-theme="faye-ui"]';
+    const auto = ':not([data-faye-ui-scheme]),[data-faye-ui-scheme="system"]';
+    scopes.push(
+        { scheme: 'light', density, selector: `${theme}:is([data-faye-ui-scheme="light"],[data-faye-ui-scheme="system"],:not([data-faye-ui-scheme]))${match}` },
+        { scheme: 'dark', density, selector: `${theme}[data-faye-ui-scheme="dark"]${match}` },
+    );
+    // The no-provider document fallback is restricted to the default theme.
+    systemDark.push({
+        scheme: 'dark', density,
+        selector: `:root:not([data-faye-ui-theme]):not([data-faye-ui-scheme])${match},${theme}:is(${auto})${match}`,
+    });
+}
+let css = `/* Generated from tokens.json and token-specs.json; do not edit. */
+${layers}
+@layer faye-ui.tokens{
+${themeRules(scopes)}@media(prefers-color-scheme:dark){
+${themeRules(systemDark)}}
+}
+`;
 const reduced=Object.entries(specs).filter(([,spec])=>spec.type==='duration').map(([key])=>`--faye-ui-${key.replaceAll('.','-')}:0ms!important`).concat('--faye-ui-motion-loop-count:0!important').join(';');
 // Frames sit on Canvas. ButtonBorder can equal Canvas (notably in WebKit's
 // system palette); CanvasText keeps their boundary visible in forced colors.
